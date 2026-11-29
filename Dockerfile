@@ -1,7 +1,7 @@
 FROM python:3.11-slim
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ffmpeg \
+    && apt-get install -y --no-install-recommends ffmpeg tzdata \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
@@ -12,7 +12,9 @@ RUN pip install --no-cache-dir -r /app/backend/requirements.txt
 COPY backend/ /app/backend/
 COPY frontend/ /app/frontend/
 
-ENV FRONTEND_DIR=/app/frontend \
+# workers are in India: "aaj" (today) must follow IST, not the container's UTC
+ENV TZ=Asia/Kolkata \
+    FRONTEND_DIR=/app/frontend \
     DATABASE_PATH=/app/data/hisaab.db \
     PYTHONUNBUFFERED=1
 

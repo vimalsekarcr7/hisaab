@@ -1,0 +1,11 @@
+# never upload secrets; the hosted demo reads SARVAM_API_KEY from Vercel's encrypted env
+.env
+.env.*
+!.env.example
+# not needed in the container image
+docs
+data
+*.db
+backend/tests
+**/__pycache__
+.pytest_cache
