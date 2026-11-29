@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" translate="no"><head><meta charset="utf-8">
+<title>Hisaab — pitch deck</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;800&family=Noto+Sans+Devanagari:wght@400;700&family=Noto+Sans+Bengali:wght@400;700&family=Noto+Sans+Oriya:wght@400;700&family=Noto+Sans+Tamil:wght@400;700&family=Noto+Sans+Telugu:wght@400;700&family=Noto+Sans+Kannada:wght@400;700&family=Noto+Sans+Malayalam:wght@400;700&display=block">
+<style>/* Hisaab pitch deck: 960x540 slides, the app's palette (terracotta, green, sand). */
+@page { size: 960px 540px; margin: 0; }
+:root {
+  --terra: #C2410C; --terra-d: #9A3412; --green: #166534; --sand: #FEF3C7; --paper: #FFFBEB;
+  --ink: #1C1917; --ink2: #57534E; --line: #E7D9B0;
+  --font: 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Oriya', 'Noto Sans Tamil',
+          'Noto Sans Telugu', 'Noto Sans Kannada', 'Noto Sans Malayalam', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #d6d3d1; }
+body { font-family: var(--font); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+@media screen { .slide { margin: 16px auto; box-shadow: 0 4px 24px rgba(0,0,0,.18); } }
+
+.slide {
+  position: relative; width: 960px; height: 540px; overflow: hidden; break-after: page; page-break-after: always;
+  background: var(--paper); padding: 34px 48px 0 56px; display: flex; flex-direction: column;
+}
+.slide:last-of-type { break-after: auto; page-break-after: auto; }
+.slide .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: var(--terra); }
+.slide h2 { margin: 0 0 14px; font-size: 27px; line-height: 1.2; font-weight: 800; letter-spacing: -.2px; color: var(--ink); }
+.slide h2::after { content: ''; display: block; width: 56px; height: 4px; border-radius: 2px; background: var(--terra); margin-top: 10px; }
+.slide .body { flex: 1; min-height: 0; overflow: hidden; font-size: 16.5px; line-height: 1.42; padding-bottom: 6px; }
+.slide footer {
+  flex: none; height: 38px; display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid var(--line); font-size: 11.5px; color: var(--ink2);
+}
+.slide footer b { color: var(--terra); }
+.slide footer .num { font-weight: 800; color: var(--terra); font-size: 13px; }
+
+.body h3 { margin: 10px 0 4px; font-size: 1.02em; color: var(--green); }
+.body h3:first-child { margin-top: 0; }
+.body ul { margin: 0 0 6px; padding-left: 1.2em; }
+.body li { margin: 0 0 .38em; }
+.body li::marker { color: var(--terra); }
+.body strong { color: var(--terra-d); }
+.body code { font-family: ui-monospace, Menlo, monospace; font-size: .88em; background: var(--sand); padding: 1px 5px; border-radius: 4px; }
+.body p { margin: 0 0 8px; }
+.body p.callout { background: var(--sand); border-left: 4px solid var(--green); padding: 8px 12px; border-radius: 0 8px 8px 0; margin-top: 8px; }
+.body p.note { color: var(--ink2); }
+
+ol.steps { list-style: none; counter-reset: s; margin: 0 0 6px; padding: 0; }
+ol.steps li { counter-increment: s; position: relative; padding: 6px 0 6px 46px; margin: 0 0 6px; min-height: 34px; }
+ol.steps li::before {
+  content: counter(s); position: absolute; left: 0; top: 2px; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--terra); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 15px;
+}
+
+.body table { width: 100%; border-collapse: collapse; font-size: .82em; line-height: 1.32; margin-bottom: 8px; }
+.body th { text-align: left; background: var(--terra); color: #fff; font-weight: 700; padding: 6px 8px; }
+.body td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.body tr:nth-child(even) td { background: #FDF6DD; }
+.body td strong { color: var(--terra-d); }
+.dense .body table { font-size: .76em; }
+
+/* cover */
+.cover { background: var(--terra); color: #fff; padding: 64px 72px; justify-content: center; }
+.cover .logo { display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 800; margin-bottom: 26px; }
+.cover .logo span { width: 52px; height: 52px; border-radius: 14px; background: #fff; color: var(--terra); display: grid; place-items: center; font-size: 30px; }
+.cover h1 { margin: 0; font-size: 54px; line-height: 1.08; font-weight: 800; letter-spacing: -.5px; }
+.cover .sub { margin: 12px 0 22px; font-size: 22px; color: #FFEDD5; }
+.cover .langs { display: inline-block; align-self: flex-start; background: rgba(0,0,0,.18); border-radius: 999px; padding: 8px 18px; font-size: 16px; font-weight: 700; }
+.cover .meta { margin: 26px 0 6px; font-size: 15px; line-height: 1.55; color: #FFEDD5; }
+.cover .link { margin: 0; font-size: 15px; font-weight: 700; }
+</style></head>
+<body>
+<section class='slide cover'>
+  <div class='logo'><span>₹</span> Hisaab</div>
+  <h1>Your Work, Your Record</h1>
+  <p class='sub'>A voice-first wage diary for India's migrant workers</p>
+  <div class='langs' lang='mul'>हिन्दी · বাংলা · ଓଡ଼ିଆ · தமிழ் · తెలుగు · ಕನ್ನಡ · മലയാളം · English</div>
+  <p class='meta'>Scaler × Wispr Flow · India Runs on Voice · Round 2<br>
+     Theme: Livelihoods and small business · Builder: Vimal Sekar</p>
+  <p class='link'>github.com/vimalsekarcr7/hisaab</p>
+</section>
+<section class='slide '><div class='bar'></div><h2>Hisaab, a voice wage diary for migrant workers</h2><div class='body'><ul><li>Tagline: <strong>Your Work, Your Record.</strong></li><li>Speak for 20 seconds each evening, in your own language. Hisaab keeps a tamper-evident record of days worked, wages paid and wages owed.</li><li>When wages are withheld, the record becomes a ready-to-file, trilingual complaint.</li><li>Voice in, voice out: no typing, no reading, no forms.</li><li>Working prototype: <code>docker compose up</code>, runs in demo mode with no keys.</li><li>Builder: Vimal Sekar (solo).</li></ul></div><footer><span><b>₹</b> Hisaab · Your Work, Your Record</span><span class='num'>01</span></footer></section>
+<section class='slide '><div class='bar'></div><h2>The problem, wage disputes fail for lack of evidence</h2><div class='body'><ul><li>Migrant construction and factory workers are mostly paid daily, in cash, on verbal agreements. No payslip, no attendance record, no written contract.</li><li>Reported India Labourline figures: <strong>98% of complaints at the Kochi centre were about wages</strong>.</li><li>Reported from one Ernakulam labour court session: <strong>34 of 38 cases were returned for lack of evidence</strong>.</li><li>Reported nationally: the helpline recovered about <strong>₹2.1 crore of ₹8 crore</strong> in disputes (roughly a quarter).</li><li>The pattern: the dispute is about money, and it fails because the worker cannot prove days worked or amounts promised.</li><li>Existing helplines cover limited languages and hours (about 4 languages, 8am to 6pm, as reported); workers are at the site during those hours.</li></ul></div><footer><span><b>₹</b> Hisaab · Your Work, Your Record</span><span class='num'>02</span></footer></section>
+<section class='slide '><div class='bar'></div><h2>The solution, evidence created as the work happens</h2><div class='body'><ol class='steps'><li><strong>Speak</strong> the day: site, hours, who paid, how much, how much is pending.</li><li><strong>Transcribe and extract</strong> into a structured entry. Unknown values stay empty; nothing is guessed.</li><li><strong>Read back aloud</strong> in the worker's language; tap tick to confirm, or say it again.</li><li><strong>Save</strong> to a hash-chained ledger; hear the running balance; see a warning if pay is below the minimum wage.</li><li><strong>Complain</strong> in one tap: printable complaint in the local official language, the worker's language and English, with the dated ledger attached. Share a summary on WhatsApp.</li></ol>
+<p class='callout'>Result: a dated, confirmable, tamper-evident record, built in 20 seconds a day.</p></div><footer><span><b>₹</b> Hisaab · Your Work, Your Record</span><span class='num'>03</span></footer></section>
+<section class='slide '><div class='bar'></div><h2>Target users</h2><div class='body'><h3>Primary: inter-state migrant workers on daily wages</h3>
+<ul><li>From Bihar, Jharkhand, Odisha, West Bengal; working in construction and factories in Bengaluru, Hyderabad, Chennai, Kochi.</li><li>Languages: Hindi/Bhojpuri, Bengali, Odia, plus Tamil, Telugu, Kannada and Malayalam for workers who move between southern states (the working state language is often different: Kannada, Telugu, Tamil, Malayalam).</li><li>Device: low-cost Android phone with Chrome; patchy data; shared phones are common (Hisaab supports switching worker).</li></ul>
+<h3>Secondary (channel and beneficiary partners)</h3>
+<ul><li>Unions and worker collectives, migrant-worker NGOs, India Labourline counsellors, construction welfare boards, state labour departments.</li><li>They gain structured, verifiable evidence and shorter case preparation time.</li></ul></div><footer><span><b>₹</b> Hisaab · Your Work, Your Record</span><span class='num'>04</span></footer></section>
+<section class='slide '><div class='bar'></div><h2>Addressable market (honest sizing)</h2><div class='body'><p class='note'>Sources are cited inline; our assumptions are labelled.</p>
+<table><thead><tr><th>Layer</th><th>Size</th><th>Basis</th></tr></thead><tbody><tr><td>Context: unorganised workforce registered</td><td>~31.9 crore registrations</td><td>e-Shram portal (registrations, not all migrants)</td></tr><tr><td><strong>TAM</strong>: inter-state migrants</td><td>~5.4 crore</td><td>Census 2011: about 11.8% of ~45.6 crore migrants, <strong>includes non-workers and non-wage workers</strong></td></tr><tr><td>Flow cross-check</td><td>~9 million (0.9 crore) inter-state labour migrants per year</td><td>Economic Survey 2016-17 estimate</td></tr><tr><td><strong>SAM</strong>: migrant wage workers in the 4 pilot cities' states</td><td>Kerala alone: an estimated 25-35 lakh migrant workers (published estimates vary)</td><td>Kerala estimate; the other three states have no figure we can cite, so we do not count them as verified</td></tr><tr><td>SAM extrapolation (est.)</td><td>~60 lakh to 1 crore across Kerala, Karnataka, Telangana, Tamil Nadu</td><td>Our assumption that the other three states are of similar order; unverified</td></tr><tr><td><strong>SOM</strong> (est.)</td><td>10,000 active workers in 12 months</td><td>Assumption: reachable via 5-10 partner organisations, about 1,000-2,000 workers each</td></tr></tbody></table>
+<p class='callout'>Honest caveats: Census 2011 is 15 years old and migration has grown; not every migrant is a daily-wage worker; not every worker has a smartphone. Even 0.1% of SAM is 6,000 to 10,000 workers.</p></div><footer><span><b>₹</b> Hisaab · Your Work, Your Record</span><span class='num'>05</span></footer></section>
+<section class='slide '><div class='bar'></div><h2>Why voice</h2><div class='body'><ul><li>Writing and typing in a second script on a cheap phone is slow and error-prone; speaking is natural after a long day.</li><li>Literacy and script barriers: the worker's language differs from the state's and the labour office's.</li><li>20 seconds of speech replaces a form with 7 fields.</li><li><strong>Read-back confirmation by voice</strong> lets a worker verify what was recorded without reading.</li><li>Voice output turns the ledger into a spoken balance: "you are owed ₹X".</li><li>Multilingual voice AI for Indian languages is now good and cheap enough (about ₹0.49 per minute of audio, see slide 11) to make a free-to-worker service viable.</li></ul></div><footer><span><b>₹</b> Hisaab · Your Work, Your Record</span><span class='num'>06</span></footer></section>
+<section class='slide '><div class='bar'></div><h2>Product demo flow</h2><div class='body'><table><thead><tr><th>Step</th><th>Screen</th><th>What happens</th></tr></thead><tbody><tr><td>1</td><td>Setup</td><td>Pick language (native script, tap to hear), city, or "Use demo worker"</td></tr><tr><td>2</td><td>Home</td><td>Balance card (owed, paid, pending, days) with speaker; giant mic button; demo sample chips</td></tr><tr><td>3</td><td>Recording</td><td>Hold to speak; timer and pulse; works with tap-to-start/stop too</td></tr><tr><td>4</td><td>Confirm</td><td>Transcript, extracted card, spoken read-back, underpaid warning; Save or Say again</td></tr><tr><td>5</td><td>Ledger</td><td>Weeks grouped; underpaid days flagged; "Record locked, cannot be edited" badge</td></tr><tr><td>6</td><td>Complaint</td><td>Choose official language; hear summary; printable PDF; share on WhatsApp</td></tr></tbody></table>
+<p class='callout'>Demo worker: Ramesh Kumar, Hindi, Bengaluru, 12 seeded days including underpaid days, an advance and an 11-hour day.</p></div><footer><span><b>₹</b> Hisaab · Your Work, Your Record</span><span class='num'>07</span></footer></section>
+<section class='slide '><div class='bar'></div><h2>How it works (technology)</h2><div class='body'><ul><li><strong>Frontend:</strong> vanilla JS, mobile-first, no build step; MediaRecorder for audio.</li><li><strong>Backend:</strong> FastAPI + SQLite; one container, <code>docker compose up</code>.</li><li><strong>Speech to text:</strong> Sarvam AI Saaras v4 (codemix mode). <strong>Text to speech:</strong> Sarvam Bulbul v3, with browser speech as fallback. <strong>Translation:</strong> Sarvam Translate. <strong>Extraction:</strong> Sarvam 105B LLM with a strict JSON schema, plus a rule-based fallback.</li><li><strong>Audio:</strong> ffmpeg converts browser audio to 16 kHz mono wav.</li><li><strong>Ledger:</strong> per-worker SHA-256 hash chain, append-only; a verify endpoint recomputes the chain; complaint prints the head hash.</li><li><strong>Wage check:</strong> state minimum wage table (illustrative placeholders) plus overtime at 2x.</li><li><strong>Resilience:</strong> works end to end with no API keys (demo mode); every provider failure degrades to a friendly message or fallback.</li></ul></div><footer><span><b>₹</b> Hisaab · Your Work, Your Record</span><span class='num'>08</span></footer></section>
+<section class='slide dense'><div class='bar'></div><h2>Third-party dependencies, costs and availability risks</h2><div class='body'><table><thead><tr><th>Dependency</th><th>Use</th><th>Cost / terms (as published at time of writing; verify)</th><th>Availability risk</th></tr></thead><tbody><tr><td>Sarvam AI STT</td><td>Transcription</td><td>About ₹30 per hour of audio (₹0.49/min); ₹100 free credits</td><td>Vendor outage, price change, rate limits</td></tr><tr><td>Sarvam AI TTS (Bulbul)</td><td>Spoken read-back</td><td>About ₹10 per 10,000 characters</td><td>Same</td></tr><tr><td>Sarvam LLM</td><td>Extraction</td><td>Per-token pricing</td><td>Same; rule-based fallback exists</td></tr><tr><td>Sarvam Translate</td><td>Complaint statement</td><td>Per-character pricing (verify)</td><td>Static labels work without it</td></tr><tr><td>Bhashini (government)</td><td>Free fallback ASR/TTS/translation</td><td>Free; requires onboarding and approval</td><td>Onboarding friction; SLA unclear</td></tr><tr><td>AI4Bharat IndicConformer</td><td>Self-hosted open ASR models</td><td>Open models; GPU hosting cost (est.)</td><td>Engineering and ops effort</td></tr><tr><td>WhatsApp Business API, IVR telephony</td><td>Later phases</td><td>Per-conversation / per-minute telephony charges (to be quoted)</td><td>Provider approval, template rules</td></tr><tr><td>ffmpeg</td><td>Audio conversion</td><td>Open source</td><td>Negligible</td></tr></tbody></table></div><footer><span><b>₹</b> Hisaab · Your Work, Your Record</span><span class='num'>09</span></footer></section>
+<section class='slide '><div class='bar'></div><h2>Risks and mitigations</h2><div class='body'><table><thead><tr><th>Risk</th><th>Detail</th><th>Mitigation</th></tr></thead><tbody><tr><td>Dialect accuracy</td><td>On a 2026 telephone-speech benchmark, out-of-region dialect speakers can see <strong>55-65% word error rates</strong>; Bhojpuri about <strong>21% WER at best</strong></td><td>Spoken read-back confirmation by the worker; editable fields; never guess missing values; store the original transcript; plan dialect fine-tuning with partner recordings</td></tr><tr><td>Vendor lock-in</td><td>Single speech provider</td><td>Provider abstraction layer (<code>sarvam.py</code> is one adapter); Bhashini and IndicConformer as alternates</td></tr><tr><td>Provider outage or no key</td><td>STT/TTS unavailable</td><td>Rule-based extraction; browser speech synthesis; demo mode; offline queue in roadmap</td></tr><tr><td>Wrong minimum wage data</td><td>Placeholders may be outdated</td><td>Clearly labelled; partners to supply notified rates; not legal advice</td></tr><tr><td>Misuse or retaliation</td><td>Contractor may retaliate if complaint is known</td><td>Worker controls sharing; no auto-reporting; data stays on server per consent</td></tr><tr><td>Trust in evidence</td><td>Courts may question self-recorded logs</td><td>Hash chain, timestamps, optional location; a record is more than none; partners can countersign</td></tr></tbody></table></div><footer><span><b>₹</b> Hisaab · Your Work, Your Record</span><span class='num'>10</span></footer></section>
+<section class='slide '><div class='bar'></div><h2>Unit economics (cost per worker per month)</h2><div class='body'><p class='callout'><strong>Assumption:</strong> one 20-second entry per day, 30 days.</p>
+<ul><li>Audio per month: 30 x 20 s = 600 s = <strong>10 minutes</strong>.</li><li>STT: 10 min x ₹0.49/min = <strong>₹4.9, about ₹5</strong>.</li><li>TTS read-back (est.): about 150 characters per entry x 30 = 4,500 characters; at ₹10 per 10,000 characters = about ₹4.5. Spoken summaries add a little. Using browser speech instead costs ₹0.</li><li>LLM extraction (est.): roughly 500 tokens per entry x 30 = 15,000 tokens; negligible per-token cost, under ₹1 (estimate; verify current pricing).</li><li><strong>Total: about ₹10-12 per worker per month (est.)</strong>; about ₹5 if browser TTS is used.</li><li>Infrastructure: a single small container serves thousands of workers (est.); storage is text only.</li><li>At 10,000 workers: about ₹1.0-1.2 lakh per month in provider cost (est.), or about ₹120-145 per worker per year.</li><li>Cost scales linearly with usage; there is no per-seat licence.</li><li>The ₹100 free credits equal about 200 minutes of STT, roughly 20 worker-months of speech (est.), enough to start a small pilot.</li></ul></div><footer><span><b>₹</b> Hisaab · Your Work, Your Record</span><span class='num'>11</span></footer></section>
+<section class='slide '><div class='bar'></div><h2>Go-to-market (free for workers)</h2><div class='body'><h3>Principle: free for workers, paid for by those who benefit from fewer disputes and better evidence.</h3>
+<ul><li><strong>Distribution:</strong> unions and worker collectives; migrant-worker NGOs such as Aajeevika Bureau and CMID; India Labourline counsellors; construction welfare boards; site-level community leaders.</li><li><strong>Funding:</strong> CSR budgets of construction and real-estate firms (fair-wage compliance); philanthropic grants; state labour departments as B2G buyers (dashboards, aggregated insight); later, low-fee SaaS for NGOs.</li><li><strong>Channel path:</strong> web app now, then WhatsApp voice notes and IVR for feature phones.</li></ul>
+<h3>Pilot plan: 100 workers, 3 sites, 8 weeks</h3>
+<ul><li>Weeks 1-2: onboard with a partner NGO or union; shared-phone setup; language checks.</li><li>Weeks 3-6: daily logging; weekly read-back accuracy audit.</li><li>Weeks 7-8: dispute support; evaluation with partners.</li></ul>
+<p class='callout'><strong>Pilot metrics:</strong> daily logging rate; read-back accuracy (entries confirmed without edit); underpayment flagged (days and amount); disputes resolved and amount recovered; cases returned for lack of evidence (target: down vs. baseline).</p></div><footer><span><b>₹</b> Hisaab · Your Work, Your Record</span><span class='num'>12</span></footer></section>
+<section class='slide '><div class='bar'></div><h2>Competition and alternatives</h2><div class='body'><table><thead><tr><th>Alternative</th><th>Gap</th></tr></thead><tbody><tr><td>Contractor's notebook</td><td>Controlled by the party that may underpay; worker has no copy</td></tr><tr><td>e-Shram registration</td><td>Records identity and benefits eligibility, not work done or wages owed</td></tr><tr><td>Merchant ledger apps (OkCredit, Khatabook)</td><td>Built for shopkeepers (merchant side), text-based, not worker-side wage evidence</td></tr><tr><td>Helplines (e.g. India Labourline)</td><td>Limited languages (about 4) and hours (8am to 6pm); need evidence the worker does not have</td></tr><tr><td>Paper diaries / photos of attendance</td><td>Hard to verify; easy to lose; literacy barrier</td></tr></tbody></table>
+<p class='callout'><strong>Hisaab's edge:</strong> worker-side, voice-first, multilingual, read-back confirmed, tamper-evident, with the complaint generated in the local official language.</p></div><footer><span><b>₹</b> Hisaab · Your Work, Your Record</span><span class='num'>13</span></footer></section>
+<section class='slide '><div class='bar'></div><h2>Impact metrics and roadmap</h2><div class='body'><h3>Impact metrics (to be measured in the pilot)</h3>
+<ul><li>Share of workers logging 5+ days a week.</li><li>Read-back accuracy.</li><li>Underpaid days flagged and total shortfall value flagged.</li><li>Disputes resolved and amount recovered.</li><li>Share of cases returned for lack of evidence, vs. baseline.</li><li>Time for a counsellor to prepare a case.</li></ul>
+<h3>Roadmap</h3>
+<ul><li>Now: working prototype (web, demo mode, 8 worker languages, 4 complaint languages).</li><li>Next 3 months: pilot with 100 workers; WhatsApp voice notes; notified minimum wages verified with a legal partner.</li><li>3-9 months: IVR / phone-call access for feature phones; union and helpline dashboard; offline mode with sync.</li><li>9-18 months: more dialects (Bhojpuri, Maithili) with ASR fine-tuning on consented data; anchored ledger hashes; state department integrations.</li></ul></div><footer><span><b>₹</b> Hisaab · Your Work, Your Record</span><span class='num'>14</span></footer></section>
+<section class='slide '><div class='bar'></div><h2>Team and the ask</h2><div class='body'><p class='callout'><strong>Team:</strong> Vimal Sekar, Lead Data and AI Engineer. About 8.5 years in data engineering and about 3 years building AI/ML systems and enterprise agents. Solo builder of this prototype; hackathon submissions dictated with Wispr Flow.</p>
+<h3>The ask</h3>
+<ul><li>Pilot partners: 1-2 migrant-worker NGOs or unions, and a site contractor willing to host a 100-worker pilot in Bengaluru or Kochi.</li><li>Speech credits and mentorship: higher Sarvam quotas, access to dialect data, and Bhashini onboarding help.</li><li>Funding or CSR sponsor for an 8-week pilot (provider cost is small, about ₹1,200 per 100 workers per month (est.); the real spend is field staff).</li><li>Legal advisor to validate minimum wage tables and complaint formats per state.</li></ul>
+<h3>Hisaab: Your Work, Your Record.</h3></div><footer><span><b>₹</b> Hisaab · Your Work, Your Record</span><span class='num'>15</span></footer></section>
+<section class='slide '><div class='bar'></div><h2>Notes on figures</h2><div class='body'><p class='note'>Figures marked (est.) are our own estimates or assumptions. Other figures are as reported by the cited source; we have not independently verified them.</p><p class='note'><strong>Sources referenced:</strong> India Labourline (Kochi centre reports), e-Shram portal, Census of India 2011 migration tables, Economic Survey 2016-17, Sarvam AI pricing and model docs, Voice of India 2026 telephone-speech ASR benchmark.</p></div><footer><span><b>₹</b> Hisaab · Your Work, Your Record</span><span class='num'></span></footer></section>
+<script>
+// shrink any slide body whose text would overflow, then flag what still does
+document.fonts.ready.then(() => {
+  document.querySelectorAll('.slide .body').forEach((b) => {
+    let size = parseFloat(getComputedStyle(b).fontSize);
+    while (b.scrollHeight > b.clientHeight + 1 && size > 10.5) { size -= 0.5; b.style.fontSize = size + 'px'; }
+    if (b.scrollHeight > b.clientHeight + 1) b.dataset.overflow = 'yes';
+    b.dataset.size = size;
+  });
+  document.body.dataset.fitted = 'yes';
+});
+</script>
+</body></html>

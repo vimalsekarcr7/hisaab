@@ -1,0 +1,63 @@
+/* Hisaab pitch deck: 960x540 slides, the app's palette (terracotta, green, sand). */
+@page { size: 960px 540px; margin: 0; }
+:root {
+  --terra: #C2410C; --terra-d: #9A3412; --green: #166534; --sand: #FEF3C7; --paper: #FFFBEB;
+  --ink: #1C1917; --ink2: #57534E; --line: #E7D9B0;
+  --font: 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Oriya', 'Noto Sans Tamil',
+          'Noto Sans Telugu', 'Noto Sans Kannada', 'Noto Sans Malayalam', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #d6d3d1; }
+body { font-family: var(--font); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+@media screen { .slide { margin: 16px auto; box-shadow: 0 4px 24px rgba(0,0,0,.18); } }
+
+.slide {
+  position: relative; width: 960px; height: 540px; overflow: hidden; break-after: page; page-break-after: always;
+  background: var(--paper); padding: 34px 48px 0 56px; display: flex; flex-direction: column;
+}
+.slide:last-of-type { break-after: auto; page-break-after: auto; }
+.slide .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 12px; background: var(--terra); }
+.slide h2 { margin: 0 0 14px; font-size: 27px; line-height: 1.2; font-weight: 800; letter-spacing: -.2px; color: var(--ink); }
+.slide h2::after { content: ''; display: block; width: 56px; height: 4px; border-radius: 2px; background: var(--terra); margin-top: 10px; }
+.slide .body { flex: 1; min-height: 0; overflow: hidden; font-size: 16.5px; line-height: 1.42; padding-bottom: 6px; }
+.slide footer {
+  flex: none; height: 38px; display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid var(--line); font-size: 11.5px; color: var(--ink2);
+}
+.slide footer b { color: var(--terra); }
+.slide footer .num { font-weight: 800; color: var(--terra); font-size: 13px; }
+
+.body h3 { margin: 10px 0 4px; font-size: 1.02em; color: var(--green); }
+.body h3:first-child { margin-top: 0; }
+.body ul { margin: 0 0 6px; padding-left: 1.2em; }
+.body li { margin: 0 0 .38em; }
+.body li::marker { color: var(--terra); }
+.body strong { color: var(--terra-d); }
+.body code { font-family: ui-monospace, Menlo, monospace; font-size: .88em; background: var(--sand); padding: 1px 5px; border-radius: 4px; }
+.body p { margin: 0 0 8px; }
+.body p.callout { background: var(--sand); border-left: 4px solid var(--green); padding: 8px 12px; border-radius: 0 8px 8px 0; margin-top: 8px; }
+.body p.note { color: var(--ink2); }
+
+ol.steps { list-style: none; counter-reset: s; margin: 0 0 6px; padding: 0; }
+ol.steps li { counter-increment: s; position: relative; padding: 6px 0 6px 46px; margin: 0 0 6px; min-height: 34px; }
+ol.steps li::before {
+  content: counter(s); position: absolute; left: 0; top: 2px; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--terra); color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 15px;
+}
+
+.body table { width: 100%; border-collapse: collapse; font-size: .82em; line-height: 1.32; margin-bottom: 8px; }
+.body th { text-align: left; background: var(--terra); color: #fff; font-weight: 700; padding: 6px 8px; }
+.body td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.body tr:nth-child(even) td { background: #FDF6DD; }
+.body td strong { color: var(--terra-d); }
+.dense .body table { font-size: .76em; }
+
+/* cover */
+.cover { background: var(--terra); color: #fff; padding: 64px 72px; justify-content: center; }
+.cover .logo { display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 800; margin-bottom: 26px; }
+.cover .logo span { width: 52px; height: 52px; border-radius: 14px; background: #fff; color: var(--terra); display: grid; place-items: center; font-size: 30px; }
+.cover h1 { margin: 0; font-size: 54px; line-height: 1.08; font-weight: 800; letter-spacing: -.5px; }
+.cover .sub { margin: 12px 0 22px; font-size: 22px; color: #FFEDD5; }
+.cover .langs { display: inline-block; align-self: flex-start; background: rgba(0,0,0,.18); border-radius: 999px; padding: 8px 18px; font-size: 16px; font-weight: 700; }
+.cover .meta { margin: 26px 0 6px; font-size: 15px; line-height: 1.55; color: #FFEDD5; }
+.cover .link { margin: 0; font-size: 15px; font-weight: 700; }
