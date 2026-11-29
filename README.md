@@ -4,6 +4,10 @@
 
 Built for the Scaler x Wispr Flow "India Runs on Voice" hackathon (Round 2, theme: Livelihoods and small business).
 
+▶️ **Demo video (2:50):** https://youtu.be/_VCMm1xhLVY · 📄 **Pitch deck:** [docs/Hisaab-pitch-deck.pdf](docs/Hisaab-pitch-deck.pdf)
+
+[![Hisaab demo video](https://img.youtube.com/vi/_VCMm1xhLVY/hqdefault.jpg)](https://youtu.be/_VCMm1xhLVY)
+
 ---
 
 ## The problem
