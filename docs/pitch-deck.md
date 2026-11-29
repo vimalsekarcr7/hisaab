@@ -42,11 +42,13 @@ Result: a dated, confirmable, tamper-evident record, built in 20 seconds a day.
 ## Slide 4: Target users
 
 **Primary: inter-state migrant workers on daily wages**
+
 - From Bihar, Jharkhand, Odisha, West Bengal; working in construction and factories in Bengaluru, Hyderabad, Chennai, Kochi.
 - Languages: Hindi/Bhojpuri, Bengali, Odia (the working state language is different: Kannada, Telugu, Tamil, Malayalam).
 - Device: low-cost Android phone with Chrome; patchy data; shared phones are common (Hisaab supports switching worker).
 
 **Secondary (channel and beneficiary partners)**
+
 - Unions and worker collectives, migrant-worker NGOs, India Labourline counsellors, construction welfare boards, state labour departments.
 - They gain structured, verifiable evidence and shorter case preparation time.
 
@@ -76,7 +78,7 @@ Honest caveats: Census 2011 is 15 years old and migration has grown; not every m
 - 20 seconds of speech replaces a form with 7 fields.
 - **Read-back confirmation by voice** lets a worker verify what was recorded without reading.
 - Voice output turns the ledger into a spoken balance: "you are owed ₹X".
-- Multilingual voice AI for Indian languages is now good and cheap enough (about ₹0.49 per minute of audio, see slide 10) to make a free-to-worker service viable.
+- Multilingual voice AI for Indian languages is now good and cheap enough (about ₹0.49 per minute of audio, see slide 11) to make a free-to-worker service viable.
 
 ---
 
@@ -99,7 +101,7 @@ Demo worker: Ramesh Kumar, Hindi, Bengaluru, 12 seeded days including underpaid 
 
 - **Frontend:** vanilla JS, mobile-first, no build step; MediaRecorder for audio.
 - **Backend:** FastAPI + SQLite; one container, `docker compose up`.
-- **Speech to text:** Sarvam AI Saaras/Saarika. **Text to speech:** Sarvam Bulbul. **Translation:** Sarvam Translate. **Extraction:** Sarvam LLM with strict JSON, plus a rule-based fallback.
+- **Speech to text:** Sarvam AI Saaras v4 (codemix mode). **Text to speech:** Sarvam Bulbul v3, with browser speech as fallback. **Translation:** Sarvam Translate. **Extraction:** Sarvam 105B LLM with a strict JSON schema, plus a rule-based fallback.
 - **Audio:** ffmpeg converts browser audio to 16 kHz mono wav.
 - **Ledger:** per-worker SHA-256 hash chain, append-only; a verify endpoint recomputes the chain; complaint prints the head hash.
 - **Wage check:** state minimum wage table (illustrative placeholders) plus overtime at 2x.
@@ -160,6 +162,7 @@ Demo worker: Ramesh Kumar, Hindi, Bengaluru, 12 seeded days including underpaid 
 - **Channel path:** web app now, then WhatsApp voice notes and IVR for feature phones.
 
 **Pilot plan: 100 workers, 3 sites, 8 weeks**
+
 - Weeks 1-2: onboard with a partner NGO or union; shared-phone setup; language checks.
 - Weeks 3-6: daily logging; weekly read-back accuracy audit.
 - Weeks 7-8: dispute support; evaluation with partners.
@@ -185,6 +188,7 @@ Demo worker: Ramesh Kumar, Hindi, Bengaluru, 12 seeded days including underpaid 
 ## Slide 14: Impact metrics and roadmap
 
 **Impact metrics (to be measured in the pilot)**
+
 - Share of workers logging 5+ days a week.
 - Read-back accuracy.
 - Underpaid days flagged and total shortfall value flagged.
@@ -193,6 +197,7 @@ Demo worker: Ramesh Kumar, Hindi, Bengaluru, 12 seeded days including underpaid 
 - Time for a counsellor to prepare a case.
 
 **Roadmap**
+
 - Now: working prototype (web, demo mode, 4 worker languages, 4 complaint languages).
 - Next 3 months: pilot with 100 workers; WhatsApp voice notes; notified minimum wages verified with a legal partner.
 - 3-9 months: IVR / phone-call access for feature phones; union and helpline dashboard; offline mode with sync.
@@ -202,9 +207,10 @@ Demo worker: Ramesh Kumar, Hindi, Bengaluru, 12 seeded days including underpaid 
 
 ## Slide 15: Team and the ask
 
-**Team:** Vimal Sekar, Lead Data and AI Engineer. About 8.5 years in data engineering and about 3 years building AI/ML systems and enterprise agents. Solo builder of this prototype, which was dictated and built with Wispr Flow.
+**Team:** Vimal Sekar, Lead Data and AI Engineer. About 8.5 years in data engineering and about 3 years building AI/ML systems and enterprise agents. Solo builder of this prototype; hackathon submissions dictated with Wispr Flow.
 
 **The ask**
+
 - Pilot partners: 1-2 migrant-worker NGOs or unions, and a site contractor willing to host a 100-worker pilot in Bengaluru or Kochi.
 - Speech credits and mentorship: higher Sarvam quotas, access to dialect data, and Bhashini onboarding help.
 - Funding or CSR sponsor for an 8-week pilot (provider cost is small, about ₹1,200 per 100 workers per month (est.); the real spend is field staff).

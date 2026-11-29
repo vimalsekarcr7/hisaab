@@ -173,7 +173,7 @@ cd backend && pip install -r requirements.txt && pytest
 
 ## Built with Wispr Flow
 
-The submission materials (README, docs, pitch text) were dictated with Wispr Flow, in keeping with the hackathon's voice-first spirit.
+Hackathon submissions for this entry are dictated with Wispr Flow, as the hackathon rules require. Hisaab applies the same idea to India's migrant workers: speaking instead of typing.
 
 ## License
 
