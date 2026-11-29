@@ -1,0 +1,117 @@
+"""Thin httpx client for Sarvam AI (STT, translate, TTS, chat).
+
+Verified against docs.sarvam.ai (Nov 2026):
+  STT       POST /speech-to-text   multipart: file, model (saaras:v4 default), mode, language_code
+  Translate POST /translate        json: input, source_language_code, target_language_code, model, mode
+  TTS       POST /text-to-speech   json: text, language_code, model (bulbul:v3), speaker -> audios[] (base64 wav)
+  Chat      POST /v1/chat/completions  (OpenAI style; sarvam-105b, sarvam-105b-conversations;
+            `sarvam-m` is no longer accepted)
+Auth header: `api-subscription-key` (chat also accepts Authorization: Bearer).
+
+Every function raises KeyNotSet when no key is configured and SarvamError for
+any HTTP/network/shape problem, so the API layer can answer gracefully.
+"""
+from typing import Optional
+
+import httpx
+
+from .config import settings
+
+BASE_URL = "https://api.sarvam.ai"
+TIMEOUT = httpx.Timeout(45.0, connect=10.0)
+
+# Language codes Sarvam TTS accepts (all worker + official languages we use).
+TTS_LANGS = {"hi-IN", "bn-IN", "od-IN", "en-IN", "kn-IN", "te-IN", "ta-IN", "ml-IN"}
+
+
+class KeyNotSet(Exception):
+    """SARVAM_API_KEY is missing."""
+
+
+class SarvamError(Exception):
+    """Sarvam returned an error or could not be reached."""
+
+
+def _headers(json_body: bool = False) -> dict:
+    if not settings.sarvam_key_set:
+        raise KeyNotSet("SARVAM_API_KEY not set — use a demo sample")
+    h = {"api-subscription-key": settings.sarvam_api_key}
+    if json_body:
+        h["Content-Type"] = "application/json"
+    return h
+
+
+def _post(path: str, **kwargs) -> dict:
+    try:
+        resp = httpx.post(f"{BASE_URL}{path}", timeout=TIMEOUT, **kwargs)
+    except httpx.HTTPError as exc:
+        raise SarvamError(f"Could not reach Sarvam: {exc.__class__.__name__}") from exc
+    if resp.status_code >= 400:
+        msg = resp.text[:300]
+        try:
+            err = resp.json().get("error", {})
+            msg = err.get("message", msg) if isinstance(err, dict) else str(err)
+        except ValueError:
+            pass
+        raise SarvamError(f"Sarvam {path} failed ({resp.status_code}): {msg}")
+    try:
+        return resp.json()
+    except ValueError as exc:
+        raise SarvamError("Sarvam returned invalid JSON") from exc
+
+
+def stt(audio: bytes, filename: str = "audio.wav", mime: str = "audio/wav",
+        language: str = "unknown") -> dict:
+    """Speech to text. Returns {"transcript", "language_code"}."""
+    headers = _headers()
+    model = settings.stt_model
+    data = {"model": model, "language_code": language or "unknown"}
+    if model.startswith("saaras"):
+        data["mode"] = "transcribe"  # keep the original language/script
+    body = _post("/speech-to-text", headers=headers, data=data,
+                 files={"file": (filename, audio, mime)})
+    return {"transcript": (body.get("transcript") or "").strip(),
+            "language_code": body.get("language_code") or language}
+
+
+def translate(text: str, source: str, target: str) -> str:
+    """Translate text between Indian languages (<= 2000 chars for sarvam-translate)."""
+    headers = _headers(json_body=True)
+    payload = {"input": text[:2000], "source_language_code": source,
+               "target_language_code": target, "model": settings.translate_model,
+               "mode": "formal"}
+    body = _post("/translate", headers=headers, json=payload)
+    out = body.get("translated_text")
+    if not out:
+        raise SarvamError("Sarvam translate returned no text")
+    return out
+
+
+def tts(text: str, language: str) -> str:
+    """Text to speech. Returns base64 WAV audio."""
+    headers = _headers(json_body=True)
+    lang = language if language in TTS_LANGS else "hi-IN"
+    payload = {"text": text[:2500], "language_code": lang, "model": settings.tts_model,
+               "speaker": settings.tts_speaker}
+    body = _post("/text-to-speech", headers=headers, json=payload)
+    audios = body.get("audios") or []
+    if not audios:
+        raise SarvamError("Sarvam TTS returned no audio")
+    return audios[0]
+
+
+def chat(messages: list, max_tokens: int = 700, temperature: Optional[float] = 0.1) -> str:
+    """OpenAI-compatible chat completion; returns the assistant message content."""
+    headers = _headers(json_body=True)
+    headers["Authorization"] = f"Bearer {settings.sarvam_api_key}"
+    payload = {"model": settings.llm_model, "messages": messages, "max_tokens": max_tokens}
+    if temperature is not None:
+        payload["temperature"] = temperature
+    reasoning = settings.llm_reasoning
+    if reasoning and reasoning.lower() != "off":
+        payload["reasoning_effort"] = reasoning
+    body = _post("/v1/chat/completions", headers=headers, json=payload)
+    try:
+        return body["choices"][0]["message"]["content"] or ""
+    except (KeyError, IndexError, TypeError) as exc:
+        raise SarvamError("Unexpected chat response shape") from exc

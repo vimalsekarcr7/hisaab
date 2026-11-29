@@ -1,0 +1,25 @@
+# Works with NO .env file and NO API keys (demo mode).
+# Optional: cp .env.example .env and add SARVAM_API_KEY for real speech.
+services:
+  app:
+    build: .
+    image: hisaab
+    ports:
+      - "8000:8000"
+    environment:
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      SARVAM_STT_MODEL: ${SARVAM_STT_MODEL:-saaras:v4}
+      SARVAM_TTS_MODEL: ${SARVAM_TTS_MODEL:-bulbul:v3}
+      SARVAM_LLM_MODEL: ${SARVAM_LLM_MODEL:-sarvam-105b}
+      SARVAM_TTS_SPEAKER: ${SARVAM_TTS_SPEAKER:-shubh}
+      SARVAM_TRANSLATE_MODEL: ${SARVAM_TRANSLATE_MODEL:-sarvam-translate:v1}
+      SARVAM_LLM_REASONING: ${SARVAM_LLM_REASONING:-low}
+      DATABASE_PATH: ${DATABASE_PATH:-/app/data/hisaab.db}
+      DEMO_SEED: ${DEMO_SEED:-true}
+      PORT: ${PORT:-8000}
+    volumes:
+      - hisaab-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  hisaab-data:
