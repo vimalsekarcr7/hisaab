@@ -504,6 +504,10 @@ const actions = {
     guard(el, async () => {
       if (state.editing) readEdit();
       const d = state.draft, m = state.draftMeta; if (!d || !m) return;
+      // Ledger is append-only: never save a row with no hours, times or money.
+      const hasData = Number(d.hours) > 0 || (d.start_time && d.end_time)
+        || ['amount_paid', 'amount_pending', 'advance'].some((k) => Number(d[k]) > 0);
+      if (!hasData) { toast(T('need_details'), 'err', 6000); state.editing = true; render(); return; }
       const g = await geo();
       const entry = { worker_id: state.worker.id, transcript: m.transcript, language: m.language, ...g, ...d,
         amount_paid: d.amount_paid || 0, amount_pending: d.amount_pending || 0, advance: d.advance || 0 };

@@ -61,6 +61,7 @@ const S = {
   done_edit: { 'hi-IN': 'हो गया', 'bn-IN': 'হয়েছে', 'od-IN': 'ହେଲା', 'en-IN': 'Done' },
   save: { 'hi-IN': 'सही है, सेव करें', 'bn-IN': 'ঠিক আছে, সেভ করুন', 'od-IN': 'ଠିକ୍ ଅଛି, ସେଭ୍ କରନ୍ତୁ', 'en-IN': 'Correct, save' },
   say_again: { 'hi-IN': 'फिर से बोलें', 'bn-IN': 'আবার বলুন', 'od-IN': 'ପୁଣି କୁହନ୍ତୁ', 'en-IN': 'Say again' },
+  need_details: { 'hi-IN': 'घंटे या रुपये सुनाई नहीं दिए। फिर से बोलें या नीचे भरें।', 'bn-IN': 'ঘণ্টা বা টাকার কথা শোনা যায়নি। আবার বলুন বা নিচে লিখুন।', 'od-IN': 'ଘଣ୍ଟା କିମ୍ବା ଟଙ୍କା ଶୁଣାଗଲା ନାହିଁ। ପୁଣି କୁହନ୍ତୁ କିମ୍ବା ତଳେ ଲେଖନ୍ତୁ।', 'en-IN': 'Hours or amount not heard. Say it again or fill it in below.' },
   saved: { 'hi-IN': 'सेव हो गया', 'bn-IN': 'সেভ হয়েছে', 'od-IN': 'ସେଭ୍ ହେଲା', 'en-IN': 'Saved' },
   underpaid: { 'hi-IN': 'कम मज़दूरी! {amt} कम मिले', 'bn-IN': 'কম মজুরি! {amt} কম পেয়েছেন', 'od-IN': 'କମ୍ ମଜୁରି! {amt} କମ୍ ମିଳିଛି', 'en-IN': 'Underpaid by {amt}' },
   underpaid_sub: { 'hi-IN': 'न्यूनतम मज़दूरी से कम', 'bn-IN': 'নূন্যতম মজুরির চেয়ে কম', 'od-IN': 'ନ୍ୟୂନତମ ମଜୁରିଠାରୁ କମ୍', 'en-IN': 'Below minimum wage' },

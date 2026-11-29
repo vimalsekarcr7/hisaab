@@ -72,3 +72,13 @@ def test_llm_path_used_when_valid(monkeypatch):
     monkeypatch.setattr(sarvam, "chat", lambda *a, **k: '{"hours": 8, "amount_paid": "700", "site": null}')
     draft, source = extractor.extract("x", "hi-IN", TODAY)
     assert source == "llm" and draft["amount_paid"] == 700.0 and draft["site"] is None
+
+
+def test_llm_gets_room_to_reason(monkeypatch):
+    # sarvam-105b spends 1-2k tokens reasoning; a small cap returns empty content
+    from app import sarvam
+    seen = {}
+    monkeypatch.setenv("SARVAM_API_KEY", "sk_test")
+    monkeypatch.setattr(sarvam, "chat", lambda *a, **k: seen.update(k) or '{"hours": 8}')
+    extractor.extract("x", "hi-IN", TODAY)
+    assert seen.get("max_tokens", 0) >= 3000

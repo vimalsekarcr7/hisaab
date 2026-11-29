@@ -152,6 +152,10 @@ def save_entry(body: EntryIn):
             date.fromisoformat(data["work_date"])
         except ValueError:
             raise HTTPException(422, "work_date must be YYYY-MM-DD")
+    # The ledger is append-only, so refuse rows that record nothing.
+    if not (data.get("hours") or (data.get("start_time") and data.get("end_time"))
+            or any((data.get(k) or 0) > 0 for k in ("amount_paid", "amount_pending", "advance"))):
+        raise HTTPException(422, "entry needs hours, start and end time, or an amount")
     with db.get_conn() as conn:
         worker = _worker_or_404(conn, body.worker_id)
         return ledger.add_entry(conn, worker, data)

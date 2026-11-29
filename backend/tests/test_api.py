@@ -106,3 +106,15 @@ def test_tts_with_key_returns_audio(client, monkeypatch):
     monkeypatch.setenv("SARVAM_API_KEY", "sk_test")
     monkeypatch.setattr(sarvam, "tts", lambda t, l: "QUJD")
     assert client.post("/api/tts", json={"text": "hi", "language": "hi-IN"}).json()["audio_base64"] == "QUJD"
+
+
+def test_empty_entry_rejected(client):
+    w = client.post("/api/workers", json={"name": "Sunil", "language": "hi-IN", "city": "Chennai"}).json()
+    empty = {"worker_id": w["id"], "transcript": "10 रुपये का।", "work_date": "2026-11-29",
+             "hours": None, "amount_paid": 0, "amount_pending": 0, "advance": 0, "notes": "10 रुपये का"}
+    assert client.post("/api/entries", json=empty).status_code == 422
+    assert client.post("/api/entries", json={**empty, "site": "Adyar"}).status_code == 422
+    assert client.get(f"/api/workers/{w['id']}/entries").json() == []
+    # advance-only and time-only rows are still real records
+    assert client.post("/api/entries", json={**empty, "advance": 200}).status_code == 200
+    assert client.post("/api/entries", json={**empty, "start_time": "08:00", "end_time": "17:00"}).status_code == 200

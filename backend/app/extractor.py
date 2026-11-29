@@ -359,7 +359,10 @@ def llm_extract(transcript: str, language: str, today: Optional[date] = None) ->
     system = (SYSTEM_PROMPT.replace("{today}", today.isoformat())
               .replace("{yesterday}", (today - timedelta(days=1)).isoformat()))
     content = sarvam.chat([{"role": "system", "content": system},
-                           {"role": "user", "content": f"Language: {language}\nNote: {transcript}"}])
+                           {"role": "user", "content": f"Language: {language}\nNote: {transcript}"}],
+                          # sarvam-105b always reasons first (~1-2k tokens even at "low");
+                          # a small cap leaves content empty with finish_reason=length.
+                          max_tokens=4000)
     raw = _parse_llm_json(content)
     draft = Draft(**{k: raw.get(k) for k in DRAFT_FIELDS}).model_dump()
     # derive hours only from stated times
