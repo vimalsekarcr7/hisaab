@@ -1,0 +1,28 @@
+# Vercel container image for the hosted demo (Vercel detects Dockerfile.vercel automatically).
+# Same app as ./Dockerfile; differences: listens on Vercel's port (80 unless PORT is set) and
+# keeps SQLite in /tmp. Vercel containers are stateless and scale to zero, so the hosted demo
+# database resets after idle periods and re-seeds the demo worker. For a persistent ledger,
+# run it yourself with `docker compose up`.
+FROM python:3.11-slim
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY backend/requirements.txt /app/backend/requirements.txt
+RUN pip install --no-cache-dir -r /app/backend/requirements.txt
+
+COPY backend/ /app/backend/
+COPY frontend/ /app/frontend/
+
+ENV FRONTEND_DIR=/app/frontend \
+    DATABASE_PATH=/tmp/hisaab.db \
+    DEMO_SEED=true \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app/backend
+EXPOSE 80
+
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-80} --proxy-headers --forwarded-allow-ips='*'"]
