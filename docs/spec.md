@@ -11,7 +11,7 @@ Deadline: Mon 30 Nov 2026. Goal: ONE core voice flow that works end to end. Not 
 
 ## Product
 Hisaab is a voice wage diary for inter-state migrant construction/factory workers (from Bihar, Jharkhand, Odisha, Bengal) working on daily wages in Bengaluru, Hyderabad, Chennai, Kochi. Each evening the worker holds a mic button and speaks ~20 seconds in their language, e.g.
-"Aaj Whitefield wali site pe subah 8 se shaam 7 tak kaam kiya, thekedar Ramesh ne 400 diye, 200 baaki hai."
+"Aaj Whitefield wali site pe subah 8 se shaam 7 tak kaam kiya, thekedar Suresh ne 400 diye, 200 baaki hai."
 Hisaab transcribes, extracts a structured entry, reads it back aloud for confirmation, saves it in a tamper-evident (hash-chained) ledger, shows/speaks the running balance, flags pay below minimum wage, and generates a bilingual complaint (worker language + local official language + English) with the dated ledger attached, ready for India Labourline / Labour Department / union.
 
 Core demo flow: Speak -> Transcript -> Extracted card + spoken read-back -> Save -> Balance/Ledger -> Complaint.

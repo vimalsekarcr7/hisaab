@@ -4,8 +4,8 @@ from app import db, ledger, wages
 def test_wage_check_basic_and_overtime():
     ok = wages.wage_check(650, 8, 650)
     assert ok["underpaid"] is False and ok["expected"] == 650
-    ot = wages.wage_check(650, 11, 900)  # expected 650 + 3*81.25*2 = 1137.5
-    assert ot["expected"] == 1137.5 and ot["shortfall"] == 237.5 and ot["underpaid"]
+    ot = wages.wage_check(650, 11, 900)  # expected 650 + 3*81.25*2 = 1138 (rounded to whole rupees)
+    assert ot["expected"] == 1138 and ot["shortfall"] == 238 and ot["underpaid"]
 
 
 def test_wage_check_unknown_hours_or_zero_pay():

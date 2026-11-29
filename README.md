@@ -20,7 +20,7 @@ These are figures as reported in news coverage; we have not independently verifi
 
 ## What Hisaab does (core flow)
 
-1. **Speak.** Hold the big mic button and say the day in your language, for example: *"Aaj Whitefield wali site pe subah 8 se shaam 7 tak kaam kiya, thekedar Ramesh ne 400 diye, 200 baaki hai."*
+1. **Speak.** Hold the big mic button and say the day in your language, for example: *"Aaj Whitefield wali site pe subah 8 se shaam 7 tak kaam kiya, thekedar Suresh ne 400 diye, 200 baaki hai."*
 2. **Transcribe and extract.** Speech becomes text, then a structured entry: date, site, contractor, hours, paid, pending, advance. Missing values stay empty; nothing is guessed.
 3. **Read back and confirm.** The entry is read aloud in the worker's language. Tap the green tick to save, or the red mic to say it again.
 4. **Ledger and balance.** The entry joins a hash-chained, append-only ledger. The running balance is shown and spoken. Days paid below the state minimum wage are flagged.

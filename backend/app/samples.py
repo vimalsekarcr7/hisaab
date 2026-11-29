@@ -8,8 +8,8 @@ SAMPLES = [
     {
         "id": "s1", "language": "hi-IN",
         "title": "Hindi (Roman) - long day, underpaid",
-        "transcript": "Aaj Whitefield wali site pe subah 8 se shaam 7 tak kaam kiya, thekedar Ramesh ne 400 diye, 200 baaki hai.",
-        "expect": {"site": "Whitefield site", "contractor": "Ramesh", "start_time": "08:00",
+        "transcript": "Aaj Whitefield wali site pe subah 8 se shaam 7 tak kaam kiya, thekedar Suresh ne 400 diye, 200 baaki hai.",
+        "expect": {"site": "Whitefield site", "contractor": "Suresh", "start_time": "08:00",
                    "end_time": "19:00", "hours": 11.0, "amount_paid": 400.0,
                    "amount_pending": 200.0, "advance": None, "day_offset": 0},
     },

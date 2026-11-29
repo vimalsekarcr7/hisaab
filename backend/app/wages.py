@@ -48,9 +48,9 @@ def wage_check(min_daily: float, hours: Optional[float], day_wage: float) -> dic
         return result
     overtime = max(0.0, hours - STANDARD_HOURS)
     expected = min_daily + overtime * (min_daily / STANDARD_HOURS) * 2
-    result["expected"] = round(expected, 2)
+    result["expected"] = round(expected)
     if day_wage and day_wage > 0:
         shortfall = max(0.0, expected - day_wage)
-        result["shortfall"] = round(shortfall, 2)
+        result["shortfall"] = float(round(shortfall))
         result["underpaid"] = shortfall > 0
     return result
