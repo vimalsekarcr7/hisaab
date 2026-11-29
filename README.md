@@ -29,7 +29,8 @@ These are figures as reported in news coverage; we have not independently verifi
 ## Why voice-first
 
 - Many target users have limited literacy in any script, or are more comfortable speaking than typing in a second language.
-- The worker's language (Hindi/Bhojpuri, Bengali, Odia) is rarely the language of the state they work in (Kannada, Telugu, Tamil, Malayalam), and almost never the language of the labour office.
+- The worker's language (Hindi/Bhojpuri, Bengali, Odia) is rarely the language of the state they work in (Kannada, Telugu, Tamil, Malayalam), and almost never the language of the labour office. Workers also move between southern states: a Tamil worker in Bengaluru needs a Kannada complaint.
+- **Eight worker languages:** Hindi/Bhojpuri, Bengali, Odia, Tamil, Telugu, Kannada, Malayalam and English, for the screens, the spoken read-back, the summaries and the complaint statement. **Four office languages** for the complaint: Kannada, Telugu, Tamil, Malayalam.
 - 20 seconds of speech after a long day is realistic; filling a form is not.
 - Spoken read-back catches transcription errors without requiring the worker to read.
 

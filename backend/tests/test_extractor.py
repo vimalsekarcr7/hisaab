@@ -82,3 +82,52 @@ def test_llm_gets_room_to_reason(monkeypatch):
     monkeypatch.setattr(sarvam, "chat", lambda *a, **k: seen.update(k) or '{"hours": 8}')
     extractor.extract("x", "hi-IN", TODAY)
     assert seen.get("max_tokens", 0) >= 3000
+
+
+def test_dravidian_name_before_contractor_title():
+    d = extractor.rule_extract("இன்று ராஜு மேஸ்திரி 400 ரூபாய் கொடுத்தார். 200 ரூபாய் பாக்கி.", TODAY)
+    assert d["contractor"] == "ராஜு" and d["amount_paid"] == 400.0 and d["amount_pending"] == 200.0
+
+
+def test_dravidian_contractor_not_a_verb():
+    d = extractor.rule_extract("மேஸ்திரி கொடுத்தார் 400 ரூபாய்", TODAY)
+    assert d["contractor"] is None and d["amount_paid"] == 400.0
+
+
+def test_tamil_day_before_yesterday_not_yesterday():
+    d = extractor.rule_extract("நேற்று முன்தினம் 8 மணி நேரம் வேலை, 600 ரூபாய் கிடைத்தது", TODAY)
+    assert d["work_date"] == (TODAY - timedelta(days=2)).isoformat() and d["hours"] == 8.0
+
+
+@pytest.mark.parametrize("text,hours", [
+    ("இன்று 9 மணி நேரம் வேலை செய்தேன்", 9.0),
+    ("ఈరోజు 10 గంటలు పని చేశాను", 10.0),
+    ("ಇಂದು 8 ಗಂಟೆ ಕೆಲಸ ಮಾಡಿದೆ", 8.0),
+    ("ഇന്ന് 7 മണിക്കൂർ ജോലി ചെയ്തു", 7.0),
+])
+def test_dravidian_hours_only(text, hours):
+    d = extractor.rule_extract(text, TODAY)
+    assert d["hours"] == hours and d["work_date"] == TODAY.isoformat()
+
+
+@pytest.mark.parametrize("lang", ["ta-IN", "te-IN", "kn-IN", "ml-IN"])
+def test_dravidian_texts_have_no_english_fallback(lang):
+    from app import i18n
+    draft = {"work_date": "2026-11-29", "hours": 10, "amount_paid": 400, "amount_pending": 200}
+    txt = i18n.confirmation_text(lang, draft, 175)
+    assert "rupees" not in txt and "November" not in txt and "175" in txt
+    summ = {"days_worked": 3, "total_hours": 30, "total_paid": 1200, "total_pending": 600,
+            "total_advance": 100, "net_owed": 500, "underpaid_days": 2, "total_shortfall": 350}
+    assert "rupees" not in i18n.spoken_summary(lang, summ)
+    assert "I request" not in i18n.statement(lang, {"name": "Selvi", "city": "Chennai"}, summ, "a", "b")
+
+
+def test_llm_contractor_titles_are_stripped(monkeypatch):
+    from app import sarvam
+    monkeypatch.setenv("SARVAM_API_KEY", "sk_test")
+    monkeypatch.setattr(sarvam, "chat", lambda *a, **k: '{"hours": 9, "contractor": "ಮೇಸ್ತ್ರಿ ಸುರೇಶ್"}')
+    assert extractor.extract("x", "kn-IN", TODAY)[0]["contractor"] == "ಸುರೇಶ್"
+    monkeypatch.setattr(sarvam, "chat", lambda *a, **k: '{"hours": 9, "contractor": "Suresh thekedar"}')
+    assert extractor.extract("x", "hi-IN", TODAY)[0]["contractor"] == "Suresh"
+    monkeypatch.setattr(sarvam, "chat", lambda *a, **k: '{"hours": 9, "contractor": "mestri"}')
+    assert extractor.extract("x", "hi-IN", TODAY)[0]["contractor"] is None

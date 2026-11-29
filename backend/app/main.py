@@ -135,12 +135,15 @@ def tts(body: TtsIn):
 def extract(body: ExtractIn):
     with db.get_conn() as conn:
         worker = _worker_or_404(conn, body.worker_id)
-    draft, source = extractor.extract(body.transcript, body.language or worker["language"])
+    # read back in the language the worker spoke (UI language), so text and voice match
+    worker_codes = {l["code"] for l in i18n.WORKER_LANGUAGES}
+    lang = body.language if body.language in worker_codes else worker["language"]
+    draft, source = extractor.extract(body.transcript, lang)
     min_daily = wages.city_info(worker["city"])["min_daily_wage"]
     day_wage = (draft["amount_paid"] or 0) + (draft["amount_pending"] or 0)
     check = wages.wage_check(min_daily, draft["hours"], day_wage)
     return {"draft": draft, "missing_fields": extractor.missing_fields(draft),
-            "confirmation_text": i18n.confirmation_text(worker["language"], draft, check["shortfall"]),
+            "confirmation_text": i18n.confirmation_text(lang, draft, check["shortfall"]),
             "source": source, "wage_check": check}
 
 

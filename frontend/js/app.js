@@ -9,7 +9,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } },
   del(k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } },
 };
-const HTML_LANG = { 'hi-IN': 'hi', 'bn-IN': 'bn', 'od-IN': 'or', 'en-IN': 'en' };
+const HTML_LANG = { 'hi-IN': 'hi', 'bn-IN': 'bn', 'od-IN': 'or', 'ta-IN': 'ta', 'te-IN': 'te', 'kn-IN': 'kn', 'ml-IN': 'ml', 'en-IN': 'en' };
 
 const state = {
   lang: LANGS.some((l) => l.code === store.get('hisaab_lang')) ? store.get('hisaab_lang') : 'hi-IN',
@@ -220,9 +220,10 @@ function renderHeader() {
   const h = $('#header');
   h.hidden = state.screen === 'boot';
   const w = state.worker && state.screen !== 'setup' ? `<button class="worker-btn" data-action="switch" aria-label="${esc(T('switch_worker'))}">👤 ${esc(state.worker.name)}</button>` : '';
-  const langs = LANGS.map((l) => `<button data-action="lang" data-lang="${l.code}" aria-pressed="${l.code === state.lang}" aria-label="${esc(l.label)}">${esc(l.short)}</button>`).join('');
+  // 8 languages do not fit as buttons on a phone header: use a native picker
+  const langs = LANGS.map((l) => `<option value="${l.code}"${l.code === state.lang ? ' selected' : ''}>${esc(l.label)}</option>`).join('');
   h.classList.toggle('has-worker', !!w);
-  h.innerHTML = `<div class="brand"><span class="logo" aria-hidden="true">₹</span><span>Hisaab</span></div>${w}<div class="lang-sw" role="group" aria-label="${esc(T('language'))}">${langs}</div>`;
+  h.innerHTML = `<div class="brand"><span class="logo" aria-hidden="true">₹</span><span>Hisaab</span></div>${w}<label class="lang-sw"><span aria-hidden="true">🌐</span><select id="lang-select" aria-label="${esc(T('language'))}">${langs}</select></label>`;
 }
 function renderBanner() {
   const b = $('#banner');
@@ -439,6 +440,9 @@ function bind(root) {
   const nm = $('#setup-name', root);
   if (nm) nm.addEventListener('input', () => { state.setup.name = nm.value; });
 }
+document.addEventListener('change', (ev) => {
+  if (ev.target && ev.target.id === 'lang-select') actions.lang({ dataset: { lang: ev.target.value } });
+});
 document.addEventListener('click', (ev) => {
   const el = ev.target.closest('[data-action]'); if (!el) return;
   const a = el.dataset.action;

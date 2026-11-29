@@ -48,7 +48,9 @@ def build_statements(worker: dict, summary: dict, start: str, end: str, official
     """Worker-language statement, English statement, optional official-language translation."""
     out = {"worker": i18n.statement(worker["language"], worker, summary, start, end),
            "english": i18n.statement("en-IN", worker, summary, start, end), "official": None}
-    if settings.sarvam_key_set and summary["days_worked"]:
+    # a Tamil worker in Chennai already writes in the office language: no translation
+    if (settings.sarvam_key_set and summary["days_worked"]
+            and i18n.short(worker["language"]) != i18n.short(official)):
         try:
             src = worker["language"] if worker["language"] != "en-IN" else "en-IN"
             out["official"] = sarvam.translate(out["worker"], src, official)
@@ -109,7 +111,7 @@ def render(worker: dict, entries_old_first: list, summary: dict, verify: dict,
 
     th = lambda key, cls="": f"<th class='{cls}'>{tri(key)}</th>"
     return f"""<!DOCTYPE html>
-<html lang="{official_lang[:2]}"><head><meta charset="utf-8">
+<html lang="{official_lang[:2]}" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hisaab - {escape(worker['name'])} - {escape(i18n.label('title', 'en-IN'))}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Sans+Devanagari&family=Noto+Sans+Bengali&family=Noto+Sans+Oriya&family=Noto+Sans+Kannada&family=Noto+Sans+Telugu&family=Noto+Sans+Tamil&family=Noto+Sans+Malayalam&display=swap">

@@ -14,7 +14,7 @@ class WorkerIn(BaseModel):
 class ExtractIn(BaseModel):
     worker_id: int
     transcript: str
-    language: str = "hi-IN"
+    language: Optional[str] = None  # language spoken; defaults to the worker's language
 
 
 class TtsIn(BaseModel):

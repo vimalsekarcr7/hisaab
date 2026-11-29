@@ -69,6 +69,38 @@ SAMPLES = [
                    "end_time": "21:00", "hours": 14.0, "amount_paid": 900.0,
                    "amount_pending": 300.0, "advance": None, "day_offset": 0},
     },
+    {
+        "id": "s9", "language": "ta-IN",
+        "title": "தமிழ் - குறைந்த கூலி",
+        "transcript": "இன்று ஒயிட்ஃபீல்ட் சைட்டில் காலை 8 மணி முதல் மாலை 7 மணி வரை வேலை செய்தேன். மேஸ்திரி ராஜு 400 ரூபாய் கொடுத்தார், 200 ரூபாய் பாக்கி.",
+        "expect": {"site": "ஒயிட்ஃபீல்ட் சைட்", "contractor": "ராஜு", "start_time": "08:00",
+                   "end_time": "19:00", "hours": 11.0, "amount_paid": 400.0,
+                   "amount_pending": 200.0, "advance": None, "day_offset": 0},
+    },
+    {
+        "id": "s10", "language": "te-IN",
+        "title": "తెలుగు - బాకీ ఉంది",
+        "transcript": "ఈరోజు గచ్చిబౌలి సైట్‌లో ఉదయం 8 గంటల నుండి సాయంత్రం 6 గంటల వరకు పని చేశాను. మేస్త్రి రాజు 500 రూపాయలు ఇచ్చారు, 300 రూపాయలు బాకీ ఉంది.",
+        "expect": {"site": "గచ్చిబౌలి సైట్", "contractor": "రాజు", "start_time": "08:00",
+                   "end_time": "18:00", "hours": 10.0, "amount_paid": 500.0,
+                   "amount_pending": 300.0, "advance": None, "day_offset": 0},
+    },
+    {
+        "id": "s11", "language": "kn-IN",
+        "title": "ಕನ್ನಡ - ಮುಂಗಡ ತೆಗೆದುಕೊಂಡೆ",
+        "transcript": "ಇಂದು ವೈಟ್‌ಫೀಲ್ಡ್ ಸೈಟ್‌ನಲ್ಲಿ ಬೆಳಿಗ್ಗೆ 9 ಗಂಟೆಯಿಂದ ಸಂಜೆ 6 ಗಂಟೆಯವರೆಗೆ ಕೆಲಸ ಮಾಡಿದೆ. ಮೇಸ್ತ್ರಿ ಸುರೇಶ್ 450 ರೂಪಾಯಿ ಕೊಟ್ಟರು, 150 ರೂಪಾಯಿ ಬಾಕಿ ಇದೆ, 500 ರೂಪಾಯಿ ಮುಂಗಡ ತೆಗೆದುಕೊಂಡೆ.",
+        "expect": {"site": "ವೈಟ್‌ಫೀಲ್ಡ್ ಸೈಟ್", "contractor": "ಸುರೇಶ್", "start_time": "09:00",
+                   "end_time": "18:00", "hours": 9.0, "amount_paid": 450.0,
+                   "amount_pending": 150.0, "advance": 500.0, "day_offset": 0},
+    },
+    {
+        "id": "s12", "language": "ml-IN",
+        "title": "മലയാളം - ഇന്നലെ",
+        "transcript": "ഇന്നലെ കാക്കനാട് സൈറ്റിൽ രാവിലെ 8 മണി മുതൽ വൈകുന്നേരം 5 മണി വരെ ജോലി ചെയ്തു. കരാറുകാരൻ ബിജു 700 രൂപ തന്നു, 200 രൂപ ബാക്കി.",
+        "expect": {"site": "കാക്കനാട് സൈറ്റ്", "contractor": "ബിജു", "start_time": "08:00",
+                   "end_time": "17:00", "hours": 9.0, "amount_paid": 700.0,
+                   "amount_pending": 200.0, "advance": None, "day_offset": -1},
+    },
 ]
 
 

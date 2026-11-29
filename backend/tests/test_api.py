@@ -1,3 +1,6 @@
+import pytest
+
+
 def test_health(client):
     r = client.get("/api/health").json()
     assert r == {"status": "ok", "sarvam_key_set": False, "version": "0.1.0"}
@@ -5,7 +8,8 @@ def test_health(client):
 
 def test_config(client):
     c = client.get("/api/config").json()
-    assert {l["code"] for l in c["worker_languages"]} == {"hi-IN", "bn-IN", "od-IN", "en-IN"}
+    assert {l["code"] for l in c["worker_languages"]} == {"hi-IN", "bn-IN", "od-IN", "ta-IN", "te-IN",
+                                                          "kn-IN", "ml-IN", "en-IN"}
     blr = next(x for x in c["cities"] if x["name"] == "Bengaluru")
     assert blr["official_language"] == "kn-IN" and blr["min_daily_wage"] == 650
     assert c["sarvam_key_set"] is False
@@ -14,7 +18,7 @@ def test_config(client):
 def test_samples(client):
     s = client.get("/api/samples").json()
     assert len(s) >= 5 and {"id", "language", "title", "transcript"} <= set(s[0])
-    assert {"hi-IN", "bn-IN", "od-IN"} <= {x["language"] for x in s}
+    assert {"hi-IN", "bn-IN", "od-IN", "ta-IN", "te-IN", "kn-IN", "ml-IN"} <= {x["language"] for x in s}
     assert "expect" not in s[0]
 
 
@@ -118,3 +122,50 @@ def test_empty_entry_rejected(client):
     # advance-only and time-only rows are still real records
     assert client.post("/api/entries", json={**empty, "advance": 200}).status_code == 200
     assert client.post("/api/entries", json={**empty, "start_time": "08:00", "end_time": "17:00"}).status_code == 200
+
+
+@pytest.mark.parametrize("lang,sid,city,official,word", [
+    ("ta-IN", "s9", "Bengaluru", "kn-IN", "ரூபாய்"),
+    ("te-IN", "s10", "Hyderabad", "te-IN", "రూపాయలు"),
+    ("kn-IN", "s11", "Chennai", "ta-IN", "ರೂಪಾಯಿ"),
+    ("ml-IN", "s12", "Kochi", "ml-IN", "രൂപ"),
+])
+def test_dravidian_worker_flow(client, lang, sid, city, official, word):
+    w = client.post("/api/workers", json={"name": "Selvi", "language": lang, "city": city}).json()
+    sample = next(x for x in client.get("/api/samples").json() if x["id"] == sid)
+    ex = client.post("/api/extract", json={"worker_id": w["id"], "transcript": sample["transcript"]}).json()
+    assert word in ex["confirmation_text"]            # read back in the worker's language
+    saved = client.post("/api/entries", json={"worker_id": w["id"], "transcript": sample["transcript"],
+                                              "language": lang, **ex["draft"]})
+    assert saved.status_code == 200
+    s = client.get(f"/api/workers/{w['id']}/summary").json()
+    assert s["days_worked"] == 1 and word in s["spoken_summary"]
+    html = client.get(f"/api/workers/{w['id']}/complaint?official_language={official}").text
+    assert f"lang='{lang}'" in html                    # worker-language statement present
+    assert html.count("class='statement'") == 2       # no key: worker + English statement
+
+
+def test_same_language_complaint_skips_translation(monkeypatch):
+    from app import complaint, sarvam
+    monkeypatch.setenv("SARVAM_API_KEY", "sk_test")
+    calls = []
+    monkeypatch.setattr(sarvam, "translate", lambda *a, **k: calls.append(a) or "மொழிபெயர்ப்பு")
+    summ = {"days_worked": 2, "total_paid": 800, "total_pending": 400, "total_advance": 0,
+            "underpaid_days": 1, "total_shortfall": 175}
+    ta_worker = {"name": "Selvi", "city": "Chennai", "language": "ta-IN"}
+    assert complaint.build_statements(ta_worker, summ, "a", "b", "ta-IN")["official"] is None
+    assert calls == []
+    assert complaint.build_statements(ta_worker, summ, "a", "b", "kn-IN")["official"] == "மொழிபெயர்ப்பு"
+    assert calls and calls[0][1:] == ("ta-IN", "kn-IN")
+
+
+def test_readback_follows_spoken_language(client):
+    # a Hindi-registered worker who switches the app to Tamil hears Tamil back
+    w = client.post("/api/workers", json={"name": "Mixed", "language": "hi-IN", "city": "Chennai"}).json()
+    t = next(x for x in client.get("/api/samples").json() if x["id"] == "s9")["transcript"]
+    ta = client.post("/api/extract", json={"worker_id": w["id"], "transcript": t, "language": "ta-IN"}).json()
+    assert "ரூபாய்" in ta["confirmation_text"]
+    default = client.post("/api/extract", json={"worker_id": w["id"], "transcript": t}).json()
+    assert "रुपये" in default["confirmation_text"]           # no language -> worker's language
+    odd = client.post("/api/extract", json={"worker_id": w["id"], "transcript": t, "language": "unknown"}).json()
+    assert "रुपये" in odd["confirmation_text"]

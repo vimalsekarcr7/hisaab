@@ -44,7 +44,7 @@ Result: a dated, confirmable, tamper-evident record, built in 20 seconds a day.
 **Primary: inter-state migrant workers on daily wages**
 
 - From Bihar, Jharkhand, Odisha, West Bengal; working in construction and factories in Bengaluru, Hyderabad, Chennai, Kochi.
-- Languages: Hindi/Bhojpuri, Bengali, Odia (the working state language is different: Kannada, Telugu, Tamil, Malayalam).
+- Languages: Hindi/Bhojpuri, Bengali, Odia, plus Tamil, Telugu, Kannada and Malayalam for workers who move between southern states (the working state language is often different: Kannada, Telugu, Tamil, Malayalam).
 - Device: low-cost Android phone with Chrome; patchy data; shared phones are common (Hisaab supports switching worker).
 
 **Secondary (channel and beneficiary partners)**
@@ -198,7 +198,7 @@ Demo worker: Ramesh Kumar, Hindi, Bengaluru, 12 seeded days including underpaid 
 
 **Roadmap**
 
-- Now: working prototype (web, demo mode, 4 worker languages, 4 complaint languages).
+- Now: working prototype (web, demo mode, 8 worker languages, 4 complaint languages).
 - Next 3 months: pilot with 100 workers; WhatsApp voice notes; notified minimum wages verified with a legal partner.
 - 3-9 months: IVR / phone-call access for feature phones; union and helpline dashboard; offline mode with sync.
 - 9-18 months: more dialects (Bhojpuri, Maithili) with ASR fine-tuning on consented data; anchored ledger hashes; state department integrations.

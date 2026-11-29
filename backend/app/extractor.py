@@ -4,7 +4,7 @@ Two paths:
   (a) LLM  - Sarvam chat with a strict JSON schema prompt, parsed robustly and
              validated with pydantic. Used when SARVAM_API_KEY is set.
   (b) rules - deterministic fallback for romanized Hindi/Bhojpuri, Devanagari,
-             Bengali, Odia and English. Works offline; used for demo mode and
+             Bengali, Odia, Tamil, Telugu, Kannada, Malayalam and English. Works offline; used for demo mode and
              whenever the LLM fails.
 
 Neither path invents values: anything not said stays None.
@@ -106,14 +106,22 @@ def _alt(words) -> str:
 
 
 AM_WORDS = ["subah", "subha", "savere", "morning", "in the morning", "सुबह", "सवेरे", "भोर",
-            "সকাল", "ସକାଳ", "am", "a.m.", "a.m"]
+            "সকাল", "ସକାଳ", "am", "a.m.", "a.m",
+            "காலை", "ఉదయం", "ಬೆಳಿಗ್ಗೆ", "ಬೆಳಗ್ಗೆ", "രാവിലെ"]
 PM_WORDS = ["shaam", "sham", "saanjh", "sanjh", "sandhya", "evening", "in the evening", "raat",
             "night", "at night", "afternoon", "dopahar", "dupahar", "शाम", "साँझ", "सांझ",
             "रात", "दोपहर", "সন্ধ্যা", "বিকেল", "রাত", "দুপুর", "ସନ୍ଧ୍ୟା", "ରାତି", "ଅପରାହ୍ଣ",
-            "ଦିପହର", "pm", "p.m.", "p.m"]
-SEPS = ["se", "से", "থেকে", "ଟାରୁ", "ରୁ", "to", "till", "until", "-", "–", "—"]
-ENDS = ["tak", "तक", "পর্যন্ত", "ପର୍ଯ୍ୟନ୍ତ"]
-SUFFIX = ["baje", "bje", "बजे", "টায়", "টা", "ଟା", "o'clock", "oclock"]
+            "ଦିପହର", "pm", "p.m.", "p.m",
+            "மாலை", "சாயங்காலம்", "இரவு", "ராத்திரி", "மதியம்",
+            "సాయంత్రం", "రాత్రి", "మధ్యాహ్నం",
+            "ಸಂಜೆ", "ರಾತ್ರಿ", "ಮಧ್ಯಾಹ್ನ",
+            "വൈകുന്നേരം", "വൈകിട്ട്", "രാത്രി", "ഉച്ചയ്ക്ക്"]
+SEPS = ["se", "से", "থেকে", "ଟାରୁ", "ରୁ", "to", "till", "until", "-", "–", "—",
+        "முதல்", "யிலிருந்து", "லிருந்து", "నుండి", "నుంచి", "ಯಿಂದ", "ರಿಂದ", "ನಿಂದ", "മുതൽ"]
+ENDS = ["tak", "तक", "পর্যন্ত", "ପର୍ଯ୍ୟନ୍ତ",
+        "வரைக்கும்", "வரை", "వరకు", "ಯವರೆಗೆ", "ರವರೆಗೆ", "ವರೆಗೆ", "വരെ"]
+SUFFIX = ["baje", "bje", "बजे", "টায়", "টা", "ଟା", "o'clock", "oclock",
+          "மணிக்கு", "மணி", "గంటలకు", "గంటల", "గంటకు", "ಗಂಟೆಗೆ", "ಗಂಟೆ", "മണിക്ക്", "മണി"]
 
 PER = _alt(AM_WORDS + PM_WORDS)
 
@@ -130,36 +138,57 @@ TIME_RANGE_RE = re.compile(
 HOURS_RE = re.compile(
     r"(?<!\d)(\d{1,2}(?:\.\d+)?)\s*" + _alt(["ghante", "ghanta", "ghantey", "ghanta", "hours",
                                               "hour", "hrs", "hr", "घंटे", "घण्टे", "घंटा",
-                                              "ঘণ্টা", "ঘন্টা", "ଘଣ୍ଟା"]), re.IGNORECASE)
+                                              "ঘণ্টা", "ঘন্টা", "ଘଣ୍ଟା", "மணி நேரம்",
+                                              "மணிநேரம்", "గంటలు", "ಗಂಟೆ", "മണിക്കൂർ"]),
+    re.IGNORECASE)
 
 ADV_KW = ["advance", "advence", "adwance", "एडवांस", "अडवांस", "अग्रिम", "peshgi", "पेशगी",
-          "অগ্রিম", "অ্যাডভান্স", "এডভান্স", "ଅଗ୍ରୀମ", "ଆଡଭାନ୍ସ"]
+          "অগ্রিম", "অ্যাডভান্স", "এডভান্স", "ଅଗ୍ରୀମ", "ଆଡଭାନ୍ସ",
+          "அட்வான்ஸ்", "முன்பணம்", "అడ్వాన్స్", "అడ్వాన్సు", "ముందస్తు", "ಮುಂಗಡ", "ಅಡ್ವಾನ್ಸ್",
+          "അഡ്വാൻസ്", "മുൻകൂർ"]
 PEND_KW = ["baaki", "baki", "bakaya", "bakaaya", "bacha", "bachha", "pending", "due", "owed",
-           "owes", "बाकी", "बकाया", "बचा", "বাকি", "বকেয়া", "ବାକି", "ବକେୟା"]
+           "owes", "बाकी", "बकाया", "बचा", "বাকি", "বকেয়া", "ବାକି", "ବକେୟା",
+           "பாக்கி", "நிலுவை", "బాకీ", "బకాయి", "ಬಾಕಿ", "ബാക്കി", "കുടിശ്ശിക"]
 PAID_KW = ["diye", "diya", "diyo", "diyaa", "dihlan", "dihis", "dihin", "dee", "mila", "mile",
            "mili", "milaa", "paid", "pay", "gave", "given", "received", "got", "दिए", "दिये",
            "दिया", "दी", "मिले", "मिला", "मिली", "দিয়েছে", "দিয়েছেন", "দিল", "দিলো",
-           "পেয়েছি", "পেলাম", "পেয়েছে", "ଦେଲେ", "ଦେଇଛନ୍ତି", "ଦେଇଛି", "ପାଇଲି", "ପାଇଛି"]
+           "পেয়েছি", "পেলাম", "পেয়েছে", "ଦେଲେ", "ଦେଇଛନ୍ତି", "ଦେଇଛି", "ପାଇଲି", "ପାଇଛି",
+           # Dravidian verbs are matched by stem: கொடுத்த- covers கொடுத்தார்/கொடுத்தாங்க
+           "கொடுத்த", "கிடைத்த", "கிடைச்ச", "தந்தார்", "ఇచ్చా", "ఇచ్చి", "వచ్చాయి", "వచ్చింది",
+           "ಕೊಟ್ಟ", "ಸಿಕ್ಕಿ", "ಸಿಕ್ಕ", "ನೀಡಿ", "തന്നു", "കിട്ടി", "നൽകി"]
 KW_RES = {k: re.compile(_alt(v), re.IGNORECASE)
           for k, v in (("advance", ADV_KW), ("pending", PEND_KW), ("paid", PAID_KW))}
 
-TODAY_RE = re.compile(_alt(["aaj", "today", "आज", "আজ", "ଆଜି"]), re.IGNORECASE)
-YESTERDAY_RE = re.compile(_alt(["kal", "yesterday", "कल", "গতকাল", "কাল", "ଗତକାଲି", "କାଲି"]),
+TODAY_RE = re.compile(_alt(["aaj", "today", "आज", "আজ", "ଆଜି", "இன்று", "இன்றைக்கு",
+                            "இன்னைக்கு", "இன்னிக்கு", "ఈరోజు", "ఈ రోజు", "ఇవాళ", "ಇಂದು",
+                            "ಇವತ್ತು", "ഇന്ന്"]), re.IGNORECASE)
+YESTERDAY_RE = re.compile(_alt(["kal", "yesterday", "कल", "গতকাল", "কাল", "ଗତକାଲି", "କାଲି",
+                                "நேற்று", "நேத்து", "నిన్న", "ನಿನ್ನೆ", "ഇന്നലെ"]),
                           re.IGNORECASE)
-DAY_BEFORE_RE = re.compile(_alt(["parso", "parson", "परसों", "परसो", "পরশু", "ପରଶି"]),
-                           re.IGNORECASE)
+DAY_BEFORE_RE = re.compile(_alt(["parso", "parson", "परसों", "परसो", "পরশু", "ପରଶି",
+                                 "முந்தாநாள்", "முன்தினம்", "మొన్న", "ಮೊನ್ನೆ",
+                                 "മിനിഞ്ഞാന്ന്"]), re.IGNORECASE)
 
+# Tamil/Telugu/Kannada/Malayalam often put the name first ("ராஜு மேஸ்திரி")
+CONTRACTOR_KW_DRAV = ["மேஸ்திரி", "காண்ட்ராக்டர்", "கான்ட்ராக்டர்", "ஒப்பந்ததாரர்",
+                      "మేస్త్రి", "మేస్త్రీ", "కాంట్రాక్టర్", "ಮೇಸ್ತ್ರಿ", "ಗುತ್ತಿಗೆದಾರ",
+                      "ಕಂಟ್ರಾಕ್ಟರ್", "കരാറുകാരൻ", "മേസ്തിരി", "കോൺട്രാക്ടർ"]
 CONTRACTOR_KW = ["thekedar", "thekedaar", "thekedar", "contractor", "ठेकेदार", "ঠিকাদার",
-                 "ଠିକାଦାର", "mestri", "मेस्त्री"]
+                 "ଠିକାଦାର", "mestri", "मेस्त्री"] + CONTRACTOR_KW_DRAV
 NAME_STOP = {"ne", "ka", "ki", "ko", "se", "ke", "ji", "ne,", "ने", "का", "की", "को", "से",
-             "के", "paid", "gave", "gave,", "has", "said", "is", "was", "and"}
+             "के", "paid", "gave", "gave,", "has", "said", "is", "was", "and",
+             "எங்கள்", "என்", "எங்க", "మా", "నా", "ನಮ್ಮ", "ನನ್ನ", "ഞങ്ങളുടെ", "എന്റെ"}
 CONTRACTOR_RE = re.compile(
     _alt(CONTRACTOR_KW) + r"\s+(?P<n>[^\s,;.।\d]+(?:\s+[A-Z][A-Za-z]+)?)", re.IGNORECASE)
+CONTRACTOR_BEFORE_RE = re.compile(r"(?P<n>[^\s,;.।\d]+)\s+" + _alt(CONTRACTOR_KW_DRAV))
 
-SITE_WORD = {"latin": "site", "hi": "साइट", "bn": "সাইট", "od": "ସାଇଟ"}
+SITE_WORD = {"latin": "site", "hi": "साइट", "bn": "সাইট", "od": "ସାଇଟ", "ta": "சைட்",
+             "te": "సైట్", "kn": "ಸೈಟ್", "ml": "സൈറ്റ്"}
 SITE_STOP = {"aaj", "kal", "ek", "nayi", "naya", "the", "a", "my", "hum", "main", "is", "us",
              "iss", "uss", "at", "on", "in", "i", "worked", "work", "ke", "ki", "ka", "wali",
-             "wala", "yesterday", "today", "आज", "कल", "एक", "আজ", "ଆଜି", "এক", "ଏକ"}
+             "wala", "yesterday", "today", "आज", "कल", "एक", "আজ", "ଆଜି", "এক", "ଏକ",
+             "இன்று", "நேற்று", "ஒரு", "ఈరోజు", "నిన్న", "ఒక", "ಇಂದು", "ನಿನ್ನೆ", "ಒಂದು",
+             "ഇന്ന്", "ഇന്നലെ", "ഒരു"}
 # "<Name> wali/wala site"  (romanized Hindi / Bhojpuri)
 SITE_WALI_RE = re.compile(r"(?P<n>[A-Za-z][A-Za-z-]*(?:\s+[A-Z][A-Za-z-]*)?)\s+(?:wali|wala|waali|"
                           r"waala|wale)\s+site", re.IGNORECASE)
@@ -167,9 +196,15 @@ SITE_WALI_RE = re.compile(r"(?P<n>[A-Za-z][A-Za-z-]*(?:\s+[A-Z][A-Za-z-]*)?)\s+(
 SITE_LATIN_RE = re.compile(r"(?P<n>[A-Z][A-Za-z-]*(?:\s+[A-Z][A-Za-z-]*)?)\s+[Ss]ite")
 SITE_NATIVE = [(re.compile(r"(?P<n>[^\s,;.।]+)\s+(?:वाली\s+|वाला\s+|वाले\s+)?सा[इई]ट"), "hi"),
                (re.compile(r"(?P<n>[^\s,;.।]+)\s+সাইট"), "bn"),
-               (re.compile(r"(?P<n>[^\s,;.।]+)\s+ସାଇଟ"), "od")]
+               (re.compile(r"(?P<n>[^\s,;.।]+)\s+ସାଇଟ"), "od"),
+               # stems without the final virama so சைட்டில் / సైటులో / ಸೈಟಿನಲ್ಲಿ / സൈറ്റിൽ match
+               (re.compile(r"(?P<n>[^\s,;.।]+)\s+சைட"), "ta"),
+               (re.compile(r"(?P<n>[^\s,;.।]+)\s+సైట"), "te"),
+               (re.compile(r"(?P<n>[^\s,;.।]+)\s+ಸೈಟ"), "kn"),
+               (re.compile(r"(?P<n>[^\s,;.।]+)\s+സൈറ്റ"), "ml")]
 
-CLAUSE_SPLIT_RE = re.compile(r"[,;।|\n]|\.(?!\d)|\s(?:aur|and|और|আর|এবং|ଓ|ଏବଂ)\s", re.IGNORECASE)
+CLAUSE_SPLIT_RE = re.compile(r"[,;।|\n]|\.(?!\d)|\s(?:aur|and|और|আর|এবং|ଓ|ଏବଂ|மற்றும்|మరియు|"
+                             r"ಮತ್ತು|പിന്നെ)\s", re.IGNORECASE)
 NUM_RE = re.compile(r"(?<![\d.])\d[\d,]*(?:\.\d+)?(?![\d])")
 
 
@@ -218,17 +253,32 @@ def _clean_name(name: str) -> str:
     return name.strip(" ,.;।:-")
 
 
+_TITLE_RE = re.compile(r"^(?:" + _alt(CONTRACTOR_KW + ["ji", "जी"]) + r")$", re.IGNORECASE)
+
+
+def _strip_titles(name: Optional[str]) -> Optional[str]:
+    """'ಮೇಸ್ತ್ರಿ ಸುರೇಶ್' / 'Suresh thekedar' -> the name alone (read-back adds the title)."""
+    if not name:
+        return name
+    words = [w for w in name.split() if not _TITLE_RE.match(w.strip(" ,.;:-"))]
+    return " ".join(words) or None
+
+
 def _find_contractor(text: str) -> Optional[str]:
     for m in CONTRACTOR_RE.finditer(text):
         name = _clean_name(m["n"])
         first = name.split()[0] if name else ""
-        if not first or first.lower() in NAME_STOP:
+        if not first or first.lower() in NAME_STOP or any(rx.match(first) for rx in KW_RES.values()):
             continue
         # keep a 2nd word only when capitalised and not a stopword
         words = name.split()
         if len(words) > 1 and words[1].lower() in NAME_STOP:
             name = words[0]
         return name
+    for m in CONTRACTOR_BEFORE_RE.finditer(text):
+        name = _clean_name(m["n"])
+        if name and name.lower() not in NAME_STOP and not any(rx.match(name) for rx in KW_RES.values()):
+            return name
     return None
 
 
@@ -252,10 +302,10 @@ def _find_site(text: str) -> Optional[str]:
 
 
 def _find_date(text: str, today: date) -> str:
-    if YESTERDAY_RE.search(text) and not TODAY_RE.search(text):
-        return (today - timedelta(days=1)).isoformat()
     if DAY_BEFORE_RE.search(text):
         return (today - timedelta(days=2)).isoformat()
+    if YESTERDAY_RE.search(text) and not TODAY_RE.search(text):
+        return (today - timedelta(days=1)).isoformat()
     if YESTERDAY_RE.search(text) and TODAY_RE.search(text):
         # "aaj ... kal ..." is ambiguous: keep the first one mentioned
         if YESTERDAY_RE.search(text).start() < TODAY_RE.search(text).start():
@@ -316,25 +366,31 @@ def rule_extract(transcript: str, today: Optional[date] = None) -> dict:
 # ------------------------------------------------------------------ LLM path
 
 SYSTEM_PROMPT = """You extract a daily wage record from a migrant construction worker's spoken note.
-The note may be in Hindi, Bhojpuri, Bengali, Odia or English (native script or romanized).
+The note may be in Hindi, Bhojpuri, Bengali, Odia, Tamil, Telugu, Kannada, Malayalam or English
+(native script or romanized).
 Return ONLY one JSON object, no prose, no markdown, with exactly these keys:
 {
   "work_date": "YYYY-MM-DD or null",
   "site": "site name or null",
-  "contractor": "contractor/thekedar name or null",
+  "contractor": "contractor's name only, without titles like thekedar/mestri/contractor, or null",
   "start_time": "HH:MM 24-hour or null",
   "end_time": "HH:MM 24-hour or null",
   "hours": number of hours worked or null,
   "amount_paid": rupees already paid that day or null,
   "amount_pending": rupees still owed (baaki) or null,
   "advance": rupees taken as advance or null,
-  "notes": "short note or null"
+  "notes": "short note in the worker's own language for facts not covered above, or null"
 }
 Rules:
 - Today is {today}. "aaj"/today = {today}; "kal"/yesterday = {yesterday}.
-- Times: "subah/morning" = AM, "shaam/evening/raat" = PM. "8 se 7 tak" with evening = 08:00 to 19:00.
+- Times: "subah/morning/காலை/ఉదయం/ಬೆಳಿಗ್ಗೆ/രാവിലെ" = AM; "shaam/evening/raat/மாலை/సాయంత్రం/ಸಂಜೆ/വൈകുന്നേരം" = PM.
+  "8 se 7 tak" with evening = 08:00 to 19:00.
+- "thekedar", "mestri/maistry" (மேஸ்திரி, మేస్త్రి, ಮೇಸ್ತ್ರಿ), "contractor", "കരാറുകാരൻ" mark the contractor.
 - hours = end_time - start_time when both are given.
 - Convert native digits to ASCII numbers. Amounts are plain numbers in INR.
+- An amount is paid / pending / advance only when the note says which (diye/mila/gave = paid;
+  baaki/pending = pending; advance/peshgi = advance, and the same words in any language).
+  If the role of an amount is unclear, use null for it. Do not repeat the other fields in notes.
 - NEVER guess. If a value is not stated, use null. Do not invent names or amounts.
 """
 
@@ -365,6 +421,7 @@ def llm_extract(transcript: str, language: str, today: Optional[date] = None) ->
                           max_tokens=4000)
     raw = _parse_llm_json(content)
     draft = Draft(**{k: raw.get(k) for k in DRAFT_FIELDS}).model_dump()
+    draft["contractor"] = _strip_titles(draft["contractor"])
     # derive hours only from stated times
     if draft["hours"] is None and draft["start_time"] and draft["end_time"]:
         s = int(draft["start_time"][:2]) * 60 + int(draft["start_time"][3:])

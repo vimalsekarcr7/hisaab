@@ -72,6 +72,7 @@ Worker languages (UI + speech):
 - `hi-IN` Hindi / Bhojpuri (label "हिन्दी / भोजपुरी")
 - `bn-IN` Bengali ("বাংলা")
 - `od-IN` Odia ("ଓଡ଼ିଆ")
+- `ta-IN` Tamil ("தமிழ்"), `te-IN` Telugu ("తెలుగు"), `kn-IN` Kannada ("ಕನ್ನಡ"), `ml-IN` Malayalam ("മലയാളം") (added after Round 2 spec)
 - `en-IN` English
 Official (complaint) language by city:
 - Bengaluru -> Karnataka -> `kn-IN` Kannada
