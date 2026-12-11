@@ -108,7 +108,8 @@ def get_worker(worker_id: int, request: Request):
 
 @api.post("/transcribe")
 async def transcribe(request: Request, audio_file: UploadFile = File(..., alias="audio"),
-                     language: str = Form("unknown"), worker_id: Optional[int] = Form(None)):
+                     language: str = Form("unknown"), worker_id: Optional[int] = Form(None),
+                     client_sha256: Optional[str] = Form(None)):
     if worker_id is not None:
         auth.require_worker_access(request, worker_id)
     if not settings.sarvam_key_set:
@@ -116,11 +117,16 @@ async def transcribe(request: Request, audio_file: UploadFile = File(..., alias=
     raw = await audio_file.read()
     if not raw:
         raise HTTPException(400, "empty audio upload")
+    if len(raw) > 2 * 1024 * 1024:  # evidence feature keeps the original; Vercel body limit is 4.5 MB
+        raise HTTPException(413, "audio too large (max 2 MB, about 30 s)")
     data, name, mime = audio.to_wav16k(raw, audio_file.filename or "audio.webm")
     result = sarvam.stt(data, name, mime, language)
     out = {"transcript": result["transcript"], "language_code": result["language_code"],
            "source": "sarvam"}
+    if client_sha256:
+        out["_client_sha256"] = client_sha256  # read (and removed) by the evidence hook
     hooks.run_after_transcribe(raw, audio_file.content_type or mime, worker_id, out)
+    out.pop("_client_sha256", None)
     return out
 
 
