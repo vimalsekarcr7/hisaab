@@ -17,7 +17,7 @@ from typing import Optional
 from fastapi import APIRouter, HTTPException, Request
 from starlette.concurrency import run_in_threadpool
 
-from .. import agent_tools, audio, auth, db, sarvam, voice_agent
+from .. import agent_tools, audio, auth, db, number_words, sarvam, voice_agent
 from ..config import settings
 from ..voice_agent_text import LANG_NAMES, tx
 
@@ -37,6 +37,7 @@ def _tts(text: str, lang: str) -> Optional[str]:
     """Sarvam TTS with a small LRU cache for repeated (fixed) phrases. None -> browser speech."""
     if not text or not settings.sarvam_key_set:
         return None
+    text = number_words.speakable(text, lang)       # voice-accuracy: "400" -> "चार सौ" where we can
     key = (text, lang)
     if key in _TTS_CACHE:
         _TTS_CACHE.move_to_end(key)
@@ -96,6 +97,7 @@ async def _read_input(request: Request) -> dict:
         return {"text": body.get("text"), "worker_id": body.get("worker_id"),
                 "session_id": body.get("session_id"), "language": body.get("language"),
                 "intent": body.get("intent"), "speak": body.get("speak", True), "audio": None,
+                "keypad_amount": body.get("keypad_amount"),
                 "filename": None, "content_type": None}
     form = await request.form()
     up = form.get("audio")
@@ -105,6 +107,7 @@ async def _read_input(request: Request) -> dict:
     return {"text": form.get("text"), "worker_id": form.get("worker_id"),
             "session_id": form.get("session_id"), "language": form.get("language"),
             "intent": form.get("intent"), "speak": str(form.get("speak", "true")).lower() != "false",
+            "keypad_amount": form.get("keypad_amount"),
             "audio": raw or None, "filename": getattr(up, "filename", None) if up is not None else None,
             "content_type": getattr(up, "content_type", None) if up is not None else None}
 
@@ -125,6 +128,22 @@ def _turn(inp: dict) -> dict:
                 "pending": None, "ui": {}, "tool_result": None, "tool": None, "source": None,
                 "detected_language": None}
         forced = inp["intent"] if inp["intent"] in ("yes", "no", "cancel") else None
+        low_conf = False
+
+        if inp.get("keypad_amount") not in (None, ""):          # voice-accuracy: amount typed on the keypad
+            _log_turn(conn, sid, "worker", "[keypad]")
+            try:
+                r = voice_agent.process_keypad(conn, worker, st, inp["keypad_amount"], lang)
+            except HTTPException:
+                raise
+            except Exception:
+                log.exception("keypad turn failed")
+                r = voice_agent.Reply(tx("error", lang), "error", error="internal")
+            resp.update(reply_text=r.text, state=r.state, pending=r.pending, ui=r.ui, tool=r.tool,
+                        tool_result=r.tool_result, source=r.source)
+            if r.error:
+                resp["error"] = r.error
+            return _finish(conn, sid, st, lang, resp, r.text, inp, t0, timings)
 
         if inp["audio"] and not transcript:
             if not settings.sarvam_key_set:
@@ -143,17 +162,24 @@ def _turn(inp: dict) -> dict:
             timings["stt_ms"] = int((time.perf_counter() - t) * 1000)
             transcript = stt["transcript"]
             resp["detected_language"] = stt.get("language_code")
+            prob = stt.get("language_probability")
+            low_conf = isinstance(prob, (int, float)) and prob < 0.6        # voice-accuracy: unsure STT
         resp["transcript"] = transcript
 
-        if not transcript and not forced:
-            text = tx("no_speech", lang)
-            resp.update(reply_text=text, state="error", error="no_speech")
-            return _finish(conn, sid, st, lang, resp, text, inp, t0, timings)
+        if (not transcript or voice_agent.too_short(transcript)) and not forced:
+            again = voice_agent.reprompt(st, lang)                 # voice-accuracy: ask the open question again
+            if again is not None:
+                resp.update(reply_text=again.text, state=again.state, pending=again.pending, error="no_speech")
+                return _finish(conn, sid, st, lang, resp, again.text, inp, t0, timings)
+            if not transcript:
+                text = tx("no_speech", lang)
+                resp.update(reply_text=text, state="error", error="no_speech")
+                return _finish(conn, sid, st, lang, resp, text, inp, t0, timings)
 
         _log_turn(conn, sid, "worker", transcript or forced)
         t = time.perf_counter()
         try:
-            r = voice_agent.process(conn, worker, st, transcript, lang, forced=forced)
+            r = voice_agent.process(conn, worker, st, transcript, lang, forced=forced, low_conf=low_conf)
         except HTTPException:
             raise
         except Exception:
@@ -168,7 +194,7 @@ def _turn(inp: dict) -> dict:
 
 
 def _finish(conn, sid, st, lang, resp, text, inp, t0, timings) -> dict:
-    if resp.get("state") != "error" or resp.get("error") not in ("no_speech",):
+    if resp.get("error") != "no_speech":
         st["last_reply"] = text
     if inp.get("speak", True):
         t = time.perf_counter()
@@ -190,7 +216,8 @@ async def agent_turn(request: Request):
     except (TypeError, ValueError):
         raise HTTPException(422, "worker_id is required")
     auth.require_worker_access(request, inp["worker_id"])
-    if not inp["audio"] and not (inp["text"] or "").strip() and inp["intent"] not in ("yes", "no", "cancel"):
+    if not inp["audio"] and not (inp["text"] or "").strip() and inp["intent"] not in ("yes", "no", "cancel") \
+            and inp.get("keypad_amount") in (None, ""):
         raise HTTPException(400, "send audio or text")
     return await run_in_threadpool(_turn, inp)
 

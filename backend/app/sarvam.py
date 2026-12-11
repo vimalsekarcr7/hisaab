@@ -87,7 +87,8 @@ def stt(audio: bytes, filename: str = "audio.wav", mime: str = "audio/wav",
     body = _post("/speech-to-text", headers=headers, data=data,
                  files={"file": (filename, audio, mime)})
     return {"transcript": (body.get("transcript") or "").strip(),
-            "language_code": body.get("language_code") or language}
+            "language_code": body.get("language_code") or language,
+            "language_probability": body.get("language_probability")}   # voice-accuracy: low-confidence hint
 
 
 def translate(text: str, source: str, target: str) -> str:

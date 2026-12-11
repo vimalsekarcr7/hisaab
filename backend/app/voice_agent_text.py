@@ -171,3 +171,8 @@ NAME_FILLER = {"ne", "ka", "ki", "ke", "ko", "se", "saath", "sath", "ji", "theke
                "is", "was", "name", "mera", "mere", "unke", "hai", "hain", "my", "his", "he", "of", "mistry",
                "ठेकेदार", "ने", "का", "की", "के", "को", "से", "साथ", "जी", "है", "हैं", "मेरा", "मेस्त्री",
                "मिस्त्री", "ঠিকাদার", "ସାଥେ", "ଠିକାଦାର", "এর", "সাথে", "মিস্ত্রি"}
+
+# voice-accuracy: field-level correction, keypad double-check and low-confidence strings live in
+# voice_correction_text.py (merged into TEXT here so tx() finds them).
+from .voice_correction_text import EXTRA_TEXT, TYPE_WORDS  # noqa: E402,F401
+TEXT.update(EXTRA_TEXT)

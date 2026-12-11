@@ -162,6 +162,7 @@ export function register(app) {
         const t = typeOf(d);
         // Ledger is append-only: never save a row that records nothing.
         if (!hasData(d)) { app.toast(T(t === 'work' ? 'need_details' : 'need_amount'), 'err', 6000); state.editing = true; app.render(); return; }
+        if (app.keypad && !(await app.keypad.confirmEntry(d))) return;   // voice-accuracy: large amounts are typed to confirm
         const g = await app.geo();
         const kharchi = t === 'work' ? Number(d.kharchi) || 0 : 0;
         let entry = { worker_id: state.worker.id, transcript: m.transcript, language: m.language, ...g, ...d, entry_type: t,

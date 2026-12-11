@@ -80,3 +80,20 @@
 .va-help-note{margin:20px 0 6px;padding:12px 14px;border-radius:14px;background:var(--green-l);color:var(--green);font-weight:700}
 
 @media(prefers-reduced-motion:reduce){.va-orb .va-ring,.va-wave i,.va-meter i{animation:none!important}}
+
+/* ---------- amount keypad (voice-accuracy) ---------- */
+.va-kp{position:absolute;z-index:46;left:0;right:0;bottom:0;background:var(--card);border-radius:26px 26px 0 0;border-top:4px solid var(--terra);box-shadow:0 -14px 44px rgba(28,25,23,.45);padding:12px 14px calc(12px + env(safe-area-inset-bottom));animation:va-up .22s cubic-bezier(.2,.9,.3,1) both;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.va-kp-top{display:flex;align-items:center;gap:8px;min-height:48px}
+.va-kp-prompt{flex:1;font-weight:800;font-size:19px;line-height:1.25;color:var(--ink)}
+.va-kp-x{flex:none;width:48px;height:48px;border-radius:50%;font-size:20px;color:var(--ink2)}
+.va-kp-disp{display:flex;align-items:baseline;justify-content:center;gap:8px;min-height:68px;margin:4px 0 10px;padding:6px 14px;border-radius:16px;background:var(--sand);border:2px solid var(--line);font-variant-numeric:tabular-nums}
+.va-kp-rs{font-size:30px;font-weight:800;color:var(--ink2)}
+.va-kp-val{font-size:44px;font-weight:900;color:var(--ink);letter-spacing:1px;min-width:12px}
+.va-kp.empty .va-kp-val::after{content:'';display:inline-block;width:3px;height:40px;background:var(--terra);vertical-align:middle;animation:va-blink 1s infinite}
+.va-kp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.va-key{min-height:64px;border-radius:18px;border:2px solid var(--line);background:#fff;color:var(--ink);font-size:30px;font-weight:800;font-family:inherit}
+.va-key:active{transform:scale(.95);background:var(--sand)}
+.va-key.fn{background:var(--sand);color:var(--ink2)}
+.va-key.okk{background:var(--green);border-color:var(--green);color:#fff}
+.va-key.okk:disabled{opacity:.35}
+@media (max-height:640px){.va-key{min-height:52px;font-size:26px}.va-kp-val{font-size:36px}.va-kp-disp{min-height:56px}}

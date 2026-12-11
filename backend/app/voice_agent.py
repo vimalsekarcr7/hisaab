@@ -20,6 +20,8 @@ from datetime import date
 from typing import Optional
 
 from . import agent_tools, extractor, i18n, sarvam
+from . import voice_correction as vc
+from .voice_correction_text import FIX_EXAMPLES, FIX_TITLE
 from .config import settings
 from .voice_agent_text import (BALANCE, CANCEL, FILLER, HELP, LANG_NAMES, NAME_FILLER, NO, OPEN_VERBS,
                                HOUR_WORDS, OTHER_MONEY_WORDS, REPEAT, SCREEN_WORDS, SKIP_WORDS, WORK_WORDS, YES,
@@ -110,7 +112,7 @@ def _looks_like_log_nokey(text: str) -> bool:
 # ------------------------------------------------------------------ state helpers
 
 def new_state() -> dict:
-    return {"pending": None, "task": None, "last_reply": ""}
+    return {"pending": None, "task": None, "last_reply": "", "fix": None}
 
 
 def _lang_ok(lang: str) -> str:
@@ -140,8 +142,31 @@ def _run(conn, worker, name: str, args: dict, confirmed: bool = False) -> dict:
         return {"ok": False, "speak": "", "data": {"error": "tool_failed", "detail": str(exc)[:200]}}
 
 
-def _finish_tool(st: dict, tool_name: str, res: dict, lang: str, source: str) -> Reply:
-    """Turn one tool result into a Reply (confirm tools -> state 'confirm')."""
+def _pub(pend: dict) -> dict:
+    """The pending confirmation as the client sees it (the keypad block never carries the amount)."""
+    out = {"tool": pend["tool"], "args": pend.get("args") or {}, "preview": pend.get("speak", "")}
+    kp = pend.get("keypad")
+    if kp:
+        out["keypad"] = {"required": not kp.get("ok"), "reason": kp.get("reason"),
+                         "digits": len(str(int(kp["amount"]))), "tries": kp.get("tries", 0)}
+    return out
+
+
+def _confirm_text(pend: dict, lang: str) -> str:
+    text = pend.get("speak", "")
+    if text and "?" not in text[-3:] and "？" not in text[-3:]:
+        text = f"{text} {tx('is_right', lang)}"
+    kp = pend.get("keypad")
+    if kp and not kp.get("ok"):
+        text = f"{text} {tx('keypad_ask_doubt' if kp.get('reason') == 'doubt' else 'keypad_ask', lang)}"
+    return text
+
+
+def _finish_tool(st: dict, tool_name: str, res: dict, lang: str, source: str, heard: str = "",
+                 only: Optional[list] = None, trusted: Optional[tuple] = None) -> Reply:
+    """Turn one tool result into a Reply (confirm tools -> state 'confirm').
+    heard = what the worker said for this draft (amount double-check); only = amount fields a correction
+    touched; trusted = (field, amount) the worker already typed on the keypad."""
     tool = agent_tools.TOOLS.get(tool_name)
     data = res.get("data") if isinstance(res.get("data"), dict) else {}
     text = _speak(res, lang) or ""
@@ -154,13 +179,17 @@ def _finish_tool(st: dict, tool_name: str, res: dict, lang: str, source: str) ->
                      tool=tool_name, tool_result=data, source=source)
     pend = data.get("pending")
     if tool and tool.confirm and isinstance(pend, dict) and pend.get("tool"):
-        st["pending"] = {"tool": pend["tool"], "args": pend.get("args") or {}, "speak": text}
+        pending = {"tool": pend["tool"], "args": pend.get("args") or {}, "speak": text}
+        kp = vc.keypad_need(pending["args"], heard, bool(st.get("low")), only)
+        if kp and trusted and trusted == (kp["field"], kp["amount"]):
+            kp = None
+        if kp:
+            pending["keypad"] = kp
+        st["pending"] = pending
         st["task"] = None
-        if text and "?" not in text[-3:] and "？" not in text[-3:]:
-            text = f"{text} {tx('is_right', lang)}"
-        return Reply(text, "confirm", pending={"tool": pend["tool"], "args": pend.get("args") or {},
-                                              "preview": text}, ui=_clean_ui(res), tool=tool_name,
-                     tool_result=data, source=source)
+        text = _confirm_text(pending, lang)
+        return Reply(text, "confirm", pending={**_pub(pending), "preview": text}, ui=_clean_ui(res),
+                     tool=tool_name, tool_result=data, source=source)
     st["task"] = None
     if tool_name == "open_screen" and text:
         text = tx("opening", lang, screen=text)
@@ -260,12 +289,13 @@ def _log_step(conn, worker, st: dict, task: dict, lang: str) -> Reply:
     if isinstance(pend.get("args"), dict):
         pend["args"]["transcript"] = " ".join(task["raw"])
     st["task"] = None
-    return _finish_tool(st, LOG_TOOL, res, lang, "task")
+    return _finish_tool(st, LOG_TOOL, res, lang, "task", heard=" ".join(task.get("heard") or task["raw"]))
 
 
 def _log_start(conn, worker, st: dict, transcript: str, lang: str) -> Reply:
     st["pending"] = None
-    task = {"tool": LOG_TOOL, "raw": [transcript], "draft": None, "asked": [], "field": None}
+    task = {"tool": LOG_TOOL, "raw": [transcript], "draft": None, "asked": [], "field": None,
+            "heard": [transcript]}
     return _log_step(conn, worker, st, task, lang)
 
 
@@ -273,6 +303,7 @@ def _log_continue(conn, worker, st: dict, task: dict, text: str, kind: Optional[
     fld = task.get("field")
     n = norm(text)
     draft = task.get("draft") or {}
+    task.setdefault("heard", list(task["raw"])).append(text)      # every number the worker said (amount check)
     if fld == "contractor":
         if kind in ("no",) or _kw(n, set(n.split()), SKIP_WORDS):
             pass                                       # skipped: stays unknown
@@ -387,9 +418,7 @@ def _apply_route(conn, worker, st: dict, route: dict, text: str, lang: str) -> R
     if route.get("intent") and st.get("pending") and not name:
         if route["intent"] == "yes":
             return _commit(conn, worker, st, lang)
-        st["pending"] = None
-        st["task"] = {"tool": st.get("last_tool") or LOG_TOOL, "redo": True}
-        return Reply(tx("ask_change", lang), "need_info", source="llm")
+        return _start_fix(st, st["pending"], lang)
     if not name:
         if _has_digit(text) and LOG_TOOL in agent_tools.TOOLS and not st.get("pending"):
             return _log_start(conn, worker, st, text, lang)        # numbers: never trust a free-text claim
@@ -408,7 +437,7 @@ def _apply_route(conn, worker, st: dict, route: dict, text: str, lang: str) -> R
         return Reply(route["reply"] or tx("need_more", lang), "need_info", tool=name, source="llm")
     st["pending"] = None
     st["last_tool"] = name
-    return _finish_tool(st, name, _run(conn, worker, name, args), lang, "llm")
+    return _finish_tool(st, name, _run(conn, worker, name, args), lang, "llm", heard=text)
 
 
 # ------------------------------------------------------------------ main entry
@@ -417,29 +446,173 @@ NAV_KINDS = ("help", "repeat", "balance", "open")
 
 
 def _reask(pend: dict, lang: str) -> Reply:
-    return Reply(tx("ask_yes_no", lang), "confirm", pending={**pend, "preview": pend.get("speak", "")})
+    kp = pend.get("keypad")
+    text = tx("keypad_ask_doubt" if kp.get("reason") == "doubt" else "keypad_ask", lang) \
+        if kp and not kp.get("ok") else tx("ask_yes_no", lang)
+    return Reply(text, "confirm", pending=_pub(pend))
+
+
+# ------------------------------------------------------------------ field-level correction
+
+def _start_fix(st: dict, pend: dict, lang: str) -> Reply:
+    """A "no" at the confirm step: nothing is discarded; ask WHAT to change."""
+    st["pending"] = None
+    st["fix"] = {"pend": pend, "tries": 0}
+    return Reply(tx("ask_correct", lang), "need_info", tool=pend["tool"])
+
+
+def _give_up_fix(st: dict, pend: dict, lang: str) -> Reply:
+    st["fix"] = None
+    st["task"] = {"tool": pend["tool"], "redo": True}
+    return Reply(tx("ask_change", lang), "need_info", tool=pend["tool"])
+
+
+def _do_correction(conn, worker, st: dict, pend: dict, f: dict, text: str, lang: str, source: str,
+                   tries: int = 0) -> Reply:
+    ap = vc.apply(pend["tool"], pend.get("args") or {}, f, lang)
+    if ap.problem:
+        st["pending"], st["fix"] = None, {"pend": pend, "tries": tries + 1}
+        return Reply(tx("which_amount" if ap.problem == "which_amount" else "ask_which", lang), "need_info",
+                     tool=pend["tool"], source=source)
+    res = _run(conn, worker, ap.tool, ap.preview_args)
+    pdata = res.get("data") if isinstance(res.get("data"), dict) else {}
+    pp = pdata.get("pending")
+    if res.get("ok") and isinstance(pp, dict) and isinstance(pp.get("args"), dict) and ap.tool == pend["tool"]:
+        if (pend.get("args") or {}).get("transcript"):   # keep the worker's own first words on the saved entry
+            pp["args"]["transcript"] = pend["args"]["transcript"]
+    if not res.get("ok"):                             # e.g. the draft would record nothing: ask again
+        st["pending"], st["fix"] = None, {"pend": pend, "tries": tries + 1}
+        return Reply(tx("ask_which", lang), "need_info", tool=pend["tool"], source=source)
+    st["pending"] = st["fix"] = None
+    r = _finish_tool(st, ap.tool, res, lang, source, heard=text, only=ap.amount_fields)
+    if r.state == "confirm":
+        r.text = f"{tx('fixed', lang)} {r.text}"
+        r.pending["preview"] = r.text
+    return r
+
+
+def _fix_turn(conn, worker, st: dict, fix: dict, text: str, kind: Optional[str], lang: str, key: bool) -> Reply:
+    pend = fix["pend"]
+    tries = int(fix.get("tries") or 0)
+    if kind == "yes":                                 # "haan" instead of the correction: read it back again
+        st["fix"], st["pending"] = None, pend
+        return Reply(_confirm_text(pend, lang), "confirm", pending=_pub(pend))
+    if kind == "no":
+        if tries >= 1:
+            return _give_up_fix(st, pend, lang)
+        fix["tries"] = tries + 1
+        return Reply(tx("ask_correct", lang), "need_info", tool=pend["tool"])
+    f, source = vc.parse_rules(text), "rules"
+    if not vc.has_change(f) and key and norm(text):
+        try:
+            f, source = vc.parse_llm(text, LANG_NAMES.get(lang, "Hindi"), vc.current_summary(
+                pend["tool"], pend.get("args") or {})), "llm"
+        except (sarvam.SarvamError, ValueError) as exc:
+            log.warning("correction via LLM failed: %s", exc)
+            f = {}
+    if not vc.has_change(f):
+        if tries >= 2:
+            return _give_up_fix(st, pend, lang)
+        fix["tries"] = tries + 1
+        return Reply(tx("ask_which", lang), "need_info", tool=pend["tool"])
+    return _do_correction(conn, worker, st, pend, f, text, lang, source, tries)
+
+
+# ------------------------------------------------------------------ keypad double-check
+
+def _keypad_yes(conn, worker, st: dict, pend: dict, kp: dict, lang: str) -> Reply:
+    """A spoken yes never skips the keypad. After a typed mismatch, a yes means 'use what I typed'."""
+    alt = kp.get("alt")
+    if alt is None:
+        return _reask(pend, lang)
+    ap = vc.set_amount(pend["tool"], pend.get("args") or {}, kp["field"], alt, lang)
+    res = _run(conn, worker, ap.tool, ap.preview_args)
+    pdata = res.get("data") if isinstance(res.get("data"), dict) else {}
+    pp = pdata.get("pending")
+    if res.get("ok") and isinstance(pp, dict) and isinstance(pp.get("args"), dict) and \
+            (pend.get("args") or {}).get("transcript"):
+        pp["args"]["transcript"] = pend["args"]["transcript"]
+    st["pending"] = None
+    return _finish_tool(st, ap.tool, res, lang, "rules", heard=str(int(alt)), trusted=(kp["field"], alt))
+
+
+def process_keypad(conn, worker: dict, st: dict, typed, lang: str) -> Reply:
+    """The worker typed an amount on the keypad. Equal to the draft amount -> confirmed and saved."""
+    lang = _lang_ok(lang)
+    worker = {**worker, "language": lang}
+    pend = st.get("pending")
+    if not pend:
+        return Reply(tx("nothing_pending", lang), "done")
+    kp = pend.get("keypad")
+    try:
+        val = float(str(typed).replace(",", ""))
+    except (TypeError, ValueError):
+        val = -1.0
+    if val <= 0:
+        return _reask(pend, lang)
+    if not kp or kp.get("ok") or val == float(kp["amount"]):
+        if kp:
+            kp["ok"] = True
+        return _commit(conn, worker, st, lang)         # the typed figure is the explicit confirmation
+    kp["alt"], kp["tries"] = val, int(kp.get("tries") or 0) + 1
+    return Reply(tx("keypad_mismatch", lang, typed=i18n.num(val), heard=i18n.num(kp["amount"])), "confirm",
+                 pending=_pub(pend))
+
+
+def too_short(transcript: str) -> bool:
+    """An empty / one-character transcript that carries no digit: the worker was not heard."""
+    n = norm(transcript)
+    return len(n.replace(" ", "")) < 2 and not _has_digit(n)
+
+
+def reprompt(st: dict, lang: str) -> Optional[Reply]:
+    """Nothing usable was heard while a question is open: say so and ask the same short question again."""
+    lang = _lang_ok(lang)
+    didnt = tx("didnt_catch", lang)
+    if st.get("fix"):
+        return Reply(f"{didnt} {tx('ask_correct', lang)}", "need_info", tool=st["fix"]["pend"]["tool"])
+    pend = st.get("pending")
+    if pend:
+        r = _reask(pend, lang)
+        r.text = f"{didnt} {r.text}"
+        return r
+    task = st.get("task")
+    if task and st.get("last_reply"):
+        return Reply(f"{didnt} {st['last_reply']}", "need_info", tool=task.get("tool"))
+    return None
 
 
 def process(conn, worker: dict, st: dict, text: str, lang: str, forced: Optional[str] = None,
-            key_set: Optional[bool] = None) -> Reply:
+            key_set: Optional[bool] = None, low_conf: bool = False) -> Reply:
     lang = _lang_ok(lang)
     worker = {**worker, "language": lang}     # tools speak in the language the worker is talking in
     key = settings.sarvam_key_set if key_set is None else key_set
+    st["low"] = bool(low_conf)                # speech-to-text was unsure about this turn
     rule = {"intent": forced} if forced else rule_intent(text)
     kind = rule["intent"] if rule else None
-    pend, task = st.get("pending"), st.get("task")
+    pend, task, fix = st.get("pending"), st.get("task"), st.get("fix")
 
     if kind == "cancel":
-        st["pending"] = st["task"] = None
+        st["pending"] = st["task"] = st["fix"] = None
         return Reply(tx("cancelled", lang), "done")
+
+    if fix and kind in NAV_KINDS:
+        st["fix"] = fix = None                # a clear navigation request abandons the correction
+    if fix:                                   # "what should I change?" is open
+        return _fix_turn(conn, worker, st, fix, text, kind, lang, key)
 
     if pend:                                  # an open confirmation: only an explicit yes commits
         if kind == "yes":
+            kp = pend.get("keypad")
+            if kp and not kp.get("ok"):
+                return _keypad_yes(conn, worker, st, pend, kp, lang)
             return _commit(conn, worker, st, lang)
         if kind == "no":
-            st["pending"] = None
-            st["task"] = {"tool": pend["tool"], "redo": True}
-            return Reply(tx("ask_change", lang), "need_info", tool=pend["tool"])
+            return _start_fix(st, pend, lang)
+        if kind in (None, "log") and not forced:
+            f = vc.parse_rules(text)          # "nahi, 500 the" straight away, without the extra question
+            if vc.has_change(f):
+                return _do_correction(conn, worker, st, pend, f, text, lang, "rules")
     elif kind in ("yes", "no") and not task:
         return Reply(tx("nothing_pending", lang), "done")
 
@@ -501,7 +674,7 @@ def process(conn, worker: dict, st: dict, text: str, lang: str, forced: Optional
 
 # ------------------------------------------------------------------ help screen data
 
-GROUPS = ("money", "diary", "navigation", "evidence", "safety", "legal", "other")
+GROUPS = ("money", "diary", "navigation", "evidence", "safety", "legal", "other", "fix")
 _GROUP_HINTS = (
     ("navigation", ("open", "screen", "help")),
     ("evidence", ("photo", "evidence", "proof", "audio", "capture", "attach")),
@@ -517,6 +690,7 @@ GROUP_TITLES = {
     "evidence": {"hi-IN": "सबूत", "bn-IN": "প্রমাণ", "od-IN": "ପ୍ରମାଣ", "ta-IN": "ஆதாரம்", "te-IN": "ఆధారాలు", "kn-IN": "ಸಾಕ್ಷ್ಯ", "ml-IN": "തെളിവ്", "en-IN": "Evidence"},
     "safety": {"hi-IN": "सुरक्षा", "bn-IN": "নিরাপত্তা", "od-IN": "ସୁରକ୍ଷା", "ta-IN": "பாதுகாப்பு", "te-IN": "భద్రత", "kn-IN": "ಸುರಕ್ಷತೆ", "ml-IN": "സുരക്ഷ", "en-IN": "Safety"},
     "legal": {"hi-IN": "शिकायत और कानूनी मदद", "bn-IN": "অভিযোগ ও আইনি সাহায্য", "od-IN": "ଅଭିଯୋଗ ଓ ଆଇନି ସାହାଯ୍ୟ", "ta-IN": "புகார் மற்றும் சட்ட உதவி", "te-IN": "ఫిర్యాదు మరియు న్యాయ సహాయం", "kn-IN": "ದೂರು ಮತ್ತು ಕಾನೂನು ಸಹಾಯ", "ml-IN": "പരാതിയും നിയമസഹായവും", "en-IN": "Complaint and legal help"},
+    "fix": FIX_TITLE,
     "other": {"hi-IN": "और भी", "bn-IN": "আরও", "od-IN": "ଅଧିକ", "ta-IN": "மேலும்", "te-IN": "మరిన్ని", "kn-IN": "ಇನ್ನಷ್ಟು", "ml-IN": "കൂടുതൽ", "en-IN": "More"},
 }
 
@@ -558,6 +732,7 @@ def help_examples(lang: str) -> list:
             continue
         groups.setdefault(group_of(t), []).append({"tool": t.name, "confirm": t.confirm,
                                                    "examples": ex[:3]})
+    groups["fix"] = [{"tool": "correction", "confirm": False, "examples": list(FIX_EXAMPLES[lang])}]   # voice-accuracy
     return [{"group": g, "title": GROUP_TITLES[g].get(lang, GROUP_TITLES[g]["en-IN"]), "tools": groups[g]}
             for g in GROUPS if g in groups]
 
