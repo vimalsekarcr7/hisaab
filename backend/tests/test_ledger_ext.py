@@ -7,7 +7,6 @@ from datetime import date
 import pytest
 
 from app import agent_tools, balance, db, engagements, extractor, i18n, ledger, ledger_text
-from app.main import app as fastapi_app
 
 LANGS = ["hi-IN", "bn-IN", "od-IN", "ta-IN", "te-IN", "kn-IN", "ml-IN", "en-IN"]
 
@@ -520,6 +519,8 @@ def test_tool_ui_screens_exist_in_frontend():
     screens = {"home", "ledger", "complaint", "more", "settlement", "confirm"}
     import pathlib
     js = pathlib.Path(__file__).resolve().parents[2] / "frontend" / "js"
+    if not js.is_dir():
+        pytest.skip("frontend not available")
     text = "".join(p.read_text() for p in js.rglob("*.js"))
     for s in ("ledger", "settlement"):
         assert re.search(rf"app\.screens\.{s}\s*=", text), s
@@ -681,6 +682,7 @@ def test_extract_endpoint_returns_type(client):
     r = client.post("/api/extract", json={"worker_id": w["id"], "transcript": "Aaj 200 kharchi liya"}).json()
     assert r["draft"]["entry_type"] == "kharchi" and r["draft"]["amount"] == 200.0
     assert r["missing_fields"] == []
+    assert "200" in r["confirmation_text"] and "खर्ची" in r["confirmation_text"]
 
 
 # ------------------------------------------------------------------ text completeness
@@ -728,3 +730,15 @@ def test_concurrent_chain_stays_valid_with_mixed_types(client, conn):
         post(client, w, hours=8, amount_paid=100, contractor="Z")
         post(client, w, entry_type="kharchi", amount=5)
     assert client.get(f"/api/workers/{w['id']}/verify").json()["valid"]
+
+
+def test_llm_cleanup_of_kharchi_and_reason(monkeypatch):
+    monkeypatch.setattr(extractor.sarvam, "chat", lambda m, **k: json.dumps(
+        {"entry_type": "deduction", "amount": 300, "kharchi": 300, "reason": "khane ke liye"}))
+    d = extractor.llm_extract("x", "hi-IN", TODAY)
+    assert d["kharchi"] is None and d["reason"] == "khane"
+
+
+def test_piece_read_back_drops_per_prefix():
+    t = ledger_text.confirm_text("en-IN", "piece_work", {"amount": 600, "units": 1000, "piece_unit": "per 1000 bricks"})
+    assert t == "1000 bricks of piece work, 600 rupees in total."

@@ -151,9 +151,12 @@ def extract(body: ExtractIn, request: Request):
     min_daily = wages.city_info(worker["city"])["min_daily_wage"]
     day_wage = (draft["amount_paid"] or 0) + (draft["amount_pending"] or 0)
     check = wages.wage_check(min_daily, draft["hours"], day_wage)
+    text = i18n.confirmation_text(lang, draft, check["shortfall"])
+    if draft.get("entry_type") not in (None, "work"):   # money-flow types read back in their own words
+        from . import ledger_text
+        text = ledger_text.read_back(lang, draft["entry_type"], draft)
     return {"draft": draft, "missing_fields": extractor.missing_fields(draft),
-            "confirmation_text": i18n.confirmation_text(lang, draft, check["shortfall"]),
-            "source": source, "wage_check": check}
+            "confirmation_text": text, "source": source, "wage_check": check}
 
 
 @api.post("/entries")

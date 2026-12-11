@@ -1,5 +1,7 @@
 """Spoken / printed text for the ledger features (balances, overdue wages, settlement, read-backs),
 in the 8 worker languages (native script). Numbers are written as digits (fine for TTS)."""
+import re
+
 from . import i18n
 
 # key -> {lang_short: template}
@@ -75,7 +77,7 @@ TEXT = {
         "en": "{amt} rupees are being held back; this is counted in what you are owed.",
     },
     "overdue": {
-        "hi": "{who} पर {amt} रुपये की मजदूरी की देने की तारीख निकल चुकी है। यह {date} तक देनी थी। आप 3 साल तक दावा कर सकते हैं।",
+        "hi": "{who} पर {amt} रुपये की मजदूरी देने की तारीख निकल चुकी है। यह {date} तक देनी थी। आप 3 साल तक दावा कर सकते हैं।",
         "bn": "{who}-এর কাছে {amt} টাকার মজুরি দেওয়ার সময় পেরিয়ে গেছে। এটা {date} নাগাদ দেওয়ার কথা ছিল। আপনি ৩ বছর পর্যন্ত দাবি করতে পারেন।",
         "od": "{who}ଙ୍କ ପାଖରେ {amt} ଟଙ୍କା ମଜୁରି ଦେବାର ତାରିଖ ପାର ହୋଇଯାଇଛି। ଏହା {date} ସୁଦ୍ଧା ଦେବାର ଥିଲା। ଆପଣ ୩ ବର୍ଷ ପର୍ଯ୍ୟନ୍ତ ଦାବି କରିପାରିବେ।",
         "ta": "{who} இடம் {amt} ரூபாய் கூலி தர வேண்டிய தேதி கடந்துவிட்டது. அது {date} க்குள் தர வேண்டும். 3 ஆண்டுகள் வரை நீங்கள் உரிமை கோரலாம்.",
@@ -304,7 +306,8 @@ def confirm_text(lang: str, etype: str, data: dict, who_name: str = None) -> str
         return tt(lang, "c_left", who=w, date=ds)
     if etype == "piece_work":
         units = data.get("units") or meta.get("units")
-        label = f"{money(units)} {data.get('piece_unit') or meta.get('piece_unit') or ''}".strip() if units else ""
+        unit = re.sub(r"^per\s+[\d.]+\s*", "", str(data.get("piece_unit") or meta.get("piece_unit") or ""))
+        label = f"{money(units)} {unit}".strip() if units else ""
         return tt(lang, "c_piece", units=label or "—", amt=amt)
     if etype == "settlement":
         return tt(lang, "c_settle", who=w, amt=money(data.get("amount")), recv=money(data.get("amount_paid")))

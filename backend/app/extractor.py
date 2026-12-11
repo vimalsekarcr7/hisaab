@@ -710,6 +710,11 @@ def llm_extract(transcript: str, language: str, today: Optional[date] = None) ->
     raw = _parse_llm_json(content)
     draft = Draft(**{k: raw.get(k) for k in DRAFT_FIELDS if raw.get(k) is not None}).model_dump()
     draft["contractor"] = _strip_titles(draft["contractor"])
+    if draft["entry_type"] != "work":
+        draft["kharchi"] = None                 # only meaningful next to a work day
+    if draft.get("reason"):
+        draft["reason"] = re.sub(r"\s*(?:ke liye|ke karan|के लिए|के कारण|for)\s*$", "", draft["reason"],
+                                 flags=re.IGNORECASE).strip() or None
     # derive hours only from stated times
     if draft["hours"] is None and draft["start_time"] and draft["end_time"]:
         s = int(draft["start_time"][:2]) * 60 + int(draft["start_time"][3:])
