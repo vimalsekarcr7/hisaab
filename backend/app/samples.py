@@ -130,6 +130,35 @@ SAMPLES = [
         "expect": {"entry_type": "piece_work", "units": 1000.0, "rate": 600.0, "rate_basis": 1000.0,
                    "amount": 600.0, "contractor": "Suresh", "day_offset": 0},
     },
+    # lang: demo samples for the new languages (Claude-written, need native review)
+    {
+        "id": "s17", "language": "mr-IN",
+        "title": "मराठी - काल, ९ तास",
+        "transcript": "काल मी सरजापुर साइटवर नऊ तास काम केले. ठेकेदार रमेश यांनी सातशे रुपये दिले, 200 बाकी.",
+        "expect": {"site": "सरजापुर साइट", "contractor": "रमेश", "hours": 9.0, "amount_paid": 700.0,
+                   "amount_pending": 200.0, "advance": None, "day_offset": -1},
+    },
+    {
+        "id": "s18", "language": "gu-IN",
+        "title": "ગુજરાતી - આજે, પૂરા પૈસા",
+        "transcript": "આજે સવારે 8 થી સાંજે 6 સુધી કામ કર્યું. કોન્ટ્રાક્ટર રમેશે સાતસો રૂપિયા આપ્યા, 200 બાકી.",
+        "expect": {"contractor": "રમેશ", "start_time": "08:00", "end_time": "18:00", "hours": 10.0,
+                   "amount_paid": 700.0, "amount_pending": 200.0, "advance": None, "day_offset": 0},
+    },
+    {
+        "id": "s19", "language": "pa-IN",
+        "title": "ਪੰਜਾਬੀ - ਐਡਵਾਂਸ",
+        "transcript": "ਠੇਕੇਦਾਰ ਮੋਹਨ ਤੋਂ ਪੰਜ ਸੌ ਰੁਪਏ ਐਡਵਾਂਸ ਲਏ।",
+        "expect": {"entry_type": "advance", "advance": 500.0, "contractor": "ਮੋਹਨ", "hours": None,
+                   "amount_paid": None, "amount_pending": None, "day_offset": 0},
+    },
+    {
+        "id": "s20", "language": "as-IN",
+        "title": "অসমীয়া - কালি",
+        "transcript": "কালি মই সৰজাপুৰ ছাইটত দহ ঘণ্টা কাম কৰিলোঁ, তিনি শ টকা বাকী।",
+        "expect": {"site": "সৰজাপুৰ ছাইট", "hours": 10.0, "amount_pending": 300.0, "amount_paid": None,
+                   "advance": None, "day_offset": -1},
+    },
 ]
 
 

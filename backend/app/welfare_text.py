@@ -1,6 +1,8 @@
 """Spoken and printed strings of the welfare feature (injury log + benefits helper), in the
 8 worker languages (native script). Every legal or benefit claim carries a "verify with
 caseworker" flag: the rules differ by state and change (see docs/dev legal_framework notes)."""
+from . import languages  # lang: registry + fallback chain
+
 LANGS = ("hi-IN", "bn-IN", "od-IN", "ta-IN", "te-IN", "kn-IN", "ml-IN", "en-IN")
 
 
@@ -10,7 +12,7 @@ def _t(hi, bn, od, ta, te, kn, ml, en):
 
 def tx(key: str, lang: str, **kw) -> str:
     entry = TEXT[key]
-    s = entry.get(lang) or entry["en-IN"]
+    s = languages.pick(entry, lang, entry["en-IN"])  # lang:
     return s.format(**kw) if kw else s
 
 

@@ -3,6 +3,7 @@ spoken replies of the voice tools, the group s.45(5) application labels and stat
 words. Tuple order everywhere: en, hi, bn, od, kn, te, ta, ml (same as i18n._ORDER).
 The claim labels are merged into i18n.LABELS at import so i18n.label() serves them."""
 from . import i18n
+from . import languages  # lang: registry + fallback chain
 
 ORDER = ["en", "hi", "bn", "od", "kn", "te", "ta", "ml"]
 LANG_CODES = ("hi-IN", "bn-IN", "od-IN", "ta-IN", "te-IN", "kn-IN", "ml-IN", "en-IN")
@@ -280,7 +281,7 @@ MALE_REL = {"husband", "brother", "son", "father"}
 
 def tt(lang: str, key: str, **kw) -> str:
     row = LABELS[key]
-    s = row.get(i18n.short(lang)) or row["en"]
+    s = languages.pick(row, lang, row["en"])  # lang:
     return s.format(**kw) if kw else s
 
 
@@ -295,9 +296,9 @@ def relation_label(rel, lang: str) -> str:
         return ""
     key = "rel_" + str(rel).strip().lower().replace("-", "").replace(" ", "")
     if key in LABELS:
-        return LABELS[key].get(i18n.short(lang)) or LABELS[key]["en"]
+        return languages.pick(LABELS[key], lang, LABELS[key]["en"])  # lang:
     return str(rel)
 
 
 def statement(lang: str, **kw) -> str:
-    return STATEMENT_G.get(i18n.short(lang), STATEMENT_G["en"]).format(**kw)
+    return languages.pick(STATEMENT_G, lang, STATEMENT_G["en"]).format(**kw)  # lang:

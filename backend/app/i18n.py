@@ -7,19 +7,12 @@ Official langs   : kn-IN, te-IN, ta-IN, ml-IN
 from datetime import date
 from typing import Optional
 
-WORKER_LANGUAGES = [
-    {"code": "hi-IN", "label": "हिन्दी / भोजपुरी"},
-    {"code": "bn-IN", "label": "বাংলা"},
-    {"code": "od-IN", "label": "ଓଡ଼ିଆ"},
-    {"code": "ta-IN", "label": "தமிழ்"},
-    {"code": "te-IN", "label": "తెలుగు"},
-    {"code": "kn-IN", "label": "ಕನ್ನಡ"},
-    {"code": "ml-IN", "label": "മലയാളം"},
-    {"code": "en-IN", "label": "English"},
-]
+from . import languages as _languages  # lang: single registry of worker languages
 
-LANG_SHORT = {"hi-IN": "hi", "bn-IN": "bn", "od-IN": "od", "en-IN": "en",
-              "kn-IN": "kn", "te-IN": "te", "ta-IN": "ta", "ml-IN": "ml"}
+WORKER_LANGUAGES = [{"code": l["code"], "label": l["label"], "stt": l["stt"], "tts": l["tts"],  # lang: from the registry
+                     "translate": l["translate"]} for l in _languages.LANGUAGES]
+
+LANG_SHORT = dict(_languages.SHORT)
 
 
 def short(lang: Optional[str]) -> str:
@@ -60,7 +53,7 @@ def spoken_date(lang: str, iso: Optional[str]) -> str:
     except ValueError:
         return iso or ""
     s = short(lang)
-    return f"{d.day} {MONTHS.get(s, MONTHS['en'])[d.month - 1]}"
+    return f"{d.day} {_languages.pick(MONTHS, lang, MONTHS['en'])[d.month - 1]}"  # lang: fallback chain
 
 
 # --------------------------------------------------------------------------
@@ -135,7 +128,7 @@ CONFIRM = {
 
 
 def confirmation_text(lang: str, draft: dict, shortfall: float = 0.0) -> str:
-    t = CONFIRM[short(lang) if short(lang) in CONFIRM else "en"]
+    t = _languages.pick(CONFIRM, lang, CONFIRM["en"])  # lang: fallback chain
     parts = []
     if draft.get("work_date"):
         parts.append(t["date"].format(date=spoken_date(lang, draft["work_date"])))
@@ -243,7 +236,7 @@ SUMMARY = {
 
 
 def spoken_summary(lang: str, s: dict) -> str:
-    t = SUMMARY[short(lang) if short(lang) in SUMMARY else "en"]
+    t = _languages.pick(SUMMARY, lang, SUMMARY["en"])  # lang: fallback chain
     if not s["days_worked"] and not s["total_advance"]:
         return t["none"]
     out = [t["main"].format(days=num(s["days_worked"]), hours=num(s["total_hours"]),
@@ -262,7 +255,7 @@ def spoken_summary(lang: str, s: dict) -> str:
 
 
 def complaint_spoken(lang: str, s: dict) -> str:
-    t = SUMMARY[short(lang) if short(lang) in SUMMARY else "en"]
+    t = _languages.pick(SUMMARY, lang, SUMMARY["en"])  # lang: fallback chain
     return t["complaint"].format(days=num(s["days_worked"]), pending=num(s["total_pending"]),
                                  s=num(s["total_shortfall"]))
 
@@ -283,7 +276,7 @@ STATEMENT = {
 
 
 def statement(lang: str, worker: dict, s: dict, start: str, end: str) -> str:
-    t = STATEMENT.get(short(lang), STATEMENT["en"])
+    t = _languages.pick(STATEMENT, lang, STATEMENT["en"])  # lang: fallback chain
     return t.format(name=worker["name"], city=worker["city"], days=num(s["days_worked"]),
                     start=start, end=end, paid=num(s["total_paid"]),
                     pending=num(s["total_pending"]), advance=num(s["total_advance"]),
@@ -362,4 +355,15 @@ LABELS = {k: dict(zip(_ORDER, v)) for k, v in _RAW.items()}
 
 def label(key: str, lang: str) -> str:
     """Label text for a language code (e.g. 'kn-IN'); falls back to English."""
-    return LABELS[key].get(short(lang), LABELS[key]["en"])
+    return _languages.pick(LABELS[key], lang, LABELS[key]["en"])  # lang: fallback chain
+
+
+# lang: attach the new-language texts (mr, gu, pa, as) as overlays; the 8 original tables stay exactly as they were
+from . import lang_text as _lt  # noqa: E402
+_languages.register(CONFIRM, _lt.CONFIRM)
+_languages.register(SUMMARY, _lt.SUMMARY)
+_languages.register(STATEMENT, _lt.STATEMENT)
+_languages.register(MONTHS, _lt.MONTHS)
+for _short, _labels in _lt.LABELS.items():
+    for _key, _text in _labels.items():
+        _languages.register(LABELS[_key], {_short: _text})

@@ -24,6 +24,7 @@ Always execute tools through `run_tool(...)`, which enforces this.
 from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Optional
 
+from . import languages  # lang: registry
 from . import extractor, i18n, ledger, wages
 
 Handler = Callable[[object, dict, dict], dict]
@@ -75,7 +76,7 @@ def speak_text(result: dict, lang: str) -> str:
     """Resolve result['speak'] (str or dict) to text for one language."""
     sp = result.get("speak") or ""
     if isinstance(sp, dict):
-        return sp.get(lang) or sp.get(i18n.short(lang)) or sp.get("en-IN") or next(iter(sp.values()), "")
+        return languages.pick(sp, lang) or next(iter(sp.values()), "")   # lang: lang -> hi -> en
     return sp
 
 
@@ -91,7 +92,7 @@ def _get_balance(conn, worker: dict, args: dict) -> dict:
 def _balance_short(lang: str, s: dict) -> str:
     """Voice-length answer: the bottom line (owed / over-advanced / even) + the underpayment, if any.
     The full multi-sentence summary stays on the Home screen (`spoken_summary`)."""
-    t = i18n.SUMMARY[i18n.short(lang) if i18n.short(lang) in i18n.SUMMARY else "en"]
+    t = languages.pick(i18n.SUMMARY, lang, i18n.SUMMARY["en"])   # lang: fallback chain
     if not s["days_worked"] and not s["total_advance"]:
         return t["none"]
     net = s["net_owed"]
@@ -127,7 +128,7 @@ def _log_work_preview(conn, worker: dict, args: dict) -> dict:
             draft[k] = args[k]
     check_data = {**draft, "entry_type": "work"}
     if not ledger.entry_has_content(check_data):
-        return {"ok": False, "speak": _NEED_DETAILS.get(lang, _NEED_DETAILS["en-IN"]),
+        return {"ok": False, "speak": languages.pick(_NEED_DETAILS, lang, _NEED_DETAILS["en-IN"]),
                 "data": {"draft": draft, "missing_fields": extractor.missing_fields(draft)}}
     min_daily = wages.city_info(worker["city"])["min_daily_wage"]
     day_wage = (draft["amount_paid"] or 0) + (draft["amount_pending"] or 0)

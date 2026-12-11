@@ -1,9 +1,10 @@
 """Spoken reply templates and keyword lexicons for the voice agent (8 languages, native script)."""
 
+from . import languages  # lang: registry + fallback chain
+
 LANGS = ["hi-IN", "bn-IN", "od-IN", "ta-IN", "te-IN", "kn-IN", "ml-IN", "en-IN"]
 
-LANG_NAMES = {"hi-IN": "Hindi", "bn-IN": "Bengali", "od-IN": "Odia", "ta-IN": "Tamil",
-              "te-IN": "Telugu", "kn-IN": "Kannada", "ml-IN": "Malayalam", "en-IN": "English"}
+LANG_NAMES = {l["code"]: l["name"] for l in languages.LANGUAGES}   # lang: registry (original 8 first, then mr, gu, pa, as)
 
 
 def _t(hi, bn, od, ta, te, kn, ml, en):
@@ -104,7 +105,7 @@ TEXT = {
 
 def tx(key: str, lang: str, **kw) -> str:
     d = TEXT[key]
-    s = d.get(lang) or d["en-IN"]
+    s = languages.pick(d, lang, d["en-IN"])  # lang:
     return s.format(**kw) if kw else s
 
 
@@ -176,3 +177,12 @@ NAME_FILLER = {"ne", "ka", "ki", "ke", "ko", "se", "saath", "sath", "ji", "theke
 # voice_correction_text.py (merged into TEXT here so tx() finds them).
 from .voice_correction_text import EXTRA_TEXT, TYPE_WORDS  # noqa: E402,F401
 TEXT.update(EXTRA_TEXT)
+
+# lang: Marathi / Gujarati / Punjabi / Assamese + Bhojpuri / Maithili words for the keyword intents
+from . import lang_keywords as _LK  # noqa: E402
+YES |= _LK.V_YES; NO |= _LK.V_NO; NAME_FILLER |= _LK.V_NAME_FILLER
+CANCEL += _LK.V_CANCEL; HELP += _LK.V_HELP; REPEAT += _LK.V_REPEAT; BALANCE += _LK.V_BALANCE
+OPEN_VERBS += _LK.V_OPEN; WORK_WORDS += _LK.V_WORK; HOUR_WORDS += _LK.V_HOUR
+OTHER_MONEY_WORDS += _LK.V_OTHER_MONEY; SKIP_WORDS += _LK.V_SKIP; ZERO_WORDS += _LK.V_ZERO
+for _k, _w in _LK.V_SCREEN.items():
+    SCREEN_WORDS[_k] += _w

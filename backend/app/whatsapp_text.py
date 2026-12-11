@@ -4,10 +4,17 @@ Limits from the Cloud API docs: reply-button title <= 20 characters, list row ti
 list button text <= 20 (tests check every language).
 """
 
+from . import languages  # lang: registry + fallback chain
+
 LANGS = ["hi-IN", "bn-IN", "od-IN", "ta-IN", "te-IN", "kn-IN", "ml-IN", "en-IN"]
 
 LANG_ROWS = [("hi-IN", "हिन्दी"), ("bn-IN", "বাংলা"), ("od-IN", "ଓଡ଼ିଆ"), ("ta-IN", "தமிழ்"),
              ("te-IN", "తెలుగు"), ("kn-IN", "ಕನ್ನಡ"), ("ml-IN", "മലയാളം"), ("en-IN", "English")]
+# lang: WhatsApp lists hold at most 10 rows: the first menu shows the 8 original languages + one "more" row,
+# the second menu the new ones.
+LANG_ROWS_MORE = [("mr-IN", "मराठी"), ("gu-IN", "ગુજરાતી"), ("pa-IN", "ਪੰਜਾਬੀ"), ("as-IN", "অসমীয়া")]
+MORE_ROW = ("lang:more", "More / और भाषाएँ")
+ALL_LANGS = LANGS + [c for c, _ in LANG_ROWS_MORE]
 
 
 def _t(hi, bn, od, ta, te, kn, ml, en):
@@ -212,5 +219,5 @@ TEXT = {
 
 def wt(key: str, lang: str, **kw) -> str:
     d = TEXT[key]
-    s = d.get(lang) or d["en-IN"]
+    s = languages.pick(d, lang, d["en-IN"])  # lang:
     return s.format(**kw) if kw else s

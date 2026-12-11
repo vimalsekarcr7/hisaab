@@ -2,6 +2,7 @@
 worker languages (native script). Tuple order everywhere: en, hi, bn, od, kn, te, ta, ml
 (the same order as i18n._ORDER). Merged into i18n.LABELS at import so i18n.label() works."""
 from . import i18n
+from . import languages  # lang: registry + fallback chain
 
 ORDER = ["en", "hi", "bn", "od", "kn", "te", "ta", "ml"]
 
@@ -367,13 +368,17 @@ def s45_statement(lang: str, worker: dict, summary: dict, start: str, end: str,
     if employer.get("site"):
         parts.append(f"{i18n.label('site', lang)}: {employer['site']}")
     clause = f" ({'; '.join(parts)})" if parts else ""
-    t = STATEMENT_S45.get(i18n.short(lang), STATEMENT_S45["en"])
+    t = languages.pick(STATEMENT_S45, lang, STATEMENT_S45["en"])   # lang: fallback chain
     num = i18n.num
     return t.format(name=worker["name"], city=worker["city"], days=num(summary["days_worked"]),
                     start=start, end=end, employer=clause, paid=num(summary["total_paid"]),
                     pending=num(summary["total_pending"]), advance=num(summary["total_advance"]),
                     u=num(summary["underpaid_days"]), s=num(summary["total_shortfall"]))
 
+
+# lang: translations for the new languages of the tuple tables below ({key: {short: text}}); see langpack/casework_text.py
+STATUS_EXTRA: dict = {}
+SPEAK_EXTRA: dict = {}
 
 # ---------------------------------------------------------------- case status words (worker languages)
 STATUS_TEXT = {
@@ -401,7 +406,7 @@ def status_text(status: str, lang: str) -> str:
     row = STATUS_TEXT.get(status)
     if not row:
         return status
-    return dict(zip(ORDER, row)).get(i18n.short(lang), row[0])
+    return languages.pick({**dict(zip(ORDER, row)), **STATUS_EXTRA.get(status, {})}, lang, row[0])   # lang:
 
 
 # ---------------------------------------------------------------- spoken texts (voice tools)
@@ -485,7 +490,7 @@ for _k, _v in SPEAK.items():
 
 def speak(key: str, lang: str, **vars) -> str:
     row = dict(zip(ORDER, SPEAK[key]))
-    text = row.get(i18n.short(lang), row["en"])
+    text = languages.pick({**row, **SPEAK_EXTRA.get(key, {})}, lang, row["en"])   # lang: fallback chain
     return text.format(**vars) if vars else text
 
 

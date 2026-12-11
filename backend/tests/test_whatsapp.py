@@ -258,7 +258,7 @@ def test_onboarding_creates_worker_only_after_consent(client, fake, sarvam_mock)
     lst = fake.interactive()[-1]
     assert lst["type"] == "list"
     ids = [r["id"] for r in lst["action"]["sections"][0]["rows"]]
-    assert ids == [f"lang:{c}" for c, _ in LANG_ROWS] and len(ids) == 8
+    assert ids == [f"lang:{c}" for c, _ in LANG_ROWS] + ["lang:more"] and len(ids) == 9   # lang: 8 + "more"
     post(client, m_list(wa, "lang:ta-IN"))
     assert any("தனியுரிமை" in t for t in fake.texts())                          # notice in Tamil
     assert fake.audios()                                                          # and spoken

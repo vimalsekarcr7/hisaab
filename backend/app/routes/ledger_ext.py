@@ -7,6 +7,7 @@ from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, ConfigDict
 
 from .. import agent_tools, auth, balance, db, engagements, i18n, ledger, ledger_text
+from .. import languages  # lang: registry + fallback chain
 
 router = APIRouter()
 
@@ -403,7 +404,7 @@ def _settle_preview(conn, worker, args):
                 "data": {"error": "already_settled"}}
     prev = engagements.settlement_preview(conn, worker, eng["id"], args.get("date"))
     received = max(0.0, _amount({"amount": args.get("received")}))
-    return {"ok": True, "speak": prev["spoken"] + " " + i18n.CONFIRM[i18n.short(lang) if i18n.short(lang) in i18n.CONFIRM else "en"]["ask"],
+    return {"ok": True, "speak": prev["spoken"] + " " + languages.pick(i18n.CONFIRM, lang, i18n.CONFIRM["en"])["ask"],
             "ui": {"go": "settlement", "engagement_id": eng["id"]},
             "data": {"settlement": prev, "needs_confirmation": True,
                      "pending": {"tool": "start_settlement", "args": {

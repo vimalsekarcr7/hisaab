@@ -1,4 +1,6 @@
 """hardening: worker-facing messages for voice limits, in the 8 worker languages."""
+from . import languages  # lang: registry + fallback chain
+
 LIMIT = {   # per-worker daily quota reached
     "hi-IN": "आज की आवाज़ सीमा पूरी हो गई — आप टाइप कर सकते हैं, नमूना दबा सकते हैं या कीपैड इस्तेमाल कर सकते हैं।",
     "bn-IN": "আজকের ভয়েস সীমা শেষ — আপনি টাইপ করতে, নমুনা ট্যাপ করতে বা কীপ্যাড ব্যবহার করতে পারেন।",
@@ -32,7 +34,7 @@ RATE = {
 
 
 def _pick(table: dict, lang) -> str:
-    return table.get(lang) or table["hi-IN"]
+    return languages.pick(table, lang, table["hi-IN"])  # lang:
 
 
 def limit_msg(lang) -> str:

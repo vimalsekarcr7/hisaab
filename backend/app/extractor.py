@@ -164,6 +164,9 @@ ENDS = ["tak", "तक", "পর্যন্ত", "ପର୍ଯ୍ୟନ୍ତ",
 SUFFIX = ["baje", "bje", "बजे", "টায়", "টা", "ଟା", "o'clock", "oclock",
           "மணிக்கு", "மணி", "గంటలకు", "గంటల", "గంటకు", "ಗಂಟೆಗೆ", "ಗಂಟೆ", "മണിക്ക്", "മണി"]
 
+from . import lang_keywords as LK  # lang: Marathi / Gujarati / Punjabi / Assamese + Bhojpuri / Maithili / Magahi words
+AM_WORDS += LK.AM; PM_WORDS += LK.PM; SEPS += LK.SEPS; ENDS += LK.ENDS; SUFFIX += LK.SUFFIX  # lang:
+
 PER = _alt(AM_WORDS + PM_WORDS)
 
 
@@ -180,7 +183,7 @@ HOURS_RE = re.compile(
     r"(?<!\d)(\d{1,2}(?:\.\d+)?)\s*" + _alt(["ghante", "ghanta", "ghantey", "ghanta", "hours",
                                               "hour", "hrs", "hr", "घंटे", "घण्टे", "घंटा",
                                               "ঘণ্টা", "ঘন্টা", "ଘଣ୍ଟା", "மணி நேரம்",
-                                              "மணிநேரம்", "గంటలు", "ಗಂಟೆ", "മണിക്കൂർ"]),
+                                              "மணிநேரம்", "గంటలు", "ಗಂಟೆ", "മണിക്കൂർ"] + LK.HOURS),
     re.IGNORECASE)
 
 ADV_KW = ["advance", "advence", "adwance", "एडवांस", "अडवांस", "अग्रिम", "peshgi", "पेशगी",
@@ -200,19 +203,20 @@ PAID_KW = ["diye", "diya", "diyo", "diyaa", "dihlan", "dihis", "dihin", "dee", "
            # Odia / Bhojpuri past tenses
            "ମିଳିଲା", "ମିଳିଛି", "ମିଳିଗଲା", "ମିଳିଲି", "दिहलन", "दिहल", "दिहलस", "दिहलें", "मिलल", "मिलनी",
            "milal", "dihal", "dihlas"]
+ADV_KW += LK.ADV; PEND_KW += LK.PEND; PAID_KW += LK.PAID  # lang:
 KW_RES = {k: re.compile(_alt(v, stem=True), re.IGNORECASE)
           for k, v in (("advance", ADV_KW), ("pending", PEND_KW), ("paid", PAID_KW))}
 
 TODAY_RE = re.compile(_alt(["aaj", "today", "आज", "आजु", "আজ", "আজকে", "ଆଜି", "இன்று", "இன்றைக்கு",
                             "இன்னைக்கு", "இன்னிக்கு", "ఈరోజు", "ఈ రోజు", "ఇవాళ", "ಇಂದು",
-                            "ಇವತ್ತು", "ഇന്ന്"], wb=True), re.IGNORECASE)
+                            "ಇವತ್ತು", "ഇന്ന്"] + LK.TODAY, wb=True), re.IGNORECASE)
 YESTERDAY_RE = re.compile(_alt(["kal", "yesterday", "कल", "काल", "গতকাল", "কাল", "কালকে", "ଗତକାଲି", "କାଲି",
                                 "நேற்று", "நேத்து", "நேற்றைக்கு", "నిన్న", "నిన్నటి", "ನಿನ್ನೆ",
-                                "ഇന്നലെ"], wb=True), re.IGNORECASE)
+                                "ഇന്നലെ"] + LK.YESTERDAY, wb=True), re.IGNORECASE)
 DAY_BEFORE_RE = re.compile(_alt(["parso", "parson", "परसों", "परसो", "পরশু", "পরশুদিন", "ପରଶି", "ପରଶୁ",
                                  "முந்தாநாள்", "முந்தா நாள்", "நேற்று முன்தினம்", "முன்தினம்", "మొన్న",
                                  "మొన్నటి", "ಮೊನ್ನೆ", "മിനിഞ്ഞാന്ന്", "day before yesterday",
-                                 "the day before yesterday", "two days ago", "2 days ago"], wb=True),
+                                 "the day before yesterday", "two days ago", "2 days ago"] + LK.DAY_BEFORE, wb=True),
                           re.IGNORECASE)
 
 # Tamil/Telugu/Kannada/Malayalam often put the name first ("ராஜு மேஸ்திரி")
@@ -220,7 +224,7 @@ CONTRACTOR_KW_DRAV = ["மேஸ்திரி", "காண்ட்ராக�
                       "మేస్త్రి", "మేస్త్రీ", "కాంట్రాక్టర్", "ಮೇಸ್ತ್ರಿ", "ಗುತ್ತಿಗೆದಾರ",
                       "ಕಂಟ್ರಾಕ್ಟರ್", "കരാറുകാരൻ", "മേസ്തിരി", "കോൺട്രാക്ടർ"]
 CONTRACTOR_KW = ["thekedar", "thekedaar", "thekedar", "contractor", "ठेकेदार", "ঠিকাদার",
-                 "ଠିକାଦାର", "mestri", "मेस्त्री"] + CONTRACTOR_KW_DRAV
+                 "ଠିକାଦାର", "mestri", "मेस्त्री"] + CONTRACTOR_KW_DRAV + LK.CONTRACTOR   # lang:
 NAME_STOP = {"ne", "ka", "ki", "ko", "se", "ke", "ji", "ne,", "ने", "का", "की", "को", "से",
              "के", "paid", "gave", "gave,", "has", "said", "is", "was", "and",
              "எங்கள்", "என்", "எங்க", "మా", "నా", "ನಮ್ಮ", "ನನ್ನ", "ഞങ്ങളുടെ", "എന്റെ"}
@@ -245,7 +249,7 @@ ab phir kaam paisa paise rupaye rupees rupaya ye yeh wo woh us usne unhone isne 
 ನನ್ನನ್ನು ನನಗೆ ನಾನು ನನ್ನ ನನ್ನಿಂದ ನಮ್ಮನ್ನು ನಮಗೆ ನಾವು ಇಂದು ನಿನ್ನೆ ಇನ್ನೂ ಏನೂ ಕೆಲಸ ದುಡ್ಡು ರೂಪಾಯಿ ಮತ್ತು ಇಲ್ಲ
 എന്നെ എനിക്ക് ഞാൻ എന്റെ എന്നോട് ഞങ്ങളെ ഞങ്ങൾ ഇന്ന് ഇന്നലെ ഇതുവരെ ഒന്നും ജോലി പണം രൂപ പിന്നെ ഇല്ല
 """.split()
-CONTRACTOR_STOP = {unicodedata.normalize("NFC", w).lower() for w in list(NAME_STOP) + _NAME_STOP_MORE}
+CONTRACTOR_STOP = {unicodedata.normalize("NFC", w).lower() for w in list(NAME_STOP) + _NAME_STOP_MORE + LK.NAME_STOP}   # lang:
 # clause-final verb forms that mark "not a name" (வந்ததால், వచ్చానని, ಬಂದಿದ್ದಕ್ಕೆ, വന്നതിന്, ଆସିଥିବାରୁ)
 _NOT_NAME_ENDINGS = ("தால்", "ానని", "ದ್ದಕ್ಕೆ", "തിന്", "തിനാൽ", "ଥିବାରୁ")
 CONTRACTOR_RE = re.compile(
@@ -253,18 +257,23 @@ CONTRACTOR_RE = re.compile(
 CONTRACTOR_BEFORE_RE = re.compile(r"(?P<n>[^\s,;.।\d]+)\s+" + _alt(CONTRACTOR_KW_DRAV))
 
 SITE_WORD = {"latin": "site", "hi": "साइट", "bn": "সাইট", "od": "ସାଇଟ", "ta": "சைட்",
-             "te": "సైట్", "kn": "ಸೈಟ್", "ml": "സൈറ്റ്"}
+             "te": "సైట్", "kn": "ಸೈಟ್", "ml": "സൈറ്റ്",
+             "gu": "સાઇટ", "pa": "ਸਾਈਟ", "as": "ছাইট"}   # lang:
 SITE_STOP = {"aaj", "kal", "ek", "nayi", "naya", "the", "a", "my", "hum", "main", "is", "us",
              "iss", "uss", "at", "on", "in", "i", "worked", "work", "ke", "ki", "ka", "wali",
              "wala", "yesterday", "today", "आज", "कल", "एक", "আজ", "ଆଜି", "এক", "ଏକ",
              "இன்று", "நேற்று", "ஒரு", "ఈరోజు", "నిన్న", "ఒక", "ಇಂದು", "ನಿನ್ನೆ", "ಒಂದು",
              "ഇന്ന്", "ഇന്നലെ", "ഒരു"}
+SITE_STOP |= set(LK.SITE_STOP)  # lang:
 # "<Name> wali/wala site"  (romanized Hindi / Bhojpuri)
 SITE_WALI_RE = re.compile(r"(?P<n>[A-Za-z][A-Za-z-]*(?:\s+[A-Z][A-Za-z-]*)?)\s+(?:wali|wala|waali|"
                           r"waala|wale)\s+site", re.IGNORECASE)
 # "the <Name> site" (English, name capitalised, not just case-insensitive)
 SITE_LATIN_RE = re.compile(r"(?P<n>[A-Z][A-Za-z-]*(?:\s+[A-Z][A-Za-z-]*)?)\s+[Ss]ite")
 SITE_NATIVE = [(re.compile(r"(?P<n>[^\s,;.।]+)\s+(?:वाली\s+|वाला\s+|वाले\s+)?सा[इई]ट"), "hi"),
+               (re.compile(r"(?P<n>[^\s,;.।]+)\s+સા[ઇઈ]ટ"), "gu"),       # lang:
+               (re.compile(r"(?P<n>[^\s,;.।]+)\s+ਸਾ[ਇਈ]ਟ"), "pa"),        # lang:
+               (re.compile(r"(?P<n>[^\s,;.।]+)\s+[ছচ]া[ইঈ]ট"), "as"),      # lang: (Marathi uses the Hindi pattern)
                (re.compile(r"(?P<n>[^\s,;.।]+)\s+সাইট"), "bn"),
                (re.compile(r"(?P<n>[^\s,;.।]+)\s+ସାଇଟ"), "od"),
                # stems without the final virama so சைட்டில் / సైటులో / ಸೈಟಿನಲ್ಲಿ / സൈറ്റിൽ match
@@ -364,6 +373,14 @@ def _strip_case_suffix(name: Optional[str]) -> Optional[str]:
             if base[-1] == "ന":
                 return base[:-1] + "ൻ"
             return base + "്" if "\u0d15" <= base[-1] <= "\u0d39" else base
+    # lang: Gujarati / Assamese / Marathi case endings glued to a name (રમેશે, মোহনৰ, रमेशने)
+    if " " not in name and len(name) >= 4:
+        for lo, hi, sufs in ((0x0A80, 0x0AFF, ("ને", "થી", "ે")), (0x0980, 0x09FF, ("ৰ", "ে", "ক")),
+                             (0x0900, 0x097F, ("ने", "ला", "कडून"))):
+            if lo <= ord(name[0]) <= hi:
+                for suf in sufs:
+                    if name.endswith(suf) and len(name) - len(suf) >= 2:
+                        return name[:-len(suf)]
     return name
 
 
@@ -536,6 +553,8 @@ KHARCHI_KW = ["kharchi", "kharchee", "kharcha", "kharch", "pocket money", "for e
               "ఖర్చులకు", "ఖర్చు", "ಖರ್ಚಿಗೆ", "ಖರ್ಚು", "ചെലവിന്", "ചെലവ്"]
 _NO_WORK_EN = (r"\b(?:did\s*not|didn't|do\s*not|don't|have\s*not|haven't|could\s*not|couldn't|cannot|never)\s+"
                r"(?:get|got|find|found|have|had)\s+(?:any\s+|the\s+|a\s+)?(?:work|job)\b|\bno\s+(?:work|job)\b")
+NO_WORK_KW += LK.NO_WORK; TOLD_LEAVE_KW += LK.TOLD_LEAVE; SETTLE_KW += LK.SETTLE  # lang:
+WITHHELD_KW += LK.WITHHELD; DEDUCT_KW += LK.DEDUCT; KHARCHI_KW += LK.KHARCHI  # lang:
 NO_WORK_RE = re.compile(_alt(NO_WORK_KW) + "|" + _NO_WORK_EN, re.IGNORECASE)
 TOLD_LEAVE_RE = re.compile(_alt(TOLD_LEAVE_KW) + "|" + _TOLD_LEAVE_EN, re.IGNORECASE)
 SETTLE_RE = re.compile(_alt(SETTLE_KW), re.IGNORECASE)

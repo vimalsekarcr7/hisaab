@@ -334,7 +334,8 @@ def test_withdrawing_helpdesk_consent_revokes_links(client, conn, links):
 
 def test_notice_in_all_eight_languages(client):
     n = client.get("/api/identity/notice").json()
-    assert set(n["languages"]) == {"hi-IN", "bn-IN", "od-IN", "ta-IN", "te-IN", "kn-IN", "ml-IN", "en-IN"}
+    assert set(n["languages"]) == {"hi-IN", "bn-IN", "od-IN", "ta-IN", "te-IN", "kn-IN", "ml-IN", "en-IN",
+                                   "mr-IN", "gu-IN", "pa-IN", "as-IN"}  # lang: +4
     for lang, t in n["languages"].items():
         assert t["intro"] and t["withdraw"] and set(t["items"]) == set(n["purposes"])
     assert n["defaults"]["location"] is False and n["defaults"]["research"] is False

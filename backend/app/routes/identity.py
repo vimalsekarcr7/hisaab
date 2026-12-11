@@ -15,6 +15,7 @@ from pydantic import BaseModel, Field
 from .. import agent_tools, auth, db, identity, usage  # hardening: +usage
 from ..config import settings
 from ..wages import city_info
+from .. import languages  # lang: registry + fallback chain
 
 router = APIRouter()
 
@@ -505,7 +506,7 @@ def _tool_who_viewed(conn, worker, args):
         return {"ok": True, "speak": dict(_NO_VIEWS), "data": {"views": 0}}
     last = rows[0]
     who = f"{last['actor_name'] or '?'} ({last['org_name'] or '?'})"
-    tpl = _VIEWED.get(lang, _VIEWED["en-IN"])
+    tpl = languages.pick(_VIEWED, lang, _VIEWED["en-IN"])  # lang:
     return {"ok": True, "speak": {lang: tpl.format(n=len(rows), who=who, when=last["at"][:10])},
             "data": {"views": len(rows), "last": last}}
 
