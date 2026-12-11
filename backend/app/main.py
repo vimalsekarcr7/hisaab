@@ -8,8 +8,8 @@ from fastapi import APIRouter, FastAPI, File, Form, HTTPException, Request, Uplo
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import (__version__, audio, auth, complaint, db, extractor, hooks, i18n, ledger, sarvam,
-               seed, wages)
+from . import (__version__, audio, auth, casework, complaint, db, extractor, hooks, i18n, ledger,
+               sarvam, seed, wages)
 from .config import settings
 from .models import EntryIn, ExtractIn, TtsIn, WorkerIn
 from .routes import ROUTERS
@@ -212,10 +212,11 @@ def complaint_page(worker_id: int, request: Request, official_language: str = No
         ver = ledger.verify(conn, worker_id)
         official = _official_lang(worker, official_language)
         extra_html = hooks.run_complaint_sections(conn, worker, official)
+        ctx = casework.claim_context(conn, worker, rows, summ)   # who employed whom, s.17, wage dataset
     start, end = _period(rows)
-    stmts = complaint.build_statements(worker, summ, start, end, official)
+    stmts = complaint.build_statements(worker, summ, start, end, official, ctx["employer"])
     return HTMLResponse(complaint.render(worker, rows, summ, ver, official, stmts,
-                                         extra_html=extra_html))
+                                         extra_html=extra_html, ctx=ctx))
 
 
 @api.get("/workers/{worker_id}/complaint/summary")
@@ -225,9 +226,10 @@ def complaint_summary(worker_id: int, request: Request, official_language: str =
         worker = _worker_or_404(conn, worker_id)
         rows = ledger.list_entries(conn, worker_id, newest_first=False)
         summ = ledger.summary(conn, worker)
+        employer = casework.engagement_info(conn, worker_id, rows)
     start, end = _period(rows)
     return {"spoken_summary": i18n.complaint_spoken(worker["language"], summ),
-            "whatsapp_text": i18n.whatsapp_text(worker, summ, start, end, worker["language"]),
+            "whatsapp_text": complaint.whatsapp_text(worker, summ, start, end, worker["language"], employer),
             "official_language": _official_lang(worker, official_language)}
 
 

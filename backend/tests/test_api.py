@@ -68,15 +68,16 @@ def test_entries_are_append_only(client):
 def test_complaint_html_contains_kannada(client):
     r = client.get("/api/workers/1/complaint")
     assert r.status_code == 200 and r.headers["content-type"].startswith("text/html")
-    assert "ವೇತನ ದೂರು" in r.text          # Kannada title
-    assert "मजदूरी शिकायत" in r.text       # worker language (Hindi)
-    assert "Wage Complaint" in r.text      # English
+    # the complaint is now the worker's s.45 application (casework agent): titles changed, intent kept
+    assert "ವೇತನ ವಸೂಲಿಗಾಗಿ ಅರ್ಜಿ" in r.text          # Kannada title
+    assert "मजदूरी वसूली का आवेदन" in r.text       # worker language (Hindi)
+    assert "Application for recovery of wages" in r.text      # English
     assert "1800-833-9020" in r.text and "Whitefield site" in r.text
 
 
 def test_complaint_other_official_language(client):
     r = client.get("/api/workers/1/complaint?official_language=ta-IN")
-    assert "ஊதியப் புகார்" in r.text
+    assert "ஊதியம் வசூலிக்கக் கோரும் விண்ணப்பம்" in r.text
 
 
 def test_complaint_summary(client):
