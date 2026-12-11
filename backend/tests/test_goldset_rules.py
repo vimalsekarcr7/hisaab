@@ -1,7 +1,7 @@
 """Regression floor: the rule parser must keep its measured accuracy on the text gold set
 (eval/goldset/*.jsonl, ~212 hand-written utterances in 8 languages). No network.
 
-Floors sit slightly below the numbers measured when the set was created (see eval/RESULTS.md), so a
+Floors sit slightly below the numbers measured after the 2026-12-11 parser fixes (see eval/RESULTS.md), so a
 change that silently breaks extraction in a language fails here. Raise them when the parser improves.
 Skipped when the eval/ directory is not available (e.g. a Docker image built without it).
 """
@@ -18,12 +18,14 @@ if EVAL_DIR.is_dir():
 
 from app import extractor  # noqa: E402
 
-# (entry_type accuracy, amount exact-match) measured minus ~4 points
+# (entry_type accuracy, amount exact-match): measured 100% on 2026-12-11 after the rule-parser fixes, floor = one miss
+# below that (hi-IN has 37 rows, the others 25). NB the set was used while fixing, so this is a regression floor, not
+# an out-of-sample estimate; see eval/RESULTS.md.
 FLOORS = {
-    "hi-IN": (0.92, 0.90), "bn-IN": (0.88, 0.84), "od-IN": (0.80, 0.84), "ta-IN": (0.84, 0.80),
-    "te-IN": (0.88, 0.84), "kn-IN": (0.88, 0.88), "ml-IN": (0.88, 0.84), "en-IN": (0.84, 0.84),
+    "hi-IN": (0.97, 0.97), "bn-IN": (0.95, 0.95), "od-IN": (0.95, 0.95), "ta-IN": (0.95, 0.95),
+    "te-IN": (0.95, 0.95), "kn-IN": (0.95, 0.95), "ml-IN": (0.95, 0.95), "en-IN": (0.95, 0.95),
 }
-MAX_HALLUCINATED = 0.08   # share of utterances where the parser outputs an amount nobody said
+MAX_HALLUCINATED = 0.02   # share of utterances where the parser outputs an amount nobody said
 
 
 def _scores(lang):
@@ -51,7 +53,7 @@ def test_rule_parser_floor(lang):
     assert agg["entry_type"] >= et_floor, f"{lang} entry_type {agg['entry_type']} < {et_floor}"
     assert agg["amount"] >= amt_floor, f"{lang} amount exact-match {agg['amount']} < {amt_floor}"
     assert agg["hallucinated_amount"] <= MAX_HALLUCINATED, f"{lang} hallucinated amounts {agg['hallucinated_amount']}"
-    assert agg["hours"] >= 0.9, f"{lang} hours {agg['hours']}"
+    assert agg["hours"] >= 0.95, f"{lang} hours {agg['hours']}"
 
 
 def test_rule_parser_overall_floor():
@@ -60,4 +62,4 @@ def test_rule_parser_overall_floor():
     for lang in FLOORS:
         allsc += _scores(lang)[1]
     agg = scoring.aggregate(allsc)
-    assert agg["all_core"] >= 0.78, agg
+    assert agg["all_core"] >= 0.95, agg

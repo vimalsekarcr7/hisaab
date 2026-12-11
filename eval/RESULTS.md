@@ -23,38 +23,57 @@ calls and up to 1,272 LLM calls (well under 2,500 in total).
 
 ## Measured: rule parser on the written utterances (no speech recognition, no network)
 
-This is an upper bound for the rule path: it removes speech-recognition errors entirely.
+**Text-only rule-parser results, measured 2026-12-11** (`python eval/rules_only.py`, fixed "today" 2026-12-11). This is
+an upper bound for the rule path: it removes speech-recognition errors entirely. The rule parser is what users get
+whenever the Sarvam LLM is unavailable.
 
-| Language | n | Amount exact | Invented amount | Entry type | Hours | All core fields |
+**Read the "after" column with care:** the 212 utterances were used to find and fix the bugs listed below, so 100% is
+in-sample (a regression floor), not a prediction for unseen phrasing. The fixes are general (full number-word grammar
+per language, paraphrase lists, stopword lists) and were spot-checked on about 50 extra sentences written afterwards
+(same shapes, different words), but a truly held-out set of native-speaker phrasing is still needed.
+
+| Language | n | Amount exact (before -> after) | Invented amount | Entry type | Hours | All core fields |
 |---|---|---|---|---|---|---|
-| hi-IN | 37 | 95% | 0% | 97% | 97% | 92% |
-| bn-IN | 25 | 88% | 4% | 92% | 100% | 84% |
-| od-IN | 25 | 88% | 4% | 84% | 100% | 76% |
-| ta-IN | 25 | 84% | 0% | 88% | 100% | 76% |
-| te-IN | 25 | 88% | 0% | 92% | 100% | 84% |
-| kn-IN | 25 | 92% | 4% | 92% | 100% | 84% |
-| ml-IN | 25 | 88% | 0% | 92% | 100% | 80% |
-| en-IN | 25 | 88% | 0% | 88% | 100% | 80% |
-| **All** | 212 | **89%** | **1.4%** | **91%** | **99.5%** | **83%** |
+| hi-IN | 37 | 95% -> 100% | 0% -> 0% | 97% -> 100% | 97% -> 100% | 92% -> 100% |
+| bn-IN | 25 | 88% -> 100% | 4% -> 0% | 92% -> 100% | 100% -> 100% | 84% -> 100% |
+| od-IN | 25 | 88% -> 100% | 4% -> 0% | 84% -> 100% | 100% -> 100% | 76% -> 100% |
+| ta-IN | 25 | 84% -> 100% | 0% -> 0% | 88% -> 100% | 100% -> 100% | 76% -> 100% |
+| te-IN | 25 | 88% -> 100% | 0% -> 0% | 92% -> 100% | 100% -> 100% | 84% -> 100% |
+| kn-IN | 25 | 92% -> 100% | 4% -> 0% | 92% -> 100% | 100% -> 100% | 84% -> 100% |
+| ml-IN | 25 | 88% -> 100% | 0% -> 0% | 92% -> 100% | 100% -> 100% | 80% -> 100% |
+| en-IN | 25 | 88% -> 100% | 0% -> 0% | 88% -> 100% | 100% -> 100% | 80% -> 100% |
+| **All** | 212 | 89% -> **100%** | 1.4% -> **0%** | 91% -> **100%** | 99.5% -> **100%** | 83% -> **100%** |
 
 Definitions: *Amount exact* = paid, pending, advance and kharchi/deduction amount all equal what was said (null stays
 null). *Invented amount* = an entry holds a rupee value nobody said. *All core* = entry type, amounts and hours all right.
+Contractor name 100% (was 88-100%), date 100%, site 100%, null-field violations 0%. Raw numbers: `eval/results/2026-12-11.json`.
 
-## Error patterns found in the rule parser (for the extractor owner; not fixed here)
+## Error patterns found in the rule parser, and what fixed them (2026-12-11)
 
-1. **Native-script number words are not parsed outside Hindi.** "two thousand" becomes 1000 in Bengali (`দুই হাজার`),
-   Odia (`ଦୁଇ ହଜାର`) and Kannada (`ಎರಡು ಸಾವಿರ`): the multiplier is read without its multiplicand. This is the only
-   source of an *invented amount* (a wrong rupee value). Tamil/Telugu/Malayalam/English "two thousand" gives no amount.
-   "500" as a word (`পাঁচশো`, `ஐநூறு`, `ఐదు వందల`, `ಐನೂರು`, `അഞ്ഞൂറ്`, `five hundred` after other numbers) and
-   "two and a half hundred" (`আড়াইশো`) are missed in most languages, so the amount stays null.
-2. **"Told to leave" paraphrases are not recognised** (Odia, Tamil, Telugu, Kannada, Malayalam, English), and a wrong
-   contractor is invented from the nearest word: `ଆଜି`, `ମୋତେ`, `இன்று`, `என்னை`, `నన్ను`, `ನನ್ನನ್ನು`, `ഇന്ന്`, `asked me`.
-   Same for deduction phrasing ("cut 500 from my pay", `பிடித்துக்கொண்டார்`, `కట్ చేశారు`): contractor becomes `cut`,
-   `வந்ததால்`, `వచ్చానని`, and English "cut 500" is classed as a payment.
-3. **"No work" in Bhojpuri/English** (`काम ना मिलल`, "did not get any work today") is read as a work entry.
-4. **"Day before yesterday"** is missed in Bengali, Odia, Kannada, English (date stays today).
-5. **Combined advance in Tamil/Malayalam** (`அட்வான்ஸும்`, `അഡ്വാൻസും`): the suffixed word is not matched, advance null.
-6. **Odia name suffix** `ବିଜୟଙ୍କଠାରୁ` is kept whole as the contractor name.
+1. **Native-script number words** (`দুই হাজার` read as 1000, `পাঁচশো`, `ஐநூறு`, `ఐదు వందల`, `ಐನೂರು`, `അഞ്ഞൂറ്`, `আড়াইশো`):
+   fixed by the new `backend/app/rule_numbers.py`, which composes multiplicand x multiplier (+ remainder, + fractions
+   dedh/dhai/saade/sawa/paune and their Bengali/Odia/Dravidian equivalents) for Hindi/Bhojpuri, Bengali, Odia, Tamil,
+   Telugu, Kannada, Malayalam and English, including fused forms (`இரண்டாயிரம்`, `ಐನೂರು`, `രണ്ടായിരം`) and glued ones
+   (`পাঁচশো`, `ପାଞ୍ଚଶହ`). Unit words with no multiplier ("do", "ek", "teen baje") are left alone; a unit word right
+   before an hours word ("दस घंटा", "eight hours") becomes the digit.
+2. **Told-to-leave / deduction paraphrases** in od, ta, te, kn, ml, en ("asked me to leave", "cut 500 from my pay",
+   `பிடித்துக்கொண்டார்`, `కట్ చేశారు`) and the invented contractor (`ଆଜି`, `இன்று`, `నన్ను`, `ನನ್ನನ್ನು`, `asked me`,
+   `cut`): added the phrasings and a per-language stopword list (pronouns, date words, verbs, particles, number and
+   keyword words, clause-final verb endings); the name is never taken from those. The English two-word name now needs a
+   really capitalised second word.
+3. **No work** in Bhojpuri (`काम ना मिलल`) and English ("did not get any work"), plus Bengali `কাজ ছিল না`, Odia
+   `କାମ ନ ଥିଲା`, Kannada `ಕೆಲಸ ಇರಲಿಲ್ಲ`.
+4. **Day before yesterday**: added English ("the day before yesterday", "two days ago") and more spellings; also fixed a
+   real bug found on the way: the Bengali word `কাল` (yesterday) matched inside `সকাল` (morning), so every Bengali
+   "7 am to 5 pm" entry was dated yesterday. Date words now need Indic word boundaries.
+5. **Agglutinated advance** (`அட்வான்ஸும்`, `அட்வான்ஸாக`, `അഡ്വാൻസും`, `അഡ്വാൻസായി`): keywords that end in a virama also
+   match as a stem. Also added Odia/Bhojpuri "received" verbs (`ମିଳିଲା`, `मिलल`, `दिहलन`) that were missing.
+6. **Glued case suffixes on names**: Odia `ବିଜୟଙ୍କଠାରୁ` -> `ବିଜୟ`; Tamil `மோகனிடம்` -> `மோகன்`; Malayalam `മോഹനിൽ` ->
+   `മോഹൻ`.
+
+Not fixed: Telugu/Kannada glued case suffixes on names (`...ಗೆ`, `...ని`) are not stripped (those languages usually
+put the postposition in a separate word); rare irregular compound numbers (e.g. Tamil/Malayalam 21-99 beyond the tens
+as a single fused word) are not covered; romanized Dravidian/Bengali/Odia text is not supported by the rule parser.
 
 ## Caveats
 
@@ -63,4 +82,4 @@ null). *Invented amount* = an entry holds a rupee value nobody said. *All core* 
   consistency, but dialect, code-mixing and register are idealised. Native-speaker review is needed.
 - Synthetic TTS speech is far easier than real migrant speech; real-world accuracy will be lower. The real next step is
   a consented set of recorded speech from partner organisations (300-500 clips per language) scored with the same code.
-- The rule-parser floors in the regression test are based on the text results above, not on speech.
+- The rule-parser floors in the regression test are based on the text results above (one miss below 100%), not on speech.

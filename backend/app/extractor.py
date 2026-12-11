@@ -21,6 +21,7 @@ from pydantic import BaseModel, ValidationError, field_validator
 from . import sarvam
 from .ledger import ENTRY_TYPES
 from .config import settings
+from .rule_numbers import normalize_numbers, _lookup as _num_lookup  # noqa: F401  (normalize_numbers re-exported)
 
 log = logging.getLogger("hisaab.extractor")
 
@@ -122,13 +123,26 @@ def normalize_digits(text: str) -> str:
                    for c in text)
 
 
-def _alt(words) -> str:
+_VIRAMAS = "\u094d\u09cd\u0b4d\u0bcd\u0c4d\u0ccd\u0d4d"
+_INDIC = "\u0900-\u0dff"
+
+
+def _alt(words, stem: bool = False, wb: bool = False) -> str:
     """Regex alternation; Latin words get letter boundaries, native ones do not
-    (\\b misbehaves around Indic combining marks)."""
+    (\\b misbehaves around Indic combining marks). Words are NFC-normalised (so are transcripts).
+    stem=True: a native word ending in a virama also matches without it, so agglutinated forms
+    (Tamil அட்வான்ஸும், Malayalam അഡ്വാൻസായി) still hit. wb=True: native words must not touch other Indic
+    letters (so কাল does not match inside সকাল)."""
     parts = []
     for w in sorted(words, key=len, reverse=True):
+        w = unicodedata.normalize("NFC", w)
+        if re.fullmatch(r"[A-Za-z' .]+", w):
+            parts.append(rf"(?<![A-Za-z]){re.escape(w)}(?![A-Za-z])")
+            continue
+        if stem and w[-1] in _VIRAMAS and len(w) >= 5:
+            w = w[:-1]
         e = re.escape(w)
-        parts.append(rf"(?<![A-Za-z]){e}(?![A-Za-z])" if re.fullmatch(r"[A-Za-z' .]+", w) else e)
+        parts.append(rf"(?<![{_INDIC}]){e}(?![{_INDIC}])" if wb else e)
     return "(?:" + "|".join(parts) + ")"
 
 
@@ -182,19 +196,24 @@ PAID_KW = ["diye", "diya", "diyo", "diyaa", "dihlan", "dihis", "dihin", "dee", "
            "পেয়েছি", "পেলাম", "পেয়েছে", "ଦେଲେ", "ଦେଇଛନ୍ତି", "ଦେଇଛି", "ପାଇଲି", "ପାଇଛି",
            # Dravidian verbs are matched by stem: கொடுத்த- covers கொடுத்தார்/கொடுத்தாங்க
            "கொடுத்த", "கிடைத்த", "கிடைச்ச", "தந்தார்", "ఇచ్చా", "ఇచ్చి", "వచ్చాయి", "వచ్చింది",
-           "ಕೊಟ್ಟ", "ಸಿಕ್ಕಿ", "ಸಿಕ್ಕ", "ನೀಡಿ", "തന്നു", "കിട്ടി", "നൽകി"]
-KW_RES = {k: re.compile(_alt(v), re.IGNORECASE)
+           "ಕೊಟ್ಟ", "ಸಿಕ್ಕಿ", "ಸಿಕ್ಕ", "ನೀಡಿ", "തന്നു", "കിട്ടി", "നൽകി",
+           # Odia / Bhojpuri past tenses
+           "ମିଳିଲା", "ମିଳିଛି", "ମିଳିଗଲା", "ମିଳିଲି", "दिहलन", "दिहल", "दिहलस", "दिहलें", "मिलल", "मिलनी",
+           "milal", "dihal", "dihlas"]
+KW_RES = {k: re.compile(_alt(v, stem=True), re.IGNORECASE)
           for k, v in (("advance", ADV_KW), ("pending", PEND_KW), ("paid", PAID_KW))}
 
-TODAY_RE = re.compile(_alt(["aaj", "today", "आज", "আজ", "ଆଜି", "இன்று", "இன்றைக்கு",
+TODAY_RE = re.compile(_alt(["aaj", "today", "आज", "आजु", "আজ", "আজকে", "ଆଜି", "இன்று", "இன்றைக்கு",
                             "இன்னைக்கு", "இன்னிக்கு", "ఈరోజు", "ఈ రోజు", "ఇవాళ", "ಇಂದು",
-                            "ಇವತ್ತು", "ഇന്ന്"]), re.IGNORECASE)
-YESTERDAY_RE = re.compile(_alt(["kal", "yesterday", "कल", "গতকাল", "কাল", "ଗତକାଲି", "କାଲି",
-                                "நேற்று", "நேத்து", "నిన్న", "ನಿನ್ನೆ", "ഇന്നലെ"]),
+                            "ಇವತ್ತು", "ഇന്ന്"], wb=True), re.IGNORECASE)
+YESTERDAY_RE = re.compile(_alt(["kal", "yesterday", "कल", "काल", "গতকাল", "কাল", "কালকে", "ଗତକାଲି", "କାଲି",
+                                "நேற்று", "நேத்து", "நேற்றைக்கு", "నిన్న", "నిన్నటి", "ನಿನ್ನೆ",
+                                "ഇന്നലെ"], wb=True), re.IGNORECASE)
+DAY_BEFORE_RE = re.compile(_alt(["parso", "parson", "परसों", "परसो", "পরশু", "পরশুদিন", "ପରଶି", "ପରଶୁ",
+                                 "முந்தாநாள்", "முந்தா நாள்", "நேற்று முன்தினம்", "முன்தினம்", "మొన్న",
+                                 "మొన్నటి", "ಮೊನ್ನೆ", "മിനിഞ്ഞാന്ന്", "day before yesterday",
+                                 "the day before yesterday", "two days ago", "2 days ago"], wb=True),
                           re.IGNORECASE)
-DAY_BEFORE_RE = re.compile(_alt(["parso", "parson", "परसों", "परसो", "পরশু", "ପରଶି",
-                                 "முந்தாநாள்", "முன்தினம்", "మొన్న", "ಮೊನ್ನೆ",
-                                 "മിനിഞ്ഞാന്ന്"]), re.IGNORECASE)
 
 # Tamil/Telugu/Kannada/Malayalam often put the name first ("ராஜு மேஸ்திரி")
 CONTRACTOR_KW_DRAV = ["மேஸ்திரி", "காண்ட்ராக்டர்", "கான்ட்ராக்டர்", "ஒப்பந்ததாரர்",
@@ -205,8 +224,32 @@ CONTRACTOR_KW = ["thekedar", "thekedaar", "thekedar", "contractor", "ठेक�
 NAME_STOP = {"ne", "ka", "ki", "ko", "se", "ke", "ji", "ne,", "ने", "का", "की", "को", "से",
              "के", "paid", "gave", "gave,", "has", "said", "is", "was", "and",
              "எங்கள்", "என்", "எங்க", "మా", "నా", "ನಮ್ಮ", "ನನ್ನ", "ഞങ്ങളുടെ", "എന്റെ"}
+# words that are never a contractor's name: pronouns, date words, verbs, particles (per language).
+# Without this "contractor asked me ..." / "ମୋତେ" / "என்னை" / "ನನ್ನನ್ನು" were taken as the name.
+_NAME_STOP_MORE = """
+asked told cut did does do has have had not never gave paid took take said says kept held stopped removed fired
+sacked threw kicked let made was were will would can could also still yet just today yesterday tomorrow me my
+mine i we us our he she they it to from at for on in of the a an no didn't hasn't haven't isn't wasn't by with
+then now again ordered refused wants want called came come owes owe withheld deducted docked sent asks tells
+pays gives takes
+mujhe mujhko mujh mere mera meri hum humein humko humne maine main aaj kal abhi nahi nahin na kuch koi bhi to toh
+ab phir kaam paisa paise rupaye rupees rupaya ye yeh wo woh us usne unhone isne ne ko se ka ki ke mein me par aur
+मुझे मुझको मुझ मेरे मेरा मेरी हमें हमको हम हमने मैंने मैं आज कल अभी कुछ कोई नहीं ना भी तो अब फिर काम पैसे
+पैसा रुपये रुपया यह वह उसने उन्होंने में पर और अपने
+আমাকে আমায় আমার আমি আমরা আমাদের আমাদেরকে আজ আজকে গতকাল কাল পরশু এখনো এখন কিছু কোনো কাজ টাকা তাকে
+তাঁকে ও এবং আর না নেই
+ମୋତେ ମତେ ମୁଁ ମୋର ମୋ ଆମକୁ ଆମେ ଆଜି ଗତକାଲି କାଲି ପରଶି ପରଶୁ ଏବେ ଏପର୍ଯ୍ୟନ୍ତ କିଛି କାମ କାମରୁ ଟଙ୍କା ଆଉ ନା ନାହିଁ
+என்னை எனக்கு நான் என் என்னிடம் எங்களை எங்களுக்கு நாங்கள் எங்கள் இன்று நேற்று இன்னும் இன்றைக்கு எதுவும் ஏதும்
+வேலை வேலையை பணம் ரூபாய் மற்றும் இல்லை
+నన్ను నాకు నేను నా నాతో మమ్మల్ని మాకు మేము ఈరోజు ఈ నిన్న ఇంకా ఏమీ ఏమి పని డబ్బు రూపాయలు మరియు లేదు
+ನನ್ನನ್ನು ನನಗೆ ನಾನು ನನ್ನ ನನ್ನಿಂದ ನಮ್ಮನ್ನು ನಮಗೆ ನಾವು ಇಂದು ನಿನ್ನೆ ಇನ್ನೂ ಏನೂ ಕೆಲಸ ದುಡ್ಡು ರೂಪಾಯಿ ಮತ್ತು ಇಲ್ಲ
+എന്നെ എനിക്ക് ഞാൻ എന്റെ എന്നോട് ഞങ്ങളെ ഞങ്ങൾ ഇന്ന് ഇന്നലെ ഇതുവരെ ഒന്നും ജോലി പണം രൂപ പിന്നെ ഇല്ല
+""".split()
+CONTRACTOR_STOP = {unicodedata.normalize("NFC", w).lower() for w in list(NAME_STOP) + _NAME_STOP_MORE}
+# clause-final verb forms that mark "not a name" (வந்ததால், వచ్చానని, ಬಂದಿದ್ದಕ್ಕೆ, വന്നതിന്, ଆସିଥିବାରୁ)
+_NOT_NAME_ENDINGS = ("தால்", "ానని", "ದ್ದಕ್ಕೆ", "തിന്", "തിനാൽ", "ଥିବାରୁ")
 CONTRACTOR_RE = re.compile(
-    _alt(CONTRACTOR_KW) + r"\s+(?P<n>[^\s,;.।\d]+(?:\s+[A-Z][A-Za-z]+)?)", re.IGNORECASE)
+    _alt(CONTRACTOR_KW) + r"\s+(?P<n>[^\s,;.।\d]+(?:\s+(?-i:[A-Z][A-Za-z]+))?)", re.IGNORECASE)
 CONTRACTOR_BEFORE_RE = re.compile(r"(?P<n>[^\s,;.।\d]+)\s+" + _alt(CONTRACTOR_KW_DRAV))
 
 SITE_WORD = {"latin": "site", "hi": "साइट", "bn": "সাইট", "od": "ସାଇଟ", "ta": "சைட்",
@@ -291,21 +334,53 @@ def _strip_titles(name: Optional[str]) -> Optional[str]:
     return " ".join(words) or None
 
 
+def _not_a_name(word: str) -> bool:
+    """True for pronouns, date words, verbs, numbers, money/keyword words and clause-final verb forms."""
+    w = word.lower()
+    if (not w or w in CONTRACTOR_STOP or w[0].isdigit() or w.endswith(_NOT_NAME_ENDINGS)
+            or any(rx.match(word) for rx in KW_RES.values())
+            or any(rx.fullmatch(word) for rx in (TODAY_RE, YESTERDAY_RE, DAY_BEFORE_RE))
+            or any(rx.fullmatch(word) for rx in (NO_WORK_RE, TOLD_LEAVE_RE, DEDUCT_RE, KHARCHI_RE))):
+        return True
+    return _num_lookup(word) is not None
+
+
+def _strip_case_suffix(name: Optional[str]) -> Optional[str]:
+    """Odia 'ବିଜୟଙ୍କଠାରୁ' -> ବିଜୟ, Tamil 'மோகனிடம்' -> மோகன், Malayalam 'മോഹനിൽ' -> മോഹൻ: case endings glued to a name."""
+    if not name or " " in name:
+        return name
+    for suf in ("ଙ୍କଠାରୁ", "ଙ୍କଠାରେ", "ଙ୍କଠୁ", "ଙ୍କୁ", "ଙ୍କ", "ଠାରୁ"):          # Odia
+        if name.endswith(suf) and len(name) - len(suf) >= 2:
+            return name[:-len(suf)]
+    for suf in ("ிடமிருந்து", "ிடம்"):                                               # Tamil
+        if name.endswith(suf) and len(name) - len(suf) >= 2:
+            base = name[:-len(suf)]
+            if len(base) >= 2 and base[-1] == "ய" and base[-2] == "்":
+                return base[:-1]                                                      # சஞ்சய்யிடம் -> சஞ்சய்
+            return base + "்" if "\u0b95" <= base[-1] <= "\u0bb9" else base
+    for suf in ("ിന്റെ", "ിനോട്", "ിൽ", "ിന്", "ിനു"):                                # Malayalam
+        if name.endswith(suf) and len(name) - len(suf) >= 2:
+            base = name[:-len(suf)]
+            if base[-1] == "ന":
+                return base[:-1] + "ൻ"
+            return base + "്" if "\u0d15" <= base[-1] <= "\u0d39" else base
+    return name
+
+
 def _find_contractor(text: str) -> Optional[str]:
     for m in CONTRACTOR_RE.finditer(text):
         name = _clean_name(m["n"])
-        first = name.split()[0] if name else ""
-        if not first or first.lower() in NAME_STOP or any(rx.match(first) for rx in KW_RES.values()):
+        words = name.split()
+        if not words or _not_a_name(words[0]):
             continue
         # keep a 2nd word only when capitalised and not a stopword
-        words = name.split()
-        if len(words) > 1 and words[1].lower() in NAME_STOP:
+        if len(words) > 1 and _not_a_name(words[1]):
             name = words[0]
-        return name
+        return _strip_case_suffix(name)
     for m in CONTRACTOR_BEFORE_RE.finditer(text):
         name = _clean_name(m["n"])
-        if name and name.lower() not in NAME_STOP and not any(rx.match(name) for rx in KW_RES.values()):
-            return name
+        if name and not _not_a_name(name):
+            return _strip_case_suffix(name)
     return None
 
 
@@ -382,83 +457,53 @@ _UNIT_WORDS = {
     80: ["assi", "अस्सी"], 90: ["nabbe", "नब्बे"],
 }
 UNIT_VAL = {w: v for v, ws in _UNIT_WORDS.items() for w in ws}
-MULT_VAL = {"sau": 100, "सौ": 100, "hazaar": 1000, "hazar": 1000, "hajar": 1000, "हज़ार": 1000,
-            "हजार": 1000, "lakh": 100000, "लाख": 100000,
-            # Bengali / Odia / Dravidian multipliers (used with a digit: "2 হাজার", "2 ஆயிரம்")
-            "হাজার": 1000, "শো": 100, "ହଜାର": 1000, "ଶହ": 100, "ஆயிரம்": 1000, "நூறு": 100,
-            "వెయ్యి": 1000, "వేలు": 1000, "వంద": 100, "ಸಾವಿರ": 1000, "ನೂರು": 100,
-            "ആയിരം": 1000, "നൂറ്": 100}
-SPECIAL_VAL = {"dedh": 1.5, "डेढ़": 1.5, "डेढ": 1.5, "dhai": 2.5, "adhai": 2.5, "ढाई": 2.5, "अढ़ाई": 2.5}
-HALF_WORDS = {"saade", "sade", "साढ़े", "साढे"}
-QUARTER_WORDS = {"sawa", "सवा"}
-_WORD_ALT = sorted(set(UNIT_VAL) | set(SPECIAL_VAL) | HALF_WORDS | QUARTER_WORDS | set(MULT_VAL),
-                   key=len, reverse=True)
-_W = "(?:" + "|".join(re.escape(w) for w in _WORD_ALT) + ")"
-_M = "(?:" + "|".join(re.escape(w) for w in sorted(MULT_VAL, key=len, reverse=True)) + ")"
-_NUMPHRASE_RE = re.compile(
-    rf"(?<!\S)(?:(?P<dig>\d+(?:\.\d+)?)\s*(?P<m1>{_M})(?P<rest1>(?:\s+{_W})*)|(?P<words>{_W}(?:\s+{_W})*))(?=[\s,.;।!?]|$)",
-    re.IGNORECASE)
-
-
-def _eval_words(tokens, cur=0.0) -> Optional[float]:
-    total, half, quarter, seen = 0.0, False, False, False
-    for t in tokens:
-        t = t.lower()
-        if t in HALF_WORDS:
-            half = True
-        elif t in QUARTER_WORDS:
-            quarter = True
-        elif t in UNIT_VAL:
-            cur += UNIT_VAL[t]
-        elif t in SPECIAL_VAL:
-            cur += SPECIAL_VAL[t]
-            seen = True
-        elif t in MULT_VAL:
-            if half:
-                cur += 0.5
-            if quarter:
-                cur = (cur or 1) + 0.25
-            half = quarter = False
-            m = MULT_VAL[t]
-            if m >= 1000:
-                total += (cur or 1) * m
-                cur = 0.0
-            else:
-                cur = (cur or 1) * m
-            seen = True
-    if not seen:
-        return None
-    return total + cur
-
-
-def normalize_numbers(text: str) -> str:
-    """'saade teen sau' -> 350, 'dhai hazaar' -> 2500, '2 hazaar' -> 2000, 'dedh sau' -> 150.
-    Only phrases that contain a multiplier or dedh/dhai are touched, so plain 'do'/'ek' are safe."""
-    def repl(m):
-        if m.group("dig") is not None:
-            base = float(m.group("dig")) * MULT_VAL[m.group("m1").lower()]
-            rest = m.group("rest1").split()
-            extra = _eval_words(rest) if rest else 0.0
-            val = base + (extra or 0.0)
-        else:
-            val = _eval_words(m.group("words").split())
-        if val is None:
-            return m.group(0)
-        return str(int(val)) if val == int(val) else str(val)
-    return _NUMPHRASE_RE.sub(repl, text)
+# number words -> digits (all 8 languages) live in rule_numbers.py
 
 
 NO_WORK_KW = ["kaam nahi mila", "kaam nahin mila", "kaam nahi tha", "kaam nahi mili", "work nahi mila",
               "no work", "did not get work", "didn't get work", "was no work", "got no work",
               "काम नहीं मिला", "काम नहीं मिली", "काम नहीं था", "आज काम नहीं", "কাজ পাইনি", "কাজ নেই",
               "କାମ ମିଳିଲା ନାହିଁ", "କାମ ନାହିଁ", "வேலை கிடைக்கவில்லை", "வேலை இல்லை",
-              "పని దొరకలేదు", "పని లేదు", "ಕೆಲಸ ಸಿಗಲಿಲ್ಲ", "ಕೆಲಸ ಇಲ್ಲ", "ജോലി കിട്ടിയില്ല", "ജോലി ഇല്ല"]
+              "పని దొరకలేదు", "పని లేదు", "ಕೆಲಸ ಸಿಗಲಿಲ್ಲ", "ಕೆಲಸ ಇಲ್ಲ", "ജോലി കിട്ടിയില്ല", "ജോലി ഇല്ല",
+              # more phrasings / dialects
+              "काम नहीं मिल", "काम ना मिल", "काम ना पइनी", "काम ना पाइनी", "काम ना पावल", "काम ना रहल", "काम नइखे", "काम नाहीं मिल", "kaam na mila",
+              "kaam na milal", "kaam nahi mil", "kaam nahin mil", "kaam nhi mila", "work not available",
+              "কাজ ছিল না", "কাজ পাইনি", "কাজ পাওয়া যায়নি", "କାମ ନ ଥିଲା", "କାମ ମିଳିଲା ନାହିଁ", "କାମ ମିଳିଲାନି",
+              "କାମ ମିଳି ନାହିଁ", "କାମ ନଥିଲା", "வேலை கிடைக்கல", "வேலை இல்லாமல்", "வேலை இல்லாததால்", "పని దొరకలేదు",
+              "పని లేకుండా", "పని ఇవ్వలేదు", "ಕೆಲಸ ಇರಲಿಲ್ಲ", "ಕೆಲಸ ಸಿಕ್ಕಿಲ್ಲ", "ಕೆಲಸ ಇರಲಿಲ್ಲ",
+              "ജോലി ഇല്ലായിരുന്നു", "ജോലി കിട്ടിയില്ല", "ജോലി ഇല്ലാതിരുന്നു"]
 TOLD_LEAVE_KW = ["nikal diya", "nikaal diya", "nikal diye", "nikaal diye", "nikal di", "kaam se nikal",
                  "kaam se hata", "hata diya", "told me to leave", "told to leave", "asked me to leave",
                  "sacked", "fired", "terminated", "निकाल दिया", "निकाल दिए", "काम से निकाल", "हटा दिया",
                  "বের করে দিয়েছে", "বের করে দিল", "ছাড়িয়ে দিয়েছে", "ବାହାର କରିଦେଲେ", "କାମରୁ ବାହାର",
                  "வேலையிலிருந்து நீக்கி", "வேலையை விட்டு நீக்கி", "வெளியே அனுப்பி", "తీసేశారు",
-                 "పంపించేశారు", "ಕೆಲಸದಿಂದ ತೆಗೆದ", "ತೆಗೆದುಹಾಕಿ", "പുറത്താക്കി", "പിരിച്ചുവിട്ടു"]
+                 "పంపించేశారు", "ಕೆಲಸದಿಂದ ತೆಗೆದ", "ತೆಗೆದುಹಾಕಿ", "പുറത്താക്കി", "പിരിച്ചുവിട്ടു",
+                 # Odia
+                 "କାଢ଼ି ଦେଲେ", "କାଢି ଦେଲେ", "ଛଡ଼ାଇ ଦେଲେ", "ଛଡାଇ ଦେଲେ", "ବାହାର କରି", "କାମରୁ ହଟାଇ", "କାମ ଛାଡ଼ିବାକୁ କହିଲେ",
+                 "କାମ ଛାଡିବାକୁ କହିଲେ", "ଆସିବାକୁ ମନା",
+                 # Tamil
+                 "நிறுத்திவிட்டார்", "நிறுத்தி விட்டார்", "வேலையில் இருந்து நிறுத்த", "வேலையை விட்டு போகச்",
+                 "வேலையை விட்டு போக", "போகச் சொல்லி", "வேலை நீக்க", "வெளியேற்றி", "வேலைக்கு வர வேண்டாம்",
+                 "வராதே என்று", "வர வேண்டாம்",
+                 # Telugu
+                 "తీసేశారు", "తీసివేశారు", "పని మానేయమ", "పని మానేయ", "మానేయమన్నారు", "పని నుండి తీసేసారు",
+                 "పనికి రావద్దు", "వెళ్ళిపొమ్మ", "బయటకు పంపా",
+                 # Kannada
+                 "ಕೆಲಸ ಬಿಡಲು ಹೇಳಿ", "ಕೆಲಸ ಬಿಡು ಎಂದ", "ಕೆಲಸಕ್ಕೆ ಬರಬೇಡ", "ಬರಬೇಡ", "ಕೆಲಸದಿಂದ ತೆಗೆ", "ಹೊರಗೆ ಹಾಕಿ",
+                 "ಕೆಲಸದಿಂದ ಕಿತ್ತು", "ಕೆಲಸದಿಂದ ಬಿಡಿಸ", "ಕೆಲಸದಿಂದ ಕಳುಹಿಸ",
+                 # Malayalam
+                 "പറഞ്ഞുവിട്ടു", "ജോലി നിർത്താൻ പറഞ്ഞു", "ജോലിയിൽ നിന്ന് ഒഴിവാക്കി", "ജോലിക്ക് വരണ്ട",
+                 "ജോലി മതിയാക്കാൻ പറഞ്ഞു", "പുറത്താക്കി", "ജോലിയിൽ നിന്ന് പിരിച്ചു",
+                 # Hindi / Bhojpuri / English
+                 "काम पर आने से मना", "काम पर मत आना", "काम छोड़ने को कहा", "काम से हटा", "भगा दिया",
+                 "kaam par mat aana", "kaam chhodne ko kaha", "bhaga diya",
+                 "kicked me out", "threw me out", "laid me off", "laid off", "let me go", "dismissed me",
+                 "removed me from", "not to come to work", "not to come back", "stop coming", "stop me coming",
+                 "don't come to work", "do not come to work", "asked me to stop", "told me to stop",
+                 "asked me to quit", "told me to quit", "asked me to go", "told me to go", "no longer need me",
+                 "no longer want me"]
+_TOLD_LEAVE_EN = (r"\b(?:told|asked|ordered|made)\s+(?:me|us)\s+(?:to\s+)?(?:leave|go|quit|stop|go\s+home)\b"
+                  r"|\bsend\s+me\s+away\b|\b(?:sent|send)\s+me\s+(?:home|away)\b")
 SETTLE_KW = ["final hisaab", "final hisab", "poora hisaab", "pura hisaab", "hisaab chukta", "full settlement",
              "settled", "फाइनल हिसाब", "पूरा हिसाब", "हिसाब चुकता", "চূড়ান্ত হিসাব", "ସମ୍ପୂର୍ଣ୍ଣ ହିସାବ",
              "முழு கணக்கு", "తుది లెక్క", "ಪೂರ್ಣ ಲೆಕ್ಕ", "പൂർണ്ണ കണക്ക്"]
@@ -469,16 +514,34 @@ WITHHELD_KW = ["rok liya", "rok liye", "rok li", "rok diya", "rok rakha", "withh
 DEDUCT_KW = ["katauti", "katoti", "kat liya", "kaat liya", "kat liye", "kaat liye", "kaat li", "kat li",
              "kata liya", "deducted", "deduction", "cut my", "कटौती", "काट लिया", "काट लिए", "काट ली",
              "কেটে নিয়েছে", "কেটে নিয়েছেন", "কর্তন", "କଟାଇ", "କାଟି ନେଲେ", "କଟା ଯାଇଛି", "பிடித்தம்",
-             "பிடித்தார்", "பிடிச்சு", "కోత", "ಕಡಿತ", "കിഴിവ്", "പിടിച്ചു"]
+             "பிடித்தார்", "பிடிச்சு", "కోత", "ಕಡಿತ", "കിഴിവ്", "പിടിച്ചു",
+             # Tamil
+             "பிடித்துக்", "கட்டிங்", "கட் செய்", "கட் பண்ணி", "பிடித்து கொண்டார்", "பிடித்துக் கொண்டார்", "கழித்தார்", "கழித்து", "கழிவு", "குறைத்தார்",
+             "குறைத்து",
+             # Telugu
+             "కట్ చేశారు", "కట్ చేసారు", "కట్ చేసి", "కోత పెట్టారు", "తగ్గించారు", "తగ్గించి", "కోసేశారు", "కట్ చేశాడు",
+             # Kannada
+             "ಕಡಿತ ಮಾಡಿ", "ಕಟ್ ಮಾಡಿ", "ಕಡಿಮೆ ಮಾಡಿ", "ಕಟ್ಟು ಮಾಡಿ",
+             # Malayalam
+             "കുറച്ചു", "പിടിച്ചുവച്ചു", "കട്ട് ചെയ്തു", "കിഴിച്ചു",
+             # Odia
+             "କାଟି ନେଲେ", "କାଟି ଦେଲେ", "କଟାଯାଇଛି", "କାଟିଲେ", "କାଟି ରଖିଲେ",
+             # Bengali
+             "কেটে নিল", "কেটে রাখল", "কেটে রেখেছে", "কেটে নিয়েছে", "কাটা হয়েছে",
+             # Hindi
+             "पैसे काटे", "काट दिए", "काट दिया", "काटे गए", "kaat diye", "kaat diya", "kat gaye", "docked"]
+_DEDUCT_EN = r"\bcut(?:ting)?\b(?=[^.;,]{0,30}\d)|\bcut(?:ting)?\b[^.;,]{0,20}\b(?:pay|wages?|salary|money)\b"
 KHARCHI_KW = ["kharchi", "kharchee", "kharcha", "kharch", "pocket money", "for expenses", "expenses",
               "खर्ची", "खर्चा", "खर्च", "খরচি", "খরচ", "ଖର୍ଚ୍ଚି", "ଖର୍ଚ୍ଚ", "செலவுக்கு", "செலவு",
               "ఖర్చులకు", "ఖర్చు", "ಖರ್ಚಿಗೆ", "ಖರ್ಚು", "ചെലവിന്", "ചെലവ്"]
-NO_WORK_RE = re.compile(_alt(NO_WORK_KW), re.IGNORECASE)
-TOLD_LEAVE_RE = re.compile(_alt(TOLD_LEAVE_KW), re.IGNORECASE)
+_NO_WORK_EN = (r"\b(?:did\s*not|didn't|do\s*not|don't|have\s*not|haven't|could\s*not|couldn't|cannot|never)\s+"
+               r"(?:get|got|find|found|have|had)\s+(?:any\s+|the\s+|a\s+)?(?:work|job)\b|\bno\s+(?:work|job)\b")
+NO_WORK_RE = re.compile(_alt(NO_WORK_KW) + "|" + _NO_WORK_EN, re.IGNORECASE)
+TOLD_LEAVE_RE = re.compile(_alt(TOLD_LEAVE_KW) + "|" + _TOLD_LEAVE_EN, re.IGNORECASE)
 SETTLE_RE = re.compile(_alt(SETTLE_KW), re.IGNORECASE)
 WITHHELD_RE = re.compile(_alt(WITHHELD_KW), re.IGNORECASE)
-DEDUCT_RE = re.compile(_alt(DEDUCT_KW), re.IGNORECASE)
-KHARCHI_RE = re.compile(_alt(KHARCHI_KW), re.IGNORECASE)
+DEDUCT_RE = re.compile(_alt(DEDUCT_KW, stem=True) + "|" + _DEDUCT_EN, re.IGNORECASE)
+KHARCHI_RE = re.compile(_alt(KHARCHI_KW, stem=True), re.IGNORECASE)
 
 REASON_RE = re.compile(_alt(["for", "ke liye", "ke karan", "ke naam pe", "के लिए", "के कारण", "জন্য",
                              "ପାଇଁ", "காக", "కోసం", "ಗಾಗಿ", "കാരണം"]) + r"\s+(?P<r>[^\s,;.।\d]+(?:\s+[^\s,;.।\d]+){0,2})",
@@ -608,16 +671,15 @@ def _find_payer(text: str) -> Optional[str]:
     """'Suresh ne 500 diye' / 'Suresh paid me 500' -> Suresh (only used when no contractor keyword)."""
     for m in PAYER_RE.finditer(text):
         n = _clean_name(m["n"])
-        if n and n.lower() not in PAYER_STOP and n.lower() not in NAME_STOP and not n[0].isdigit() \
-                and not _TITLE_RE.match(n):
-            return n
+        if n and n.lower() not in PAYER_STOP and not _not_a_name(n) and not _TITLE_RE.match(n):
+            return _strip_case_suffix(n)
     return None
 
 
 def rule_extract(transcript: str, today: Optional[date] = None) -> dict:
     """Rule-based parse. Returns a dict with all Draft fields (None = unknown)."""
     today = today or date.today()
-    text = normalize_numbers(normalize_digits(transcript or ""))
+    text = normalize_numbers(normalize_digits(unicodedata.normalize("NFC", transcript or "")))
     start, end, hours, rest = _parse_times(text)
     if hours is None:
         hm = HOURS_RE.search(rest)
