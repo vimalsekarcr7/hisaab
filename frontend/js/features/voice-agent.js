@@ -22,6 +22,13 @@ export function register(app) {
     va_help_title: L('मैं क्या बोल सकता हूँ?', 'আমি কী বলতে পারি?', 'ମୁଁ କଣ କହିପାରିବି?', 'நான் என்ன சொல்லலாம்?', 'నేను ఏం చెప్పవచ్చు?', 'ನಾನು ಏನು ಹೇಳಬಹುದು?', 'എനിക്ക് എന്ത് പറയാം?', 'What can I say?'),
     va_help_sub: L('किसी भी लाइन को दबाकर आज़माएँ', 'যেকোনো লাইনে চেপে চেষ্টা করুন', 'ଯେକୌଣସି ଧାଡ଼ି ଦବାଇ ଦେଖନ୍ତୁ', 'எந்த வரியையும் தொட்டு முயற்சிக்கவும்', 'ఏ లైన్‌ను అయినా నొక్కి ప్రయత్నించండి', 'ಯಾವುದೇ ಸಾಲನ್ನು ಒತ್ತಿ ಪ್ರಯತ್ನಿಸಿ', 'ഏത് വരിയിലും തൊട്ട് ശ്രമിക്കൂ', 'Tap any line to try it'),
     va_help_save: L('सेव करने से पहले मैं हमेशा पूछता हूँ।', 'সেভ করার আগে আমি সবসময় জিজ্ঞাসা করি।', 'ସେଭ୍ କରିବା ପୂର୍ବରୁ ମୁଁ ସର୍ବଦା ପଚାରେ।', 'சேமிக்கும் முன் எப்போதும் கேட்பேன்.', 'సేవ్ చేసే ముందు నేను ఎప్పుడూ అడుగుతాను.', 'ಉಳಿಸುವ ಮೊದಲು ನಾನು ಯಾವಾಗಲೂ ಕೇಳುತ್ತೇನೆ.', 'സേവ് ചെയ്യും മുൻപ് ഞാൻ എപ്പോഴും ചോദിക്കും.', 'I always ask before saving anything.'),
+    va_kp_prompt: L('रकम टाइप करके पक्का करें', 'টাকার অঙ্ক টাইপ করে নিশ্চিত করুন', 'ଟଙ୍କାର ପରିମାଣ ଟାଇପ୍ କରି ନିଶ୍ଚିତ କରନ୍ତୁ', 'தொகையை டைப் செய்து உறுதிப்படுத்துங்கள்', 'మొత్తాన్ని టైప్ చేసి నిర్ధారించండి', 'ಮೊತ್ತವನ್ನು ಟೈಪ್ ಮಾಡಿ ಖಚಿತಪಡಿಸಿ', 'തുക ടൈപ്പ് ചെയ്ത് ഉറപ്പാക്കൂ', 'Type the amount to confirm'),
+    va_kp_ok: L('रकम पक्की करें', 'অঙ্ক নিশ্চিত করুন', 'ପରିମାଣ ନିଶ୍ଚିତ କରନ୍ତୁ', 'தொகையை உறுதிப்படுத்து', 'మొత్తాన్ని నిర్ధారించు', 'ಮೊತ್ತ ಖಚಿತಪಡಿಸಿ', 'തുക ഉറപ്പാക്കുക', 'Confirm amount'),
+    va_kp_back: L('आख़िरी अंक मिटाएँ', 'শেষ অঙ্ক মুছুন', 'ଶେଷ ଅଙ୍କ ମାଧନ୍ତୁ', 'கடைசி இலக்கத்தை அழி', 'చివరి అంకె తొలగించు', 'ಕೊನೆಯ ಅಂಕೆ ಅಳಿಸಿ', 'അവസാന അക്കം മായ്ക്കുക', 'Delete last digit'),
+    va_kp_mismatch: L('रकम मेल नहीं खाई। फिर टाइप करें।', 'অঙ্ক মেলেনি। আবার টাইপ করুন।', 'ପରିମାଣ ମେଳ ଖାଇଲା ନାହିଁ। ପୁଣି ଟାଇପ୍ କରନ୍ତୁ।', 'தொகை பொருந்தவில்லை. மீண்டும் டைப் செய்யுங்கள்.', 'మొత్తం సరిపోలేదు. మళ్ళీ టైప్ చేయండి.', 'ಮೊತ್ತ ಹೊಂದಿಕೆಯಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಟೈಪ್ ಮಾಡಿ.', 'തുക യോജിച്ചില്ല. വീണ്ടും ടൈപ്പ് ചെയ്യൂ.', 'Amount does not match. Type it again.'),
+    va_kp_open: L('⌨ रकम टाइप करें', '⌨ টাকা টাইপ করুন', '⌨ ଟଙ୍କା ଟାଇପ୍ କରନ୍ତୁ', '⌨ தொகையை டைப் செய்', '⌨ మొత్తం టైప్ చేయండి', '⌨ ಮೊತ್ತ ಟೈಪ್ ಮಾಡಿ', '⌨ തുക ടൈപ്പ് ചെയ്യുക', '⌨ Type amount'),
+    va_kp_close: L('कीपैड बंद करें', 'কিপ্যাড বন্ধ করুন', 'କୀପ୍ୟାଡ୍ ବନ୍ଦ କରନ୍ତୁ', 'விசைப்பலகையை மூடு', 'కీప్యాడ్ మూసివేయి', 'ಕೀಪ್ಯಾಡ್ ಮುಚ್ಚಿ', 'കീപാഡ് അടയ്ക്കുക', 'Close keypad'),
+    va_kp_big: L('बड़ी रकम है — रकम टाइप करके पक्का करें', 'বড় অঙ্ক — টাইপ করে নিশ্চিত করুন', 'ବଡ଼ ଟଙ୍କା — ଟାଇପ୍ କରି ନିଶ୍ଚିତ କରନ୍ତୁ', 'பெரிய தொகை — டைப் செய்து உறுதிப்படுத்துங்கள்', 'పెద్ద మొత్తం — టైప్ చేసి నిర్ధారించండి', 'ದೊಡ್ಡ ಮೊತ್ತ — ಟೈಪ್ ಮಾಡಿ ಖಚಿತಪಡಿಸಿ', 'വലിയ തുക — ടൈപ്പ് ചെയ്ത് ഉറപ്പാക്കൂ', 'Large amount — type it to confirm'),
     va_help_empty: L('उदाहरण लोड नहीं हो सके।', 'উদাহরণ লোড হয়নি।', 'ଉଦାହରଣ ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ।', 'எடுத்துக்காட்டுகளை ஏற்ற முடியவில்லை.', 'ఉదాహరణలు లోడ్ కాలేదు.', 'ಉದಾಹರಣೆಗಳು ಲೋಡ್ ಆಗಲಿಲ್ಲ.', 'ഉദാഹരണങ്ങൾ ലോഡ് ചെയ്യാനായില്ല.', 'Could not load examples.'),
   });
 
@@ -74,9 +81,12 @@ export function register(app) {
     const chips = $('#va-chips', sheet);
     if (chips) {
       const s = va.last && va.last.state;
-      const list = s === 'confirm' ? [['yes', 'va_yes', 'ok'], ['no', 'va_no', 'bad'], ['cancel', 'va_cancel', '']]
-        : s === 'need_info' ? [['cancel', 'va_cancel', '']] : [];
-      chips.innerHTML = list.map(([i, k, c]) => `<button class="va-chip ${c}" data-action="va-intent" data-intent="${i}">${esc(T(k))}</button>`).join('');
+      const kpReq = s === 'confirm' && va.last.pending && va.last.pending.keypad && va.last.pending.keypad.required;   // voice-accuracy
+      const list = kpReq ? [['no', 'va_no', 'bad'], ['cancel', 'va_cancel', '']]
+        : s === 'confirm' ? [['yes', 'va_yes', 'ok'], ['no', 'va_no', 'bad'], ['cancel', 'va_cancel', '']]
+          : s === 'need_info' ? [['cancel', 'va_cancel', '']] : [];
+      chips.innerHTML = (kpReq && !kp.el ? `<button class="va-chip" data-action="va-kp-open">${esc(T('va_kp_open'))}</button>` : '')
+        + list.map(([i, k, c]) => `<button class="va-chip ${c}" data-action="va-intent" data-intent="${i}">${esc(T(k))}</button>`).join('');
     }
     const stop = $('#va-stop', sheet); if (stop) stop.hidden = va.status !== 'speaking';
   }
@@ -158,6 +168,8 @@ export function register(app) {
     if (res.reply_text) say('bot', res.reply_text, res.state === 'confirm' ? 'confirm' : res.state === 'error' ? 'err' : '');
     if (res.error === 'key_not_set') app.toast(T('va_nokey'), '', 6000);
     applyUi(res.ui || {});
+    const needKp = res.state === 'confirm' && res.pending && res.pending.keypad && res.pending.keypad.required;
+    if (needKp) { stopAudio(); app.recorder.state() === 'recording' && app.recorder.cancel(); openVoiceKeypad(res.pending.keypad); } else kpClose();
     setStatus('speaking');
     await playReply(res);
     if (my !== epoch) return;
@@ -165,7 +177,7 @@ export function register(app) {
     const ui = res.ui || {};
     if (res.state === 'done' && ui.go && ui.go !== 'home') closeTimer = setTimeout(closeSheet, 1200);
     else if (res.state === 'done' && ui.refresh) closeTimer = setTimeout(closeSheet, 2200);
-    else if ((res.state === 'need_info' || res.state === 'confirm') && va.open && handsFree) startListen(true);
+    else if ((res.state === 'need_info' || res.state === 'confirm') && va.open && handsFree && !needKp) startListen(true);
   }
   function applyUi(ui) {
     if (ui.refresh) app.loadData(true);
@@ -184,6 +196,11 @@ export function register(app) {
     stopAudio(); va.typed = null;
     say('me', T({ yes: 'va_yes', no: 'va_no', cancel: 'va_cancel' }[intent])); paint();
     run(() => app.api.post('/agent/turn', { ...base(), intent }, 60000));
+  }
+  function sendKeypad(n) {                      // voice-accuracy: the amount typed on the keypad
+    stopAudio(); va.typed = null;
+    say('me', '⌨ ' + n); paint();
+    run(() => app.api.post('/agent/turn', { ...base(), keypad_amount: n }, 60000));
   }
   function sendAudio(r) {
     const fd = new FormData();
@@ -260,6 +277,7 @@ export function register(app) {
     'va-intent': (el) => sendIntent(el.dataset.intent),
     'va-try': (el) => { const t = el.dataset.text; if (t) { openSheet(); sendText(t); } },
     'va-open': () => { openSheet(); startListen(); },
+    'va-kp-open': () => { const p = va.last && va.last.pending; if (p && p.keypad) openVoiceKeypad(p.keypad); },
   });
 
   /* ---------- "What can I say?" screen (built from every registered tool's examples) ---------- */
@@ -277,6 +295,87 @@ export function register(app) {
     if (state.screen === 'voice_help') app.render();
   };
   app.slots.moreItems.push({ id: 'voice_help', icon: '🎙️', labelKey: 'va_help_title', screen: 'voice_help' });
+
+  /* ---------- amount keypad (voice-accuracy): big keys, spoken digits, no soft keyboard ---------- */
+  const DIGIT_WORDS = {
+    'hi-IN': 'शून्य एक दो तीन चार पाँच छह सात आठ नौ', 'bn-IN': 'শূন্য এক দুই তিন চার পাঁচ ছয় সাত আট নয়',
+    'od-IN': 'ଶୂନ୍ୟ ଏକ ଦୁଇ ତିନି ଚାରି ପାଞ୍ଚ ଛଅ ସାତ ଆଠ ନଅ', 'ta-IN': 'பூஜ்யம் ஒன்று இரண்டு மூன்று நான்கு ஐந்து ஆறு ஏழு எட்டு ஒன்பது',
+    'te-IN': 'సున్న ఒకటి రెండు మూడు నాలుగు ఐదు ఆరు ఏడు ఎనిమిది తొమ్మిది', 'kn-IN': 'ಸೊನ್ನೆ ಒಂದು ಎರಡು ಮೂರು ನಾಲ್ಕು ಐದು ಆರು ಏಳು ಎಂಟು ಒಂಬತ್ತು',
+    'ml-IN': 'പൂജ്യം ഒന്ന് രണ്ട് മൂന്ന് നാല് അഞ്ച് ആറ് ഏഴ് എട്ട് ഒമ്പത്', 'en-IN': 'zero one two three four five six seven eight nine',
+  };
+  const digitCache = new Map();
+  async function speakDigit(d) {
+    const lang = state.lang, word = (DIGIT_WORDS[lang] || DIGIT_WORDS['en-IN']).split(' ')[d], key = lang + d;
+    stopAudio();
+    try {
+      if (!digitCache.has(key)) { const r = await app.api.tts(word, lang); digitCache.set(key, r && r.audio_base64 ? `data:${r.mime || 'audio/wav'};base64,${r.audio_base64}` : ''); }
+      const src = digitCache.get(key);
+      if (src) { const a = new Audio(src); await a.play(); return; }
+    } catch (e) { /* fall through to browser speech */ }
+    app.browserSpeak(word, lang, true);
+  }
+  const kp = { el: null, val: '', cfg: null };
+  function kpPaint() {
+    if (!kp.el) return;
+    const d = $('.va-kp-val', kp.el); if (d) d.textContent = kp.val ? Number(kp.val).toLocaleString('en-IN') : '';
+    kp.el.classList.toggle('empty', !kp.val);
+    const ok = $('.va-kp-ok', kp.el); if (ok) ok.disabled = !kp.val;
+  }
+  function kpClose() {
+    if (!kp.el) return;
+    kp.el.remove(); kp.el = null; kp.val = '';
+    if (va.open) paint();
+  }
+  function kpOpen(cfg) {                         // cfg: { prompt, submit(n) -> bool|undefined, cancel() }
+    kpClose();
+    kp.cfg = cfg; kp.val = '';
+    const el = document.createElement('div');
+    el.className = 'va-kp'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', cfg.prompt);
+    const keys = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `<button type="button" class="va-key" data-kp="${n}">${n}</button>`).join('')
+      + `<button type="button" class="va-key fn" data-kp="back" aria-label="${esc(T('va_kp_back'))}">⌫</button><button type="button" class="va-key" data-kp="0">0</button>`
+      + `<button type="button" class="va-key okk va-kp-ok" data-kp="ok" aria-label="${esc(T('va_kp_ok'))}" disabled>✓</button>`;
+    el.innerHTML = `<div class="va-kp-top"><span class="va-kp-prompt">${esc(cfg.prompt)}</span><button type="button" class="va-kp-x" data-kp="close" aria-label="${esc(T('va_kp_close'))}">✕</button></div>
+      <div class="va-kp-disp" aria-live="assertive"><span class="va-kp-rs">₹</span><span class="va-kp-val"></span></div><div class="va-kp-grid">${keys}</div>`;
+    shell.append(el); kp.el = el;
+    el.addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-kp]'); if (!b || b.disabled) return;
+      ev.preventDefault();
+      const k = b.dataset.kp;
+      if (k === 'close') { const c = kp.cfg; kpClose(); if (c && c.cancel) c.cancel(); return; }
+      if (k === 'back') { kp.val = kp.val.slice(0, -1); kpPaint(); return; }
+      if (k === 'ok') { kpSubmit(); return; }
+      if (kp.val.length >= 7 || (kp.val === '' && k === '0')) return;
+      kp.val += k; kpPaint(); speakDigit(Number(k));
+    });
+    kpPaint();
+    if (va.open) paint();
+  }
+  async function kpSubmit() {
+    const n = Number(kp.val); if (!n) return;
+    const c = kp.cfg;
+    const r = await c.submit(n);
+    if (r === false) {                           // wrong amount: clear and let the worker try again
+      kp.val = ''; kpPaint(); app.toast(T('va_kp_mismatch'), 'err', 3500);
+      try { navigator.vibrate && navigator.vibrate(120); } catch (e) { /* ignore */ }
+      app.speak(T('va_kp_mismatch'), state.lang, null, { quiet: true });
+    } else kpClose();
+  }
+  function openVoiceKeypad(info) {
+    kpOpen({ prompt: T('va_kp_prompt'), submit: (n) => { sendKeypad(n); }, cancel: () => paint() });
+  }
+  // The Home mic's confirm screen asks this before saving: resolves true when the amount may be saved.
+  const MONEY_FIELDS = ['amount_paid', 'amount_pending', 'advance', 'amount', 'kharchi'];
+  app.keypad = {
+    open: kpOpen, close: kpClose,
+    threshold: () => Number((state.cfg && state.cfg.keypad_threshold) || 2000),
+    confirmEntry(d) {
+      const amt = Math.max(0, ...MONEY_FIELDS.map((f) => Number(d && d[f]) || 0));
+      if (amt < app.keypad.threshold()) return Promise.resolve(true);
+      return new Promise((resolve) => {
+        kpOpen({ prompt: T('va_kp_big'), submit: (n) => { if (n === amt) { resolve(true); return true; } return false; }, cancel: () => resolve(false) });
+      });
+    },
+  };
 
   /* ---------- lifecycle ---------- */
   app.hooks.afterRender.push(() => {

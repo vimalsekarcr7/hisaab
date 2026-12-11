@@ -57,6 +57,14 @@ class Settings:
         return _get("SARVAM_TRANSLATE_MODEL", "sarvam-translate:v1")
 
     @property
+    def keypad_threshold(self) -> float:
+        """voice-accuracy: amounts at or above this (rupees) must be typed on the keypad before saving."""
+        try:
+            return float(_get("KEYPAD_THRESHOLD", "2000"))
+        except ValueError:
+            return 2000.0
+
+    @property
     def database_path(self) -> str:
         explicit = os.environ.get("DATABASE_PATH", "").strip()
         if explicit:

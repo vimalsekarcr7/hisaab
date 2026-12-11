@@ -82,6 +82,7 @@ def health():
 def config():
     return {"worker_languages": i18n.WORKER_LANGUAGES, "cities": wages.CITIES,
             "sarvam_key_set": settings.sarvam_key_set,
+            "keypad_threshold": settings.keypad_threshold,   # voice-accuracy
             "min_wage_note": wages.MIN_WAGE_NOTE}
 
 
