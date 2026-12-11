@@ -124,6 +124,10 @@ def match(text: str) -> Optional[dict]:
         if _hit(n, toks, INJURY_LIST):
             return {"tool": "list_injuries", "args": {}}
         return {"tool": "open_injury_form", "args": {}}
+    from . import daily_voice  # daily: site check-in / ration card here
+    dm = daily_voice.match(text)  # daily:
+    if dm:  # daily:
+        return dm  # daily:
     from . import welfare_reg_voice  # welfare-reg: registration status / start phrases come first
     r = welfare_reg_voice.match(text)
     if r:

@@ -18,7 +18,8 @@ _BY_WORKER = ("injuries", "welfare_work_types", "welfare_regs", "wreg_reminders"
               "engagements", "evidence", "cases", "agent_sessions", "entries",
               "case_updates", "claim_wa_queue", "case_handovers", "safety_notes",  # claim:
               "chain_links", "hiring_terms", "chain_signals",  # chain:
-              "hearing_reminders")  # fix5:
+              "hearing_reminders",  # fix5:
+              "checkins", "daily_prefs", "ration_checklist")  # daily:
 
 
 def _clear(conn, wid: int) -> None:
