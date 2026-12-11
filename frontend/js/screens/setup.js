@@ -93,7 +93,8 @@ export function register(app) {
   app.screens.setup = () => {
     const st = stage();
     const body = { who: whoScreen, lang: langScreen, age: ageScreen, minor: minorScreen, notice: noticeScreen, details: detailsScreen, done: doneScreen, restore: restoreScreen, wapin: wapinScreen }[st]();
-    return `<div class="id-setup">${body}</div>`;
+    const art = st === 'who' || st === 'lang' ? '<div class="setup-art"><img src="/img/setup-pair.svg" alt="" width="360" height="210" decoding="async"></div>' : '';
+    return `${art}<div class="id-setup">${body}</div>`;
   };
 
   app.hooks.afterRender.push((root) => {

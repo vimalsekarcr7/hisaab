@@ -109,7 +109,7 @@ export function register(app) {
     const valid = sm.chain_valid !== false;
     const badge = `<div class="badge ${valid ? 'ok' : 'bad'}" role="status">${valid ? '🔒 ' + esc(T('locked')) : '⚠️ ' + esc(T('broken'))}</div>`;
     const top = `<div class="sum-card"><div><span class="small muted">${esc(T('owed'))}</span><b>${money(sm.net_owed)}</b></div>
-    <div><span class="small muted">${esc(T('total_short'))}</span><b style="color:var(--red)">${money(sm.total_shortfall)}</b></div></div>
+    <div><span class="small muted">${esc(T('total_short'))}</span><b style="color:var(--signal)">${money(sm.total_shortfall)}</b></div></div>
     <div style="height:8px"></div><button class="speak" data-action="speak-summary" style="width:100%">🔊 ${esc(T('hear_summary'))}</button>${app.slot('ledgerTop')}`;
     const adv = sm.advances && sm.advances.outstanding_total > 0 ? `<div class="lg-note"><b>🪙 ${esc(T('adv_title'))}: ${money(sm.advances.outstanding_total)}</b>
       <small>${esc(T('adv_ext'))} <em class="lg-verify">${esc(T('verify_cw'))}</em></small></div>` : '';

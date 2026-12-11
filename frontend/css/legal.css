@@ -1,8 +1,8 @@
 /* Privacy policy, terms and data-deletion pages. Same palette as the app, large readable type, mobile first. */
 :root{
-  --terra:#C2410C; --terra-d:#9A3412; --green:#166534; --green-l:#DCFCE7; --red:#B91C1C; --red-l:#FEE2E2;
-  --sand:#FEF3C7; --card:#FFFDF5; --ink:#1C1917; --ink2:#44403C; --line:#E7D9B0;
-  --font:'Noto Sans','Noto Sans Devanagari','Noto Sans Bengali','Noto Sans Oriya','Noto Sans Tamil','Noto Sans Telugu','Noto Sans Kannada','Noto Sans Malayalam',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --terra:#1F3A93; --terra-d:#152A6E; --green:#137A38; --green-l:#E6F4EA; --red:#A61B1E; --red-l:#FEF4F4; /* theme: tarp/paid/signal tokens */
+  --sand:#EEF0F2; --card:#FFFFFF; --ink:#14213D; --ink2:#4A5672; --line:#D5DAE1;
+  --font:'Anek Latin','Anek Devanagari','Anek Bangla','Anek Odia','Anek Tamil','Anek Telugu','Anek Kannada','Anek Malayalam','Noto Sans','Noto Sans Devanagari','Noto Sans Bengali','Noto Sans Oriya','Noto Sans Tamil','Noto Sans Telugu','Noto Sans Kannada','Noto Sans Malayalam',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -11,7 +11,7 @@ a{color:var(--terra-d);text-underline-offset:3px}
 :focus-visible{outline:4px solid #1D4ED8;outline-offset:2px;border-radius:8px}
 .lg-top{background:var(--terra);color:#fff;padding:14px 16px}
 .lg-top .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px}
-.lg-logo{width:42px;height:42px;border-radius:12px;background:#fff;color:var(--terra);font-weight:800;font-size:26px;display:grid;place-items:center;flex:none}
+.lg-logo{width:42px;height:42px;border-radius:12px;background:#FFB000;color:#14213D;font-weight:800;font-size:26px;display:grid;place-items:center;flex:none}
 .lg-top a{color:#fff;font-weight:800;font-size:22px;text-decoration:none}
 .lg-nav{background:var(--card);border-bottom:1px solid var(--line)}
 .lg-nav .in{max-width:760px;margin:0 auto;padding:6px 16px;display:flex;gap:6px 18px;flex-wrap:wrap}
@@ -35,7 +35,7 @@ ul,ol{padding-left:24px}
 .lg-steps li::before{content:counter(s);position:absolute;left:12px;top:12px;width:34px;height:34px;border-radius:50%;background:var(--terra);color:#fff;font-weight:800;display:grid;place-items:center}
 table{border-collapse:collapse;width:100%;font-size:17px;margin:10px 0}
 th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-th{background:#FDE68A}
+th{background:#FFF3D1}
 .table-wrap{overflow-x:auto}
 /* language blocks: only the chosen language (or English under a short summary) is shown */
 [data-l]{display:none}

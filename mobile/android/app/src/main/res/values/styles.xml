@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!-- Base application theme: Hisaab terracotta -->
+    <!-- Base application theme: Hisaab tarpaulin blue -->
     <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
         <item name="colorPrimary">@color/hisaab_terra</item>
         <item name="colorPrimaryDark">@color/hisaab_terra_dark</item>
@@ -16,7 +16,7 @@
         <item name="android:windowBackground">@color/hisaab_terra</item>
     </style>
 
-    <!-- Splash: terracotta with the rupee mark (Android 12+ system splash and the legacy drawable) -->
+    <!-- Splash: tarpaulin blue with the rupee mark (Android 12+ system splash and the legacy drawable) -->
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/hisaab_terra</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>

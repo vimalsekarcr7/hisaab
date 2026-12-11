@@ -72,7 +72,7 @@ def test_manifest_served(client):
     assert "manifest+json" in r.headers["content-type"]
     m = r.json()
     assert m["name"] == "Hisaab" and m["display"] == "standalone"
-    assert m["theme_color"] == "#C2410C" and m["background_color"] == "#FEF3C7"
+    assert m["theme_color"] == "#1F3A93" and m["background_color"] == "#EEF0F2"
     sizes = {i["sizes"] for i in m["icons"]}
     assert {"192x192", "512x512"} <= sizes
     assert any(i.get("purpose") == "maskable" for i in m["icons"])

@@ -6,7 +6,7 @@
 //    never for /api/health so the app can tell it is offline, never identity/casework data)
 //  - navigation with nothing cached: a tiny offline page
 // Bump VERSION to drop every old cache.
-const VERSION = 'v5';   // hardening: v5 adds the legal pages + hardening.js
+const VERSION = 'v6';   // v5 legal pages + hardening; v6 Tarpaulin & Marigold theme
 const SHELL = 'hisaab-shell-' + VERSION;
 const API = 'hisaab-api-' + VERSION;
 const FONTS = 'hisaab-fonts-' + VERSION;
@@ -18,7 +18,8 @@ const PRECACHE = [
   '/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png',
   '/css/features/evidence.css', '/css/features/gang.css', '/css/features/identity.css', '/css/features/langdetect.css', '/css/features/ledger.css',
   '/css/features/offline.css', '/css/features/voice-agent.css', '/css/features/welfare.css', '/css/features/whatsapp.css',
-  '/css/features/witness.css', '/css/legal.css', '/css/styles.css', '/privacy.html', '/terms.html', '/data-deletion.html', '/js/legal.js', '/js/features/hardening.js', '/js/api.js', '/js/app.js', '/js/core.js', '/js/evidence/media.js',
+  '/css/features/witness.css', '/css/legal.css', '/css/styles.css', '/css/tokens.css', '/privacy.html', '/terms.html', '/data-deletion.html',
+  '/img/hero-worker.svg', '/img/setup-pair.svg', '/img/empty-ledger.svg', '/js/legal.js', '/js/features/hardening.js', '/js/api.js', '/js/app.js', '/js/core.js', '/js/evidence/media.js',
   '/js/evidence/strings.js', '/js/evidence/witness.js', '/js/features/casework.js', '/js/features/evidence.js',
   '/js/features/gang-strings.js', '/js/features/gang.js', '/js/features/identity-strings.js', '/js/features/identity.js',
   '/js/features/index.js', '/js/features/ledger-strings.js', '/js/features/langdetect.js', '/js/features/ledger.js', '/js/features/offline.js',
@@ -30,9 +31,9 @@ const PRECACHE = [
 
 const OFFLINE_HTML = `<!doctype html><html lang="hi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Hisaab</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#FEF3C7;color:#1C1917;font-family:system-ui,sans-serif;text-align:center;padding:24px}
-.l{width:80px;height:80px;border-radius:20px;background:#C2410C;color:#fff;font-size:50px;font-weight:800;display:grid;place-items:center;margin:0 auto 16px}
-p{font-size:19px;margin:6px 0}button{margin-top:20px;min-height:56px;padding:0 28px;border:0;border-radius:16px;background:#C2410C;color:#fff;font-size:19px;font-weight:700}</style></head>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#EEF0F2;color:#14213D;font-family:system-ui,sans-serif;text-align:center;padding:24px}
+.l{width:80px;height:80px;border-radius:20px;background:#1F3A93;color:#FFB000;font-size:50px;font-weight:800;display:grid;place-items:center;margin:0 auto 16px}
+p{font-size:19px;margin:6px 0}button{margin-top:20px;min-height:56px;padding:0 28px;border:0;border-radius:14px;background:#FFB000;color:#14213D;font-size:19px;font-weight:700}</style></head>
 <body><main><div class="l">&#8377;</div><p>इंटरनेट नहीं है। कृपया इंटरनेट चालू करें।</p><p>No internet. Please connect and try again.</p>
 <button onclick="location.reload()">&#8635;</button></main></body></html>`;
 

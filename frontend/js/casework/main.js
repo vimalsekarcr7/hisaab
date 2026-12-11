@@ -53,7 +53,7 @@ async function boot() {
 }
 function logout(expired) { S.token = null; store.del('cw_token'); S.cw = null; S.loginError = expired ? 'Session expired. Please sign in again.' : null; showLogin(); }
 function showLogin() {
-  root.innerHTML = `<div class="cw-login"><div class="cw-card"><div class="cw-brand" style="color:var(--terra-d)"><span class="cw-logo" style="background:var(--terra);color:#fff">₹</span> Hisaab</div>
+  root.innerHTML = `<div class="cw-login"><div class="cw-card"><div class="cw-brand" style="color:var(--tarp-deep)"><span class="cw-logo" style="background:var(--tarp);color:#fff">₹</span> Hisaab</div>
     <h1>Caseworker sign in</h1><p class="muted">Helpdesk dashboard for wage cases. Workers share their diary with your helpdesk only after they consent.</p>
     <form id="login-form"><label class="f" for="org">Helpdesk code</label><input class="i" id="org" autocomplete="username" value="DEMO" required>
     <label class="f" for="pin">PIN</label><input class="i" id="pin" type="password" inputmode="numeric" autocomplete="current-password" required>
@@ -180,7 +180,7 @@ function whoBlock(wd) {
     <div class="cw-card"><h3>Money</h3><dl class="kv"><dt>Days worked</dt><dd>${sm.days_worked}</dd><dt>Earned (paid + pending)</dt><dd>${inr(sm.total_paid + sm.total_pending)}</dd><dt>Paid</dt><dd>${inr(sm.total_paid)}</dd>
     <dt>Pending</dt><dd>${inr(sm.total_pending)}</dd><dt>Advances</dt><dd>${inr(sm.total_advance)}</dd><dt>Overdue (s.17)</dt><dd>${inr(od.amount)}${od.oldest_due ? ` <span class="small muted">since ${esc(od.oldest_due)}; limitation to ${esc(od.limitation_until)}</span>` : ''}</dd>
     <dt>Below minimum wage</dt><dd>${inr(sm.total_shortfall)} (${sm.underpaid_days} days)</dd><dt>Notified rate</dt><dd>${rateTxt}</dd>
-    <dt>Evidence / witnesses</dt><dd>${wd.context.counts.evidence} / ${wd.context.counts.witnesses}</dd><dt>Ledger integrity</dt><dd>${wd.verify.valid ? 'Chain verified' : '<b style="color:var(--red)">Chain broken</b>'}</dd></dl></div></div>`;
+    <dt>Evidence / witnesses</dt><dd>${wd.context.counts.evidence} / ${wd.context.counts.witnesses}</dd><dt>Ledger integrity</dt><dd>${wd.verify.valid ? 'Chain verified' : '<b style="color:var(--signal)">Chain broken</b>'}</dd></dl></div></div>`;
 }
 
 function ledgerBlock(wd) {
