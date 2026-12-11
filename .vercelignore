@@ -14,3 +14,6 @@ backend/tests
 mobile
 dist
 scripts
+# accuracy harness: ship code + goldset + results, never the generated audio/cache
+eval/audio
+eval/cache

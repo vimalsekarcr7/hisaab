@@ -17,3 +17,6 @@ docs
 # Android project and APK output are not part of the server image
 mobile
 dist
+# accuracy harness: ship code + goldset + results, never the generated audio/cache
+eval/audio
+eval/cache

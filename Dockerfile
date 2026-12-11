@@ -11,8 +11,7 @@ RUN pip install --no-cache-dir -r /app/backend/requirements.txt
 
 COPY backend/ /app/backend/
 COPY frontend/ /app/frontend/
-COPY eval/goldset/ /app/eval/goldset/
-COPY eval/results/ /app/eval/results/
+COPY eval/ /app/eval/
 
 # workers are in India: "aaj" (today) must follow IST, not the container's UTC
 ENV TZ=Asia/Kolkata \
