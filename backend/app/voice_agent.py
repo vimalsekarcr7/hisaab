@@ -130,6 +130,10 @@ def _clean_ui(res: dict) -> dict:
 
 def _run(conn, worker, name: str, args: dict, confirmed: bool = False) -> dict:
     try:
+        if name == LOG_TOOL and not confirmed and args.get("transcript") and settings.sarvam_key_set:
+            # the work-log preview extracts fields with an LLM; use the fast model on the voice path
+            with sarvam.chat_override(model=settings.agent_model, reasoning=settings.agent_reasoning):
+                return agent_tools.run_tool(name, conn, worker, args, confirmed=confirmed)
         return agent_tools.run_tool(name, conn, worker, args, confirmed=confirmed)
     except Exception as exc:  # a tool bug must never break the conversation
         log.exception("tool %s failed: %s", name, exc)
@@ -237,8 +241,10 @@ def _log_step(conn, worker, st: dict, task: dict, lang: str) -> Reply:
         if data.get("error"):
             return _finish_tool(st, LOG_TOOL, res, lang, "task")
         return Reply(_speak(res, lang), "need_info", tool=LOG_TOOL, tool_result=data, source="task")
-    draft = dict(data.get("draft") or {})
-    task["draft"] = draft
+    draft = data.get("draft") or {}
+    if draft.get("start_time") and not draft.get("end_time"):
+        draft["start_time"] = None            # a lone start time next to "N hours" is a model guess
+    task["draft"] = draft = dict(draft)
     asked = task["asked"]
     q = None
     if not draft.get("contractor") and "contractor" not in asked:
