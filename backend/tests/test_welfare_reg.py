@@ -238,7 +238,7 @@ def wa_on(monkeypatch):
     return sent
 
 
-NOON = datetime(2026, 12, 11, 12, 0, tzinfo=welfare.IST)
+NOON = datetime.now(welfare.IST).replace(hour=12, minute=0, second=0, microsecond=0)   # today, noon IST (was a fixed date)
 
 
 def test_reminders_send_once_in_window_and_respect_optout(client, conn, wa_on):
