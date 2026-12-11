@@ -15,6 +15,7 @@ Live app: https://hisaab-indol-six.vercel.app · Caseworker: /casework.html · A
 - [ ] WhatsApp (if set up): your number linked by sending **DEMO** to the test number; a test voice note answered.
 - [ ] Rehearse with **"रद्द"/cancel** at the end of practice entries so the demo ledger stays clean.
 - [ ] Rehearse every spoken line below on the real phone at least twice.
+- [ ] **Warm-up, 1–2 minutes before going on stage:** open the app and ask the orb "मेरा कितना बाकी है?" once. The first request after the server has been idle can take 10–15 s (cold start); after that turns take ~2–5 s.
 
 ---
 
@@ -28,7 +29,7 @@ Live app: https://hisaab-indol-six.vercel.app · Caseworker: /casework.html · A
 | **1:00** | Read-back plays | Let it speak. "It understood site, contractor, hours, paid, pending — and it **flags ₹275 below minimum wage**. Nothing is saved until he says yes." |
 | **1:15** | Correction ✂️ | Say: **"नहीं, 9 घंटे"** → "He can fix just one thing — it re-reads." |
 | **1:30** | Confirm | Say: **"हाँ"** → "Saved. Every entry is hash-chained — **the record is locked**, change one day and the chain breaks." (open Ledger, point to 🔒) |
-| **1:50** | Team ✂️ | Hold orb: **"मैं और सुनीता ने 8 घंटे काम किया, 900 मिले"** → "Couples are often paid as '1.5 workers'. Hisaab gives **each person their own balance** — women's work becomes visible." → **"हाँ"** |
+| **1:50** | Team ✂️ | Hold orb: **"आज मैं और सुनीता ने सरजापुर साइट पर सुरेश के यहाँ 8 घंटे काम किया, 900 मिले"** → it reads back *"आप 450, सुनीता 450"*. "Couples are often paid as '1.5 workers'. Hisaab gives **each person their own balance** — women's work becomes visible." → **"हाँ"** |
 | **2:15** | Evidence ✂️ | More → My evidence: "His original voice notes and photos — UPI receipts, the site board — are kept with **SHA-256 hashes from the moment of capture**, ready for a Section 63 evidence certificate." |
 | **2:30** | Claim | Hold orb: **"शिकायत बनाओ"** → claim opens. "One tap: a **Section 45 Code on Wages application** in **Kannada, Hindi and English**, naming the contractor *and* the principal employer, citing s.17, s.43, s.59." |
 | **2:55** | Laptop: caseworker dashboard | "When he asks for help, the **helpdesk caseworker** sees the case — ledger, evidence, recovery tracked in rupees. Recovery happens through people; Hisaab is their evidence layer." |
