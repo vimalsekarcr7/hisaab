@@ -1,0 +1,93 @@
+# Who is my contractor? and the proof-strength meter
+
+Problem: in the diary a contractor is only a name. A self-written diary is weak evidence for a Code on Wages s.45
+claim. The worker has to show (1) who the employer is, (2) where, and which principal employer (builder / company)
+is liable if the contractor does not pay, (3) that they worked there, (4) the agreed wage. This feature adds an
+identity card per engagement (contractor x site) and a deterministic, explainable proof meter.
+
+Everything is derived from real database state. Nothing is invented: a check scores only for evidence that exists
+(not withdrawn) and is linked to that engagement (evidence.engagement_id, or evidence.entry_id of an entry of the
+engagement).
+
+## Scoring (0-100)
+
+| Check key | Weight | done | partial (50% of weight, rounded) |
+|---|---|---|---|
+| `diary_days` | 15 | >= 5 distinct work days (work / piece_work) on the engagement | 1-4 days |
+| `wage_agreed` | 10 | `wage_rate` > 0 | - |
+| `contractor_id` | 8 | full name (2+ words) or firm or licence no. | first name only |
+| `contractor_phone` | 7 | valid 10-digit mobile | - |
+| `upi_payment` | 15 | a non-withdrawn `upi_receipt` photo linked to the engagement | payer name recorded (`contractor_upi_name`) only |
+| `site_board` | 10 | a non-withdrawn `site_board` photo linked to the engagement | - |
+| `principal_employer` | 10 | principal employer named and (RERA no. or its address) | name only |
+| `site_location` | 5 | site address or lat/lng | site name only |
+| `witnesses` | 8 | >= 1 confirmed co-worker (`witnesses.confirmed_at`) on an entry of the engagement | - |
+| `voice_notes` | 6 | >= 3 original voice recordings linked to the engagement | 1-2 |
+| `chain_valid` | 6 | the worker's hash chain verifies and has entries | - |
+
+Levels: **strong** >= 75, **fair** 45-74, **weak** < 45. The summary names the single most valuable missing item
+(largest missing weight; ties go to the earlier row). Weights and thresholds live in `backend/app/proof.py`
+(`CHECKS`, `LEVELS`); `test_weights_sum_to_100_and_levels` pins them. Each check returns
+`{key, status, weight, points, label, detail, value, facts, how_to, action}`; `how_to` and `label` are localized in
+the 8 worker languages (`backend/app/proof_text.py`).
+
+## API
+
+- `GET /api/proof/engagements/{id}?lang=` card + meter. Owner worker token, or a caseworker with an active consented
+  link (read-only; they get a masked phone and a masked UPI ID, never the full values).
+- `PATCH /api/proof/engagements/{id}/contractor` owner only (`auth.require_worker_self`). Fields:
+  `contractor_name, contractor_phone, contractor_upi_name, contractor_upi_id, contractor_firm, contractor_licence_no,
+  principal_employer, principal_employer_address, site_rera_no, site_address, site_name, wage_rate`. Empty string clears.
+  Validation: phone = Indian mobile (6-9 start, 10 digits, +91 / leading 0 stripped), UPI ID `name@handle`,
+  RERA / licence 3-40 chars, wage 1-100000. 422 on bad input.
+- `GET /api/proof/workers/{worker_id}` level per engagement (feeds the ledger pill).
+
+Identity edits are plain engagement bookkeeping, the same as the existing "Edit details" screen
+(`PATCH /workers/{id}/engagements/{eid}`): they never touch `entries`, so the hash chain is unchanged (tested).
+The ledger has no append-only note pattern for engagement edits, so no parallel path was invented; each edit is
+audited through `identity.audit` (`proof_identity_update`, field names only, no phone / UPI values).
+Migration `130_proof.sql` adds `contractor_upi_name, contractor_upi_id, contractor_firm, contractor_licence_no,
+site_rera_no, principal_employer_address` to `engagements`.
+
+## Voice (no LLM needed, plus LLM tool specs)
+
+Tools: `get_proof_strength`, `set_contractor_phone` (confirm), `set_principal_employer` (confirm). Keyword routes
+(`proof_voice.py`, called first by `voice_agent_routes.match`) work with no Sarvam key. Examples:
+"Suresh का नंबर 9845000000 है", "Suresh's number is 98450 00000", "सुरेश का फोन नंबर 98450 00000 है",
+"कंपनी का नाम Nirmaan Homes है", "The company name is Nirmaan Homes", strength questions:
+"मेरा सबूत कितना पक्का है?", "how strong is my proof?", "আমার প্রমাণ কতটা মজবুত?",
+"என் ஆதாரம் எவ்வளவு வலுவானது". Phone and employer writes are read back and need a yes; the strength answer speaks
+the level plus the one most useful missing item and sends `ui.go = "proof"`. Employer-name extraction in the keyword
+route handles all 8 languages' "name" word; free-form phrasings are left to the LLM route.
+
+## Printed
+
+The worker complaint (`complaint_sections` hook) and the caseworker case packet get, per engagement that has
+entries, a "Who the employer is" table (contractor, firm, licence, phone, UPI name, principal employer, RERA,
+company address, site, map link) and a numbered "Proof attached" list derived from the same checks (only items that
+exist; the UPI ID is never printed). The existing s.45 statement and employer table already name the principal employer.
+
+## Demo data
+
+Seeded for the Sarjapur engagement by `seed.seed_diary` (so both the boot seed and `demo_reset` produce it, and
+real workers are never touched): Suresh Yadav, 98450 00000, UPI name SURESH YADAV, Yadav Labour Supply (demo),
+principal employer Nirmaan Homes Pvt Ltd (demo) (fictional), RERA `PRM/KA/RERA/DEMO/0001`, "Sarjapur Road,
+Bengaluru (demo site)", one demo site-board image and one demo receipt image
+(`backend/app/demo_assets/*.png`, clearly labelled DEMO, no real app branding; stored through
+`evidence.store_evidence` with hashes and custody), one confirmed witness "Sunita (demo)". Result: **strong, 94/100,
+exactly one missing item: `voice_notes`** (so the demo can show a prompt). The Whitefield engagement is left
+unchanged (weak), as a real worker's would be.
+
+## Frontend
+
+`frontend/js/features/proof.js`, `proof-strings.js`, `frontend/css/features/proof.css` (loaded by the module, no
+index.html change). Screen `proof` (reached from More, the ledger pill, or voice `ui.go`). The ledger pill uses the
+new slot `ledgerEngExtras` (one line in `screens/ledger.js`) and falls back to DOM injection after render if a
+restyled ledger drops the slot. Photo actions call `app.evidence.startPhoto` with the right `kind` and
+`engagementId`; the witness action calls the existing witness API and `app.evidence.showWitness`.
+
+## Needs native review
+
+Hindi and English strings are reviewed. Bengali, Odia, Tamil, Telugu, Kannada and Malayalam (frontend
+`proof-strings.js` and backend `proof_text.py`) are drafts and need a native speaker's review before launch.
+Legal wording ("the company that owns the project can be held responsible") should be checked by a caseworker.

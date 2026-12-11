@@ -1,0 +1,72 @@
+/* proof: "Who is my contractor?" screen + ledger pill. Only CSS custom properties (with fallbacks that match
+   both the current and the upcoming theme); flat and calm; touch targets >= 48px; sentence case. */
+.pf {
+  --pf-ink: var(--ink, #1C1917);
+  --pf-muted: var(--muted, var(--ink2, #57534E));
+  --pf-surface: var(--surface, var(--card, #fff));
+  --pf-line: var(--line, #E7E5E4);
+  --pf-accent: var(--marigold, var(--accent, var(--terra, #C2410C)));
+  --pf-good: var(--paid, var(--green, #16A34A));
+  --pf-bad: var(--signal, var(--red, #DC2626));
+  --pf-radius: var(--r, 16px);
+  color: var(--pf-ink);
+}
+.pf h1 { margin: 4px 0 12px; }
+.pf h2 { margin: 0; font-size: 20px; }
+.pf-card { background: var(--pf-surface); border: 1px solid var(--pf-line); border-radius: var(--pf-radius); padding: 16px; margin-bottom: 14px; }
+.pf-unset { color: var(--pf-muted); font-weight: 400; }
+
+/* picker */
+.pf-pick { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 6px; }
+.pf-chip { flex: 0 0 auto; min-height: 48px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--pf-line); background: var(--pf-surface); color: var(--pf-ink); font: inherit; font-size: 16px; }
+.pf-chip.on { border-color: var(--pf-accent); box-shadow: inset 0 0 0 1px var(--pf-accent); font-weight: 700; }
+
+/* identity card */
+.pf-head { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+.pf-avatar { flex: 0 0 56px; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; font-weight: 700; background: var(--pf-accent); color: var(--on-accent, #fff); }
+.pf-who { min-width: 0; }
+.pf-sub { margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--pf-muted); font-size: 17px; }
+.pf-call { display: inline-flex; align-items: center; min-height: 48px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--pf-accent); color: var(--pf-accent); font-weight: 700; text-decoration: none; }
+.pf-kv { display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-top: 1px solid var(--pf-line); }
+.pf-k { font-size: 14px; color: var(--pf-muted); }
+.pf-v { font-size: 17px; overflow-wrap: anywhere; }
+.pf-why { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; border: 1px dashed var(--pf-line); color: var(--pf-muted); font-size: 15px; }
+.pf-link { background: none; border: 0; padding: 0 4px; min-height: 48px; font: inherit; font-size: 15px; font-weight: 700; color: var(--pf-accent); text-decoration: underline; }
+
+/* meter */
+.pf-mh { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.pf-cap { display: block; font-size: 14px; color: var(--pf-muted); }
+.pf-level { font-size: 24px; font-weight: 800; }
+.pf-score { font-size: 15px; color: var(--pf-muted); margin-left: 4px; }
+.pf-level.pf-strong, .pf-pill.pf-strong { color: var(--pf-good); }
+.pf-level.pf-fair, .pf-pill.pf-fair { color: var(--pf-accent); }
+.pf-level.pf-weak, .pf-pill.pf-weak { color: var(--pf-bad); }
+.pf-hear { flex: 0 0 48px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--pf-line); background: var(--pf-surface); font-size: 22px; }
+.pf-bar { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin: 12px 0; }
+.pf-bar i { height: 12px; border-radius: 4px; background: var(--pf-line); }
+.pf-bar.pf-strong i.on { background: var(--pf-good); }
+.pf-bar.pf-fair i.on { background: var(--pf-accent); }
+.pf-bar.pf-weak i.on { background: var(--pf-bad); }
+.pf-sum { margin: 0 0 8px; font-size: 17px; }
+.pf-list { list-style: none; margin: 0; padding: 0; }
+.pf-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--pf-line); min-height: 48px; }
+.pf-ic { flex: 0 0 26px; font-size: 20px; text-align: center; }
+.pf-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.pf-txt b { font-weight: 600; font-size: 16px; }
+.pf-txt small { color: var(--pf-muted); font-size: 14px; }
+.pf-row.pf-done .pf-txt b { color: var(--pf-ink); }
+.pf-act { flex: 0 0 auto; min-height: 48px; max-width: 46%; padding: 0 14px; border-radius: 12px; border: 1px solid var(--pf-accent); background: transparent; color: var(--pf-accent); font: inherit; font-size: 15px; font-weight: 700; }
+
+/* buttons + form */
+.pf-btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 18px; border-radius: 14px; border: 1px solid var(--pf-line); background: var(--pf-surface); color: var(--pf-ink); font: inherit; font-size: 17px; font-weight: 700; flex: 1; }
+.pf-btn.pf-primary { background: var(--pf-accent); border-color: var(--pf-accent); color: var(--on-accent, #fff); }
+.pf-wide { width: 100%; margin-bottom: 14px; }
+.pf-btns { display: flex; gap: 10px; margin-top: 12px; }
+.pf-f { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; }
+.pf-f label { font-size: 14px; color: var(--pf-muted); }
+.pf-input { width: 100%; min-height: 52px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--pf-line); background: var(--pf-surface); color: var(--pf-ink); font: inherit; font-size: 17px; }
+.pf-input:focus { outline: 2px solid var(--pf-accent); outline-offset: 1px; }
+
+/* ledger engagement card pill */
+.pf-eng { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: 6px 0; }
+.pf-pill { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid currentColor; font-size: 14px; font-weight: 700; background: transparent; }
