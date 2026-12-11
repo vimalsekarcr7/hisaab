@@ -167,7 +167,8 @@ def test_voice_status_answer_with_next_date(client, conn):
     client.post(f"/api/casework/cases/{case['id']}/worker-update", json={"hearing_date": day})
     wk = db.get_worker(conn, w["id"])
     res = agent_tools.run_tool("get_case_status", conn, wk, {})
-    assert res["ok"] and day in res["speak"] and res["ui"]["go"] == "mycase"
+    from app import i18n
+    assert res["ok"] and i18n.spoken_date(wk["language"], day) in res["speak"] and res["ui"]["go"] == "mycase"  # fix5: spoken date
     assert res["data"]["next_date"] == day
     res = agent_tools.run_tool("get_case_status", conn, wk, {"language": "en-IN"})
     assert "Next date" in res["speak"]

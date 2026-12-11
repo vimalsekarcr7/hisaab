@@ -321,7 +321,9 @@ def voice_answer(conn, worker: dict, lang: Optional[str] = None) -> dict:
     if not tl["cases"]:
         return {"ok": True, "speak": claim_text.t("case_none", lang), "ui": {"go": "help"}, "data": {"cases": []}}
     c = tl["cases"][0]
-    when = claim_text.t("next_date", lang, date=c["next_date"]) if c["next_date"] else claim_text.t("no_date", lang)
+    # fix5: say "20 दिसंबर", not "2026-12-20"
+    when = (claim_text.t("next_date", lang, date=i18n.spoken_date(lang, c["next_date"])) if c["next_date"]
+            else claim_text.t("no_date", lang))
     return {"ok": True,
             "speak": claim_text.t("case_answer", lang, org=c["org_name"], status=c["status_text"], when=when),
             "ui": {"go": "mycase"},

@@ -321,7 +321,7 @@ def test_case_status_answers_with_no_sarvam_key(client, conn, monkeypatch):
                  "when is my next hearing?", "अगली तारीख कब है?"):
         r = turn(conn, worker, text, "hi-IN" if text[0] not in "mwW" else "en-IN", key=False)
         assert r.tool == "get_case_status" and r.state == "done" and r.ui.get("go") == "mycase", (text, r)
-        assert hearing in r.text, (text, r.text)
+        assert f" {int(hearing[8:])} " in f" {r.text} " and hearing not in r.text, (text, r.text)  # spoken date ("20 दिसंबर"), not ISO
 
 
 def test_case_status_for_a_worker_without_a_case(client, conn):
