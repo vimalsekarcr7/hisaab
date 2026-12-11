@@ -189,31 +189,34 @@ def _open() -> Conn:
 
 def run_migrations(conn: Conn) -> list:
     """Apply pending migrations; returns the names applied now."""
-    if conn.is_postgres:
-        conn.execute("SELECT pg_advisory_lock(727274)")  # several workers booting at once
-    try:
+    # Transaction-level advisory locks (not session locks): they are safe behind a
+    # transaction-pooling proxy such as Neon's pooler, and are released on COMMIT/ROLLBACK.
+    def _lock():
+        if conn.is_postgres:
+            conn.execute("SELECT pg_advisory_xact_lock(727274)")  # several workers booting at once
+
+    with conn.transaction():
+        _lock()
         conn.execute("CREATE TABLE IF NOT EXISTS schema_migrations "
                      "(name TEXT PRIMARY KEY, applied_at TEXT)")
-        done = {r["name"] for r in conn.execute("SELECT name FROM schema_migrations").fetchall()}
-        applied = []
-        for path in migration_files():
-            if path.name in done:
-                continue
-            stmts = split_statements(path.read_text(encoding="utf-8"))
-            with conn.transaction():
-                if conn.execute("SELECT 1 AS x FROM schema_migrations WHERE name=?",
-                                (path.name,)).fetchone():
-                    continue  # another process applied it while we waited for the lock
-                for stmt in stmts:
-                    conn.execute(to_postgres_ddl(stmt) if conn.is_postgres else stmt)
-                conn.execute("INSERT INTO schema_migrations (name, applied_at) VALUES (?, ?)",
-                             (path.name, _utc_now()))
-            applied.append(path.name)
-            log.info("applied migration %s", path.name)
-        return applied
-    finally:
-        if conn.is_postgres:
-            conn.execute("SELECT pg_advisory_unlock(727274)")
+    done = {r["name"] for r in conn.execute("SELECT name FROM schema_migrations").fetchall()}
+    applied = []
+    for path in migration_files():
+        if path.name in done:
+            continue
+        stmts = split_statements(path.read_text(encoding="utf-8"))
+        with conn.transaction():
+            _lock()
+            if conn.execute("SELECT 1 AS x FROM schema_migrations WHERE name=?",
+                            (path.name,)).fetchone():
+                continue  # another process applied it while we waited for the lock
+            for stmt in stmts:
+                conn.execute(to_postgres_ddl(stmt) if conn.is_postgres else stmt)
+            conn.execute("INSERT INTO schema_migrations (name, applied_at) VALUES (?, ?)",
+                         (path.name, _utc_now()))
+        applied.append(path.name)
+        log.info("applied migration %s", path.name)
+    return applied
 
 
 def _utc_now() -> str:

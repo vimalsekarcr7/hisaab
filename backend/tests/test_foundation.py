@@ -301,3 +301,26 @@ def test_tool_log_work_entry_needs_details(client):
         w = _worker(c, "en-IN")
         r = agent_tools.run_tool("log_work_entry", c, w, {"transcript": "hello there"})
         assert r["ok"] is False and "hours" in r["speak"]
+
+
+def test_seed_repairs_half_finished_demo(monkeypatch):
+    """Production hit this: the container was killed after the demo worker was inserted but
+    before its diary was written; the next boot must fill the diary, not skip or duplicate."""
+    import os, tempfile
+    from datetime import date
+    from app import db, seed
+    path = os.path.join(tempfile.mkdtemp(), "repair.db")
+    monkeypatch.setenv("DATABASE_PATH", path)
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    db.init_db()
+    with db.get_conn() as conn:
+        conn.insert("INSERT INTO workers (name, language, city, created_at) VALUES "
+                    "('Ramesh Kumar','hi-IN','Bengaluru','2026-01-01')", ())
+    seed.seed_demo(date(2026, 12, 11))
+    with db.get_conn() as conn:
+        assert conn.execute("SELECT COUNT(*) AS n FROM workers").fetchone()["n"] == 1
+        assert conn.execute("SELECT COUNT(*) AS n FROM entries").fetchone()["n"] == 12
+        assert conn.execute("SELECT COUNT(*) AS n FROM engagements").fetchone()["n"] == 2
+    seed.seed_demo(date(2026, 12, 11))  # idempotent
+    with db.get_conn() as conn:
+        assert conn.execute("SELECT COUNT(*) AS n FROM entries").fetchone()["n"] == 12

@@ -19,23 +19,40 @@ PLAN = [
 def seed_demo(today: date = None) -> None:
     today = today or date.today()
     with db.get_conn() as conn:
-        # several serverless containers can boot at once on Postgres: seed only once
-        if conn.dialect == "postgres":
-            conn.execute("SELECT pg_advisory_lock(727275)")
-        try:
-            _seed_if_empty(conn, today)
-        finally:
-            if conn.dialect == "postgres":
-                conn.execute("SELECT pg_advisory_unlock(727275)")
+        _seed_if_empty(conn, today)
+
+
+def _demo_worker_to_repair(conn):
+    """A half-finished earlier seed (demo worker created, diary missing) is repaired, never duplicated.
+    Only applies when the lone worker is the demo worker with no entries."""
+    rows = conn.execute("SELECT id, name FROM workers ORDER BY id LIMIT 2").fetchall()
+    if len(rows) != 1 or rows[0]["name"] != "Ramesh Kumar":
+        return None
+    wid = rows[0]["id"]
+    if conn.execute("SELECT 1 AS x FROM entries WHERE worker_id=? LIMIT 1", (wid,)).fetchone():
+        return None
+    # engagements left behind by the failed attempt have no entries: safe to drop and recreate
+    conn.execute("DELETE FROM engagements WHERE worker_id=?", (wid,))
+    return wid
 
 
 def _seed_if_empty(conn, today: date) -> None:
-    if True:
-        if db.worker_count(conn):
+    # all-or-nothing: a failure part-way must not leave a worker with an empty diary
+    with conn.transaction():
+        if conn.dialect == "postgres":
+            # several serverless containers can boot at once: seed only once. A transaction-level
+            # lock is safe behind Neon's transaction-pooling proxy (session locks are not).
+            conn.execute("SELECT pg_advisory_xact_lock(727275)")
+        new_id = _demo_worker_to_repair(conn) if db.worker_count(conn) else None
+        if db.worker_count(conn) and new_id is None:
             return
-        now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
-        new_id = conn.insert("INSERT INTO workers (name, language, city, phone, created_at) "
-                             "VALUES (?,?,?,?,?)", ("Ramesh Kumar", "hi-IN", "Bengaluru", None, now))
+        if new_id is None:
+            now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+            new_id = conn.insert("INSERT INTO workers (name, language, city, phone, created_at) "
+                                 "VALUES (?,?,?,?,?)", ("Ramesh Kumar", "hi-IN", "Bengaluru", None, now))
+        else:
+            import logging
+            logging.getLogger("hisaab").warning("repairing a half-finished demo seed for worker %s", new_id)
         worker = db.get_worker(conn, new_id)
         # 14-day window ending yesterday; Sundays are rest days -> exactly 12 work days
         days = [today - timedelta(days=n) for n in range(14, 0, -1)]
