@@ -101,3 +101,9 @@ details summary{cursor:pointer}
 .cw-toast.err{background:var(--red)}
 .cw-empty{padding:26px;text-align:center;color:var(--ink2)}
 @media print{.cw-side,.cw-top .btn{display:none}.cw-shell{display:block}}
+
+/* reset: demo reset button and in-page confirmation modal */
+.cw-user .cw-reset-btn{background:rgba(255,255,255,.18);border:1px dashed rgba(255,255,255,.6)}
+.cw-modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:60;padding:16px}
+.cw-modal-box{background:#fff;color:#1C1917;border-radius:14px;padding:20px;max-width:440px;width:100%;box-shadow:var(--shadow)}
+.cw-modal-box h3{margin:0 0 8px}

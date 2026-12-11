@@ -238,7 +238,7 @@ function render(first) {
   const scroll = window.scrollY;
   root.innerHTML = `<div class="cw-shell"><aside class="cw-side"><div class="cw-brand"><span class="cw-logo">₹</span>Hisaab</div>
     <nav class="cw-nav" aria-label="Main">${navBtn('overview', '📊', 'Overview')}${navBtn('cases', '📋', 'Cases')}${navBtn('workers', '👷', 'Workers')}</nav>
-    <div class="cw-user"><b>${esc(S.cw.name)}</b>${esc(S.cw.org_name || S.cw.org_id)}<button data-act="logout">Sign out</button></div></aside>
+    <div class="cw-user"><b>${esc(S.cw.name)}</b>${esc(S.cw.org_name || S.cw.org_id)}${S.cw.demo_reset ? '<button data-act="reset-demo-open" class="cw-reset-btn">Reset demo data</button>' : ''}<button data-act="logout">Sign out</button></div></aside>
     <main class="cw-main"><div class="cw-top"><h1>${esc(TITLES[S.view])}</h1><span class="cw-sp"></span><span class="small muted">English dashboard. Worker words are shown in the worker's language.</span></div>${body}</main></div>`;
   if (!first) window.scrollTo(0, scroll);
 }
@@ -248,6 +248,27 @@ const val = (id) => ($('#' + id) || {}).value || '';
 const ACTIONS = {
   nav: (el) => go(el.dataset.view),
   logout: () => logout(false),
+  // reset: in-page confirmation modal (no native dialogs) for the one-tap demo reset
+  'reset-demo-open': () => {
+    const m = document.createElement('div');
+    m.className = 'cw-modal'; m.id = 'reset-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'reset-title');
+    m.innerHTML = `<div class="cw-modal-box"><h3 id="reset-title">Reset demo data?</h3>
+      <p>Only the demo worker Ramesh (HS-1001) is reset to the 12-day demo diary. Real workers are never affected.</p>
+      <p class="small muted">His entries, team, injuries, evidence and cases are replaced by the original demo data.</p>
+      <div id="reset-result" class="small" role="status"></div>
+      <div class="row" style="margin-top:14px;gap:8px;justify-content:flex-end"><button class="btn" data-act="reset-demo-close" id="reset-cancel">Cancel</button><button class="btn primary" data-act="reset-demo-go" id="reset-go">Reset demo data</button></div></div>`;
+    document.body.appendChild(m); $('#reset-cancel').focus();
+  },
+  'reset-demo-close': () => { const m = $('#reset-modal'); if (m) m.remove(); },
+  'reset-demo-go': async () => {
+    const out = $('#reset-result'); $('#reset-go').disabled = true; out.textContent = 'Resetting...';
+    try {
+      const r = await post('/casework/admin/reset-demo');
+      out.innerHTML = `<b>Done.</b> ${r.entries} entries, balance owed ${inr(r.balance)}, ${r.cases} cases, ledger chain ${r.chain_valid ? 'verified' : 'BROKEN'}.`;
+      $('#reset-go').hidden = true; $('#reset-cancel').textContent = 'Close';
+      go(S.view === 'case' || S.view === 'worker' ? 'overview' : S.view);
+    } catch (e) { out.textContent = e.message || 'Reset failed'; $('#reset-go').disabled = false; }
+  },
   'open-case': (el) => go('case', el.dataset.id),
   'open-worker': (el) => go('worker', el.dataset.id),
   'apply-filters': () => { S.filters = { status: val('f-status'), q: val('f-q').trim() }; return go('cases'); },
