@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 
 from ..config import settings  # reset:
 
-from .. import chain, agent_tools, auth, casework, casework_text, db, demo_reset, gang, i18n, ledger, packet, proof, wages  # gang: +gang; reset: +demo_reset; proof: +proof
+from .. import chain, settle, agent_tools, auth, casework, casework_text, db, demo_reset, gang, i18n, ledger, packet, proof, wages  # gang: +gang; reset: +demo_reset; proof: +proof; settle: +settle
 
 router = APIRouter()
 
@@ -319,7 +319,8 @@ def case_packet(case_id: int, request: Request, lang: str = "en-IN"):
         return HTMLResponse(packet.render(w, c, rows, summ, ver, ctx, notes, events, lang,
                                           casework.org_name(conn, org),
                                           team_html=gang.packet_section(conn, w, lang) + proof.section_html(conn, w, [lang, "en-IN"])
-                                          + chain.packet_section(conn, w, lang)))  # gang: / proof: / chain:
+                                          + chain.packet_section(conn, w, lang)
+                                          + settle.section_html(conn, w, [lang, "en-IN"])))  # gang: / proof: / chain: / settle:
 
 
 @router.get("/casework/workers")

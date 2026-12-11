@@ -107,7 +107,7 @@ export function register(app) {
   function meterHtml(d) {
     const pr = d.proof, filled = Math.round(pr.score / 10);
     const segs = Array.from({ length: 10 }, (_, i) => `<i class="${i < filled ? 'on' : ''}"></i>`).join('');
-    const items = pr.checks.map((c) => {
+    const items = pr.checks.concat(pr.bonus || []).map((c) => { // settle: optional checks (contractor accepted, letter sent)
       const sub = c.status === 'done' ? [c.detail, c.value].filter(Boolean).map(esc).join(' · ') : esc(c.how_to || '');
       return `<li class="pf-row pf-${c.status}"><span class="pf-ic" aria-hidden="true">${ICON[c.status]}</span>
         <div class="pf-txt"><b>${esc(c.label)}</b>${sub ? `<small>${sub}</small>` : ''}</div>
