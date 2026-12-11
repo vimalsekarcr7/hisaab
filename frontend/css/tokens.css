@@ -1,0 +1,16 @@
+/* Hisaab design tokens: "Tarpaulin & Marigold". The only place colours, type scale and radii are defined.
+   Used by the app, caseworker dashboard, witness, set-PIN and eval pages. See docs/design/THEME.md. */
+:root{
+  --tarp:#1F3A93; --tarp-deep:#152A6E; --tarp-tint:#E3E8F7;
+  --marigold:#FFB000; --marigold-tint:#FFF3D1; --amber-ink:#7A4B00;
+  --concrete:#EEF0F2; --surface:#FFFFFF;
+  --signal:#D62F32; --signal-ink:#A61B1E; --signal-tint:#FEF4F4;
+  --paid:#137A38; --paid-tint:#E6F4EA;
+  --ink:#14213D; --ink-2:#4A5672; --line:#D5DAE1; --line-strong:#8793A8;
+  --r-sm:10px; --r-md:14px; --r-lg:20px;
+  /* type scale */
+  --t-s:14px; --t-b:17px; --t-m:20px; --t-l:26px; --t-xl:34px; --t-num:56px;
+  /* one family for every script; each Anek script covers only its own glyphs, so the stack picks per character */
+  --font:'Anek Latin','Anek Devanagari','Anek Bangla','Anek Odia','Anek Tamil','Anek Telugu','Anek Kannada','Anek Malayalam',
+    'Noto Sans','Noto Sans Devanagari','Noto Sans Bengali','Noto Sans Oriya','Noto Sans Tamil','Noto Sans Telugu','Noto Sans Kannada','Noto Sans Malayalam',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-label="An empty ledger book">
+<ellipse cx="80" cy="108" rx="62" ry="7" fill="#14213D" opacity=".08"/>
+<path d="M18 30l62 10v64L18 94z" fill="#fff" stroke="#14213D" stroke-width="3" stroke-linejoin="round"/>
+<path d="M142 30L80 40v64l62-10z" fill="#fff" stroke="#14213D" stroke-width="3" stroke-linejoin="round"/>
+<path d="M80 40v64" stroke="#14213D" stroke-width="3"/>
+<g stroke="#D5DAE1" stroke-width="3" stroke-linecap="round"><path d="M28 46l42 7M28 58l42 7M28 70l42 7M90 53l42-7M90 65l42-7M90 77l42-7"/></g>
+<path d="M12 28l8 70 8 2-2-72z" fill="#1F3A93" opacity="0"/>
+<circle cx="112" cy="30" r="20" fill="#FFB000"/>
+<circle cx="112" cy="30" r="14.5" fill="none" stroke="#E89A00" stroke-width="2"/>
+<text x="112" y="38" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="22" fill="#14213D">&#8377;</text>
+</svg>

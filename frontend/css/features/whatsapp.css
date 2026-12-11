@@ -1,5 +1,5 @@
 /* WhatsApp link screen */
 .wa-code-card{text-align:center}
-.wa-code{font-size:34px;font-weight:800;letter-spacing:2px;padding:14px;margin:8px 0;border-radius:14px;background:var(--green-l);color:var(--green);word-break:break-all}
+.wa-code{font-size:34px;font-weight:800;letter-spacing:2px;padding:14px;margin:8px 0;border-radius:14px;background:var(--paid-tint);color:var(--paid);word-break:break-all}
 .wa-num{padding:8px 0;font-size:18px}
-.wa-off{background:var(--red-l);color:var(--red);font-weight:600}
+.wa-off{background:var(--signal-tint);color:var(--signal);font-weight:600}

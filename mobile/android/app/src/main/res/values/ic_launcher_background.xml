@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#C2410C</color>
-    <color name="hisaab_terra">#C2410C</color>
-    <color name="hisaab_terra_dark">#9A3412</color>
-    <color name="hisaab_sand">#FEF3C7</color>
+    <color name="ic_launcher_background">#1F3A93</color>
+    <color name="hisaab_terra">#1F3A93</color>
+    <color name="hisaab_terra_dark">#152A6E</color>
+    <color name="hisaab_sand">#EEF0F2</color>
 </resources>

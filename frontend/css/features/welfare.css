@@ -1,12 +1,12 @@
 /* welfare feature styles: injury log + benefits helper. Prefix wf- */
 .wf-quick{display:flex;gap:10px;margin:0 0 12px}
-.wf-qbtn{flex:1;min-height:52px;border-radius:16px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:17px;padding:0 10px}
-.wf-qbtn.red{border-color:#FCA5A5;background:var(--red-l);color:var(--red)}
+.wf-qbtn{flex:1;min-height:52px;border-radius:999px;border:2px solid var(--line);background:var(--surface);font-weight:700;font-size:17px;padding:0 10px}
+.wf-qbtn.red{border-color:var(--signal);background:var(--signal-tint);color:var(--signal-ink)}
 .wf-intro p{margin:0 0 8px}
 .wf-row{display:flex;align-items:center;gap:10px}
-.wf-verify{display:inline-block;font-size:12px;font-weight:700;color:var(--amber);border:1.5px solid var(--amber);border-radius:999px;padding:1px 8px;margin-left:4px}
+.wf-verify{display:inline-block;font-size:12px;font-weight:700;color:var(--amber-ink);border:1.5px solid var(--amber-ink);border-radius:999px;padding:1px 8px;margin-left:4px}
 .wf-big{min-height:64px;font-size:20px;margin:6px 0 14px}
-.btn-red{background:var(--red);color:#fff}
+.btn-red{background:var(--signal);color:#fff}
 .wf-gap{margin-top:10px}
 .wf-card .wf-head{display:flex;flex-direction:column;gap:2px}
 .wf-what{margin:8px 0;font-size:18px;overflow-wrap:anywhere}
@@ -14,13 +14,13 @@
 .wf-hash{font-family:ui-monospace,Menlo,Consolas,monospace;margin-bottom:8px}
 .wf-actions{margin-bottom:8px}
 .wf-actions .btn{font-size:15px;min-height:52px}
-.wf-ok{border-color:#86EFAC;background:var(--green-l);color:var(--green);font-weight:700}
-.wf-phone{display:inline-block;margin:4px 0;font-weight:800;font-size:19px;color:var(--green);text-decoration:none}
+.wf-ok{border-color:var(--paid);background:var(--paid-tint);color:var(--paid);font-weight:700}
+.wf-phone{display:inline-block;margin:4px 0;font-weight:800;font-size:19px;color:var(--paid);text-decoration:none}
 .wf-q{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .wf-q label{font-weight:800;font-size:19px}
 .wf-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
 .wf-chip{margin:0}
-.wf-chip.on{background:var(--terra);color:#fff;border-color:var(--terra-d)}
+.wf-chip.on{background:var(--tarp);color:#fff;border-color:var(--tarp-deep)}
 .wf-ta{min-height:96px;resize:vertical;margin-bottom:8px}
 .wf-stepper{display:flex;align-items:center;justify-content:center;gap:18px}
 .wf-stepper .btn{width:72px;min-height:64px;font-size:30px}
@@ -28,19 +28,19 @@
 .wf-thumbs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
 .wf-thumb{position:relative;width:84px;height:84px}
 .wf-thumb img{width:100%;height:100%;object-fit:cover;border-radius:12px;border:2px solid var(--line)}
-.wf-x{position:absolute;top:-8px;right:-8px;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-weight:800}
-.wf-days-card .lbl{color:var(--ink2);font-weight:700}
-.wf-bignum{font-size:56px;font-weight:800;color:var(--terra-d);line-height:1.1}
+.wf-x{position:absolute;top:-8px;right:-8px;width:32px;height:32px;border-radius:50%;background:var(--signal);color:#fff;font-weight:800}
+.wf-days-card .lbl{color:var(--ink-2);font-weight:700}
+.wf-bignum{font-size:var(--t-num);color:var(--tarp);line-height:1.1}
 .wf-prog{height:16px;border-radius:999px;background:#fff;border:2px solid var(--line);overflow:hidden;margin:8px 0}
-.wf-prog i{display:block;height:100%;background:var(--green)}
+.wf-prog i{display:block;height:100%;background:var(--paid)}
 .wf-line{margin:4px 0}
-.wf-good{color:var(--green);font-weight:800;font-size:19px;margin:6px 0}
-.wf-warn{color:var(--amber);font-weight:800;font-size:19px;margin:6px 0}
+.wf-good{color:var(--paid);font-weight:700;font-size:19px;margin:6px 0}
+.wf-warn{color:var(--amber-ink);font-weight:700;font-size:19px;margin:6px 0}
 .wf-eng{display:flex;flex-direction:column;gap:6px;padding:8px 0;border-bottom:1px dashed var(--line)}
 .wf-seg{display:flex;gap:8px}
 .wf-steps{list-style:none;margin:8px 0;padding:0}
 .wf-step{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--line)}
 .wf-step p{margin:2px 0 0}
 .wf-check{display:flex;gap:12px;align-items:flex-start;min-height:48px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:16px}
-.wf-check input{width:26px;height:26px;flex:none;accent-color:var(--green);margin-top:2px}
-.hc-ref b{display:block;color:var(--terra-d)}
+.wf-check input{width:26px;height:26px;flex:none;accent-color:var(--paid);margin-top:2px}
+.hc-ref b{display:block;color:var(--tarp-deep)}

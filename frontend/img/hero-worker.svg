@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 230" role="img" aria-label="A construction worker speaking into his phone">
+<defs>
+<pattern id="chk" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#D62F32"/><path d="M0 4.5h9M4.5 0v9" stroke="#fff" stroke-width="1.6" opacity=".85"/></pattern>
+<clipPath id="cut"><rect width="220" height="230"/></clipPath>
+</defs>
+<g clip-path="url(#cut)">
+<!-- scaffold and rebar behind -->
+<g stroke="#4A66C4" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75">
+<path d="M14 0v230M206 0v230M14 52h192M14 128h192"/>
+<path d="M14 128L206 52" stroke-width="2.5"/>
+</g>
+<g stroke="#4A66C4" stroke-width="2" opacity=".5"><path d="M34 0v52M54 0v52M174 0v52M194 0v52"/></g>
+<!-- shirt -->
+<path d="M34 230v-58c0-22 20-33 50-37h52c30 4 50 15 50 37v58z" fill="#E9EDF5"/>
+<path d="M92 135l8 16 8-16" fill="none" stroke="#C7CFDF" stroke-width="3" stroke-linejoin="round"/>
+<path d="M100 151v79" stroke="#C7CFDF" stroke-width="2.5"/>
+<!-- neck -->
+<path d="M86 112h28v28q-14 12-28 0z" fill="#A8693F"/>
+<!-- gamchha over left shoulder -->
+<path d="M82 137q-30 6-44 34l-6 52h30l4-44q8-20 28-26z" fill="url(#chk)"/>
+<path d="M32 223h30" stroke="#8E1F22" stroke-width="3"/>
+<!-- forearm + rolled sleeve -->
+<path d="M163 236L143 122" stroke="#C68A5B" stroke-width="17" stroke-linecap="round"/>
+<path d="M164 236L156 186" stroke="#D5DCEA" stroke-width="29"/>
+<path d="M141 184l30 4" stroke="#C7CFDF" stroke-width="4"/>
+<!-- phone -->
+<g transform="rotate(8 138 98)">
+<rect x="128" y="76" width="21" height="40" rx="5" fill="#14213D"/>
+<rect x="131" y="80" width="15" height="29" rx="2.5" fill="#9FB6F2"/>
+<rect x="135" y="85" width="7" height="2.5" rx="1.2" fill="#FFB000"/>
+<rect x="135" y="91" width="7" height="2.5" rx="1.2" fill="#fff" opacity=".8"/>
+</g>
+<!-- hand -->
+<ellipse cx="144" cy="119" rx="11" ry="9.5" fill="#C68A5B"/>
+<rect x="127" y="101" width="8" height="16" rx="4" fill="#C68A5B" transform="rotate(8 131 109)"/>
+<path d="M141 112h9M141 117h9" stroke="#A8693F" stroke-width="1.8" stroke-linecap="round"/>
+<!-- head -->
+<ellipse cx="74" cy="96" rx="5" ry="8" fill="#B87A4C"/>
+<ellipse cx="126" cy="96" rx="5" ry="8" fill="#B87A4C"/>
+<ellipse cx="100" cy="94" rx="27" ry="32" fill="#C68A5B"/>
+<!-- face -->
+<ellipse cx="90" cy="92" rx="2.6" ry="3.2" fill="#2B1B12"/>
+<ellipse cx="110" cy="92" rx="2.6" ry="3.2" fill="#2B1B12"/>
+<path d="M84 83q6-2 12 0M104 83q6-2 12 0" stroke="#2B1B12" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M99 95q-3 7 1 9" stroke="#A8693F" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M85 107q15 6 30 0q-3 5-15 5t-15-5z" fill="#2B1B12"/>
+<ellipse cx="100" cy="118" rx="4.5" ry="2.4" fill="#7A2E2E"/>
+<!-- hard hat -->
+<path d="M66 80c0-34 68-34 68 0z" fill="#FFB000"/>
+<rect x="95" y="47" width="10" height="33" rx="3" fill="#E89A00"/>
+<rect x="58" y="77" width="84" height="9" rx="4.5" fill="#FFB000"/>
+<rect x="58" y="83" width="84" height="3" rx="1.5" fill="#E89A00"/>
+<!-- speech marks -->
+<g stroke="#FFB000" stroke-width="3.5" fill="none" stroke-linecap="round">
+<path d="M162 76q8 6 0 16"/><path d="M172 70q13 14 0 28"/>
+</g>
+</g>
+</svg>

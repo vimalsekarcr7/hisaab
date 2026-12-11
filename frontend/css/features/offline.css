@@ -1,11 +1,11 @@
 /* offline / install feature styles (owned by the platform agent) */
-.offl-chip{margin:0 0 12px;border-radius:16px;border:2px solid #FDBA74;background:#FFEDD5;color:#7C2D12;overflow:hidden}
-.offl-chip.is-off{border-color:#A8A29E;background:#F5F5F4;color:#292524}
+.offl-chip{margin:0 0 12px;border-radius:var(--r-md);border:2px solid var(--marigold);background:var(--marigold-tint);color:var(--ink);overflow:hidden}
+.offl-chip.is-off{border-color:var(--line-strong);background:var(--concrete);color:var(--ink)}
 .offl-row{display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:16px}
 .offl-row + .offl-row{border-top:1px solid rgba(0,0,0,.1)}
 .offl-row b{flex:1;min-width:0}
 .offl-ic{font-size:22px;flex:none}
-.offl-btn{flex:none;min-height:44px;padding:0 14px;border-radius:12px;background:var(--terra);color:#fff;font-weight:700;font-size:15px}
+.offl-btn{flex:none;min-height:44px;padding:0 14px;border-radius:12px;background:var(--tarp);color:#fff;font-weight:700;font-size:15px}
 .offl-btn[disabled]{opacity:.6}
 .inst-steps{font-size:18px;line-height:1.5}
-.inst-done{padding:16px;border-radius:16px;background:var(--green-l);color:var(--green);font-weight:700;font-size:18px}
+.inst-done{padding:16px;border-radius:16px;background:var(--paid-tint);color:var(--paid);font-weight:700;font-size:18px}

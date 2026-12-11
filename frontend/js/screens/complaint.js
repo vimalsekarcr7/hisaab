@@ -31,7 +31,7 @@ export function register(app) {
     const ol = officialDefault(); const sm = state.summary;
     const opts = officialOptions().map((o) => `<button class="opt" data-action="official" data-code="${o.code}" aria-pressed="${o.code === ol}">${esc(o.label)}</button>`).join('');
     const stats = sm ? `<div class="sum-card"><div><span class="small muted">${esc(T('days'))}</span><b>${num(sm.days_worked)}</b></div><div><span class="small muted">${esc(T('pending'))}</span><b>${inr(sm.total_pending)}</b></div>
-    <div><span class="small muted">${esc(T('total_short'))}</span><b style="color:var(--red)">${inr(sm.total_shortfall)}</b></div><div><span class="small muted">⚠️ ${esc(T('days'))}</span><b>${num(sm.underpaid_days)}</b></div></div><div style="height:14px"></div>` : '';
+    <div><span class="small muted">${esc(T('total_short'))}</span><b style="color:var(--signal)">${inr(sm.total_shortfall)}</b></div><div><span class="small muted">⚠️ ${esc(T('days'))}</span><b>${num(sm.underpaid_days)}</b></div></div><div style="height:14px"></div>` : '';
     return `<h1>📣 ${esc(T('complaint'))}</h1><p class="muted">${esc(T('complaint_intro'))}</p>${stats}
     <h2>🏛️ ${esc(T('official_lang'))}</h2><div class="opt-grid">${opts}</div><div style="height:16px"></div>
     <div class="confirm-actions">
