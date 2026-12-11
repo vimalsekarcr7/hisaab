@@ -313,7 +313,13 @@ def claim_context(conn, worker: dict, entries_old_first: list, summary: dict,
             "ledger_min_wage": info["min_daily_wage"], "flags": flags, "bonded": flags["bonded"],
             "counts": evidence_counts(conn, worker["id"], summary),
             "claimed": claim_amount(summary), "referrals": referrals_for(worker["city"]),
-            "state": info["state"]}
+            "state": info["state"],
+            "injuries": _injuries_for_packet(conn, worker)}  # welfare:
+
+
+def _injuries_for_packet(conn, worker: dict) -> list:  # welfare:
+    from . import welfare
+    return welfare.list_injuries(conn, worker, "en-IN")
 
 
 # ------------------------------------------------------------------ referral directory
@@ -580,7 +586,9 @@ def worker_detail(conn, worker: dict) -> dict:
                         "transcript": e["transcript"], "language": e["language"],
                         "created_at": e["created_at"], "hash": e["hash"], "flags": reasons})
     ctx = claim_context(conn, worker, rows, summ)
-    return {"worker": {"id": worker["id"], "name": worker["name"], "language": worker["language"],
+    from . import welfare  # welfare: injuries are visible to the linked caseworker
+    return {"injuries": welfare.list_injuries(conn, worker, "en-IN"),  # welfare:
+            "worker": {"id": worker["id"], "name": worker["name"], "language": worker["language"],
                        "city": worker["city"], "phone_masked": mask_phone(worker.get("phone")),
                        "created_at": worker["created_at"]},
             "summary": {k: v for k, v in summ.items() if k not in ("weeks",)},
