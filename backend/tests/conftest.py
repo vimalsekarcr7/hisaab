@@ -34,3 +34,18 @@ def conn(client):  # `client` first so the app lifespan has initialised/seeded t
     db.init_db()
     with db.get_conn() as c:
         yield c
+
+
+def pytest_configure(config):
+    config.addinivalue_line("markers", "auth: run with real auth enforcement (tokens, PINs)")
+
+
+@pytest.fixture(autouse=True)
+def _auth_enforcement(request):
+    """Other features' tests call worker routes without tokens: enforcement is off unless the
+    test is marked @pytest.mark.auth (then it is on for that test)."""
+    from app import auth
+    prev = auth.ENFORCE
+    auth.ENFORCE = request.node.get_closest_marker("auth") is not None
+    yield
+    auth.ENFORCE = prev
