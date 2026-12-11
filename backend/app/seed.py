@@ -20,6 +20,12 @@ def seed_demo(today: date = None) -> None:
     today = today or date.today()
     with db.get_conn() as conn:
         _seed_if_empty(conn, today)
+        try:  # chain: top up an older demo database with the fictional chain + hiring terms
+            from . import chain
+            chain.ensure_demo(conn)
+        except Exception:
+            import logging
+            logging.getLogger("hisaab").exception("chain demo seed failed")
 
 
 def _demo_worker_to_repair(conn):
@@ -100,3 +106,5 @@ def seed_diary(conn, worker: dict, today: date) -> None:  # reset: extracted fro
             .replace(hour=14, minute=30).isoformat())
     from . import proof  # proof: demo contractor identity + sample evidence on the Sarjapur engagement
     proof.seed_demo(conn, worker, eng_ids["Sarjapur site"])  # proof:
+    from . import chain  # chain: fictional contractor chain + hiring terms (no ledger entries)
+    chain.seed_demo(conn, worker, eng_ids["Sarjapur site"], today)

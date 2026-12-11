@@ -31,6 +31,7 @@ from .voice_agent_text import (BALANCE, CANCEL, FILLER, HELP, LANG_NAMES, NAME_F
 log = logging.getLogger("hisaab.voice_agent")
 
 LOG_TOOL = "log_work_entry"
+EXTRA_RULES: list = []   # chain: fn(conn, worker, text) -> {"tool","args"} | None, tried before the work-log rules
 
 
 @dataclass
@@ -690,6 +691,12 @@ def process(conn, worker: dict, st: dict, text: str, lang: str, forced: Optional
         return Reply(tx("help_intro", lang), "done", tool="voice_help", ui={"go": "voice_help"})
     if kind == "repeat":
         return Reply(st.get("last_reply") or tx("repeat_none", lang), "done")
+    if not pend and not forced and kind in (None, "log"):    # chain: lump sum / hiring terms / bonded signs
+        for _fn in EXTRA_RULES:
+            _m = _fn(conn, worker, text)
+            if _m and _m["tool"] in agent_tools.TOOLS:
+                st["pending"] = None
+                return _finish_tool(st, _m["tool"], _run(conn, worker, _m["tool"], dict(_m["args"])), lang, "rules", heard=text)
     if not key and not pend and not forced and kind in (None, "log", "balance"):
         r = _rule_tool(conn, worker, st, text, lang)     # polish: injury / benefits / team without an LLM
         if r:
