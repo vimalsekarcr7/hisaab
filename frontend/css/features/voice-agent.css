@@ -1,1 +1,82 @@
-/* voice-agent feature styles (owned by the voice-agent agent) */
+/* voice-agent feature styles (owned by the voice-agent agent). Prefix: va- */
+.shell{--va-lv:0}
+
+/* ---------- floating orb ---------- */
+.va-orb{position:absolute;z-index:35;right:14px;bottom:calc(80px + env(safe-area-inset-bottom));width:72px;height:72px;border-radius:50%;padding:0;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none;transition:bottom .25s ease,right .25s ease,transform .15s ease}
+.va-orb:active{transform:scale(.94)}
+.va-orb .va-core{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 28%,#EA6A2B,var(--terra) 55%,var(--terra-d));box-shadow:0 6px 18px rgba(154,52,18,.5),inset 0 2px 0 rgba(255,255,255,.28);transition:background .25s}
+.va-orb .va-ring{position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--terra);opacity:0;pointer-events:none;transform:scale(1)}
+.va-orb .va-ring.r2{inset:-14px;border-width:2px}
+.va-orb[data-status=idle] .va-ring{opacity:.35;animation:va-breathe 2.8s ease-in-out infinite}
+.va-orb[data-status=idle] .va-ring.r2{animation-delay:1.4s}
+@keyframes va-breathe{0%{transform:scale(.94);opacity:.5}70%{transform:scale(1.22);opacity:0}100%{transform:scale(1.22);opacity:0}}
+.va-orb.docked{right:50%;margin-right:-36px;bottom:calc(64% - 36px)}
+
+.va-orb[data-status=listening] .va-core{background:radial-gradient(circle at 32% 28%,#F05252,var(--red) 60%,#7F1D1D)}
+.va-orb[data-status=listening] .va-ring{border-color:var(--red);opacity:.55;transform:scale(calc(1 + var(--va-lv) * .55));transition:transform .08s linear}
+.va-orb[data-status=listening] .va-ring.r2{opacity:.25;transform:scale(calc(1 + var(--va-lv) * .95))}
+.va-orb[data-status=thinking] .va-core{background:radial-gradient(circle at 32% 28%,#F59E0B,var(--amber) 60%,#78350F)}
+.va-orb[data-status=speaking] .va-core{background:radial-gradient(circle at 32% 28%,#22C55E,var(--green) 60%,#064E3B)}
+.va-orb[data-status=speaking] .va-ring{border-color:var(--green);opacity:.5;animation:va-breathe 1.4s ease-out infinite}
+
+.va-orb .va-wave,.va-orb .va-spin{display:none}
+.va-orb[data-status=speaking] svg,.va-orb[data-status=thinking] svg{display:none}
+.va-orb[data-status=speaking] .va-wave{display:flex;gap:4px;align-items:center;height:30px}
+.va-wave i{display:block;width:5px;height:12px;border-radius:3px;background:#fff;animation:va-bars .9s ease-in-out infinite}
+.va-wave i:nth-child(2){animation-delay:.15s}.va-wave i:nth-child(3){animation-delay:.3s}.va-wave i:nth-child(4){animation-delay:.45s}
+@keyframes va-bars{0%,100%{height:8px}50%{height:28px}}
+.va-orb[data-status=thinking] .va-spin{display:block;width:30px;height:30px;border-radius:50%;border:4px solid rgba(255,255,255,.35);border-top-color:#fff;animation:va-rot .8s linear infinite}
+@keyframes va-rot{to{transform:rotate(360deg)}}
+
+/* first-time hint bubble */
+.va-hint{position:absolute;z-index:34;right:14px;bottom:calc(162px + env(safe-area-inset-bottom));max-width:min(270px,calc(100% - 28px));background:var(--ink);color:#fff;padding:12px 14px;border-radius:16px 16px 4px 16px;font-weight:600;font-size:16px;line-height:1.35;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:enter .35s ease both;cursor:pointer}
+.va-hint::after{content:'';position:absolute;right:26px;bottom:-8px;border:8px solid transparent;border-top-color:var(--ink);border-bottom:0}
+
+/* ---------- conversation sheet ---------- */
+.va-sheet{position:absolute;z-index:30;left:0;right:0;bottom:0;height:64%;min-height:340px;display:flex;flex-direction:column;background:var(--card);border-radius:26px 26px 0 0;border-top:3px solid var(--terra);box-shadow:0 -12px 40px rgba(28,25,23,.35);padding:0 14px calc(10px + env(safe-area-inset-bottom));animation:va-up .28s cubic-bezier(.2,.9,.3,1) both}
+@keyframes va-up{from{transform:translateY(100%)}to{transform:none}}
+.va-grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:8px auto 0;flex:none}
+.va-head{flex:none;display:flex;align-items:center;justify-content:center;padding:44px 0 6px;position:relative;font-size:17px;gap:8px}
+.va-head .va-dot{width:10px;height:10px;border-radius:50%;background:var(--ink2)}
+.va-sheet[data-status=listening] .va-dot{background:var(--red);animation:va-blink 1s infinite}
+.va-sheet[data-status=thinking] .va-dot{background:var(--amber)}
+.va-sheet[data-status=speaking] .va-dot{background:var(--green)}
+@keyframes va-blink{50%{opacity:.25}}
+.va-x{position:absolute;right:-4px;top:6px;width:48px;height:48px;border-radius:50%;font-size:20px;color:var(--ink2)}
+.va-x:hover{background:var(--sand)}
+
+.va-log{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px 2px 8px;scroll-behavior:smooth}
+.va-b{max-width:86%;padding:10px 14px;border-radius:18px;font-size:17px;line-height:1.38;animation:enter .22s ease both;overflow-wrap:anywhere}
+.va-b.me{align-self:flex-end;background:var(--terra);color:#fff;border-bottom-right-radius:5px}
+.va-b.bot{align-self:flex-start;background:#fff;border:2px solid var(--line);border-bottom-left-radius:5px}
+.va-b.bot.confirm{border-color:var(--amber);background:var(--sand)}
+.va-b.bot.err{border-color:var(--red);background:var(--red-l)}
+.va-b.ghost{background:transparent;color:var(--ink2);border:2px dashed var(--line);align-self:center;text-align:center;max-width:100%}
+
+.va-meter{flex:none;height:30px;display:none;align-items:center;justify-content:center;gap:5px}
+.va-sheet[data-status=listening] .va-meter,.va-sheet[data-status=speaking] .va-meter{display:flex}
+.va-meter i{display:block;width:6px;height:28px;border-radius:3px;background:var(--red);transform:scaleY(calc(.12 + var(--va-lv) * var(--k,.8) * 1.1));transition:transform .08s linear}
+.va-sheet[data-status=speaking] .va-meter i{background:var(--green);transform:none;animation:va-eq 1s ease-in-out infinite;animation-delay:calc(var(--k) * -1s)}
+@keyframes va-eq{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(calc(.5 + var(--k) * .5))}}
+
+.va-chips{flex:none;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:2px 0}
+.va-chips:empty{display:none}
+.va-chip{min-height:52px;min-width:96px;padding:0 22px;border-radius:999px;border:2px solid var(--terra);background:#fff;color:var(--terra-d);font-weight:800;font-size:19px}
+.va-chip.ok{background:var(--green);border-color:var(--green);color:#fff}
+.va-chip.bad{background:var(--red);border-color:var(--red);color:#fff}
+.va-chip:active{transform:scale(.96)}
+.va-stop-row{flex:none;display:flex;justify-content:center}
+.va-stop{margin:4px 0;min-height:48px;padding:0 20px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700}
+.va-form{flex:none;display:flex;gap:8px;margin-top:8px}
+.va-form input{flex:1;min-width:0;min-height:50px;border-radius:14px;border:2px solid var(--line);padding:0 14px;font:inherit;font-size:17px;background:#fff;color:var(--ink)}
+.va-form input:focus{outline:3px solid #1D4ED8;border-color:#1D4ED8}
+.va-send{width:52px;height:50px;border-radius:14px;background:var(--terra);color:#fff;font-size:20px}
+
+/* ---------- "What can I say?" screen ---------- */
+.va-help-group h2{margin:20px 0 8px;font-size:19px;color:var(--terra-d)}
+.va-ex{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 14px;margin-bottom:8px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;font-weight:600;font-size:17px;line-height:1.3}
+.va-ex .q{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--sand);font-size:17px}
+.va-ex:active{transform:scale(.98);background:var(--sand)}
+.va-help-note{margin:20px 0 6px;padding:12px 14px;border-radius:14px;background:var(--green-l);color:var(--green);font-weight:700}
+
+@media(prefers-reduced-motion:reduce){.va-orb .va-ring,.va-wave i,.va-meter i{animation:none!important}}

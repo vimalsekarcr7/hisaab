@@ -11,6 +11,8 @@ Auth header: `api-subscription-key` (chat also accepts Authorization: Bearer).
 Every function raises KeyNotSet when no key is configured and SarvamError for
 any HTTP/network/shape problem, so the API layer can answer gracefully.
 """
+import contextlib
+import contextvars
 from typing import Optional
 
 import httpx
@@ -22,6 +24,20 @@ TIMEOUT = httpx.Timeout(45.0, connect=10.0)
 
 # Language codes Sarvam TTS accepts (all worker + official languages we use).
 TTS_LANGS = {"hi-IN", "bn-IN", "od-IN", "en-IN", "kn-IN", "te-IN", "ta-IN", "ml-IN"}
+
+
+# Lets one caller (the voice agent) run other modules' chat calls on a faster model without
+# touching their code: `with sarvam.chat_override(model="...", reasoning="off"): ...`
+_chat_override: contextvars.ContextVar = contextvars.ContextVar("sarvam_chat_override", default=None)
+
+
+@contextlib.contextmanager
+def chat_override(model: Optional[str] = None, reasoning: Optional[str] = None):
+    token = _chat_override.set({"model": model, "reasoning": reasoning})
+    try:
+        yield
+    finally:
+        _chat_override.reset(token)
 
 
 class KeyNotSet(Exception):
@@ -100,14 +116,19 @@ def tts(text: str, language: str) -> str:
     return audios[0]
 
 
-def chat(messages: list, max_tokens: int = 700, temperature: Optional[float] = 0.1) -> str:
+def chat(messages: list, max_tokens: int = 700, temperature: Optional[float] = 0.1,
+         model: Optional[str] = None, reasoning: Optional[str] = None) -> str:
     """OpenAI-compatible chat completion; returns the assistant message content."""
     headers = _headers(json_body=True)
     headers["Authorization"] = f"Bearer {settings.sarvam_api_key}"
-    payload = {"model": settings.llm_model, "messages": messages, "max_tokens": max_tokens}
+    ov = _chat_override.get() or {}
+    model = model or ov.get("model") or settings.llm_model
+    if reasoning is None:
+        reasoning = ov.get("reasoning")
+    payload = {"model": model, "messages": messages, "max_tokens": max_tokens}
     if temperature is not None:
         payload["temperature"] = temperature
-    reasoning = settings.llm_reasoning
+    reasoning = reasoning if reasoning is not None else settings.llm_reasoning
     if reasoning and reasoning.lower() != "off":
         payload["reasoning_effort"] = reasoning
     body = _post("/v1/chat/completions", headers=headers, json=payload)

@@ -38,6 +38,7 @@ class Tool:
     confirm: bool = False                 # True -> read back + wait for yes before commit
     examples: List[str] = field(default_factory=list)   # sample utterances, several languages
     commit: Optional[Handler] = None      # required when confirm=True
+    group: str = ""                       # optional help-screen group: money|diary|navigation|evidence|safety|legal|other
 
 
 TOOLS: Dict[str, Tool] = {}
@@ -84,7 +85,21 @@ def _get_balance(conn, worker: dict, args: dict) -> dict:
     s = ledger.summary(conn, worker)
     keys = ("net_owed", "total_paid", "total_pending", "total_advance", "total_shortfall",
             "days_worked", "total_hours", "underpaid_days", "chain_valid")
-    return {"ok": True, "speak": s["spoken_summary"], "data": {k: s[k] for k in keys}}
+    return {"ok": True, "speak": _balance_short(worker["language"], s), "data": {k: s[k] for k in keys}}
+
+
+def _balance_short(lang: str, s: dict) -> str:
+    """Voice-length answer: the bottom line (owed / over-advanced / even) + the underpayment, if any.
+    The full multi-sentence summary stays on the Home screen (`spoken_summary`)."""
+    t = i18n.SUMMARY[i18n.short(lang) if i18n.short(lang) in i18n.SUMMARY else "en"]
+    if not s["days_worked"] and not s["total_advance"]:
+        return t["none"]
+    net = s["net_owed"]
+    out = [t["owed"].format(net=i18n.num(net)) if net > 0 else
+           t["over"].format(net=i18n.num(-net)) if net < 0 else t["even"]]
+    if s["underpaid_days"]:
+        out.append(t["short"].format(u=i18n.num(s["underpaid_days"]), s=i18n.num(s["total_shortfall"])))
+    return " ".join(out)
 
 
 _NEED_DETAILS = {
