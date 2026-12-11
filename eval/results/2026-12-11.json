@@ -1,0 +1,121 @@
+{
+ "generated": "2026-12-11",
+ "status": "partial",
+ "status_note": "Speech-to-text and LLM stages were NOT run: the Sarvam account returned 402 (no credits) before the first STT call. Only the offline rule-parser-on-reference-text results exist.",
+ "setup": {
+  "utterances": 212,
+  "clips": 305,
+  "synthetic": true,
+  "eval_today": "2026-12-11"
+ },
+ "rules_on_reference_text": {
+  "hi-IN": {
+   "n": 37,
+   "entry_type": 0.973,
+   "amount": 0.9459,
+   "hours": 0.973,
+   "contractor": 1.0,
+   "site": 1.0,
+   "date": 0.9615,
+   "all_core": 0.9189,
+   "hallucinated_amount": 0.0,
+   "null_violation": 0.0
+  },
+  "bn-IN": {
+   "n": 25,
+   "entry_type": 0.92,
+   "amount": 0.88,
+   "hours": 1.0,
+   "contractor": 0.92,
+   "site": 1.0,
+   "date": 1.0,
+   "all_core": 0.84,
+   "hallucinated_amount": 0.04,
+   "null_violation": 0.0116
+  },
+  "od-IN": {
+   "n": 25,
+   "entry_type": 0.84,
+   "amount": 0.88,
+   "hours": 1.0,
+   "contractor": 0.92,
+   "site": 1.0,
+   "date": 1.0,
+   "all_core": 0.76,
+   "hallucinated_amount": 0.04,
+   "null_violation": 0.0116
+  },
+  "ta-IN": {
+   "n": 25,
+   "entry_type": 0.88,
+   "amount": 0.84,
+   "hours": 1.0,
+   "contractor": 0.88,
+   "site": 1.0,
+   "date": 1.0,
+   "all_core": 0.76,
+   "hallucinated_amount": 0.0,
+   "null_violation": 0.0174
+  },
+  "te-IN": {
+   "n": 25,
+   "entry_type": 0.92,
+   "amount": 0.88,
+   "hours": 1.0,
+   "contractor": 0.88,
+   "site": 1.0,
+   "date": 1.0,
+   "all_core": 0.84,
+   "hallucinated_amount": 0.0,
+   "null_violation": 0.0174
+  },
+  "kn-IN": {
+   "n": 25,
+   "entry_type": 0.92,
+   "amount": 0.92,
+   "hours": 1.0,
+   "contractor": 0.88,
+   "site": 1.0,
+   "date": 1.0,
+   "all_core": 0.84,
+   "hallucinated_amount": 0.04,
+   "null_violation": 0.0174
+  },
+  "ml-IN": {
+   "n": 25,
+   "entry_type": 0.92,
+   "amount": 0.88,
+   "hours": 1.0,
+   "contractor": 0.88,
+   "site": 1.0,
+   "date": 1.0,
+   "all_core": 0.8,
+   "hallucinated_amount": 0.0,
+   "null_violation": 0.0174
+  },
+  "en-IN": {
+   "n": 25,
+   "entry_type": 0.88,
+   "amount": 0.88,
+   "hours": 1.0,
+   "contractor": 0.88,
+   "site": 1.0,
+   "date": 0.9444,
+   "all_core": 0.8,
+   "hallucinated_amount": 0.0,
+   "null_violation": 0.0234
+  },
+  "ALL": {
+   "n": 212,
+   "entry_type": 0.9104,
+   "amount": 0.8915,
+   "hours": 0.9953,
+   "contractor": 0.9104,
+   "site": 1.0,
+   "date": 0.9868,
+   "all_core": 0.8255,
+   "hallucinated_amount": 0.0142,
+   "null_violation": 0.0138
+  }
+ }
+}
