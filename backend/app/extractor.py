@@ -52,6 +52,9 @@ class Draft(BaseModel):
     @classmethod
     def _etype(cls, v):
         v = (str(v).strip().lower() if v else "work")
+        # injuries are recorded only through the injury form/tool (it also writes the injuries row)
+        if v == "injury":
+            return "note"
         return v if v in ENTRY_TYPES else "work"
 
     @field_validator("work_date")

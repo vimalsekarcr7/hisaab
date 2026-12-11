@@ -396,3 +396,13 @@ def test_routes_require_worker_access(client):
         assert client.get(f"/api/workers/1{path}").status_code == 401
     assert client.post("/api/workers/1/injuries", json={"what_happened": "cut"}).status_code == 401
     assert client.post("/api/workers/1/welfare/help", json={"topic": "bocw"}).status_code == 401
+
+
+def test_generic_entry_route_refuses_injury_type(client):
+    r = client.post("/api/entries", json={"worker_id": 1, "entry_type": "injury", "work_date": "2026-12-01"})
+    assert r.status_code == 422
+
+
+def test_extractor_never_yields_injury_type():
+    from app.extractor import Draft
+    assert Draft(entry_type="injury").entry_type == "note"

@@ -182,6 +182,8 @@ def extract(body: ExtractIn, request: Request):
 def save_entry(body: EntryIn, request: Request):
     auth.require_worker_access(request, body.worker_id)
     data = body.model_dump()
+    if data.get("entry_type") == "injury":   # must go through /workers/{id}/injuries (writes the record too)
+        raise HTTPException(422, "record injuries via /api/workers/{id}/injuries")
     ledger.validate_entry(data)  # fail fast (422) before touching the DB
     with db.get_conn() as conn:
         worker = _worker_or_404(conn, body.worker_id)
