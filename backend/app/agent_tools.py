@@ -115,7 +115,7 @@ _NEED_DETAILS = {
 }
 
 _DRAFT_FIELDS = ("work_date", "site", "contractor", "start_time", "end_time", "hours",
-                 "amount_paid", "amount_pending", "advance", "notes", "kharchi")   # polish: keep kharchi
+                 "amount_paid", "amount_pending", "advance", "notes", "kharchi", "utr")   # polish: keep kharchi; utr: keep the reference
 
 
 def _log_work_preview(conn, worker: dict, args: dict) -> dict:

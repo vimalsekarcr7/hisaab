@@ -216,6 +216,11 @@ def _entry_data(worker: dict, etype: str, args: dict) -> dict:
         d["amount"] = _amount(args)
     if args.get("reason"):
         d["meta"] = {"reason": args["reason"]}
+    if etype == "payment":  # utr: a reference number said with the payment (tool argument, else from the words)
+        from .. import utr as _utr
+        u = args.get("utr") or _utr.find(args.get("transcript"))
+        if u:
+            d["utr"] = u
     return d
 
 

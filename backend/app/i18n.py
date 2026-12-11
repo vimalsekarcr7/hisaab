@@ -152,6 +152,9 @@ def confirmation_text(lang: str, draft: dict, shortfall: float = 0.0) -> str:
         return t["nothing"]
     if shortfall and shortfall > 0:
         parts.append(t["warn"].format(n=num(shortfall)))
+    if draft.get("utr"):  # utr: "UTR ending 8 9 0 1." before the question
+        from . import utr_text
+        parts.append(utr_text.ending(lang, draft["utr"]))
     parts.append(t["ask"])
     return " ".join(parts)
 

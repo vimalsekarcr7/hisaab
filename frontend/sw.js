@@ -6,7 +6,7 @@
 //    never for /api/health so the app can tell it is offline, never identity/casework data)
 //  - navigation with nothing cached: a tiny offline page
 // Bump VERSION to drop every old cache.
-const VERSION = 'v16';  // v14 fix5; v5 legal; v6 theme; v7 proof; v8 rules; v9 claim; v10 welfare-reg; v11 access; v12 chain; v13 languages
+const VERSION = 'v17';  // v14 fix5; v5 legal; v6 theme; v7 proof; v8 rules; v9 claim; v10 welfare-reg; v11 access; v12 chain; v13 languages
 const SHELL = 'hisaab-shell-' + VERSION;
 const API = 'hisaab-api-' + VERSION;
 const FONTS = 'hisaab-fonts-' + VERSION;
@@ -16,6 +16,7 @@ const PRECACHE = [
   // every app-shell JS/CSS file (regenerate when files are added; a file missing here is still
   // cached at runtime on first online load)
   '/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png',
+  '/css/features/utr.css', '/js/features/utr.js', '/js/features/utr-strings.js', // utr:
   '/css/features/home.css', '/js/features/home.js', '/js/features/home-strings.js', '/js/casework/callbacks.js', // home:
   '/css/features/settle.css', '/js/features/settle.js', '/js/features/settle-strings.js', '/contractor.html', '/js/contractor.js', // settle:
   '/css/features/claim.css', '/css/features/daily.css', '/js/features/daily.js', '/js/features/daily-strings.js', '/js/casework/translations.js', // daily:

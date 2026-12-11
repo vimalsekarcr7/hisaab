@@ -126,14 +126,9 @@ def _clean_phone(d: str) -> Optional[str]:
     return d if len(d) == 10 and d[0] in "6789" else None
 
 
-def parse_phone(text: str, lang: Optional[str] = None) -> Optional[str]:
-    """A 10-digit Indian mobile number from what a worker said or typed, or None.
-
-    Accepts digits ("98450 00000", "+91 98450-00000", "098450 00000"), digit words in the 12 languages and
-    romanised Hindi / English ("नौ आठ चार पाँच शून्य ...", "nau aath chaar paanch zero zero ...", "nine eight four
-    five oh oh ..."), "double five" / "डबल पाँच" / "triple", and mixes ("98450 शून्य शून्य शून्य शून्य शून्य").
-    A phone number is read digit by digit: number words above nine ("ninety eight") are not digits here.
-    `lang` is accepted for symmetry; the word tables are language independent."""
+def digit_runs(text: str) -> list:
+    """utr: every run of spoken / typed digits in `text` as a digit string ("4123 4567" -> "41234567",
+    "चार एक दो" -> "412", "double five" -> "55"). Shared by parse_phone and the UTR parser (utr.py)."""
     runs, cur, mult = [], [], 1
     for tok in _tokens(text):
         dg = _ascii_digits(tok)
@@ -155,7 +150,33 @@ def parse_phone(text: str, lang: Optional[str] = None) -> Optional[str]:
             cur, mult = [], 1
     if cur:
         runs.append("".join(cur))
-    for r in sorted(runs, key=len, reverse=True):
+    return runs
+
+
+def digit_token(tok: str) -> Optional[str]:
+    """utr: the digit(s) one already-casefolded token stands for ('७' -> '7', 'चार' -> '4'), or None."""
+    dg = _ascii_digits(tok)
+    return dg if dg is not None else _DIGIT_LOOKUP.get(tok)
+
+
+def digit_multiplier(tok: str) -> int:
+    """utr: 2 for 'double', 3 for 'triple' (any language), else 1."""
+    return 2 if tok in _DOUBLE else 3 if tok in _TRIPLE else 1
+
+
+def is_fill(tok: str) -> bool:
+    return tok in _FILL
+
+
+def parse_phone(text: str, lang: Optional[str] = None) -> Optional[str]:
+    """A 10-digit Indian mobile number from what a worker said or typed, or None.
+
+    Accepts digits ("98450 00000", "+91 98450-00000", "098450 00000"), digit words in the 12 languages and
+    romanised Hindi / English ("नौ आठ चार पाँच शून्य ...", "nau aath chaar paanch zero zero ...", "nine eight four
+    five oh oh ..."), "double five" / "डबल पाँच" / "triple", and mixes ("98450 शून्य शून्य शून्य शून्य शून्य").
+    A phone number is read digit by digit: number words above nine ("ninety eight") are not digits here.
+    `lang` is accepted for symmetry; the word tables are language independent."""
+    for r in sorted(digit_runs(text), key=len, reverse=True):
         p = _clean_phone(r)
         if p:
             return p

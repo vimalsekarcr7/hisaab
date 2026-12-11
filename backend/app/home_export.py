@@ -14,6 +14,7 @@ from html import escape
 from typing import Optional
 
 from . import casework, claim, engagements, evidence as ev, home_text as ht, identity, ledger
+from . import utr as utr_mod  # utr:
 
 PLACEHOLDER = "HASH_PLACEHOLDER"
 _HASH_RE = re.compile(r'(<code id="doc-hash">)([0-9a-f]{64})(</code>)')
@@ -114,7 +115,8 @@ def render(conn, worker: dict, requested_by: str = "worker", now: Optional[datet
         money = " ".join(x for x in (("paid " + _money(e["amount_paid"])) if e["amount_paid"] else "",
                                      ("pending " + _money(e["amount_pending"])) if e["amount_pending"] else "",
                                      ("advance " + _money(e["advance"])) if e["advance"] else "",
-                                     ("amount " + _money(e["amount"])) if e.get("amount") else "") if x)
+                                     ("amount " + _money(e["amount"])) if e.get("amount") else "",
+                                     ("UTR " + utr_mod.meta_utr(e.get("meta"))) if utr_mod.meta_utr(e.get("meta")) else "") if x)  # utr: full number, the worker's own record
         ent_rows.append([e["id"], _e(e["work_date"]), _e(e.get("entry_type") or "work"),
                          _e(" / ".join(x for x in (e["site"], e["contractor"]) if x)), _e(e["hours"] if e["hours"] is not None else ""),
                          _e(money), _e(e["notes"] or ""), _hash_cell(e["hash"])])
