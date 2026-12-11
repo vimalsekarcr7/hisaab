@@ -130,6 +130,14 @@ def _head(conn, worker_id: int) -> str:
     return row["hash"] if row else genesis(worker_id)
 
 
+def _skill(conn, data: dict) -> str:  # rules: skill level chosen for the engagement (default unskilled)
+    try:
+        from . import rules
+        return rules.skill_for(conn, data.get("engagement_id"))
+    except Exception:
+        return "unskilled"
+
+
 def add_entry(conn, worker: dict, data: dict, created_at: Optional[str] = None) -> dict:
     """Validate wage, chain-hash and append one entry. Returns the stored row."""
     etype = data.get("entry_type") or "work"
@@ -148,7 +156,7 @@ def add_entry(conn, worker: dict, data: dict, created_at: Optional[str] = None) 
     hours = data.get("hours")
     hours = float(hours) if hours is not None else None
     if etype in ("work", "piece_work"):
-        min_daily = wages.city_info(worker["city"])["min_daily_wage"]
+        min_daily = wages.min_daily_wage(conn, worker["city"], data.get("work_date"), _skill(conn, data))  # rules: table lookup, same figure by default
         check = wages.wage_check(min_daily, hours, paid + pending)
     else:
         check = {"expected": None, "shortfall": 0.0}
