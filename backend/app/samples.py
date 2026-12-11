@@ -101,6 +101,35 @@ SAMPLES = [
                    "end_time": "17:00", "hours": 9.0, "amount_paid": 700.0,
                    "amount_pending": 200.0, "advance": None, "day_offset": -1},
     },
+    {
+        "id": "s13", "language": "hi-IN",
+        "title": "Hindi (Roman) - kharchi (cash for expenses)",
+        "transcript": "Aaj 200 kharchi liya, thekedar Suresh se.",
+        "expect": {"entry_type": "kharchi", "amount": 200.0, "contractor": "Suresh", "site": None,
+                   "hours": None, "amount_paid": None, "amount_pending": None, "advance": None,
+                   "day_offset": 0},
+    },
+    {
+        "id": "s14", "language": "hi-IN",
+        "title": "हिन्दी - आज काम नहीं मिला",
+        "transcript": "आज काम नहीं मिला, ठेकेदार सुरेश के यहाँ।",
+        "expect": {"entry_type": "no_work", "contractor": "सुरेश", "hours": None, "amount_paid": None,
+                   "amount_pending": None, "advance": None, "day_offset": 0},
+    },
+    {
+        "id": "s15", "language": "hi-IN",
+        "title": "Hindi (Roman) - peshgi, dhai hazaar",
+        "transcript": "Thekedar Suresh se dhai hazaar peshgi liya.",
+        "expect": {"entry_type": "advance", "advance": 2500.0, "contractor": "Suresh", "hours": None,
+                   "amount_paid": None, "amount_pending": None, "day_offset": 0},
+    },
+    {
+        "id": "s16", "language": "hi-IN",
+        "title": "Hindi (Roman) - piece work, bricks",
+        "transcript": "Aaj 1000 int lagayi, har hazaar 600, thekedar Suresh.",
+        "expect": {"entry_type": "piece_work", "units": 1000.0, "rate": 600.0, "rate_basis": 1000.0,
+                   "amount": 600.0, "contractor": "Suresh", "day_offset": 0},
+    },
 ]
 
 

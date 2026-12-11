@@ -19,6 +19,7 @@ from typing import Optional
 from pydantic import BaseModel, ValidationError, field_validator
 
 from . import sarvam
+from .ledger import ENTRY_TYPES
 from .config import settings
 
 log = logging.getLogger("hisaab.extractor")
@@ -36,6 +37,22 @@ class Draft(BaseModel):
     amount_pending: Optional[float] = None
     advance: Optional[float] = None
     notes: Optional[str] = None
+    # ledger entry types (see ledger.ENTRY_TYPES): work, piece_work, payment, advance, kharchi,
+    # deduction, withheld, no_work, told_to_leave, settlement
+    entry_type: str = "work"
+    amount: Optional[float] = None       # kharchi / deduction / withheld / piece_work total
+    kharchi: Optional[float] = None      # kharchi taken alongside a work day (saved as its own entry)
+    units: Optional[float] = None        # piece work: number of pieces
+    rate: Optional[float] = None         # piece work: rupees per `rate_basis` pieces
+    rate_basis: Optional[float] = None   # e.g. 1000 for "per 1000 bricks"
+    piece_unit: Optional[str] = None     # e.g. "bricks"
+    reason: Optional[str] = None         # deduction reason
+
+    @field_validator("entry_type", mode="before")
+    @classmethod
+    def _etype(cls, v):
+        v = (str(v).strip().lower() if v else "work")
+        return v if v in ENTRY_TYPES else "work"
 
     @field_validator("work_date")
     @classmethod
@@ -54,7 +71,8 @@ class Draft(BaseModel):
             raise ValueError("time must be HH:MM")
         return v
 
-    @field_validator("amount_paid", "amount_pending", "advance", "hours", mode="before")
+    @field_validator("amount_paid", "amount_pending", "advance", "hours", "amount", "kharchi", "units",
+                     "rate", "rate_basis", mode="before")
     @classmethod
     def _num(cls, v):
         if v in (None, ""):
@@ -65,7 +83,7 @@ class Draft(BaseModel):
             raise ValueError("must be >= 0")
         return v
 
-    @field_validator("site", "contractor", "notes", mode="before")
+    @field_validator("site", "contractor", "notes", "piece_unit", "reason", mode="before")
     @classmethod
     def _txt(cls, v):
         if v is None:
@@ -79,8 +97,14 @@ DRAFT_FIELDS = list(Draft.model_fields)
 MISSING_CHECK = ["site", "contractor", "hours", "amount_paid", "amount_pending"]
 
 
+MISSING_BY_TYPE = {"payment": ["amount_paid"], "advance": ["advance"], "kharchi": ["amount"],
+                   "deduction": ["amount"], "withheld": ["amount"], "piece_work": ["units", "amount"],
+                   "no_work": [], "told_to_leave": [], "settlement": [], "note": []}
+
+
 def missing_fields(d: dict) -> list:
-    return [f for f in MISSING_CHECK if d.get(f) is None]
+    fields = MISSING_BY_TYPE.get(d.get("entry_type") or "work", MISSING_CHECK)
+    return [f for f in fields if d.get(f) is None]
 
 
 def _hm(h: int, m: int = 0) -> str:
@@ -342,10 +366,255 @@ def _amounts(text: str) -> dict:
     return out
 
 
+# ------------------------------------------------- number words (Hindi) and money-flow types
+
+_UNIT_WORDS = {
+    1: ["ek", "एक"], 2: ["do", "दो"], 3: ["teen", "तीन"], 4: ["char", "chaar", "चार"],
+    5: ["paanch", "panch", "paach", "पाँच", "पांच"], 6: ["chhe", "chhah", "che", "छह", "छः", "छे"],
+    7: ["saat", "सात"], 8: ["aath", "aat", "आठ"], 9: ["nau", "नौ"], 10: ["das", "दस"],
+    11: ["gyarah", "ग्यारह"], 12: ["barah", "बारह"], 13: ["terah", "तेरह"], 14: ["chaudah", "चौदह"],
+    15: ["pandrah", "पंद्रह"], 16: ["solah", "सोलह"], 17: ["satrah", "सत्रह"], 18: ["atharah", "अठारह"],
+    19: ["unnis", "उन्नीस"], 20: ["bees", "बीस"], 25: ["pachees", "पच्चीस"], 30: ["tees", "तीस"],
+    40: ["chalis", "चालीस"], 50: ["pachas", "पचास"], 60: ["saath", "साठ"], 70: ["sattar", "सत्तर"],
+    80: ["assi", "अस्सी"], 90: ["nabbe", "नब्बे"],
+}
+UNIT_VAL = {w: v for v, ws in _UNIT_WORDS.items() for w in ws}
+MULT_VAL = {"sau": 100, "सौ": 100, "hazaar": 1000, "hazar": 1000, "hajar": 1000, "हज़ार": 1000,
+            "हजार": 1000, "lakh": 100000, "लाख": 100000,
+            # Bengali / Odia / Dravidian multipliers (used with a digit: "2 হাজার", "2 ஆயிரம்")
+            "হাজার": 1000, "শো": 100, "ହଜାର": 1000, "ଶହ": 100, "ஆயிரம்": 1000, "நூறு": 100,
+            "వెయ్యి": 1000, "వేలు": 1000, "వంద": 100, "ಸಾವಿರ": 1000, "ನೂರು": 100,
+            "ആയിരം": 1000, "നൂറ്": 100}
+SPECIAL_VAL = {"dedh": 1.5, "डेढ़": 1.5, "डेढ": 1.5, "dhai": 2.5, "adhai": 2.5, "ढाई": 2.5, "अढ़ाई": 2.5}
+HALF_WORDS = {"saade", "sade", "साढ़े", "साढे"}
+QUARTER_WORDS = {"sawa", "सवा"}
+_WORD_ALT = sorted(set(UNIT_VAL) | set(SPECIAL_VAL) | HALF_WORDS | QUARTER_WORDS | set(MULT_VAL),
+                   key=len, reverse=True)
+_W = "(?:" + "|".join(re.escape(w) for w in _WORD_ALT) + ")"
+_M = "(?:" + "|".join(re.escape(w) for w in sorted(MULT_VAL, key=len, reverse=True)) + ")"
+_NUMPHRASE_RE = re.compile(
+    rf"(?<!\S)(?:(?P<dig>\d+(?:\.\d+)?)\s*(?P<m1>{_M})(?P<rest1>(?:\s+{_W})*)|(?P<words>{_W}(?:\s+{_W})*))(?=[\s,.;।!?]|$)",
+    re.IGNORECASE)
+
+
+def _eval_words(tokens, cur=0.0) -> Optional[float]:
+    total, half, quarter, seen = 0.0, False, False, False
+    for t in tokens:
+        t = t.lower()
+        if t in HALF_WORDS:
+            half = True
+        elif t in QUARTER_WORDS:
+            quarter = True
+        elif t in UNIT_VAL:
+            cur += UNIT_VAL[t]
+        elif t in SPECIAL_VAL:
+            cur += SPECIAL_VAL[t]
+            seen = True
+        elif t in MULT_VAL:
+            if half:
+                cur += 0.5
+            if quarter:
+                cur = (cur or 1) + 0.25
+            half = quarter = False
+            m = MULT_VAL[t]
+            if m >= 1000:
+                total += (cur or 1) * m
+                cur = 0.0
+            else:
+                cur = (cur or 1) * m
+            seen = True
+    if not seen:
+        return None
+    return total + cur
+
+
+def normalize_numbers(text: str) -> str:
+    """'saade teen sau' -> 350, 'dhai hazaar' -> 2500, '2 hazaar' -> 2000, 'dedh sau' -> 150.
+    Only phrases that contain a multiplier or dedh/dhai are touched, so plain 'do'/'ek' are safe."""
+    def repl(m):
+        if m.group("dig") is not None:
+            base = float(m.group("dig")) * MULT_VAL[m.group("m1").lower()]
+            rest = m.group("rest1").split()
+            extra = _eval_words(rest) if rest else 0.0
+            val = base + (extra or 0.0)
+        else:
+            val = _eval_words(m.group("words").split())
+        if val is None:
+            return m.group(0)
+        return str(int(val)) if val == int(val) else str(val)
+    return _NUMPHRASE_RE.sub(repl, text)
+
+
+NO_WORK_KW = ["kaam nahi mila", "kaam nahin mila", "kaam nahi tha", "kaam nahi mili", "work nahi mila",
+              "no work", "did not get work", "didn't get work", "was no work", "got no work",
+              "काम नहीं मिला", "काम नहीं मिली", "काम नहीं था", "आज काम नहीं", "কাজ পাইনি", "কাজ নেই",
+              "କାମ ମିଳିଲା ନାହିଁ", "କାମ ନାହିଁ", "வேலை கிடைக்கவில்லை", "வேலை இல்லை",
+              "పని దొరకలేదు", "పని లేదు", "ಕೆಲಸ ಸಿಗಲಿಲ್ಲ", "ಕೆಲಸ ಇಲ್ಲ", "ജോലി കിട്ടിയില്ല", "ജോലി ഇല്ല"]
+TOLD_LEAVE_KW = ["nikal diya", "nikaal diya", "nikal diye", "nikaal diye", "nikal di", "kaam se nikal",
+                 "kaam se hata", "hata diya", "told me to leave", "told to leave", "asked me to leave",
+                 "sacked", "fired", "terminated", "निकाल दिया", "निकाल दिए", "काम से निकाल", "हटा दिया",
+                 "বের করে দিয়েছে", "বের করে দিল", "ছাড়িয়ে দিয়েছে", "ବାହାର କରିଦେଲେ", "କାମରୁ ବାହାର",
+                 "வேலையிலிருந்து நீக்கி", "வேலையை விட்டு நீக்கி", "வெளியே அனுப்பி", "తీసేశారు",
+                 "పంపించేశారు", "ಕೆಲಸದಿಂದ ತೆಗೆದ", "ತೆಗೆದುಹಾಕಿ", "പുറത്താക്കി", "പിരിച്ചുവിട്ടു"]
+SETTLE_KW = ["final hisaab", "final hisab", "poora hisaab", "pura hisaab", "hisaab chukta", "full settlement",
+             "settled", "फाइनल हिसाब", "पूरा हिसाब", "हिसाब चुकता", "চূড়ান্ত হিসাব", "ସମ୍ପୂର୍ଣ୍ଣ ହିସାବ",
+             "முழு கணக்கு", "తుది లెక్క", "ಪೂರ್ಣ ಲೆಕ್ಕ", "പൂർണ്ണ കണക്ക്"]
+WITHHELD_KW = ["rok liya", "rok liye", "rok li", "rok diya", "rok rakha", "withheld", "withholding",
+               "held back", "kept back", "रोक लिया", "रोक लिए", "रोक दिया", "रोक रखा", "আটকে রেখেছে",
+               "আটকে রেখেছেন", "ଅଟକାଇ", "நிறுத்தி வைத்", "ఆపేశారు", "ఆపి ఉంచ", "ತಡೆಹಿಡಿ", "ತಡೆ ಹಿಡಿ",
+               "പിടിച്ചുവച്ചു", "തടഞ്ഞുവച്ചു"]
+DEDUCT_KW = ["katauti", "katoti", "kat liya", "kaat liya", "kat liye", "kaat liye", "kaat li", "kat li",
+             "kata liya", "deducted", "deduction", "cut my", "कटौती", "काट लिया", "काट लिए", "काट ली",
+             "কেটে নিয়েছে", "কেটে নিয়েছেন", "কর্তন", "କଟାଇ", "କାଟି ନେଲେ", "କଟା ଯାଇଛି", "பிடித்தம்",
+             "பிடித்தார்", "பிடிச்சு", "కోత", "ಕಡಿತ", "കിഴിവ്", "പിടിച്ചു"]
+KHARCHI_KW = ["kharchi", "kharchee", "kharcha", "kharch", "pocket money", "for expenses", "expenses",
+              "खर्ची", "खर्चा", "खर्च", "খরচি", "খরচ", "ଖର୍ଚ୍ଚି", "ଖର୍ଚ୍ଚ", "செலவுக்கு", "செலவு",
+              "ఖర్చులకు", "ఖర్చు", "ಖರ್ಚಿಗೆ", "ಖರ್ಚು", "ചെലവിന്", "ചെലവ്"]
+NO_WORK_RE = re.compile(_alt(NO_WORK_KW), re.IGNORECASE)
+TOLD_LEAVE_RE = re.compile(_alt(TOLD_LEAVE_KW), re.IGNORECASE)
+SETTLE_RE = re.compile(_alt(SETTLE_KW), re.IGNORECASE)
+WITHHELD_RE = re.compile(_alt(WITHHELD_KW), re.IGNORECASE)
+DEDUCT_RE = re.compile(_alt(DEDUCT_KW), re.IGNORECASE)
+KHARCHI_RE = re.compile(_alt(KHARCHI_KW), re.IGNORECASE)
+
+REASON_RE = re.compile(_alt(["for", "ke liye", "ke karan", "ke naam pe", "के लिए", "के कारण", "জন্য",
+                             "ପାଇଁ", "காக", "కోసం", "ಗಾಗಿ", "കാരണം"]) + r"\s+(?P<r>[^\s,;.।\d]+(?:\s+[^\s,;.।\d]+){0,2})",
+                       re.IGNORECASE)
+REASON_BEFORE_RE = re.compile(r"(?P<r>[^\s,;.।\d]+)\s+" + _alt(["ke liye", "ke karan", "के लिए", "के कारण"]), re.IGNORECASE)
+_REASON_STOP = {"the", "a", "my", "me", "it", "this"}
+
+PIECE_UNITS = {"bricks": ["int", "inte", "eent", "ent", "brick", "bricks", "ईंट", "ईंटें", "ईंटो", "ইট",
+                          "ଇଟା", "செங்கல்", "ఇటుక", "ಇಟ್ಟಿಗೆ", "ഇഷ്ടിക"],
+               "tiles": ["tile", "tiles", "टाइल", "টাইল"], "bags": ["bag", "bags", "bori", "बोरी", "বস্তা"],
+               "sq ft": ["sqft", "sq ft", "sq.ft", "square feet", "वर्ग फुट", "स्क्वायर फीट"],
+               "metres": ["metre", "metres", "meter", "meters", "मीटर"],
+               "pieces": ["piece", "pieces", "pcs", "नग", "पीस"]}
+_UNIT_LOOKUP = {w.lower(): k for k, ws in PIECE_UNITS.items() for w in ws}
+_PIECE_ALT = _alt(sorted(_UNIT_LOOKUP, key=len, reverse=True))
+PIECE_RE = re.compile(r"(?<![\d.])(?P<n>\d+(?:\.\d+)?)\s*(?P<u>" + _PIECE_ALT + ")", re.IGNORECASE)
+RATE_RE = re.compile(
+    r"(?:" + _alt(["har", "per", "prati", "प्रति", "हर", "हरेक", "প্রতি", "ପ୍ରତି", "ஒவ்வொரு", "ప్రతి", "ಪ್ರತಿ",
+                   "ഓരോ"]) + r")\s*(?P<b>\d+(?:\.\d+)?)?\s*(?:" + _PIECE_ALT + r")?\s*(?:ka|ke|ki|का|के|की|-)?\s*"
+    r"(?:rs\.?|₹|rupaye|rupees|rupaya|रुपये|रुपया|টাকা|ଟଙ୍କା|ரூபாய்|రూపాయలు|ರೂಪಾಯಿ|രൂപ)?\s*(?P<r>\d+(?:\.\d+)?)",
+    re.IGNORECASE)
+
+
+RATE_BEFORE_RE = re.compile(
+    r"(?P<r>\d+(?:\.\d+)?)\s*(?:rs\.?|₹|rupees?|rupaye|रुपये)?\s*(?:per|har|प्रति|हर)\s*(?P<b>\d+(?:\.\d+)?)?",
+    re.IGNORECASE)
+
+
+def _nearest_number(clause: str, m_start: int, m_end: int) -> Optional[float]:
+    best, best_d = None, 10 ** 6
+    for nm in NUM_RE.finditer(clause):
+        d = nm.start() - m_end - 0.5 if nm.start() >= m_end else m_start - nm.end()
+        if d < best_d:
+            best, best_d = nm.group(), d
+    try:
+        return float(best.replace(",", "")) if best else None
+    except ValueError:
+        return None
+
+
+def _amount_near(rest: str, rx) -> Optional[float]:
+    """The number closest to a keyword of `rx` inside its clause; else the only number there is."""
+    for clause in CLAUSE_SPLIT_RE.split(rest):
+        m = rx.search(clause or "")
+        if m:
+            v = _nearest_number(clause, m.start(), m.end())
+            if v is not None:
+                return v
+    nums = NUM_RE.findall(rest)
+    if len(nums) == 1:
+        try:
+            return float(nums[0].replace(",", ""))
+        except ValueError:
+            return None
+    return None
+
+
+def num_s(n) -> str:
+    return str(int(n)) if n == int(n) else str(n)
+
+
+def _classify(text: str, rest: str, out: dict) -> dict:
+    """Entry type + the fields that belong to it. Hours or a time range keep the entry a normal
+    work day (a mixed 'worked 8 hours, took 200 kharchi' stays a work entry)."""
+    extra = {"entry_type": "work", "amount": None, "kharchi": None, "units": None, "rate": None, "rate_basis": None,
+             "piece_unit": None, "reason": None}
+    worked = out["hours"] is not None or out["start_time"] is not None
+    zero = {"amount_paid": None, "amount_pending": None, "advance": None}
+    if NO_WORK_RE.search(text):
+        extra.update(entry_type="no_work")
+        return {**extra, **zero}
+    if TOLD_LEAVE_RE.search(text):
+        extra.update(entry_type="told_to_leave")
+        return {**extra, **zero}
+    if SETTLE_RE.search(text):
+        extra.update(entry_type="settlement")
+        return {**extra, "amount_pending": None, "advance": None}
+    # piece work: "1000 int ... har hazaar 600"
+    pm = PIECE_RE.search(rest)
+    if pm and (RATE_RE.search(rest) or RATE_BEFORE_RE.search(rest) or not worked):
+        units = float(pm["n"])
+        unit = _UNIT_LOOKUP.get(pm["u"].lower(), pm["u"])
+        rm = RATE_BEFORE_RE.search(rest) or RATE_RE.search(rest)
+        rate = float(rm["r"]) if rm else None
+        basis = (float(rm["b"]) if rm["b"] else 1.0) if rm else None
+        amount = round(units / basis * rate, 2) if rate and basis else None
+        extra.update(entry_type="piece_work", units=units, rate=rate, rate_basis=basis,
+                     piece_unit=(f"per {num_s(basis)} {unit}" if basis else unit), amount=amount)
+        return {**extra, "amount_pending": None, "advance": None}
+    if WITHHELD_RE.search(text):
+        extra.update(entry_type="withheld", amount=_amount_near(rest, WITHHELD_RE))
+        return {**extra, **zero}
+    if DEDUCT_RE.search(text):
+        rm = REASON_RE.search(text)
+        reason = rm["r"].strip() if rm and rm["r"].lower() not in _REASON_STOP else None
+        if not reason:
+            bm = REASON_BEFORE_RE.search(text)
+            reason = bm["r"] if bm and bm["r"].lower() not in _REASON_STOP else None
+        extra.update(entry_type="deduction", amount=_amount_near(rest, DEDUCT_RE), reason=reason)
+        return {**extra, **zero}
+    if KHARCHI_RE.search(text) and not worked:
+        extra.update(entry_type="kharchi", amount=_amount_near(rest, KHARCHI_RE))
+        return {**extra, **zero}
+    if worked and KHARCHI_RE.search(text):
+        extra["kharchi"] = _amount_near(rest, KHARCHI_RE)
+    if not worked and not out["site"]:
+        if out["advance"] and not out["amount_paid"] and not out["amount_pending"]:
+            extra.update(entry_type="advance")
+        elif out["amount_paid"] and not out["amount_pending"]:
+            extra.update(entry_type="payment")
+    return extra
+
+
+PAYER_STOP = {"main", "maine", "hum", "humne", "usne", "unhone", "i", "we", "he", "she", "they", "who",
+              "मैं", "मैंने", "हम", "हमने", "उसने", "उन्होंने", "कंपनी", "company"}
+PAYER_RE = re.compile(r"(?<!\w)(?P<n>[A-Z][A-Za-z]+|[^\s,;.।\d]+)\s+(?:ne|ने|paid|gave)(?=\s+(?:me\s+)?(?:Rs\.?\s*)?[\d₹])")
+
+
+def _fix_bn_possessive(name: Optional[str], text: str) -> Optional[str]:
+    """Bengali 'রমেশের কাছ থেকে' (from Ramesh) -> রমেশ."""
+    if name and name.endswith("ের") and re.search(re.escape(name) + r"\s+কাছ", text):
+        return name[:-2]
+    return name
+
+
+def _find_payer(text: str) -> Optional[str]:
+    """'Suresh ne 500 diye' / 'Suresh paid me 500' -> Suresh (only used when no contractor keyword)."""
+    for m in PAYER_RE.finditer(text):
+        n = _clean_name(m["n"])
+        if n and n.lower() not in PAYER_STOP and n.lower() not in NAME_STOP and not n[0].isdigit() \
+                and not _TITLE_RE.match(n):
+            return n
+    return None
+
+
 def rule_extract(transcript: str, today: Optional[date] = None) -> dict:
     """Rule-based parse. Returns a dict with all Draft fields (None = unknown)."""
     today = today or date.today()
-    text = normalize_digits(transcript or "")
+    text = normalize_numbers(normalize_digits(transcript or ""))
     start, end, hours, rest = _parse_times(text)
     if hours is None:
         hm = HOURS_RE.search(rest)
@@ -353,14 +622,16 @@ def rule_extract(transcript: str, today: Optional[date] = None) -> dict:
             hours = float(hm.group(1))
             rest = rest[:hm.start()] + " " * (hm.end() - hm.start()) + rest[hm.end():]
     amt = _amounts(rest)
-    return {
+    out = {
         "work_date": _find_date(text, today),
         "site": _find_site(text),
-        "contractor": _find_contractor(text),
+        "contractor": _fix_bn_possessive(_find_contractor(text) or _find_payer(text), text),
         "start_time": start, "end_time": end, "hours": hours,
         "amount_paid": amt["paid"], "amount_pending": amt["pending"], "advance": amt["advance"],
         "notes": None,
     }
+    out.update(_classify(text, rest, out))
+    return out
 
 
 # ------------------------------------------------------------------ LLM path
@@ -379,7 +650,15 @@ Return ONLY one JSON object, no prose, no markdown, with exactly these keys:
   "amount_paid": rupees already paid that day or null,
   "amount_pending": rupees still owed (baaki) or null,
   "advance": rupees taken as advance or null,
-  "notes": "short note in the worker's own language for facts not covered above, or null"
+  "notes": "short note in the worker's own language for facts not covered above, or null",
+  "entry_type": "work | payment | advance | kharchi | deduction | withheld | piece_work | no_work | told_to_leave | settlement",
+  "kharchi": rupees of kharchi taken in the same note as a work day (work entries only), or null,
+  "amount": rupees for kharchi / deduction / withheld / piece_work total, or null,
+  "units": number of pieces for piece work (e.g. 1000 bricks) or null,
+  "rate": rupees per rate_basis pieces for piece work or null,
+  "rate_basis": pieces the rate is for (1000 for "har hazaar"/"per 1000") or null,
+  "piece_unit": "e.g. per 1000 bricks, or null",
+  "reason": "why money was deducted, or null"
 }
 Rules:
 - Today is {today}. "aaj"/today = {today}; "kal"/yesterday = {yesterday}.
@@ -391,6 +670,15 @@ Rules:
 - An amount is paid / pending / advance only when the note says which (diye/mila/gave = paid;
   baaki/pending = pending; advance/peshgi = advance, and the same words in any language).
   If the role of an amount is unclear, use null for it. Do not repeat the other fields in notes.
+- entry_type: "work" = a day of work (hours/times/site) - the default. "payment" = only money received
+  (no work described). "advance" = only an advance/peshgi taken. "kharchi" = small cash taken for
+  expenses (kharchi/kharcha/खर्ची/செலவு). "deduction" = money cut from wages (katauti/kaat liya/கழிவு),
+  put the amount in "amount". "withheld" = employer kept back / stopped money (rok liya).
+  "piece_work" = paid per piece (int/bricks/tiles/sq ft): fill units, rate, rate_basis, amount=units/rate_basis*rate.
+  "no_work" = turned up but got no work (kaam nahi mila). "told_to_leave" = told to leave / sacked
+  (nikal diya). "settlement" = final hisaab on leaving. For kharchi/deduction/withheld/no_work/told_to_leave
+  leave amount_paid, amount_pending and advance null.
+- Hindi number words: dedh=1.5, dhai=2.5, saade teen sau=350, hazaar=1000, sau=100, lakh=100000.
 - NEVER guess. If a value is not stated, use null. Do not invent names or amounts.
 """
 
@@ -420,8 +708,13 @@ def llm_extract(transcript: str, language: str, today: Optional[date] = None) ->
                           # a small cap leaves content empty with finish_reason=length.
                           max_tokens=4000)
     raw = _parse_llm_json(content)
-    draft = Draft(**{k: raw.get(k) for k in DRAFT_FIELDS}).model_dump()
+    draft = Draft(**{k: raw.get(k) for k in DRAFT_FIELDS if raw.get(k) is not None}).model_dump()
     draft["contractor"] = _strip_titles(draft["contractor"])
+    if draft["entry_type"] != "work":
+        draft["kharchi"] = None                 # only meaningful next to a work day
+    if draft.get("reason"):
+        draft["reason"] = re.sub(r"\s*(?:ke liye|ke karan|के लिए|के कारण|for)\s*$", "", draft["reason"],
+                                 flags=re.IGNORECASE).strip() or None
     # derive hours only from stated times
     if draft["hours"] is None and draft["start_time"] and draft["end_time"]:
         s = int(draft["start_time"][:2]) * 60 + int(draft["start_time"][3:])
