@@ -16,6 +16,7 @@ Live app: https://hisaab-indol-six.vercel.app · Caseworker: /casework.html · A
 - [ ] **Reset demo data on the caseworker dashboard right before presenting** (sidebar, bottom: "Reset demo data", admin only, confirm in the pop-up). It restores Ramesh (HS-1001) to the 12-day diary, balance ₹650, 2 cases; real workers are never touched.
 - [ ] Rehearse with **"रद्द"/cancel** at the end of practice entries so the demo ledger stays clean.
 - [ ] Rehearse every spoken line below on the real phone at least twice.
+- [ ] For the contractor ✔ beat: make sure WhatsApp on the demo phone has your own **"Message yourself"** chat, and rehearse send → tap link → ✔ once. **Reset demo data** afterwards (it clears letters, links and answers).
 - [ ] **Warm-up, 1–2 minutes before going on stage:** open the app and ask the orb "मेरा कितना बाकी है?" once. The first request after the server has been idle can take 10–15 s (cold start); after that turns take ~2–5 s.
 
 ---
@@ -32,12 +33,13 @@ Live app: https://hisaab-indol-six.vercel.app · Caseworker: /casework.html · A
 | **1:30** | Confirm | Say: **"हाँ"** → "Saved. Every entry is hash-chained — **the record is locked**, change one day and the chain breaks." (open Ledger, point to 🔒) |
 | **1:50** | Team ✂️ | Hold orb: **"आज मैं और सुनीता ने सरजापुर साइट पर सुरेश के यहाँ 8 घंटे काम किया, 900 मिले"** → it reads back *"आप 450, सुनीता 450"*. "Couples are often paid as '1.5 workers'. Hisaab gives **each person their own balance** — women's work becomes visible." → **"हाँ"** |
 | **2:15** | Proof | Hold orb: **"मेरा सबूत कितना पक्का है?"** → it answers *"आपका सबूत मज़बूत है। एक और चीज़ जोड़ सकते हैं…"* and opens **मेरा ठेकेदार कौन है?** "A diary alone is weak in front of the labour authority. So Hisaab answers **who is Suresh**: Suresh Yadav, his phone, the **name on his UPI payment receipt**, and the **company on the site board, Nirmaan Homes, with its RERA number**. That company is the principal employer, legally liable if the contractor doesn't pay. A co-worker, Sunita, has confirmed. **Proof: Strong**, and it tells him the one thing still missing." (Scroll once to show the meter. Names are sample data, marked demo.) |
-| **2:40** | Claim | Hold orb: **"शिकायत बनाओ"** → claim opens. "One tap: a **Section 45 Code on Wages application** in **Kannada, Hindi and English**, naming the contractor *and* the principal employer, citing s.17, s.43, s.59." |
-| **3:00** | Laptop: caseworker dashboard | "When he asks for help, the **helpdesk caseworker** sees the case — ledger, evidence, recovery tracked in rupees. Recovery happens through people; Hisaab is their evidence layer." |
-| **3:20** | WhatsApp (if live) | On the phone, send a Hindi **voice note** to the Hisaab number: "मेरा कितना बाकी है?" → voice reply. "**No app needed** — the same agent on WhatsApp." |
-| **3:45** | Safety ✂️ | More → मेरी सुरक्षा → सुरक्षा → discreet mode, tap **✕ quick exit** → calculator. "If a contractor grabs the phone, it's a calculator. PIN = back in." |
-| **4:05** | Languages | 🌐 → **தமிழ்** (whole app switches) → "12 languages. A Tamil worker in Bengaluru gets the diary in Tamil and the complaint in Kannada." |
-| **4:20** | Accuracy page | "We measure ourselves: 212 test phrases, 8 languages, real speech pipeline. On our mini live run amounts were exact, zero invented — and we say clearly this is synthetic speech; real dialect speech is harder, so **every amount is read back and confirmed**." |
+| **2:40** | Demand letter | Hold orb: **"सुरेश को पैसे माँगने का पत्र बनाओ"** → it answers *"Suresh Yadav के लिए पत्र बन गया। बाकी … रुपये हैं…"* and shows the letter. "Most unpaid wages are recovered by **asking, in writing, with proof**, not in court. Hisaab writes a polite, firm letter with the **exact numbers from his ledger**, a pay-by date, and a copy to the company. He sends it **from his own WhatsApp**; Hisaab never messages the contractor. When he taps *I sent it*, the date is locked into his record." (Tap **💬 Send on WhatsApp** to show the message, then come back without sending.) |
+| **3:00** | Contractor confirms ✂️ | Only if rehearsed: in WhatsApp send the letter to **"Message yourself"**, tap the link in it → Suresh's page → **✔ यह सही है** → back in Hisaab the ledger card shows *Confirmed by contractor*. "The letter carries a link. If Suresh taps ✔, that is the **strongest evidence there is**: the employer's own acknowledgement. **Proof: 100.** If he refuses or stays silent, that is recorded too." |
+| **3:20** | Claim | Hold orb: **"शिकायत बनाओ"** → claim opens. "If he doesn't pay, one tap: a **Section 45 Code on Wages application** in **Kannada, Hindi and English**, naming the contractor *and* the principal employer, citing s.17, s.43, s.59." |
+| **3:35** | Laptop: caseworker dashboard | "When he asks for help, the **helpdesk caseworker** sees the case — ledger, evidence, recovery tracked in rupees. Recovery happens through people; Hisaab is their evidence layer." |
+| **3:55** | WhatsApp (if live) | On the phone, send a Hindi **voice note** to the Hisaab number: "मेरा कितना बाकी है?" → voice reply. "**No app needed** — the same agent on WhatsApp." |
+| **4:10** | Languages | 🌐 → **தமிழ்** (whole app switches) → "12 languages. A Tamil worker in Bengaluru gets the diary in Tamil and the complaint in Kannada." |
+| **4:20** | Accuracy page ✂️ | "We measure ourselves: 212 test phrases, 8 languages, real speech pipeline. On our mini live run amounts were exact, zero invented — and we say clearly this is synthetic speech; real dialect speech is harder, so **every amount is read back and confirmed**." |
 | **4:40** | Close | "≈ ₹10–15 per worker per month, free for workers, paid by NGOs/CSR. Next: a 100-worker pilot with a helpline, missed-call access for feature phones. **Hisaab — your work, your record.**" |
 
 ---
@@ -54,6 +56,8 @@ Live app: https://hisaab-indol-six.vercel.app · Caseworker: /casework.html · A
 | Proof line not understood | More → **मेरा ठेकेदार कौन है?** (or Ledger → the **सबूत: मज़बूत** pill on Suresh's card). These also work now, no LLM needed: **"सुरेश कौन है?"**, "मेरा ठेकेदार कौन है?", "Suresh kaun hai", "who is Suresh?" → short spoken identity + the proof screen for Suresh. |
 | Case status line not understood | **"मेरे केस का क्या हुआ?"**, "अगली तारीख कब है?", "mera case kahan tak pahuncha", "when is my next hearing?" work without the LLM too. |
 | Phone number by voice | Say it digit by digit in any language ("नौ आठ चार पाँच शून्य शून्य शून्य शून्य शून्य शून्य", "98450 शून्य शून्य शून्य शून्य शून्य", "double five") — it is read back as 9 8 4 5 0, 0 0 0 0 0 and saved only after "हाँ". |
+| Letter line not understood | On Ledger, tap **✉️ Ask Suresh to pay** on Suresh's card (or More → मेरा पैसा). |
+| Contractor link won't open on stage | Skip the ✔ beat: "he gets a link; his ✔ or ✘ is locked into the record". Reset demo data afterwards in any case. |
 | Keypad appears (amount ≥ ₹2,000) | Type the amount — "big amounts are double-checked by keypad". |
 
 ---
@@ -66,5 +70,6 @@ Live app: https://hisaab-indol-six.vercel.app · Caseworker: /casework.html · A
 - **Privacy?** DPDP-style spoken consent, itemised toggles, GPS off by default, PIN, discreet mode, duress PIN, 30-day delete protection against coerced deletion, audit log "who viewed my record". No Aadhaar, no voiceprints.
 - **Why not just a helpline?** Helplines (e.g. India Labourline) recover wages but cases fail on missing evidence; Hisaab feeds them structured, verifiable cases.
 - **Business model?** Free for workers; NGOs/unions/CSR/state labour departments pay; ~₹10–15 per active worker per month in AI cost.
+- **What if the contractor grabs the phone?** More → मेरी सुरक्षा → सुरक्षा → discreet mode; ✕ quick exit turns the app into a calculator, PIN to come back. A duress PIN opens an empty diary.
 - **Retaliation risk?** No public contractor ratings; complaints go only to authorities; discreet mode; data shared only with a consented helpdesk.
 - **What's built vs planned?** Built and live: everything shown. Planned: WhatsApp business verification, missed-call IVR (telecom KYC), Assamese/Santali, native-speaker review, legal verification of state wage tables.
