@@ -291,8 +291,9 @@ export function register(app) {
       <button class="btn btn-ghost wf-gap" data-action="wf-hear-all">🔊 ${esc(T('wb_hear_all'))}</button>
       <button class="btn btn-green wf-gap" data-action="wf-help" data-topic="bocw">🤝 ${esc(T('wb_ask_help'))}</button>
       ${helpResult()}
+      ${app.wreg ? app.wreg.entry() : ''}
       ${b.injuries.count ? `<div class="card"><p>🩹 ${esc(T('wb_injuries_note', { n: b.injuries.count }))} ${verify()}</p>
-        <button class="btn btn-ghost" data-action="nav" data-to="injury">${esc(T('wf_title'))}</button></div>` : ''}`;
+        <button class="btn btn-ghost" data-action="nav" data-to="injury">${esc(T('wf_title'))}</button></div>` : ''}`;  // welfare-reg: entry button to the registration helper is added above
   };
 
   /* ================================================================ actions */

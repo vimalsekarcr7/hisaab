@@ -1174,6 +1174,11 @@ def run_reminders(conn, limit: int = MAX_REMINDERS_PER_RUN) -> dict:
         else:
             conn.execute("DELETE FROM wa_reminders WHERE worker_id=? AND day=?", (worker["id"], today))
             out["failed"] += 1
+    try:  # welfare-reg: renewal / "you can apply" nudges, same rules (window, one per day, STOP)
+        from . import welfare_reg
+        out["welfare_reg"] = welfare_reg.run_reminders(conn)
+    except Exception:
+        log.exception("welfare_reg reminders failed")
     return out
 
 

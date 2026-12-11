@@ -6,6 +6,7 @@ from . import whatsapp  # whatsapp:
 from . import proof  # proof:
 from . import rules as rules_routes  # rules:
 from . import claim as claim_routes  # claim:
+from . import welfare_reg  # welfare-reg:
 
 ROUTERS = [ledger_ext.router, evidence.router, identity.router, casework.router,
            voice_agent.router, platform.router,
@@ -15,4 +16,5 @@ ROUTERS = [ledger_ext.router, evidence.router, identity.router, casework.router,
            whatsapp.router,  # whatsapp:
            proof.router,  # proof:
            rules_routes.router,  # rules:
+           welfare_reg.router,  # welfare-reg:
            claim_routes.router]  # claim:

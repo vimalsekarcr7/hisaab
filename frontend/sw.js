@@ -6,7 +6,7 @@
 //    never for /api/health so the app can tell it is offline, never identity/casework data)
 //  - navigation with nothing cached: a tiny offline page
 // Bump VERSION to drop every old cache.
-const VERSION = 'v9';   // v5 legal + hardening; v6 theme; v7 proof; v8 rules; v9 claim
+const VERSION = 'v10';  // v5 legal; v6 theme; v7 proof; v8 rules; v9 claim; v10 welfare-reg
 const SHELL = 'hisaab-shell-' + VERSION;
 const API = 'hisaab-api-' + VERSION;
 const FONTS = 'hisaab-fonts-' + VERSION;
@@ -18,7 +18,7 @@ const PRECACHE = [
   '/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png',
   '/css/features/claim.css', '/js/features/claim.js', '/js/features/claim-strings.js', '/js/casework/directory.js',
   '/css/features/evidence.css', '/css/features/gang.css', '/css/features/identity.css', '/css/features/langdetect.css', '/css/features/ledger.css',
-  '/css/features/offline.css', '/css/features/proof.css', '/css/features/rules.css', '/css/features/voice-agent.css', '/css/features/welfare.css', '/css/features/whatsapp.css',
+  '/css/features/offline.css', '/css/features/proof.css', '/css/features/rules.css', '/css/features/voice-agent.css', '/css/features/welfare.css', '/css/features/welfare-reg.css', '/js/features/welfare-reg.js', '/js/features/welfare-reg-strings.js', '/css/features/whatsapp.css',
   '/css/features/witness.css', '/css/legal.css', '/css/styles.css', '/css/tokens.css', '/privacy.html', '/terms.html', '/data-deletion.html',
   '/img/hero-worker.svg', '/img/setup-pair.svg', '/img/empty-ledger.svg', '/js/legal.js', '/js/features/hardening.js', '/js/api.js', '/js/app.js', '/js/core.js', '/js/evidence/media.js',
   '/js/evidence/strings.js', '/js/evidence/witness.js', '/js/features/casework.js', '/js/features/evidence.js',
