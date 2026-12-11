@@ -36,7 +36,8 @@ CURRENT_HASH_VERSION = 2
 #   kharchi, deduction (reason in meta), withheld, settlement   amount
 #   no_work, told_to_leave, note   nothing
 ENTRY_TYPES = ("work", "piece_work", "payment", "advance", "kharchi", "deduction", "withheld",
-               "no_work", "told_to_leave", "settlement", "note")
+               "no_work", "told_to_leave", "settlement", "note",
+               "injury")  # welfare: injury log (amount 0, days lost in meta; no money)
 # types that must carry a real figure; others (no_work, told_to_leave, settlement, note and any
 # type another feature defines) skip the "needs content" rule.
 ENTRY_TYPES_REQUIRING_CONTENT = {"work", "piece_work", "payment", "advance", "kharchi",

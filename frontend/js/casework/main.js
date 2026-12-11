@@ -172,6 +172,15 @@ function ledgerBlock(wd) {
   return `<div class="cw-card"><h3>Ledger (${wd.entries.length})</h3>${flagged}<div class="cw-scroll"><table class="cw-t"><thead><tr><th>Date</th><th>Site</th><th class="n">Hrs</th><th class="n">Paid</th><th class="n">Pending</th><th class="n">Advance</th><th class="n">Short</th><th>Review</th><th>Worker's words</th><th>Hash</th></tr></thead><tbody>${rows || '<tr><td colspan="10">No entries.</td></tr>'}</tbody></table></div></div>`;
 }
 
+// welfare: injuries the worker recorded (each is also a hash-chained ledger entry)
+function injuryBlock(wd) {
+  const inj = wd.injuries || [];
+  if (!inj.length) return '';
+  const rows = inj.map((i) => `<tr><td>${esc(i.injury_date)}${i.injury_time ? ' ' + esc(i.injury_time) : ''}</td><td>${esc(i.site || '-')}</td><td>${esc(i.what_happened)}${i.body_part ? ` <span class="small muted">(${esc(i.body_part)})</span>` : ''}</td><td class="n">${i.days_lost}</td><td class="n">${inr(i.medical_cost)}</td><td>${esc(i.medical_paid_by)}</td><td class="small">#${i.entry_id} ${esc((i.entry_hash || '').slice(0, 10))}</td></tr>`).join('');
+  return `<div class="cw-card"><h3>Injuries at work (${inj.length})</h3><div class="cw-scroll"><table class="cw-t"><thead><tr><th>Date</th><th>Site</th><th>What happened</th><th class="n">Days off</th><th class="n">Medical cost</th><th>Paid by</th><th>Ledger</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="small muted">Possible asks: medical costs, wages for days lost, employee's compensation under the Social Security Code 2020 (verify with caseworker).</p></div>`;
+}
+
 function evidenceBlock() {
   const ev = S.data.evidence;
   let inner;
@@ -191,7 +200,7 @@ function caseView() {
   const events = d.events.map((e) => `<li><b>${esc(e.kind === 'status' ? (STATUS_LABEL[e.status] || e.status) : e.kind === 'outcome' ? 'Outcome: ' + (STATUS_LABEL[e.status] || e.status) + (e.amount != null ? ' - ' + inr(e.amount) : '') : 'Case opened')}</b>
     <br><span class="small muted">${esc(String(e.at).slice(0, 16).replace('T', ' '))}${e.by_name ? ' - ' + esc(e.by_name) : ''}</span>${e.note ? `<br>${esc(e.note)}` : ''}</li>`).join('');
   const notes = d.notes.map((n) => `<div class="note">${esc(n.text)}<br><small>${esc(n.author)} - ${esc(String(n.at).slice(0, 16).replace('T', ' '))}</small></div>`).join('');
-  const left = wd ? `${wd.context.flags.bonded ? '<div class="callout red"><b>Bonded-labour indicators reported by the worker.</b> A wage claim is not the right first step: involve the District Magistrate and police.</div>' : ''}${whoBlock(wd)}${ledgerBlock(wd)}${evidenceBlock()}`
+  const left = wd ? `${wd.context.flags.bonded ? '<div class="callout red"><b>Bonded-labour indicators reported by the worker.</b> A wage claim is not the right first step: involve the District Magistrate and police.</div>' : ''}${whoBlock(wd)}${ledgerBlock(wd)}${injuryBlock(wd)}${evidenceBlock()}`
     : '<div class="callout">This worker stopped sharing their diary with your helpdesk. The case history is kept; the ledger is closed.</div>';
   return `<div class="row" style="margin-bottom:12px"><button class="btn sm" data-act="nav" data-view="cases">&larr; Cases</button><h2 style="margin:0">#${c.id} ${esc(c.title)}</h2>${badge(c.status)}<span class="cw-sp"></span>
     <select class="i" id="packet-lang" style="width:auto" aria-label="Packet language">${langOpts}</select><button class="btn green" data-act="packet" data-id="${c.id}" ${wd ? '' : 'disabled'}>Generate case packet</button></div>
@@ -216,7 +225,7 @@ function workerView() {
   return `<div class="row" style="margin-bottom:12px"><button class="btn sm" data-act="nav" data-view="workers">&larr; Workers</button><h2 style="margin:0">${esc(wd.worker.name)}</h2><span class="cw-sp"></span>
     <button class="btn primary" data-act="case-for" data-id="${wd.worker.id}">Open a case</button></div>
     ${wd.context.flags.bonded ? '<div class="callout red"><b>Bonded-labour indicators reported by the worker.</b></div>' : ''}${whoBlock(wd)}
-    <div class="cw-card"><h3>Cases</h3>${cases ? `<table class="cw-t"><tbody>${cases}</tbody></table>` : '<span class="muted">No cases yet.</span>'}</div>${ledgerBlock(wd)}${evidenceBlock()}`;
+    <div class="cw-card"><h3>Cases</h3>${cases ? `<table class="cw-t"><tbody>${cases}</tbody></table>` : '<span class="muted">No cases yet.</span>'}</div>${ledgerBlock(wd)}${injuryBlock(wd)}${evidenceBlock()}`;
 }
 
 const loading = () => '<div class="cw-empty">Loading...</div>';

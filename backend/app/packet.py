@@ -6,7 +6,7 @@ from datetime import date
 from html import escape
 from typing import Optional
 
-from . import casework, casework_text, complaint, i18n, wages
+from . import casework, casework_text, complaint, i18n, wages, welfare  # welfare:
 
 
 def render(worker: dict, case: Optional[dict], entries: list, summary: dict, verify: dict, ctx: dict,
@@ -126,6 +126,7 @@ h2{{margin-top:14px}} .two{{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 <div class="two"><div><h2>{L('whos_who')}</h2><table class="kv">{who}</table></div>
 <div><h2>{L('dues_title')}</h2><table class="kv">{nums}</table></div></div>
 <h2>{L('statement')}</h2>{stmt_html}{flagged_html}
+{welfare.packet_html(ctx.get("injuries") or [])}
 <h2>{L('help_options')}</h2><ul class="law">{refs}</ul>
 <p class="note">{L('packet_prepared')}</p>
 <div class="annex"><h2>{L('annex_title')}: {L('ledger')}</h2>

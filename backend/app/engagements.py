@@ -19,7 +19,7 @@ RATE_UNITS = ("day", "piece")
 STATUSES = ("active", "left", "settled")
 DEFAULT_PERIOD = "weekly"          # what auto-created engagements use (most sites pay weekly)
 # entry types that attach to / create an engagement
-ATTACH_TYPES = set(ledger.ENTRY_TYPES) - {"note"}
+ATTACH_TYPES = set(ledger.ENTRY_TYPES) - {"note", "injury"}  # welfare: injury picks its own engagement
 
 _TITLES = {"thekedar", "thekedaar", "contractor", "mestri", "maistry", "ji", "sir", "bhai", "seth",
            "ठेकेदार", "मेस्त्री", "जी", "ঠিকাদার", "ଠିକାଦାର", "மேஸ்திரி", "మేస్త్రి", "ಮೇಸ್ತ್ರಿ",
