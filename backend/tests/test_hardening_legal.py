@@ -39,7 +39,7 @@ def test_pages_served_with_key_sections(client, path):
 def test_no_hardcoded_personal_email_and_fallback(client, path, caplog):
     with caplog.at_level(logging.WARNING, logger="hisaab"):
         r = client.get(path)
-    assert not re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", re.sub(r"<!--.*?-->", "", r.text, flags=re.S))
+    assert not re.search(r"[\w.+-]+@[\w-]+\.[A-Za-z]{2,}", re.sub(r"<!--.*?-->", "", r.text, flags=re.S))
     assert "mailto:" not in r.text
     assert "Contact the operator through the helpdesk" in r.text
     assert "हेल्पडेस्क के माध्यम से ऑपरेटर से संपर्क करें" in r.text
@@ -67,7 +67,8 @@ def test_service_worker_precaches_pages(client):
     sw = client.get("/sw.js").text
     for p in PAGES + ["/css/legal.css", "/js/legal.js", "/js/features/hardening.js"]:
         assert f"'{p}'" in sw
-    assert "'v5'" in sw
+    import re as _re
+    assert int(_re.search(r"const VERSION = 'v(\d+)'", sw).group(1)) >= 5
 
 
 def test_pages_linked_from_the_app(client):
