@@ -19,6 +19,18 @@ PLAN = [
 def seed_demo(today: date = None) -> None:
     today = today or date.today()
     with db.get_conn() as conn:
+        # several serverless containers can boot at once on Postgres: seed only once
+        if conn.dialect == "postgres":
+            conn.execute("SELECT pg_advisory_lock(727275)")
+        try:
+            _seed_if_empty(conn, today)
+        finally:
+            if conn.dialect == "postgres":
+                conn.execute("SELECT pg_advisory_unlock(727275)")
+
+
+def _seed_if_empty(conn, today: date) -> None:
+    if True:
         if db.worker_count(conn):
             return
         now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
