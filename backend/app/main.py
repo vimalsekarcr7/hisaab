@@ -8,8 +8,8 @@ from fastapi import APIRouter, FastAPI, File, Form, HTTPException, Request, Uplo
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import (__version__, audio, auth, complaint, db, extractor, hooks, i18n, ledger, sarvam,
-               seed, wages)
+from . import (__version__, audio, auth, complaint, db, extractor, hooks, i18n, identity, ledger,
+               sarvam, seed, wages)
 from .config import settings
 from .models import EntryIn, ExtractIn, TtsIn, WorkerIn
 from .routes import ROUTERS
@@ -27,6 +27,10 @@ async def lifespan(app: FastAPI):
             seed.seed_demo()
         except Exception:  # never block startup on demo data
             log.exception("demo seed failed")
+        try:
+            identity.seed_identity()  # demo Hisaab ID/PIN + demo helpdesk caseworker
+        except Exception:
+            log.exception("identity seed failed")
     yield
 
 
@@ -86,7 +90,8 @@ def samples():
 @api.get("/workers")
 def list_workers():
     with db.get_conn() as conn:
-        return conn.execute("SELECT * FROM workers ORDER BY id").fetchall()
+        return conn.execute("SELECT * FROM workers WHERE deletion_requested_at IS NULL AND hidden=0 "
+                            "ORDER BY id").fetchall()
 
 
 @api.post("/workers")
