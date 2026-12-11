@@ -199,7 +199,7 @@ def record_consent(conn, worker_id: int, purpose: str, granted: bool, language: 
                    method: str = "tap", notice_version: Optional[str] = None) -> int:
     if purpose not in PURPOSES:
         raise ValueError("unknown purpose")
-    if method not in ("tap", "voice"):
+    if method not in ("tap", "voice", "whatsapp"):  # whatsapp: consent given in the WhatsApp chat
         method = "tap"
     cid = conn.insert("INSERT INTO consents (worker_id, purpose, granted, notice_version, language, at, method) "
                       "VALUES (?,?,?,?,?,?,?)",

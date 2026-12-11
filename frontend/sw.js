@@ -17,6 +17,7 @@ const PRECACHE = [
   '/css/styles.css',
   '/css/features/offline.css', '/css/features/ledger.css', '/css/features/evidence.css',
   '/css/features/identity.css', '/css/features/casework.css', '/css/features/voice-agent.css',
+  '/css/features/whatsapp.css', '/js/features/whatsapp.js',  // whatsapp:
   '/js/app.js', '/js/core.js', '/js/api.js', '/js/hooks.js', '/js/i18n.js', '/js/mic.js', '/js/recorder.js',
   '/js/screens/setup.js', '/js/screens/home.js', '/js/screens/confirm.js', '/js/screens/ledger.js',
   '/js/screens/complaint.js', '/js/screens/more.js',

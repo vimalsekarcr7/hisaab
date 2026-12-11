@@ -70,7 +70,8 @@ def info():
     """Which database is live, app version and build. No secrets."""
     with db.get_conn() as conn:
         dialect = conn.dialect
-    return {"db": dialect, "version": __version__, "build": _build()}
+    from .. import whatsapp  # whatsapp:
+    return {"db": dialect, "version": __version__, "build": _build(), "whatsapp": whatsapp.enabled()}
 
 
 @router.get("/platform/ping")
