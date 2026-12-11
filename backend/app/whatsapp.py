@@ -453,6 +453,83 @@ def unlink_worker(conn, worker_id: int) -> int:
     return conn.execute("UPDATE wa_links SET active=0 WHERE worker_id=? AND active=1", (worker_id,)).rowcount
 
 
+# ------------------------------------------------------------------ polish: one-time "set your PIN" links
+
+SETPIN_TTL = timedelta(minutes=10)
+PIN_WORDS = {"pin", "पिन", "পিন", "ପିନ", "ପିନ୍", "பின்", "பின", "పిన్", "పిన", "ಪಿನ್", "ಪಿನ", "പിൻ", "പിന്",
+             "set pin", "setpin", "pin set", "pin set karo", "pin badlo", "pin bhool gaya", "pin bhul gaya",
+             "पिन सेट", "पिन सेट करो", "पिन बदलो", "पिन भूल गया"}
+
+
+def _nonce_hash(nonce: str) -> str:
+    return hmac.new(link_secret(), f"setpin:{nonce}".encode(), hashlib.sha256).hexdigest()
+
+
+def create_setpin_link(conn, worker_id: int) -> str:
+    """New 10-minute, single-use link to /setpin.html (older unused links stop working). The token
+    rides in the URL fragment so it is not sent to servers in Referer or access logs."""
+    now = now_iso()
+    conn.execute("UPDATE wa_setpin_links SET used_at=? WHERE worker_id=? AND used_at IS NULL", (now, worker_id))
+    nonce = secrets.token_urlsafe(16)
+    exp = now_iso(SETPIN_TTL)
+    conn.insert("INSERT INTO wa_setpin_links (worker_id, nonce_hash, expires_at, created_at) VALUES (?,?,?,?)",
+                (worker_id, _nonce_hash(nonce), exp, now))
+    body = _b64(json.dumps({"w": int(worker_id), "k": "setpin", "n": nonce,
+                            "e": int(time.time() + SETPIN_TTL.total_seconds())}, separators=(",", ":")).encode())
+    sig = _b64(hmac.new(link_secret(), body.encode(), hashlib.sha256).digest())
+    return f"{public_base()}/setpin.html#t={body}.{sig}"
+
+
+def _setpin_row(conn, tok: str) -> Optional[dict]:
+    """The live (unused, unexpired, correctly signed) link row for a token, else None."""
+    try:
+        body, sig = (tok or "").split(".", 1)
+        good = _b64(hmac.new(link_secret(), body.encode(), hashlib.sha256).digest())
+        if not hmac.compare_digest(sig, good):
+            return None
+        p = json.loads(_unb64(body))
+        if p.get("k") != "setpin" or int(p["e"]) < time.time():
+            return None
+        row = conn.execute("SELECT * FROM wa_setpin_links WHERE nonce_hash=? AND worker_id=?",
+                           (_nonce_hash(str(p["n"])), int(p["w"]))).fetchone()
+    except (ValueError, KeyError, TypeError):
+        return None
+    if not row or row["used_at"] or row["expires_at"] <= now_iso():
+        return None
+    return row
+
+
+def setpin_info(conn, tok: str) -> Optional[dict]:
+    """Non-consuming check for the page: {language, hisaab_id} or None."""
+    row = _setpin_row(conn, tok)
+    w = db.get_worker(conn, row["worker_id"]) if row else None
+    if not w or w.get("deletion_requested_at"):
+        return None
+    return {"language": w["language"], "hisaab_id": w["hisaab_id"]}
+
+
+def consume_setpin(conn, tok: str, pin: str) -> Optional[dict]:
+    """Set the PIN and burn the link atomically. Returns the worker, or None (bad/used/expired link)."""
+    with conn.transaction():
+        row = _setpin_row(conn, tok)
+        w = db.get_worker(conn, row["worker_id"]) if row else None
+        if not w or w.get("deletion_requested_at"):
+            return None
+        if conn.execute("UPDATE wa_setpin_links SET used_at=? WHERE id=? AND used_at IS NULL",
+                        (now_iso(), row["id"])).rowcount != 1:
+            return None                                  # lost a race: someone else just used it
+        identity.set_pin(conn, w["id"], pin)
+        identity.clear_failures(conn, f"w:{w['id']}")
+        identity.revoke_subject(conn, "worker", w["id"])  # old sessions end; the new PIN is the way in
+        identity.audit(conn, "worker", w["id"], w["id"], "pin_set", "via whatsapp link")
+    return w
+
+
+def send_setpin_link(conn, wa_id: str, worker: dict, lang: str) -> None:
+    send_text(wa_id, wt("setpin_link", lang, url=create_setpin_link(conn, worker["id"])))
+    identity.audit(conn, "worker", worker["id"], worker["id"], "pin_link_sent", mask(wa_id))
+
+
 # ------------------------------------------------------------------ webhook plumbing
 
 def valid_signature(raw: bytes, header: Optional[str]) -> bool:
@@ -616,6 +693,8 @@ def _handle(conn, wa_id: str, st: dict, msg: dict) -> None:
         return
     st["who_at"] = now_iso()
 
+    if typ == "text" and cmd in PIN_WORDS:      # polish: send the set-PIN link (never the PIN)
+        return send_setpin_link(conn, wa_id, worker, lang)
     if rid:
         if rid.startswith("yn:"):
             return _agent(conn, wa_id, st, worker, lang, intent=rid[3:])
@@ -810,6 +889,7 @@ def _create_worker(conn, wa_id: str, st: dict, ob: dict, city: str) -> None:
     welcome = wt("welcome", lang, name=w["name"], hid=w["hisaab_id"])
     send_voice(wa_id, tts_b64(welcome, lang))
     send_text(wa_id, welcome + "\n\n" + wt("delete_note", lang))
+    send_setpin_link(conn, wa_id, w, lang)       # polish: so the worker can also log in to the app
 
 
 # ------------------------------------------------------------------ agent turns

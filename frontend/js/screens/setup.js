@@ -27,6 +27,7 @@ export function register(app) {
     <button class="btn btn-green" data-action="setup-new">➕ ${esc(T('id_new_person'))}</button>
     <div style="height:10px"></div>${demo}
     <button class="link-btn" data-action="setup-stage" data-to="restore">${esc(T('id_restore'))}</button>
+    <button class="link-btn" data-action="setup-stage" data-to="wapin">${esc(T('id_wapin_btn'))}</button><!-- polish -->
     ${app.slot('setupExtras')}`;
   }
   function langScreen() {
@@ -36,7 +37,8 @@ export function register(app) {
     const demo = d && d.available && !state.identity.profiles.length ? `<div style="height:10px"></div><button class="btn btn-ghost" data-action="demo-worker">🧑‍🔧 ${esc(T('id_demo_btn', { name: d.name.split(' ')[0], pin: d.pin }))}</button>` : '';
     return `${state.identity.profiles.length ? back('who') : ''}<h1>${esc(T('tagline'))}</h1>
     <h2>🗣️ ${esc(T('choose_lang'))}</h2><div class="opt-grid lang-pick">${langs}</div><div style="height:14px"></div>
-    <button class="btn btn-green" data-action="setup-next">${esc(T('id_next'))} ▶</button>${demo}`;
+    <button class="btn btn-green" data-action="setup-next">${esc(T('id_next'))} ▶</button>${demo}
+    <div style="height:10px"></div><button class="link-btn" data-action="setup-stage" data-to="wapin">${esc(T('id_wapin_btn'))}</button><!-- polish -->`;
   }
   function ageScreen() {
     return `${back('lang')}<h1 class="id-big">${esc(T('id_age_q'))}</h1>
@@ -80,9 +82,16 @@ export function register(app) {
     <div style="height:14px"></div><button class="btn btn-green" data-action="restore-next">${esc(T('id_next'))} ▶</button>`;
   }
 
+  // polish: worker whose PIN was set through the WhatsApp link: Hisaab ID, then the normal PIN login
+  function wapinScreen() {
+    return `${back(state.identity.profiles.length ? 'who' : 'lang')}<h1>${esc(T('id_wapin_btn'))}</h1><p class="muted">${esc(T('id_wapin_hint'))}</p>
+    <input id="wapin-id" class="input" value="${esc(state.setup.wapinId || '')}" placeholder="HS-1234" autocomplete="off" inputmode="text" aria-label="${esc(T('id_restore_id'))}">
+    <div style="height:14px"></div><button class="btn btn-green" data-action="wapin-next">${esc(T('id_next'))} ▶</button>`;
+  }
+
   app.screens.setup = () => {
     const st = stage();
-    const body = { who: whoScreen, lang: langScreen, age: ageScreen, minor: minorScreen, notice: noticeScreen, details: detailsScreen, done: doneScreen, restore: restoreScreen }[st]();
+    const body = { who: whoScreen, lang: langScreen, age: ageScreen, minor: minorScreen, notice: noticeScreen, details: detailsScreen, done: doneScreen, restore: restoreScreen, wapin: wapinScreen }[st]();
     return `<div class="id-setup">${body}</div>`;
   };
 
@@ -91,6 +100,8 @@ export function register(app) {
     if (nm) nm.addEventListener('input', () => { state.setup.name = nm.value; });
     const ri = $('#restore-id', root);
     if (ri) ri.addEventListener('input', () => { state.setup.restoreId = ri.value; });
+    const wi = $('#wapin-id', root); // polish
+    if (wi) wi.addEventListener('input', () => { state.setup.wapinId = wi.value; });
   });
 
   function enter(st) {
@@ -158,6 +169,18 @@ export function register(app) {
         if (!r.ok) { app.toast(r.error, 'err'); return; }
         state.setup.stage = undefined; app.go('home');
       });
+    },
+    'wapin-next'() { // polish
+      let hid = ($('#wapin-id') ? $('#wapin-id').value : state.setup.wapinId || '').trim().toUpperCase();
+      if (/^\d+$/.test(hid)) hid = 'HS-' + hid;
+      if (!hid) return;
+      state.setup.wapinId = hid;
+      idn().openPad({ title: T('id_pin_for', { name: hid }), lang: sl(), onCancel: () => {}, onSubmit: async (pin) => {
+        const r = await idn().loginWith(hid, pin);
+        if (r.gone) return { error: T('error') };
+        if (r.ok) { state.setup.stage = undefined; state.setup.wapinId = ''; app.go('home'); }
+        return r;
+      } });
     },
     'restore-next'() {
       const hid = ($('#restore-id') ? $('#restore-id').value : state.setup.restoreId || '').trim();

@@ -97,3 +97,12 @@
 .va-key.okk{background:var(--green);border-color:var(--green);color:#fff}
 .va-key.okk:disabled{opacity:.35}
 @media (max-height:640px){.va-key{min-height:52px;font-size:26px}.va-kp-val{font-size:36px}.va-kp-disp{min-height:56px}}
+
+/* polish: keypad - the sheet sits above the keypad (height set in JS as --va-kp-h) with a compact header,
+   so the last Hisaab bubble (the read-back with the amount to type) stays visible; the log scrolls */
+.va-kp-open .va-sheet{bottom:calc(var(--va-kp-h,0px) - 14px);height:auto;min-height:0;max-height:calc(100% - var(--va-kp-h,0px) + 6px);border-radius:26px;padding-bottom:18px;animation:none}
+.va-kp-open .va-grab{margin-top:6px}
+.va-kp-open .va-head{padding:0;min-height:44px}
+.va-kp-open .va-chips,.va-kp-open .va-form,.va-kp-open .va-meter,.va-kp-open .va-stop-row{display:none}
+.va-kp-open .va-log{flex:1 1 auto;scroll-behavior:auto}
+.va-kp-open .va-orb,.va-kp-open .va-hint{display:none}

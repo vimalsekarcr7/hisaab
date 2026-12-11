@@ -24,6 +24,7 @@ no-key demo mode is unaffected.
 | `WHATSAPP_DEMO_LINK` | no | `true` (and `DEMO_SEED` on) lets a sender type `DEMO` to link to demo worker HS-1001. Stage only. |
 | `WHATSAPP_REMINDER_TEMPLATE` | no | Approved template name for reminders outside the 24 h window. Optional `WHATSAPP_REMINDER_TEMPLATE_PARAMS=1` passes the amount as `{{1}}`. |
 | `WHATSAPP_REMINDER_SECRET` | no | Lets a cron call `POST /api/whatsapp/reminders/run` with header `X-Reminder-Secret`. |
+| `CRON_SECRET` | for the daily schedule | Vercel sends it as `Authorization: Bearer $CRON_SECRET` on the scheduled call (see Reminders schedule). Unset = the scheduled call is refused. |
 
 ## Meta setup, step by step
 
@@ -86,7 +87,21 @@ A real (non-test) number needs Meta business verification and an approved displa
 - **Reminders:** `POST /api/whatsapp/reminders/run` (admin caseworker, or `X-Reminder-Secret`) for linked workers
   with overdue wages: free-form text only if the worker wrote in the last 24 h, else the template if configured,
   else skipped. One per worker per day, max 100 per run. Wording is neutral (no blame).
-- PINs are never requested or sent over WhatsApp.
+- **Reminders schedule:** `vercel.json` has `crons: [{"path": "/api/whatsapp/reminders/run", "schedule": "30 4 * * *"}]`,
+  daily at 04:30 UTC = 10:00 IST. Vercel issues a `GET` with `Authorization: Bearer $CRON_SECRET`; set `CRON_SECRET` (any
+  random string) in the Vercel project env, otherwise the call gets 401. `GET` and `POST` both accept `CRON_SECRET`,
+  `X-Reminder-Secret` (= `WHATSAPP_REMINDER_SECRET`) or, for `POST` only, an admin caseworker session. When WhatsApp is not
+  configured the run is a no-op (`{"disabled": true}`). `crons` is the legacy key; it still works. Not deployed by the repo
+  tooling: it takes effect on the next production deploy. Check Vercel > Project > Settings > Cron Jobs afterwards.
+- **Set your PIN (app login):** a worker who onboarded on WhatsApp gets a one-time link right after the welcome, and again
+  whenever they send `PIN` (also पिন/পিন/ପିନ୍/பின்/పిన్/ಪಿನ್/പിൻ, `set pin`, `pin bhool gaya`). The link is
+  `<WHATSAPP_PUBLIC_BASE>/setpin.html#t=<signed token>`: HMAC-signed, valid 10 minutes, single use (nonce hash in
+  `wa_setpin_links`, migration `110_setpin.sql`; a newer link voids older ones). The token sits in the URL fragment so it is
+  not sent to servers or in Referer headers. The page (`frontend/setpin.html`, `js/setpin.js`, 8 languages) asks for a 4-digit
+  PIN twice and posts to `POST /api/whatsapp/setpin` (`/setpin/check` only validates). Setting it uses `identity.set_pin`
+  (scrypt), clears the PIN lockout, ends old sessions and audit-logs `pin_link_sent` / `pin_set`. In the app, setup has
+  "I set my PIN on WhatsApp": Hisaab ID, then the normal PIN pad and lockout.
+- PINs are never requested, sent or accepted over WhatsApp.
 
 ## Cloud API facts used (checked against the docs, Dec 2026)
 
@@ -129,7 +144,8 @@ A real (non-test) number needs Meta business verification and an approved displa
 | `POST /api/whatsapp/workers/{id}/link-code` | worker (self) | one-time code |
 | `GET /api/whatsapp/workers/{id}/links`, `POST .../unlink` | worker (self) | masked linked numbers, unlink all |
 | `GET /api/whatsapp/view/{token}` | signed token | read-only claim / certificate / injury HTML |
-| `POST /api/whatsapp/reminders/run` | admin caseworker or `X-Reminder-Secret` | overdue-wage reminders |
+| `POST` / `GET /api/whatsapp/reminders/run` | `CRON_SECRET` bearer, `X-Reminder-Secret`, or (POST) admin caseworker | overdue-wage reminders |
+| `POST /api/whatsapp/setpin/check`, `POST /api/whatsapp/setpin` | signed one-time token in the body | validate / use the set-PIN link |
 
 ## Stage demo script (about 2 minutes)
 
@@ -150,10 +166,9 @@ Prep: env vars set, `WHATSAPP_DEMO_LINK=true`, your phone added as a recipient, 
   OGG/Opus conversion and the full webhook > reply cycle were verified with a locally generated WAV and a fake Graph
   client. Sarvam credits were exhausted, so no live Sarvam call was made; a Sarvam error (for example 402) gives a
   short text reply and no voice note.
-- A worker who onboards on WhatsApp has a random PIN nobody knows; a caseworker must reset it
-  (`/identity/workers/{id}/reset-pin`) before the worker can log in to the app. Linking an existing app user is
-  the supported way to use both channels.
+- A worker who onboards on WhatsApp starts with a random PIN nobody knows; they set their own with the one-time link
+  (send `PIN`), or a caseworker can reset it (`/identity/workers/{id}/reset-pin`).
 - Interactive replies and voice are single-turn per message; very long agent replies are cut at 4000 characters.
 - The injury secure link works once the injury feature exposes `app.injury.record_html(conn, worker)` or registers
   in `whatsapp.view_renderers`.
-- Reminders need an external scheduler (Vercel Cron or any cron) to call the endpoint; none is configured.
+- Reminders run from the Vercel cron above; `CRON_SECRET` must be set on Vercel for it to authenticate.

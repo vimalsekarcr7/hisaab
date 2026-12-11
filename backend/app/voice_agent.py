@@ -21,6 +21,7 @@ from typing import Optional
 
 from . import agent_tools, extractor, i18n, sarvam
 from . import voice_correction as vc
+from . import voice_agent_routes as vroutes  # polish
 from .voice_correction_text import FIX_EXAMPLES, FIX_TITLE
 from .config import settings
 from .voice_agent_text import (BALANCE, CANCEL, FILLER, HELP, LANG_NAMES, NAME_FILLER, NO, OPEN_VERBS,
@@ -274,6 +275,10 @@ def _log_step(conn, worker, st: dict, task: dict, lang: str) -> Reply:
     if draft.get("start_time") and not draft.get("end_time"):
         draft["start_time"] = None            # a lone start time next to "N hours" is a model guess
     task["draft"] = draft = dict(draft)
+    if task.get("team") and draft.get("contractor"):     # polish: "main aur Sunita ne" is not a contractor
+        c = str(draft["contractor"]).casefold()
+        if any(c == n.casefold() or c in n.casefold() or n.casefold() in c for n in task["team"]["names"]):
+            draft["contractor"] = None
     asked = task["asked"]
     q = None
     if not draft.get("contractor") and "contractor" not in asked:
@@ -284,6 +289,14 @@ def _log_step(conn, worker, st: dict, task: dict, lang: str) -> Reply:
     if q:
         st["task"] = task
         return Reply(q, "need_info", tool=LOG_TOOL, tool_result={"draft": draft}, source="task")
+    if task.get("team") and "log_team_work" in agent_tools.TOOLS:      # polish: co-workers named -> team tool
+        targs = {"transcript": task["raw"][0], "language": lang}
+        for k in ("work_date", "site", "contractor", "hours", "amount_paid", "amount_pending"):
+            if draft.get(k) is not None:
+                targs[k] = draft[k]
+        st["task"] = None
+        return _finish_tool(st, "log_team_work", _run(conn, worker, "log_team_work", targs), lang, "task",
+                            heard=" ".join(task.get("heard") or task["raw"]))
     # keep the worker's own words (all turns) on the saved entry, not the empty follow-up transcript
     pend = (data.get("pending") or {})
     if isinstance(pend.get("args"), dict):
@@ -292,10 +305,29 @@ def _log_step(conn, worker, st: dict, task: dict, lang: str) -> Reply:
     return _finish_tool(st, LOG_TOOL, res, lang, "task", heard=" ".join(task.get("heard") or task["raw"]))
 
 
+def _team_in(conn, worker, text: str) -> Optional[dict]:
+    """polish: does this work-log utterance say that co-workers worked too ("main aur Sunita", "hum dono")?"""
+    if "log_team_work" not in agent_tools.TOOLS:
+        return None
+    try:
+        from . import gang
+        members = gang.list_members(conn, worker["id"])
+        det = gang.detect(text, members)
+    except Exception:
+        log.exception("team detection failed")
+        return None
+    if not (det.get("mentioned") or det.get("new_names") or det.get("relations") or det.get("team_hint")):
+        return None
+    names = list(det.get("new_names") or []) + [m["name"] for m in members if m["id"] in det.get("mentioned", [])]
+    return {"names": names}
+
+
 def _log_start(conn, worker, st: dict, transcript: str, lang: str) -> Reply:
     st["pending"] = None
     task = {"tool": LOG_TOOL, "raw": [transcript], "draft": None, "asked": [], "field": None,
-            "heard": [transcript]}
+            "heard": [transcript], "team": _team_in(conn, worker, transcript)}
+    if task["team"] is None:
+        task.pop("team")
     return _log_step(conn, worker, st, task, lang)
 
 
@@ -438,6 +470,19 @@ def _apply_route(conn, worker, st: dict, route: dict, text: str, lang: str) -> R
     st["pending"] = None
     st["last_tool"] = name
     return _finish_tool(st, name, _run(conn, worker, name, args), lang, "llm", heard=text)
+
+
+# ------------------------------------------------------------------ polish: keyword tool routes (no LLM)
+
+def _rule_tool(conn, worker, st: dict, text: str, lang: str) -> Optional[Reply]:
+    m = vroutes.match(text)
+    if not m or m["tool"] not in agent_tools.TOOLS:
+        return None
+    st["pending"] = None
+    r = _finish_tool(st, m["tool"], _run(conn, worker, m["tool"], dict(m["args"])), lang, "rules", heard=text)
+    if m.get("go") and r.state == "done" and not r.ui.get("go"):
+        r.ui = {**r.ui, "go": m["go"]}
+    return r
 
 
 # ------------------------------------------------------------------ main entry
@@ -645,6 +690,10 @@ def process(conn, worker: dict, st: dict, text: str, lang: str, forced: Optional
         return Reply(tx("help_intro", lang), "done", tool="voice_help", ui={"go": "voice_help"})
     if kind == "repeat":
         return Reply(st.get("last_reply") or tx("repeat_none", lang), "done")
+    if not key and not pend and not forced and kind in (None, "log", "balance"):
+        r = _rule_tool(conn, worker, st, text, lang)     # polish: injury / benefits / team without an LLM
+        if r:
+            return r
     if kind == "balance" and "get_balance" in agent_tools.TOOLS:
         st["pending"] = None
         return _finish_tool(st, "get_balance", _run(conn, worker, "get_balance", {}), lang, "rules")
@@ -660,6 +709,10 @@ def process(conn, worker: dict, st: dict, text: str, lang: str, forced: Optional
             route = llm_route(text, lang, st)
         except (sarvam.SarvamError, ValueError) as exc:
             log.warning("LLM routing failed: %s", exc)
+            if not pend and not forced:                  # polish: the keyword routes still work
+                r = _rule_tool(conn, worker, st, text, lang)
+                if r:
+                    return r
             return _reask(pend, lang) if pend else Reply(tx("error", lang), "error", error="llm_failed")
         if pend and not route["tool"] and not route.get("intent"):
             return _reask(pend, lang)         # neither yes, no nor a new request: ask again

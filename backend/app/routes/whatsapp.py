@@ -16,6 +16,7 @@ from typing import Optional
 
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Query, Request
 from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse
+from pydantic import BaseModel  # polish
 from starlette.concurrency import run_in_threadpool
 
 from .. import auth, db, identity, whatsapp
@@ -125,16 +126,74 @@ def view(token: str):
 
 # ------------------------------------------------------------------ reminders
 
-@router.post("/whatsapp/reminders/run")
-async def reminders(request: Request):
+def _cron_ok(request: Request) -> bool:
+    """polish: Vercel Cron sends `Authorization: Bearer $CRON_SECRET`; never true when CRON_SECRET is unset."""
+    secret = os.environ.get("CRON_SECRET", "").strip()
+    h = request.headers.get("authorization") or ""
+    return bool(secret and h[:7].lower() == "bearer " and hmac.compare_digest(h[7:].strip(), secret))
+
+
+async def _reminders(request: Request, allow_session: bool):
     secret = os.environ.get("WHATSAPP_REMINDER_SECRET", "").strip()
     sent = request.headers.get("x-reminder-secret", "")
-    if not (secret and sent and hmac.compare_digest(sent, secret)):
+    if not (secret and sent and hmac.compare_digest(sent, secret)) and not _cron_ok(request):
+        if not allow_session:
+            raise HTTPException(401, "auth_required")
         cw = auth.require_caseworker(request)
         if not cw.get("is_admin", True):
             raise HTTPException(403, "admin only")
 
     def _run():
         with db.get_conn() as conn:
-            return whatsapp.run_reminders(conn)
+            return whatsapp.run_reminders(conn)    # no-op ({"disabled": true}) when WhatsApp is not configured
     return await run_in_threadpool(_run)
+
+
+@router.post("/whatsapp/reminders/run")
+async def reminders(request: Request):
+    return await _reminders(request, True)
+
+
+@router.get("/whatsapp/reminders/run")        # polish: Vercel Cron issues GET (see vercel.json `crons`)
+async def reminders_cron(request: Request):
+    return await _reminders(request, False)
+
+
+# ------------------------------------------------------------------ polish: set PIN via one-time link
+
+class SetPinCheckIn(BaseModel):
+    token: str
+
+
+class SetPinIn(BaseModel):
+    token: str
+    pin: str
+
+
+@router.post("/whatsapp/setpin/check")
+def setpin_check(body: SetPinCheckIn):
+    """Is this link still good? Does not consume it. Returns the worker's language + Hisaab ID."""
+    with db.get_conn() as conn:
+        info = whatsapp.setpin_info(conn, body.token)
+    if not info:
+        raise HTTPException(403, "link_invalid")
+    return info
+
+
+@router.post("/whatsapp/setpin")
+def setpin(body: SetPinIn):
+    """Set the worker's PIN from a WhatsApp link: single use, 10 minutes, PIN typed on this page only."""
+    if not identity.valid_pin(body.pin):
+        raise HTTPException(422, "PIN must be exactly 4 digits")
+    with db.get_conn() as conn:
+        info = whatsapp.setpin_info(conn, body.token)
+        if not info:
+            raise HTTPException(403, "link_invalid")
+        w = identity.worker_by_hisaab_id(conn, info["hisaab_id"] or "")
+        cr = identity.credentials(conn, w["id"]) if w else None
+        if cr and cr.get("duress_hash") and identity.check_pin(body.pin, cr["duress_hash"], cr["duress_salt"]):
+            raise HTTPException(422, "pin_in_use")
+        w = whatsapp.consume_setpin(conn, body.token, body.pin)
+    if not w:
+        raise HTTPException(403, "link_invalid")
+    return {"ok": True, "hisaab_id": w["hisaab_id"], "language": w["language"]}
