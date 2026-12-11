@@ -56,6 +56,12 @@ class Settings:
         return "./data/hisaab.db"
 
     @property
+    def database_url(self) -> str:
+        """Postgres connection URL (postgres:// or postgresql://); empty -> use SQLite."""
+        url = _get("DATABASE_URL")
+        return url if url.lower().startswith(("postgres://", "postgresql://")) else ""
+
+    @property
     def demo_seed(self) -> bool:
         return _get("DEMO_SEED", "true").lower() in ("1", "true", "yes", "on")
 

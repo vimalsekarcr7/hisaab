@@ -18,8 +18,8 @@ def test_min_wage_table():
 
 
 def _new_worker(conn, city="Bengaluru"):
-    cur = conn.execute("INSERT INTO workers (name,language,city,created_at) VALUES ('T','hi-IN',?,'2026-01-01')", (city,))
-    return db.get_worker(conn, cur.lastrowid)
+    new_id = conn.insert("INSERT INTO workers (name,language,city,created_at) VALUES ('T','hi-IN',?,'2026-01-01')", (city,))
+    return db.get_worker(conn, new_id)
 
 
 def test_chain_links_and_verifies(conn):

@@ -15,6 +15,7 @@ services:
       SARVAM_TRANSLATE_MODEL: ${SARVAM_TRANSLATE_MODEL:-sarvam-translate:v1}
       SARVAM_LLM_REASONING: ${SARVAM_LLM_REASONING:-low}
       DATABASE_PATH: ${DATABASE_PATH:-/app/data/hisaab.db}
+      DATABASE_URL: ${DATABASE_URL:-}
       DEMO_SEED: ${DEMO_SEED:-true}
       PORT: ${PORT:-8000}
     volumes:

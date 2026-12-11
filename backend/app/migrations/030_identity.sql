@@ -1,0 +1,2 @@
+-- 030_identity: reserved for the identity/safety/consent agent. Add your tables/columns here (SQLite dialect, see docs/dev/FEATURE_CONTRACT.md).
+-- Never edit a migration after it has been committed to the shared branch; add a new file instead.

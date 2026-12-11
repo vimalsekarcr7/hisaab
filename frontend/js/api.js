@@ -1,9 +1,12 @@
 // All network access goes through here. Errors are normalised to ApiError.
+import { hooks } from './hooks.js';
+
 export class ApiError extends Error {
   constructor(message, status, code) { super(message); this.status = status; this.code = code; }
 }
 
-async function request(path, opts = {}, timeoutMs = 60000) {
+export async function request(path, opts = {}, timeoutMs = 60000) {
+  for (const h of hooks.beforeRequest) opts = (await h(opts, path)) || opts;
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   let res;
@@ -25,7 +28,7 @@ async function request(path, opts = {}, timeoutMs = 60000) {
   return data;
 }
 
-const json = (body) => ({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+export const json = (body) => ({ method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 
 export const api = {
   health: () => request('/health', {}, 8000),
@@ -34,10 +37,16 @@ export const api = {
   workers: () => request('/workers', {}, 10000),
   worker: (id) => request(`/workers/${id}`, {}, 10000),
   createWorker: (w) => request('/workers', json(w), 15000),
-  transcribe: (blob, language, filename) => {
+  // low-level helpers for feature modules (all go through hooks.beforeRequest)
+  request,
+  get: (path, timeoutMs = 20000) => request(path, {}, timeoutMs),
+  post: (path, body, timeoutMs = 30000) => request(path, json(body), timeoutMs),
+  postForm: (path, formData, timeoutMs = 60000) => request(path, { method: 'POST', body: formData }, timeoutMs),
+  transcribe: (blob, language, filename, workerId) => {
     const fd = new FormData();
     fd.append('audio', blob, filename || 'recording.webm');
     fd.append('language', language);
+    if (workerId != null) fd.append('worker_id', String(workerId));
     return request('/transcribe', { method: 'POST', body: fd }, 90000);
   },
   extract: (worker_id, transcript, language) => request('/extract', json({ worker_id, transcript, language }), 60000),

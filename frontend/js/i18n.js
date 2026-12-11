@@ -34,6 +34,8 @@ const S = {
   demo_worker: { 'hi-IN': 'डेमो वर्कर (रमेश) से देखें', 'bn-IN': 'ডেমো কর্মী (রমেশ) ব্যবহার করুন', 'od-IN': 'ଡେମୋ କର୍ମୀ (ରମେଶ) ବ୍ୟବହାର କରନ୍ତୁ', 'ta-IN': 'டெமோ தொழிலாளி (ரமேஷ்)', 'te-IN': 'డెమో కార్మికుడు (రమేష్)', 'kn-IN': 'ಡೆಮೊ ಕಾರ್ಮಿಕ (ರಮೇಶ್)', 'ml-IN': 'ഡെമോ തൊഴിലാളി (രമേഷ്)', 'en-IN': 'Use demo worker (Ramesh)' },
   switch_worker: { 'hi-IN': 'दूसरा व्यक्ति', 'bn-IN': 'অন্য ব্যক্তি', 'od-IN': 'ଅନ୍ୟ ବ୍ୟକ୍ତି', 'ta-IN': 'தொழிலாளியை மாற்று', 'te-IN': 'కార్మికుడిని మార్చండి', 'kn-IN': 'ಕಾರ್ಮಿಕರನ್ನು ಬದಲಾಯಿಸಿ', 'ml-IN': 'തൊഴിലാളിയെ മാറ്റുക', 'en-IN': 'Switch worker' },
   existing_workers: { 'hi-IN': 'या पहले से बने नाम चुनें', 'bn-IN': 'অথবা আগের নাম বাছুন', 'od-IN': 'କିମ୍ବା ପୂର୍ବ ନାମ ବାଛନ୍ତୁ', 'ta-IN': 'அல்லது ஏற்கனவே உள்ள தொழிலாளியைத் தேர்ந்தெடுங்கள்', 'te-IN': 'లేదా ఇప్పటికే ఉన్న కార్మికుడిని ఎంచుకోండి', 'kn-IN': 'ಅಥವಾ ಈಗಾಗಲೇ ಇರುವ ಕಾರ್ಮಿಕರನ್ನು ಆಯ್ಕೆಮಾಡಿ', 'ml-IN': 'അല്ലെങ്കിൽ നിലവിലുള്ള ഒരു തൊഴിലാളിയെ തിരഞ്ഞെടുക്കുക', 'en-IN': 'Or pick an existing worker' },
+  more: { 'hi-IN': 'और', 'bn-IN': 'আরও', 'od-IN': 'ଅଧିକ', 'ta-IN': 'மேலும்', 'te-IN': 'మరిన్ని', 'kn-IN': 'ಇನ್ನಷ್ಟು', 'ml-IN': 'കൂടുതൽ', 'en-IN': 'More' },
+  more_empty: { 'hi-IN': 'अभी यहाँ कुछ नहीं है।', 'bn-IN': 'এখানে এখনও কিছু নেই।', 'od-IN': 'ଏଠାରେ ଏପର୍ଯ୍ୟନ୍ତ କିଛି ନାହିଁ।', 'ta-IN': 'இங்கே இன்னும் எதுவும் இல்லை.', 'te-IN': 'ఇక్కడ ఇంకా ఏమీ లేదు.', 'kn-IN': 'ಇಲ್ಲಿ ಇನ್ನೂ ಏನೂ ಇಲ್ಲ.', 'ml-IN': 'ഇവിടെ ഇതുവരെ ഒന്നുമില്ല.', 'en-IN': 'Nothing here yet.' },
   home: { 'hi-IN': 'होम', 'bn-IN': 'হোম', 'od-IN': 'ହୋମ', 'ta-IN': 'முகப்பு', 'te-IN': 'హోమ్', 'kn-IN': 'ಮುಖಪುಟ', 'ml-IN': 'ഹോം', 'en-IN': 'Home' },
   ledger: { 'hi-IN': 'बही-खाता', 'bn-IN': 'খাতা', 'od-IN': 'ଖାତା', 'ta-IN': 'கணக்கு', 'te-IN': 'లెక్క', 'kn-IN': 'ಲೆಕ್ಕ', 'ml-IN': 'കണക്ക്', 'en-IN': 'Ledger' },
   complaint: { 'hi-IN': 'शिकायत', 'bn-IN': 'অভিযোগ', 'od-IN': 'ଅଭିଯୋଗ', 'ta-IN': 'புகார்', 'te-IN': 'ఫిర్యాదు', 'kn-IN': 'ದೂರು', 'ml-IN': 'പരാതി', 'en-IN': 'Complaint' },
@@ -102,6 +104,9 @@ const S = {
 };
 // fix a typo-prone entry explicitly (Odia "ହିସାବ")
 S.understanding['od-IN'] = 'ହିସାବ ବୁଝୁଛୁ…';
+
+// Feature modules add their own strings: addStrings({ key: { 'hi-IN': '…', … all 8 languages } }).
+export function addStrings(map) { for (const k in map) S[k] = { ...(S[k] || {}), ...map[k] }; }
 
 export function t(key, lang, vars) {
   const e = S[key];

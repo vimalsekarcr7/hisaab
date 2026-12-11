@@ -22,9 +22,9 @@ def seed_demo(today: date = None) -> None:
         if db.worker_count(conn):
             return
         now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
-        cur = conn.execute("INSERT INTO workers (name, language, city, phone, created_at) "
-                           "VALUES (?,?,?,?,?)", ("Ramesh Kumar", "hi-IN", "Bengaluru", None, now))
-        worker = db.get_worker(conn, cur.lastrowid)
+        new_id = conn.insert("INSERT INTO workers (name, language, city, phone, created_at) "
+                             "VALUES (?,?,?,?,?)", ("Ramesh Kumar", "hi-IN", "Bengaluru", None, now))
+        worker = db.get_worker(conn, new_id)
         # 14-day window ending yesterday; Sundays are rest days -> exactly 12 work days
         days = [today - timedelta(days=n) for n in range(14, 0, -1)]
         days = [d for d in days if d.weekday() != 6]

@@ -60,7 +60,8 @@ def build_statements(worker: dict, summary: dict, start: str, end: str, official
 
 
 def render(worker: dict, entries_old_first: list, summary: dict, verify: dict,
-           official_lang: str, statements: dict, today: Optional[date] = None) -> str:
+           official_lang: str, statements: dict, today: Optional[date] = None,
+           extra_html: str = "") -> str:
     today = today or date.today()
     wl = worker["language"]
     langs = []  # official, worker, english - without duplicates
@@ -158,6 +159,7 @@ def render(worker: dict, entries_old_first: list, summary: dict, verify: dict,
 {kv('chain_valid', integrity)}
 {kv('head_hash', f"<span class='hash'>{escape(verify['head_hash'])}</span>")}
 </table>
+{extra_html}
 <h2>{tri('declaration')}</h2>
 {''.join(f"<p lang='{c}'>{escape(i18n.label('declaration_text', c))}</p>" for c in langs)}
 <h2>{tri('signature')}</h2>

@@ -1,7 +1,7 @@
 """Pydantic request models (responses are plain dicts)."""
 from typing import Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class WorkerIn(BaseModel):
@@ -23,6 +23,9 @@ class TtsIn(BaseModel):
 
 
 class EntryIn(BaseModel):
+    # extra keys are kept (model_dump includes them) so feature fields reach hooks via `data`
+    model_config = ConfigDict(extra="allow")
+
     worker_id: int
     transcript: str = ""
     language: Optional[str] = None
@@ -38,3 +41,7 @@ class EntryIn(BaseModel):
     amount_pending: Optional[float] = Field(default=0, ge=0)
     advance: Optional[float] = Field(default=0, ge=0)
     notes: Optional[str] = None
+    entry_type: str = "work"            # work | advance | kharchi | ... (ledger agent defines more)
+    engagement_id: Optional[int] = None
+    audio_id: Optional[int] = None
+    meta: Optional[dict] = None         # free-form JSON, stored as text

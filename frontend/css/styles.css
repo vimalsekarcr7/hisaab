@@ -155,3 +155,8 @@ h2{font-size:20px;margin:18px 0 10px}
 .header.has-worker .brand span:last-child{display:none}
 .header.has-worker .worker-btn{flex:1;max-width:none;min-width:0;margin-right:auto;justify-content:flex-start}
 .lang-sw select{max-width:112px}
+
+/* "More" tab */
+.more-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.more-item{display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 16px;background:#fff;border:2px solid var(--line);border-radius:14px;font-weight:600;font-size:17px;text-align:left}
+.more-item .ic{font-size:26px}

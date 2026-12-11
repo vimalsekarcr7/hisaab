@@ -1,0 +1,202 @@
+"""VOICE AGENT TOOL REGISTRY.
+
+The voice agent (an LLM) is shown `tool_specs()` and may call tools by name. Any
+feature can add tools: build a `Tool` and call `register(tool)` at import time
+(typically in your routes/<feature>.py). See docs/dev/FEATURE_CONTRACT.md.
+
+Handler contract
+----------------
+    handler(conn, worker: dict, args: dict) -> dict
+
+    {"ok": bool,                         # False = could not do it (speak says why)
+     "speak": str | {lang_code: str},    # what to say aloud; a plain str is already in the
+                                         #   worker's language; a dict is keyed by lang code
+     "ui": {"go": "<screen>", ...},      # optional UI instruction for the frontend
+     "data": {...}}                      # optional machine-readable payload
+
+Tools with `confirm=True` write money records. For these:
+  * handler  = PREVIEW step. Must NOT write. Returns the draft + the read-back text in
+               `speak`, and `data["pending"] = {"tool": name, "args": {...}}` holding exactly
+               what `commit` needs.
+  * commit   = performs the write, called only after the worker said yes.
+Always execute tools through `run_tool(...)`, which enforces this.
+"""
+from dataclasses import dataclass, field
+from typing import Callable, Dict, List, Optional
+
+from . import extractor, i18n, ledger, wages
+
+Handler = Callable[[object, dict, dict], dict]
+
+
+@dataclass
+class Tool:
+    name: str
+    description: str                      # English, written for the LLM
+    parameters: dict                      # JSON schema (type: object)
+    handler: Handler
+    confirm: bool = False                 # True -> read back + wait for yes before commit
+    examples: List[str] = field(default_factory=list)   # sample utterances, several languages
+    commit: Optional[Handler] = None      # required when confirm=True
+
+
+TOOLS: Dict[str, Tool] = {}
+
+
+def register(tool: Tool) -> Tool:
+    if not tool.name or not isinstance(tool.parameters, dict):
+        raise ValueError("tool needs a name and a JSON-schema parameters dict")
+    if tool.confirm and tool.commit is None:
+        raise ValueError(f"tool {tool.name}: confirm=True requires a commit handler")
+    TOOLS[tool.name] = tool
+    return tool
+
+
+def tool_specs() -> list:
+    """Tool list in the shape LLM function-calling APIs expect."""
+    return [{"type": "function", "function": {"name": t.name, "description": t.description,
+                                              "parameters": t.parameters}}
+            for t in TOOLS.values()]
+
+
+def run_tool(name: str, conn, worker: dict, args: Optional[dict] = None,
+             confirmed: bool = False) -> dict:
+    """Execute a tool. confirm-tools: confirmed=False -> preview, confirmed=True -> commit."""
+    tool = TOOLS.get(name)
+    if tool is None:
+        return {"ok": False, "speak": "", "data": {"error": "unknown_tool", "tool": name}}
+    args = dict(args or {})
+    fn = tool.commit if (tool.confirm and confirmed) else tool.handler
+    return fn(conn, worker, args)
+
+
+def speak_text(result: dict, lang: str) -> str:
+    """Resolve result['speak'] (str or dict) to text for one language."""
+    sp = result.get("speak") or ""
+    if isinstance(sp, dict):
+        return sp.get(lang) or sp.get(i18n.short(lang)) or sp.get("en-IN") or next(iter(sp.values()), "")
+    return sp
+
+
+# ------------------------------------------------------------ starter tools
+
+def _get_balance(conn, worker: dict, args: dict) -> dict:
+    s = ledger.summary(conn, worker)
+    keys = ("net_owed", "total_paid", "total_pending", "total_advance", "total_shortfall",
+            "days_worked", "total_hours", "underpaid_days", "chain_valid")
+    return {"ok": True, "speak": s["spoken_summary"], "data": {k: s[k] for k in keys}}
+
+
+_NEED_DETAILS = {
+    "hi-IN": "कितने घंटे काम किया या कितने पैसे मिले, बताइए।",
+    "bn-IN": "কত ঘণ্টা কাজ করেছেন বা কত টাকা পেয়েছেন, বলুন।",
+    "od-IN": "କେତେ ଘଣ୍ଟା କାମ କଲେ କିମ୍ବା କେତେ ଟଙ୍କା ମିଳିଲା, କୁହନ୍ତୁ।",
+    "ta-IN": "எத்தனை மணி நேரம் வேலை செய்தீர்கள் அல்லது எவ்வளவு பணம் கிடைத்தது என்று சொல்லுங்கள்.",
+    "te-IN": "ఎన్ని గంటలు పని చేశారు లేదా ఎంత డబ్బు వచ్చింది చెప్పండి.",
+    "kn-IN": "ಎಷ್ಟು ಗಂಟೆ ಕೆಲಸ ಮಾಡಿದಿರಿ ಅಥವಾ ಎಷ್ಟು ಹಣ ಸಿಕ್ಕಿತು ಹೇಳಿ.",
+    "ml-IN": "എത്ര മണിക്കൂർ ജോലി ചെയ്തു അല്ലെങ്കിൽ എത്ര പണം കിട്ടി എന്ന് പറയൂ.",
+    "en-IN": "Please tell me how many hours you worked or how much you were paid.",
+}
+
+_DRAFT_FIELDS = ("work_date", "site", "contractor", "start_time", "end_time", "hours",
+                 "amount_paid", "amount_pending", "advance", "notes")
+
+
+def _log_work_preview(conn, worker: dict, args: dict) -> dict:
+    lang = args.get("language") or worker["language"]
+    transcript = (args.get("transcript") or "").strip()
+    draft, source = extractor.extract(transcript, lang) if transcript else (
+        extractor.Draft().model_dump(), "none")
+    for k in _DRAFT_FIELDS:                      # explicit values from the LLM win
+        if args.get(k) is not None:
+            draft[k] = args[k]
+    check_data = {**draft, "entry_type": "work"}
+    if not ledger.entry_has_content(check_data):
+        return {"ok": False, "speak": _NEED_DETAILS.get(lang, _NEED_DETAILS["en-IN"]),
+                "data": {"draft": draft, "missing_fields": extractor.missing_fields(draft)}}
+    min_daily = wages.city_info(worker["city"])["min_daily_wage"]
+    day_wage = (draft["amount_paid"] or 0) + (draft["amount_pending"] or 0)
+    check = wages.wage_check(min_daily, draft["hours"], day_wage)
+    pending_args = {"draft": draft, "transcript": transcript, "language": lang}
+    return {"ok": True,
+            "speak": i18n.confirmation_text(lang, draft, check["shortfall"]),
+            "data": {"draft": draft, "wage_check": check, "source": source,
+                     "missing_fields": extractor.missing_fields(draft),
+                     "needs_confirmation": True,
+                     "pending": {"tool": "log_work_entry", "args": pending_args}}}
+
+
+def _log_work_commit(conn, worker: dict, args: dict) -> dict:
+    """Save a previously previewed draft (args = the preview's data.pending.args)."""
+    draft = dict(args.get("draft") or {})
+    if not draft:
+        return {"ok": False, "speak": "", "data": {"error": "no_draft"}}
+    lang = args.get("language") or worker["language"]
+    data = {**draft, "transcript": args.get("transcript") or "", "language": lang,
+            "entry_type": "work"}
+    saved = ledger.save_entry(conn, worker, data)
+    s = ledger.summary(conn, worker)
+    return {"ok": True, "speak": s["spoken_summary"], "ui": {"go": "home"},
+            "data": {"entry": saved, "net_owed": s["net_owed"]}}
+
+
+SCREEN_LABELS = {  # spoken names of the four main screens
+    "home": {"hi-IN": "होम", "bn-IN": "হোম", "od-IN": "ହୋମ", "ta-IN": "முகப்பு", "te-IN": "హోమ్",
+             "kn-IN": "ಮುಖಪುಟ", "ml-IN": "ഹോം", "en-IN": "Home"},
+    "ledger": {"hi-IN": "बही-खाता", "bn-IN": "খাতা", "od-IN": "ଖାତା", "ta-IN": "கணக்கு", "te-IN": "లెక్క",
+               "kn-IN": "ಲೆಕ್ಕ", "ml-IN": "കണക്ക്", "en-IN": "Ledger"},
+    "complaint": {"hi-IN": "शिकायत", "bn-IN": "অভিযোগ", "od-IN": "ଅଭିଯୋଗ", "ta-IN": "புகார்",
+                  "te-IN": "ఫిర్యాదు", "kn-IN": "ದೂರು", "ml-IN": "പരാതി", "en-IN": "Complaint"},
+    "more": {"hi-IN": "और", "bn-IN": "আরও", "od-IN": "ଅଧିକ", "ta-IN": "மேலும்", "te-IN": "మరిన్ని",
+             "kn-IN": "ಇನ್ನಷ್ಟು", "ml-IN": "കൂടുതൽ", "en-IN": "More"},
+}
+
+
+def _open_screen(conn, worker: dict, args: dict) -> dict:
+    screen = args.get("screen")
+    if screen not in SCREEN_LABELS:
+        return {"ok": False, "speak": "", "data": {"error": "unknown_screen", "allowed": list(SCREEN_LABELS)}}
+    return {"ok": True, "speak": dict(SCREEN_LABELS[screen]), "ui": {"go": screen},
+            "data": {"screen": screen}}
+
+
+register(Tool(
+    name="get_balance",
+    description="Tell the worker how much money they are owed: wages paid, pending, advances "
+                "taken, days worked and any underpayment. Use for 'how much do I get', 'mera hisaab'.",
+    parameters={"type": "object", "properties": {}, "required": []},
+    handler=_get_balance,
+    examples=["Mera kitna baaki hai?", "मेरा हिसाब बताओ", "আমার কত পাওনা আছে?",
+              "எனக்கு எவ்வளவு பாக்கி இருக்கிறது?", "How much am I owed?"],
+))
+
+register(Tool(
+    name="log_work_entry",
+    description="Record one day of work from what the worker said (hours, site, contractor, "
+                "money paid / pending / advance). Pass the worker's own words in `transcript`; "
+                "other fields are optional overrides. Always read the draft back and wait for "
+                "a yes before saving.",
+    parameters={"type": "object", "properties": {
+        "transcript": {"type": "string", "description": "the worker's words, any Indian language"},
+        "work_date": {"type": "string", "description": "YYYY-MM-DD"},
+        "site": {"type": "string"}, "contractor": {"type": "string"},
+        "start_time": {"type": "string", "description": "HH:MM 24h"},
+        "end_time": {"type": "string", "description": "HH:MM 24h"},
+        "hours": {"type": "number"}, "amount_paid": {"type": "number"},
+        "amount_pending": {"type": "number"}, "advance": {"type": "number"},
+    }, "required": ["transcript"]},
+    handler=_log_work_preview, commit=_log_work_commit, confirm=True,
+    examples=["Aaj 8 ghante kaam kiya, 600 mile, 200 baaki hai", "आज सुरेश ठेकेदार के साथ 9 घंटे काम किया",
+              "இன்று 8 மணி நேரம் வேலை செய்தேன், 500 கிடைத்தது", "Worked 8 hours today, got 600"],
+))
+
+register(Tool(
+    name="open_screen",
+    description="Open one of the app's screens: home, ledger (the diary of entries), "
+                "complaint (wage complaint / legal help) or more.",
+    parameters={"type": "object", "properties": {
+        "screen": {"type": "string", "enum": ["home", "ledger", "complaint", "more"]}},
+        "required": ["screen"]},
+    handler=_open_screen,
+    examples=["Bahi khata kholo", "शिकायत वाला पेज खोलो", "ledger dikhao", "Open my complaint"],
+))

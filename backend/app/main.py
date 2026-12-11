@@ -1,15 +1,18 @@
 """Hisaab FastAPI app: JSON API under /api, static frontend at /."""
 import logging
 from contextlib import asynccontextmanager
-from datetime import date, datetime, timezone
+from datetime import datetime, timezone
+from typing import Optional
 
 from fastapi import APIRouter, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import __version__, audio, complaint, db, extractor, i18n, ledger, sarvam, seed, wages
+from . import (__version__, audio, auth, complaint, db, extractor, hooks, i18n, ledger, sarvam,
+               seed, wages)
 from .config import settings
 from .models import EntryIn, ExtractIn, TtsIn, WorkerIn
+from .routes import ROUTERS
 from .samples import public_samples
 
 log = logging.getLogger("hisaab")
@@ -80,7 +83,7 @@ def samples():
 @api.get("/workers")
 def list_workers():
     with db.get_conn() as conn:
-        return [dict(r) for r in conn.execute("SELECT * FROM workers ORDER BY id")]
+        return conn.execute("SELECT * FROM workers ORDER BY id").fetchall()
 
 
 @api.post("/workers")
@@ -88,14 +91,15 @@ def create_worker(body: WorkerIn):
     city = wages.city_info(body.city)["name"]  # normalise; unknown -> Bengaluru
     now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     with db.get_conn() as conn:
-        cur = conn.execute(
+        new_id = conn.insert(
             "INSERT INTO workers (name, language, city, phone, created_at) VALUES (?,?,?,?,?)",
             (body.name.strip(), body.language, city, body.phone, now))
-        return db.get_worker(conn, cur.lastrowid)
+        return db.get_worker(conn, new_id)
 
 
 @api.get("/workers/{worker_id}")
-def get_worker(worker_id: int):
+def get_worker(worker_id: int, request: Request):
+    auth.require_worker_access(request, worker_id)
     with db.get_conn() as conn:
         return _worker_or_404(conn, worker_id)
 
@@ -103,8 +107,10 @@ def get_worker(worker_id: int):
 # ------------------------------------------------------------------ speech
 
 @api.post("/transcribe")
-async def transcribe(audio_file: UploadFile = File(..., alias="audio"),
-                     language: str = Form("unknown")):
+async def transcribe(request: Request, audio_file: UploadFile = File(..., alias="audio"),
+                     language: str = Form("unknown"), worker_id: Optional[int] = Form(None)):
+    if worker_id is not None:
+        auth.require_worker_access(request, worker_id)
     if not settings.sarvam_key_set:
         raise sarvam.KeyNotSet()
     raw = await audio_file.read()
@@ -112,8 +118,10 @@ async def transcribe(audio_file: UploadFile = File(..., alias="audio"),
         raise HTTPException(400, "empty audio upload")
     data, name, mime = audio.to_wav16k(raw, audio_file.filename or "audio.webm")
     result = sarvam.stt(data, name, mime, language)
-    return {"transcript": result["transcript"], "language_code": result["language_code"],
-            "source": "sarvam"}
+    out = {"transcript": result["transcript"], "language_code": result["language_code"],
+           "source": "sarvam"}
+    hooks.run_after_transcribe(raw, audio_file.content_type or mime, worker_id, out)
+    return out
 
 
 @api.post("/tts")
@@ -132,7 +140,8 @@ def tts(body: TtsIn):
 # ------------------------------------------------------------------ extract + save
 
 @api.post("/extract")
-def extract(body: ExtractIn):
+def extract(body: ExtractIn, request: Request):
+    auth.require_worker_access(request, body.worker_id)
     with db.get_conn() as conn:
         worker = _worker_or_404(conn, body.worker_id)
     # read back in the language the worker spoke (UI language), so text and voice match
@@ -148,37 +157,33 @@ def extract(body: ExtractIn):
 
 
 @api.post("/entries")
-def save_entry(body: EntryIn):
+def save_entry(body: EntryIn, request: Request):
+    auth.require_worker_access(request, body.worker_id)
     data = body.model_dump()
-    if data.get("work_date"):
-        try:
-            date.fromisoformat(data["work_date"])
-        except ValueError:
-            raise HTTPException(422, "work_date must be YYYY-MM-DD")
-    # The ledger is append-only, so refuse rows that record nothing.
-    if not (data.get("hours") or (data.get("start_time") and data.get("end_time"))
-            or any((data.get(k) or 0) > 0 for k in ("amount_paid", "amount_pending", "advance"))):
-        raise HTTPException(422, "entry needs hours, start and end time, or an amount")
+    ledger.validate_entry(data)  # fail fast (422) before touching the DB
     with db.get_conn() as conn:
         worker = _worker_or_404(conn, body.worker_id)
-        return ledger.add_entry(conn, worker, data)
+        return ledger.save_entry(conn, worker, data)
 
 
 @api.get("/workers/{worker_id}/entries")
-def entries(worker_id: int):
+def entries(worker_id: int, request: Request):
+    auth.require_worker_access(request, worker_id)
     with db.get_conn() as conn:
         _worker_or_404(conn, worker_id)
         return ledger.list_entries(conn, worker_id)
 
 
 @api.get("/workers/{worker_id}/summary")
-def summary(worker_id: int):
+def summary(worker_id: int, request: Request):
+    auth.require_worker_access(request, worker_id)
     with db.get_conn() as conn:
         return ledger.summary(conn, _worker_or_404(conn, worker_id))
 
 
 @api.get("/workers/{worker_id}/verify")
-def verify(worker_id: int):
+def verify(worker_id: int, request: Request):
+    auth.require_worker_access(request, worker_id)
     with db.get_conn() as conn:
         _worker_or_404(conn, worker_id)
         return ledger.verify(conn, worker_id)
@@ -198,20 +203,24 @@ def _period(entries_list):
 
 
 @api.get("/workers/{worker_id}/complaint", response_class=HTMLResponse)
-def complaint_page(worker_id: int, official_language: str = None):
+def complaint_page(worker_id: int, request: Request, official_language: str = None):
+    auth.require_worker_access(request, worker_id)
     with db.get_conn() as conn:
         worker = _worker_or_404(conn, worker_id)
         rows = ledger.list_entries(conn, worker_id, newest_first=False)
         summ = ledger.summary(conn, worker)
         ver = ledger.verify(conn, worker_id)
-    official = _official_lang(worker, official_language)
+        official = _official_lang(worker, official_language)
+        extra_html = hooks.run_complaint_sections(conn, worker, official)
     start, end = _period(rows)
     stmts = complaint.build_statements(worker, summ, start, end, official)
-    return HTMLResponse(complaint.render(worker, rows, summ, ver, official, stmts))
+    return HTMLResponse(complaint.render(worker, rows, summ, ver, official, stmts,
+                                         extra_html=extra_html))
 
 
 @api.get("/workers/{worker_id}/complaint/summary")
-def complaint_summary(worker_id: int, official_language: str = None):
+def complaint_summary(worker_id: int, request: Request, official_language: str = None):
+    auth.require_worker_access(request, worker_id)
     with db.get_conn() as conn:
         worker = _worker_or_404(conn, worker_id)
         rows = ledger.list_entries(conn, worker_id, newest_first=False)
@@ -223,6 +232,8 @@ def complaint_summary(worker_id: int, official_language: str = None):
 
 
 app.include_router(api)
+for _r in ROUTERS:  # feature routers (backend/app/routes/*), all under /api
+    app.include_router(_r, prefix="/api")
 
 
 # ------------------------------------------------------------------ frontend

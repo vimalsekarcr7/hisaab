@@ -11,7 +11,7 @@ import json
 from datetime import date, datetime, timedelta, timezone
 from typing import Optional
 
-from . import i18n, wages
+from . import hooks, i18n, wages
 
 # Fields that are covered by the hash (everything except id / hash / prev_hash).
 HASHED_FIELDS = [
@@ -21,6 +21,37 @@ HASHED_FIELDS = [
 ]
 NUMERIC = {"hours", "amount_paid", "amount_pending", "advance", "latitude", "longitude",
            "expected_wage", "shortfall"}
+
+
+# Extension columns: stored on the row but NOT covered by the hash (yet). If the ledger
+# agent wants them tamper-evident they must version the hash payload (see FEATURE_CONTRACT.md).
+EXT_FIELDS = ["entry_type", "engagement_id", "audio_id", "meta"]
+
+# Entry types that must record something (hours, times or an amount) to be saved.
+# Other types (advance, kharchi, deduction, settlement, no_work, note, ...) are defined
+# by the ledger agent: extend ENTRY_TYPES and/or replace entry_has_content().
+ENTRY_TYPES_REQUIRING_CONTENT = {"work"}
+MONEY_FIELDS = ("amount_paid", "amount_pending", "advance")
+
+
+def entry_has_content(data: dict) -> bool:
+    """The default 'is this entry non-empty' rule for work entries."""
+    return bool(data.get("hours") or (data.get("start_time") and data.get("end_time"))
+                or any((data.get(k) or 0) > 0 for k in MONEY_FIELDS))
+
+
+def validate_entry(data: dict) -> None:
+    """Raise HTTPException(422) for an invalid entry. Extend here for new entry types."""
+    from fastapi import HTTPException
+    if data.get("work_date"):
+        try:
+            date.fromisoformat(data["work_date"])
+        except ValueError:
+            raise HTTPException(422, "work_date must be YYYY-MM-DD")
+    # The ledger is append-only, so refuse rows that record nothing.
+    etype = data.get("entry_type") or "work"
+    if etype in ENTRY_TYPES_REQUIRING_CONTENT and not entry_has_content(data):
+        raise HTTPException(422, "entry needs hours, start and end time, or an amount")
 
 
 def genesis(worker_id: int) -> str:
@@ -74,28 +105,62 @@ def add_entry(conn, worker: dict, data: dict, created_at: Optional[str] = None) 
         "expected_wage": check["expected"], "shortfall": check["shortfall"],
         "created_at": created_at or now_iso(),
     }
-    conn.execute("BEGIN IMMEDIATE")  # serialise writers so the chain cannot fork
-    try:
+    ext = {
+        "entry_type": data.get("entry_type") or "work",
+        "engagement_id": data.get("engagement_id"),
+        "audio_id": data.get("audio_id"),
+        "meta": _meta_to_text(data.get("meta")),
+    }
+    with conn.transaction():          # joins an outer transaction if there is one
+        conn.lock_worker(worker["id"])  # serialise writers so the chain cannot fork
         prev = _head(conn, worker["id"])
         entry["prev_hash"] = prev
         entry["hash"] = compute_hash(prev, entry)
         cols = HASHED_FIELDS + ["prev_hash", "hash"]
-        cur = conn.execute(
-            f"INSERT INTO entries ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})",
-            [entry[c] for c in cols])
-        entry["id"] = cur.lastrowid
-        conn.execute("COMMIT")
-    except Exception:
-        conn.execute("ROLLBACK")
-        raise
+        row = {**entry, **ext}
+        all_cols = cols + EXT_FIELDS
+        entry["id"] = conn.insert(
+            f"INSERT INTO entries ({','.join(all_cols)}) VALUES ({','.join('?' * len(all_cols))})",
+            [row[c] for c in all_cols])
+    entry.update(ext)
+    entry["meta"] = _meta_from_text(ext["meta"])
     return entry
+
+
+def save_entry(conn, worker: dict, data: dict) -> dict:
+    """The one way to save an entry: validate, run hooks, append, all in one transaction.
+    Used by POST /api/entries and by voice-agent tools."""
+    validate_entry(data)
+    with conn.transaction():
+        hooks.run_before_entry_save(conn, worker, data)
+        validate_entry(data)  # hooks may have changed the data
+        saved = add_entry(conn, worker, data)
+        hooks.run_after_entry_save(conn, worker, saved)
+    return saved
+
+
+def _meta_to_text(meta) -> Optional[str]:
+    if meta is None or meta == "":
+        return None
+    return meta if isinstance(meta, str) else json.dumps(meta, ensure_ascii=False, sort_keys=True)
+
+
+def _meta_from_text(text):
+    if not text:
+        return None
+    try:
+        return json.loads(text)
+    except ValueError:
+        return text
 
 
 def list_entries(conn, worker_id: int, newest_first: bool = True) -> list:
     order = "DESC" if newest_first else "ASC"
     rows = conn.execute(f"SELECT * FROM entries WHERE worker_id=? ORDER BY id {order}",
                         (worker_id,)).fetchall()
-    return [dict(r) for r in rows]
+    for r in rows:
+        r["meta"] = _meta_from_text(r.get("meta"))
+    return rows
 
 
 def verify(conn, worker_id: int) -> dict:
@@ -168,4 +233,5 @@ def summary(conn, worker: dict) -> dict:
         "chain_valid": verify(conn, worker["id"])["valid"],
     }
     data["spoken_summary"] = i18n.spoken_summary(worker["language"], data)
+    hooks.run_summary_extras(conn, worker, data)
     return data
