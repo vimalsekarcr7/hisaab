@@ -1,12 +1,1509 @@
 {
  "generated": "2026-12-11",
- "status": "partial",
- "status_note": "Speech-to-text and LLM stages were NOT run: the Sarvam account returned 402 (no credits) before the first STT call. Only the offline rule-parser-on-reference-text results exist.",
+ "models": {
+  "stt": "saaras:v4",
+  "tts": "bulbul:v3",
+  "llm": "sarvam-105b",
+  "llm_reasoning": "low",
+  "fast": "sarvam-105b-conversations",
+  "fast_reasoning": "off"
+ },
  "setup": {
   "utterances": 212,
-  "clips": 305,
-  "synthetic": true,
-  "eval_today": "2026-12-11"
+  "clips": 48,
+  "speakers": [
+   "priya",
+   "shubh"
+  ],
+  "conditions": [
+   "clean",
+   "noisy"
+  ],
+  "eval_today": "2026-12-11",
+  "noise": "noisy = 8 kHz telephone band (300-3400 Hz) + pink noise (~10-15 dB SNR), shubh voice only",
+  "synthetic": true
+ },
+ "sarvam_calls_this_run": {
+  "/v1/chat/completions": 75,
+  "/speech-to-text": 41
+ },
+ "summary": {
+  "bn-IN": {
+   "clean": {
+    "clips": 4,
+    "wer": 0.0,
+    "cer": 0.0,
+    "methods": {
+     "rules": {
+      "n": 4,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.001,
+      "latency_p90_s": 0.007
+     },
+     "llm": {
+      "n": 4,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 5.289,
+      "latency_p90_s": 6.603
+     },
+     "fast": {
+      "n": 4,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.402,
+      "latency_p90_s": 0.437
+     }
+    },
+    "stt_latency_p50_s": 0.402,
+    "stt_latency_p90_s": 0.464
+   },
+   "all": {
+    "clips": 6,
+    "wer": 0.0115,
+    "cer": 0.0083,
+    "methods": {
+     "rules": {
+      "n": 6,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.0,
+      "latency_p90_s": 0.001
+     },
+     "llm": {
+      "n": 6,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 5.289,
+      "latency_p90_s": 5.36
+     },
+     "fast": {
+      "n": 6,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.374,
+      "latency_p90_s": 0.406
+     }
+    },
+    "stt_latency_p50_s": 0.401,
+    "stt_latency_p90_s": 0.437
+   },
+   "noisy": {
+    "clips": 2,
+    "wer": 0.0345,
+    "cer": 0.025,
+    "methods": {
+     "rules": {
+      "n": 2,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.0,
+      "latency_p90_s": 0.001
+     },
+     "llm": {
+      "n": 2,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 5.357,
+      "latency_p90_s": 5.36
+     },
+     "fast": {
+      "n": 2,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.358,
+      "latency_p90_s": 0.406
+     }
+    },
+    "stt_latency_p50_s": 0.29,
+    "stt_latency_p90_s": 0.437
+   }
+  },
+  "ALL": {
+   "clean": {
+    "clips": 32,
+    "wer": 0.0437,
+    "cer": 0.0249,
+    "methods": {
+     "rules": {
+      "n": 32,
+      "entry_type": 0.9688,
+      "amount": 1.0,
+      "hours": 0.9688,
+      "contractor": 0.9688,
+      "site": 1.0,
+      "date": 1.0,
+      "all_core": 0.9688,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.001,
+      "latency_p90_s": 0.002
+     },
+     "llm": {
+      "n": 32,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": 1.0,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 5.054,
+      "latency_p90_s": 7.552
+     },
+     "fast": {
+      "n": 32,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 0.9375,
+      "contractor": 1.0,
+      "site": 1.0,
+      "date": 1.0,
+      "all_core": 0.9375,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0115,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.379,
+      "latency_p90_s": 0.437
+     }
+    },
+    "stt_latency_p50_s": 0.431,
+    "stt_latency_p90_s": 0.52
+   },
+   "all": {
+    "clips": 48,
+    "wer": 0.045,
+    "cer": 0.0243,
+    "methods": {
+     "rules": {
+      "n": 48,
+      "entry_type": 0.9792,
+      "amount": 1.0,
+      "hours": 0.9792,
+      "contractor": 0.9792,
+      "site": 1.0,
+      "date": 1.0,
+      "all_core": 0.9792,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.001,
+      "latency_p90_s": 0.002
+     },
+     "llm": {
+      "n": 48,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": 1.0,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 5.054,
+      "latency_p90_s": 7.507
+     },
+     "fast": {
+      "n": 48,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 0.9375,
+      "contractor": 1.0,
+      "site": 1.0,
+      "date": 1.0,
+      "all_core": 0.9375,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0115,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.374,
+      "latency_p90_s": 0.419
+     }
+    },
+    "stt_latency_p50_s": 0.418,
+    "stt_latency_p90_s": 0.505
+   },
+   "noisy": {
+    "clips": 16,
+    "wer": 0.0475,
+    "cer": 0.023,
+    "methods": {
+     "rules": {
+      "n": 16,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": 1.0,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.001,
+      "latency_p90_s": 0.002
+     },
+     "llm": {
+      "n": 16,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": 1.0,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 5.11,
+      "latency_p90_s": 6.885
+     },
+     "fast": {
+      "n": 16,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 0.9375,
+      "contractor": 1.0,
+      "site": 1.0,
+      "date": 1.0,
+      "all_core": 0.9375,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0115,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.366,
+      "latency_p90_s": 0.419
+     }
+    },
+    "stt_latency_p50_s": 0.404,
+    "stt_latency_p90_s": 0.47
+   }
+  },
+  "en-IN": {
+   "clean": {
+    "clips": 4,
+    "wer": 0.2167,
+    "cer": 0.0954,
+    "methods": {
+     "rules": {
+      "n": 4,
+      "entry_type": 0.75,
+      "amount": 1.0,
+      "hours": 0.75,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 0.75,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.001,
+      "latency_p90_s": 0.001
+     },
+     "llm": {
+      "n": 4,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 7.507,
+      "latency_p90_s": 9.408
+     },
+     "fast": {
+      "n": 4,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.382,
+      "latency_p90_s": 0.382
+     }
+    },
+    "stt_latency_p50_s": 0.493,
+    "stt_latency_p90_s": 0.52
+   },
+   "all": {
+    "clips": 6,
+    "wer": 0.2,
+    "cer": 0.0667,
+    "methods": {
+     "rules": {
+      "n": 6,
+      "entry_type": 0.8333,
+      "amount": 1.0,
+      "hours": 0.8333,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 0.8333,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.001,
+      "latency_p90_s": 0.001
+     },
+     "llm": {
+      "n": 6,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 6.544,
+      "latency_p90_s": 7.507
+     },
+     "fast": {
+      "n": 6,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.366,
+      "latency_p90_s": 0.382
+     }
+    },
+    "stt_latency_p50_s": 0.447,
+    "stt_latency_p90_s": 0.493
+   },
+   "noisy": {
+    "clips": 2,
+    "wer": 0.1666,
+    "cer": 0.0091,
+    "methods": {
+     "rules": {
+      "n": 2,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.001,
+      "latency_p90_s": 0.002
+     },
+     "llm": {
+      "n": 2,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 4.467,
+      "latency_p90_s": 6.659
+     },
+     "fast": {
+      "n": 2,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.366,
+      "latency_p90_s": 0.382
+     }
+    },
+    "stt_latency_p50_s": 0.35,
+    "stt_latency_p90_s": 0.47
+   }
+  },
+  "hi-IN": {
+   "clean": {
+    "clips": 4,
+    "wer": 0.0,
+    "cer": 0.0,
+    "methods": {
+     "rules": {
+      "n": 4,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": 1.0,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.001,
+      "latency_p90_s": 0.001
+     },
+     "llm": {
+      "n": 4,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": 1.0,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 5.062,
+      "latency_p90_s": 6.25
+     },
+     "fast": {
+      "n": 4,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": 1.0,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.383,
+      "latency_p90_s": 0.383
+     }
+    },
+    "stt_latency_p50_s": 0.388,
+    "stt_latency_p90_s": 0.407
+   },
+   "all": {
+    "clips": 6,
+    "wer": 0.0,
+    "cer": 0.0,
+    "methods": {
+     "rules": {
+      "n": 6,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": 1.0,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.001,
+      "latency_p90_s": 0.001
+     },
+     "llm": {
+      "n": 6,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": 1.0,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 4.891,
+      "latency_p90_s": 6.25
+     },
+     "fast": {
+      "n": 6,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": 1.0,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.341,
+      "latency_p90_s": 0.383
+     }
+    },
+    "stt_latency_p50_s": 0.34,
+    "stt_latency_p90_s": 0.407
+   },
+   "noisy": {
+    "clips": 2,
+    "wer": 0.0,
+    "cer": 0.0,
+    "methods": {
+     "rules": {
+      "n": 2,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": 1.0,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.001,
+      "latency_p90_s": 0.001
+     },
+     "llm": {
+      "n": 2,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": 1.0,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 4.326,
+      "latency_p90_s": 6.885
+     },
+     "fast": {
+      "n": 2,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": 1.0,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.341,
+      "latency_p90_s": 0.383
+     }
+    },
+    "stt_latency_p50_s": 0.325,
+    "stt_latency_p90_s": 0.437
+   }
+  },
+  "kn-IN": {
+   "clean": {
+    "clips": 4,
+    "wer": 0.0,
+    "cer": 0.0,
+    "methods": {
+     "rules": {
+      "n": 4,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 0.75,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.001,
+      "latency_p90_s": 0.002
+     },
+     "llm": {
+      "n": 4,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 7.589,
+      "latency_p90_s": 11.495
+     },
+     "fast": {
+      "n": 4,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 0.5,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 0.5,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0909,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.419,
+      "latency_p90_s": 0.419
+     }
+    },
+    "stt_latency_p50_s": 0.457,
+    "stt_latency_p90_s": 0.481
+   },
+   "all": {
+    "clips": 6,
+    "wer": 0.0,
+    "cer": 0.0,
+    "methods": {
+     "rules": {
+      "n": 6,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 0.8333,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.001,
+      "latency_p90_s": 0.001
+     },
+     "llm": {
+      "n": 6,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 7.552,
+      "latency_p90_s": 9.348
+     },
+     "fast": {
+      "n": 6,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 0.5,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 0.5,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0909,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.412,
+      "latency_p90_s": 0.419
+     }
+    },
+    "stt_latency_p50_s": 0.41,
+    "stt_latency_p90_s": 0.457
+   },
+   "noisy": {
+    "clips": 2,
+    "wer": 0.0,
+    "cer": 0.0,
+    "methods": {
+     "rules": {
+      "n": 2,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.001,
+      "latency_p90_s": 0.001
+     },
+     "llm": {
+      "n": 2,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 6.499,
+      "latency_p90_s": 9.348
+     },
+     "fast": {
+      "n": 2,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 0.5,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 0.5,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0909,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.379,
+      "latency_p90_s": 0.419
+     }
+    },
+    "stt_latency_p50_s": 0.379,
+    "stt_latency_p90_s": 0.404
+   }
+  },
+  "ml-IN": {
+   "clean": {
+    "clips": 4,
+    "wer": 0.05,
+    "cer": 0.0192,
+    "methods": {
+     "rules": {
+      "n": 4,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.001,
+      "latency_p90_s": 0.002
+     },
+     "llm": {
+      "n": 4,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 5.128,
+      "latency_p90_s": 5.574
+     },
+     "fast": {
+      "n": 4,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.357,
+      "latency_p90_s": 0.357
+     }
+    },
+    "stt_latency_p50_s": 0.534,
+    "stt_latency_p90_s": 0.59
+   },
+   "all": {
+    "clips": 6,
+    "wer": 0.05,
+    "cer": 0.0192,
+    "methods": {
+     "rules": {
+      "n": 6,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.001,
+      "latency_p90_s": 0.002
+     },
+     "llm": {
+      "n": 6,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 4.157,
+      "latency_p90_s": 5.574
+     },
+     "fast": {
+      "n": 6,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.35,
+      "latency_p90_s": 0.357
+     }
+    },
+    "stt_latency_p50_s": 0.431,
+    "stt_latency_p90_s": 0.572
+   },
+   "noisy": {
+    "clips": 2,
+    "wer": 0.05,
+    "cer": 0.0192,
+    "methods": {
+     "rules": {
+      "n": 2,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.001,
+      "latency_p90_s": 0.002
+     },
+     "llm": {
+      "n": 2,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 4.157,
+      "latency_p90_s": 5.786
+     },
+     "fast": {
+      "n": 2,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.35,
+      "latency_p90_s": 0.357
+     }
+    },
+    "stt_latency_p50_s": 0.36,
+    "stt_latency_p90_s": 0.572
+   }
+  },
+  "od-IN": {
+   "clean": {
+    "clips": 4,
+    "wer": 0.0185,
+    "cer": 0.0192,
+    "methods": {
+     "rules": {
+      "n": 4,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.001,
+      "latency_p90_s": 0.001
+     },
+     "llm": {
+      "n": 4,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 4.876,
+      "latency_p90_s": 5.484
+     },
+     "fast": {
+      "n": 4,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.395,
+      "latency_p90_s": 0.395
+     }
+    },
+    "stt_latency_p50_s": 0.496,
+    "stt_latency_p90_s": 0.505
+   },
+   "all": {
+    "clips": 6,
+    "wer": 0.0123,
+    "cer": 0.0128,
+    "methods": {
+     "rules": {
+      "n": 6,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.001,
+      "latency_p90_s": 0.001
+     },
+     "llm": {
+      "n": 6,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 3.402,
+      "latency_p90_s": 4.876
+     },
+     "fast": {
+      "n": 6,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.366,
+      "latency_p90_s": 0.395
+     }
+    },
+    "stt_latency_p50_s": 0.418,
+    "stt_latency_p90_s": 0.496
+   },
+   "noisy": {
+    "clips": 2,
+    "wer": 0.0,
+    "cer": 0.0,
+    "methods": {
+     "rules": {
+      "n": 2,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.001,
+      "latency_p90_s": 0.001
+     },
+     "llm": {
+      "n": 2,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 3.222,
+      "latency_p90_s": 4.82
+     },
+     "fast": {
+      "n": 2,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.348,
+      "latency_p90_s": 0.395
+     }
+    },
+    "stt_latency_p50_s": 0.352,
+    "stt_latency_p90_s": 0.418
+   }
+  },
+  "ta-IN": {
+   "clean": {
+    "clips": 4,
+    "wer": 0.0,
+    "cer": 0.0,
+    "methods": {
+     "rules": {
+      "n": 4,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.001,
+      "latency_p90_s": 0.002
+     },
+     "llm": {
+      "n": 4,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 3.449,
+      "latency_p90_s": 5.489
+     },
+     "fast": {
+      "n": 4,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.457,
+      "latency_p90_s": 0.457
+     }
+    },
+    "stt_latency_p50_s": 0.493,
+    "stt_latency_p90_s": 0.836
+   },
+   "all": {
+    "clips": 6,
+    "wer": 0.0,
+    "cer": 0.0,
+    "methods": {
+     "rules": {
+      "n": 6,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.001,
+      "latency_p90_s": 0.002
+     },
+     "llm": {
+      "n": 6,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 3.449,
+      "latency_p90_s": 5.11
+     },
+     "fast": {
+      "n": 6,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.353,
+      "latency_p90_s": 0.457
+     }
+    },
+    "stt_latency_p50_s": 0.443,
+    "stt_latency_p90_s": 0.493
+   },
+   "noisy": {
+    "clips": 2,
+    "wer": 0.0,
+    "cer": 0.0,
+    "methods": {
+     "rules": {
+      "n": 2,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.001,
+      "latency_p90_s": 0.002
+     },
+     "llm": {
+      "n": 2,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 4.218,
+      "latency_p90_s": 5.11
+     },
+     "fast": {
+      "n": 2,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.353,
+      "latency_p90_s": 0.457
+     }
+    },
+    "stt_latency_p50_s": 0.354,
+    "stt_latency_p90_s": 0.45
+   }
+  },
+  "te-IN": {
+   "clean": {
+    "clips": 4,
+    "wer": 0.0644,
+    "cer": 0.0652,
+    "methods": {
+     "rules": {
+      "n": 4,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.002,
+      "latency_p90_s": 0.002
+     },
+     "llm": {
+      "n": 4,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 2.944,
+      "latency_p90_s": 3.023
+     },
+     "fast": {
+      "n": 4,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.386,
+      "latency_p90_s": 1.411
+     }
+    },
+    "stt_latency_p50_s": 0.405,
+    "stt_latency_p90_s": 0.433
+   },
+   "all": {
+    "clips": 6,
+    "wer": 0.0859,
+    "cer": 0.087,
+    "methods": {
+     "rules": {
+      "n": 6,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.001,
+      "latency_p90_s": 0.002
+     },
+     "llm": {
+      "n": 6,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 2.944,
+      "latency_p90_s": 3.067
+     },
+     "fast": {
+      "n": 6,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.363,
+      "latency_p90_s": 0.386
+     }
+    },
+    "stt_latency_p50_s": 0.398,
+    "stt_latency_p90_s": 0.433
+   },
+   "noisy": {
+    "clips": 2,
+    "wer": 0.1288,
+    "cer": 0.1305,
+    "methods": {
+     "rules": {
+      "n": 2,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.001,
+      "latency_p90_s": 0.001
+     },
+     "llm": {
+      "n": 2,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 3.067,
+      "latency_p90_s": 4.498
+     },
+     "fast": {
+      "n": 2,
+      "entry_type": 1.0,
+      "amount": 1.0,
+      "hours": 1.0,
+      "contractor": 1.0,
+      "site": null,
+      "date": 1.0,
+      "all_core": 1.0,
+      "hallucinated_amount": 0.0,
+      "null_violation": 0.0,
+      "fallback_rate": 0.0,
+      "latency_p50_s": 0.347,
+      "latency_p90_s": 0.363
+     }
+    },
+    "stt_latency_p50_s": 0.351,
+    "stt_latency_p90_s": 0.442
+   }
+  }
  },
  "rules_on_reference_text": {
   "hi-IN": {
@@ -118,5 +1615,5241 @@
    "null_violation": 0.0
   }
  },
- "rules_measured": "2026-12-11 (after rule-parser fixes: number words in 8 languages, paraphrases, contractor stopwords)"
+ "clips": [
+  {
+   "id": "bn-IN-01",
+   "lang": "bn-IN",
+   "speaker": "priya",
+   "gender": "female",
+   "condition": "clean",
+   "ref": "আজ সকাল ৮টা থেকে সন্ধ্যা ৬টা পর্যন্ত কাজ করেছি, ঠিকাদার রমেশ ৫০০ টাকা দিয়েছে।",
+   "transcript": "আজ সকাল 8টা থেকে সন্ধ্যা 6টা পর্যন্ত কাজ করেছি, ঠিকাদার রমেশ 500 টাকা দিয়েছে।",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.464,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "রমেশ",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00703
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "রমেশ",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 5.289,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "রমেশ",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.402,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "bn-IN-01",
+   "lang": "bn-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "clean",
+   "ref": "আজ সকাল ৮টা থেকে সন্ধ্যা ৬টা পর্যন্ত কাজ করেছি, ঠিকাদার রমেশ ৫০০ টাকা দিয়েছে।",
+   "transcript": "আজ সকাল 8টা থেকে সন্ধ্যা 6টা পর্যন্ত কাজ করেছি। ঠিকাদার রমেশ 500 টাকা দিয়েছে।",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.402,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "রমেশ",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00042
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "রমেশ",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 4.691,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "রমেশ",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.437,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "bn-IN-01",
+   "lang": "bn-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "noisy",
+   "ref": "আজ সকাল ৮টা থেকে সন্ধ্যা ৬টা পর্যন্ত কাজ করেছি, ঠিকাদার রমেশ ৫০০ টাকা দিয়েছে।",
+   "transcript": "আজ সকাল 8টা থেকে সন্ধ্যা 6টা পর্যন্ত কাজ করেছি। ঠিকাদার রমেশ ₹500 দিয়েছে।",
+   "wer": 0.069,
+   "cer": 0.05,
+   "stt_s": 0.437,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "রমেশ",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00037
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "রমেশ",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 5.357,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "রমেশ",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.406,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "bn-IN-02",
+   "lang": "bn-IN",
+   "speaker": "priya",
+   "gender": "female",
+   "condition": "clean",
+   "ref": "গতকাল ৯ ঘণ্টা কাজ করেছি, ২০০ টাকা বাকি আছে।",
+   "transcript": "গতকাল 9 ঘণ্টা কাজ করেছি, 200 টাকা বাকি আছে।",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.401,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00024
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 6.603,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.374,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "bn-IN-02",
+   "lang": "bn-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "clean",
+   "ref": "গতকাল ৯ ঘণ্টা কাজ করেছি, ২০০ টাকা বাকি আছে।",
+   "transcript": "গতকাল 9 ঘণ্টা কাজ করেছি, 200 টাকা বাকি আছে।",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.341,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00067
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 3.249,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.358,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "bn-IN-02",
+   "lang": "bn-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "noisy",
+   "ref": "গতকাল ৯ ঘণ্টা কাজ করেছি, ২০০ টাকা বাকি আছে।",
+   "transcript": "গতকাল 9 ঘণ্টা কাজ করেছি, 200 টাকা বাকি আছে।",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.29,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00071
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 5.36,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.358,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "en-IN-01",
+   "lang": "en-IN",
+   "speaker": "priya",
+   "gender": "female",
+   "condition": "clean",
+   "ref": "Today I worked from 8 am to 6 pm, contractor Ramesh paid me 500 rupees.",
+   "transcript": "Today I worked from 8 a.m. to 6 p.m. Contractor Ramesh paid me 500 rupees.",
+   "wer": 0.2667,
+   "cer": 0.0,
+   "stt_s": 0.447,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "Ramesh",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00108
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "Ramesh",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 6.544,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "Ramesh",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.366,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "en-IN-01",
+   "lang": "en-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "clean",
+   "ref": "Today I worked from 8 am to 6 pm, contractor Ramesh paid me 500 rupees.",
+   "transcript": "Today I worked from eight a.m. to six p.m. Contractor Umesh paid me five hundred rupees.",
+   "wer": 0.6,
+   "cer": 0.3818,
+   "stt_s": 0.52,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "payment",
+      "hours": null,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "Umesh",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": false,
+      "amount": true,
+      "hours": false,
+      "times": false,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": false
+     },
+     "seconds": 0.00129
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "Umesh",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 9.408,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "Umesh",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.336,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "en-IN-01",
+   "lang": "en-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "noisy",
+   "ref": "Today I worked from 8 am to 6 pm, contractor Ramesh paid me 500 rupees.",
+   "transcript": "Today I worked from 8 a.m. to 6 p.m. Contractor Amesh paid me 500 rupees.",
+   "wer": 0.3333,
+   "cer": 0.0182,
+   "stt_s": 0.47,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "Amesh",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00234
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "Amesh",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 4.467,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "Amesh",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.366,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "en-IN-02",
+   "lang": "en-IN",
+   "speaker": "priya",
+   "gender": "female",
+   "condition": "clean",
+   "ref": "Yesterday I worked 9 hours and 200 rupees is still pending.",
+   "transcript": "Yesterday I worked 9 hours and 200 rupees is still pending.",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.34,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00091
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 7.507,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.382,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "en-IN-02",
+   "lang": "en-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "clean",
+   "ref": "Yesterday I worked 9 hours and 200 rupees is still pending.",
+   "transcript": "Yesterday I worked 9 hours and 200 rupees is still pending.",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.493,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00091
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 5.054,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.382,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "en-IN-02",
+   "lang": "en-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "noisy",
+   "ref": "Yesterday I worked 9 hours and 200 rupees is still pending.",
+   "transcript": "Yesterday I worked 9 hours and 200 rupees is still pending.",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.35,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00126
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 6.659,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.382,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "hi-IN-01",
+   "lang": "hi-IN",
+   "speaker": "priya",
+   "gender": "female",
+   "condition": "clean",
+   "ref": "आज सुबह 8 बजे से शाम 6 बजे तक काम किया, ठेकेदार रमेश ने 600 रुपये दिए।",
+   "transcript": "आज सुबह 8 बजे से शाम 6 बजे तक काम किया। ठेकेदार रमेश ने 600 रुपये दिए।",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.407,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 600.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "रमेश",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00131
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 600.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "रमेश",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 4.891,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 600.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "रमेश",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.383,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "hi-IN-01",
+   "lang": "hi-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "clean",
+   "ref": "आज सुबह 8 बजे से शाम 6 बजे तक काम किया, ठेकेदार रमेश ने 600 रुपये दिए।",
+   "transcript": "आज सुबह 8 बजे से शाम 6 बजे तक काम किया। ठेकेदार रमेश ने 600 रुपये दिए।",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.388,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 600.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "रमेश",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00106
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 600.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "रमेश",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 5.062,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 600.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "रमेश",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.383,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "hi-IN-01",
+   "lang": "hi-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "noisy",
+   "ref": "आज सुबह 8 बजे से शाम 6 बजे तक काम किया, ठेकेदार रमेश ने 600 रुपये दिए।",
+   "transcript": "आज सुबह 8 बजे से शाम 6 बजे तक काम किया। ठेकेदार रमेश ने 600 रुपये दिए।",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.437,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 600.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "रमेश",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00097
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 600.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "रमेश",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 4.326,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 600.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "रमेश",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.383,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "hi-IN-02",
+   "lang": "hi-IN",
+   "speaker": "priya",
+   "gender": "female",
+   "condition": "clean",
+   "ref": "कल मैंने वाकड साइट पर 9 घंटे काम किया, 200 रुपये बाकी हैं।",
+   "transcript": "कल मैंने वाकड साइट पर 9 घंटे काम किया, 200 रुपये बाकी हैं।",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.34,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": "वाकड साइट",
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": true,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 6,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00055
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": "वाकड",
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": true,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 6,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 6.25,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": "वाकड",
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": true,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 6,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.341,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "hi-IN-02",
+   "lang": "hi-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "clean",
+   "ref": "कल मैंने वाकड साइट पर 9 घंटे काम किया, 200 रुपये बाकी हैं।",
+   "transcript": "कल मैंने वाकड साइट पर 9 घंटे काम किया, 200 रुपये बाकी हैं।",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.301,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": "वाकड साइट",
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": true,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 6,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00078
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": "वाकड",
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": true,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 6,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 4.115,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": "वाकड",
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": true,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 6,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.341,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "hi-IN-02",
+   "lang": "hi-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "noisy",
+   "ref": "कल मैंने वाकड साइट पर 9 घंटे काम किया, 200 रुपये बाकी हैं।",
+   "transcript": "कल मैंने वाकड साइट पर 9 घंटे काम किया, 200 रुपये बाकी हैं।",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.325,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": "वाकड साइट",
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": true,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 6,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00078
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": "वाकड",
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": true,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 6,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 6.885,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": "वाकड",
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": true,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 6,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.341,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "kn-IN-01",
+   "lang": "kn-IN",
+   "speaker": "priya",
+   "gender": "female",
+   "condition": "clean",
+   "ref": "ಇಂದು ಬೆಳಿಗ್ಗೆ 8 ಗಂಟೆಯಿಂದ ಸಂಜೆ 6 ಗಂಟೆಯವರೆಗೆ ಕೆಲಸ ಮಾಡಿದೆ, ಮೇಸ್ತ್ರಿ ರಮೇಶ್ 500 ರೂಪಾಯಿ ಕೊಟ್ಟರು.",
+   "transcript": "ಇಂದು ಬೆಳಿಗ್ಗೆ 8 ಗಂಟೆಯಿಂದ ಸಂಜೆ 6 ಗಂಟೆಯವರೆಗೆ ಕೆಲಸ ಮಾಡಿದೆ. ಮೆಸ್ತ್ರಿ ರಮೇಶ್ 500 ರೂಪಾಯಿ ಕೊಟ್ಟರು.",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.41,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": false,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00155
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "ರಮೇಶ್",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 7.589,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "ರಮೇಶ್",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.412,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "kn-IN-01",
+   "lang": "kn-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "clean",
+   "ref": "ಇಂದು ಬೆಳಿಗ್ಗೆ 8 ಗಂಟೆಯಿಂದ ಸಂಜೆ 6 ಗಂಟೆಯವರೆಗೆ ಕೆಲಸ ಮಾಡಿದೆ, ಮೇಸ್ತ್ರಿ ರಮೇಶ್ 500 ರೂಪಾಯಿ ಕೊಟ್ಟರು.",
+   "transcript": "ಇಂದು ಬೆಳಿಗ್ಗೆ 8 ಗಂಟೆಯಿಂದ ಸಂಜೆ 6 ಗಂಟೆಯವರೆಗೆ ಕೆಲಸ ಮಾಡಿದೆ. ಮೇಸ್ತ್ರಿ ರಮೇಶ್ 500 ರೂಪಾಯಿ ಕೊಟ್ಟರು.",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.438,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "ರಮೇಶ್",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00055
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "ರಮೇಶ್",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 5.949,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "ರಮೇಶ್",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.379,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "kn-IN-01",
+   "lang": "kn-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "noisy",
+   "ref": "ಇಂದು ಬೆಳಿಗ್ಗೆ 8 ಗಂಟೆಯಿಂದ ಸಂಜೆ 6 ಗಂಟೆಯವರೆಗೆ ಕೆಲಸ ಮಾಡಿದೆ, ಮೇಸ್ತ್ರಿ ರಮೇಶ್ 500 ರೂಪಾಯಿ ಕೊಟ್ಟರು.",
+   "transcript": "ಇಂದು ಬೆಳಿಗ್ಗೆ 8 ಗಂಟೆಯಿಂದ ಸಂಜೆ 6 ಗಂಟೆಯವರೆಗೆ ಕೆಲಸ ಮಾಡಿದೆ. ಮೇಸ್ತ್ರಿ ರಮೇಶ್ 500 ರೂಪಾಯಿ ಕೊಟ್ಟರು.",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.404,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "ರಮೇಶ್",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00141
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "ರಮೇಶ್",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 6.499,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "ರಮೇಶ್",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.379,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "kn-IN-02",
+   "lang": "kn-IN",
+   "speaker": "priya",
+   "gender": "female",
+   "condition": "clean",
+   "ref": "ನಿನ್ನೆ 9 ಗಂಟೆ ಕೆಲಸ ಮಾಡಿದೆ, 200 ರೂಪಾಯಿ ಬಾಕಿ ಇದೆ.",
+   "transcript": "ನಿನ್ನೆ 9 ಗಂಟೆ ಕೆಲಸ ಮಾಡಿದೆ, 200 ರೂಪಾಯಿ ಬಾಕಿ ಇದೆ.",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.457,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00104
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 7.552,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": null,
+      "start_time": "09:00",
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": false,
+      "times": false,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 1,
+      "all_core": false
+     },
+     "seconds": 0.419,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "kn-IN-02",
+   "lang": "kn-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "clean",
+   "ref": "ನಿನ್ನೆ 9 ಗಂಟೆ ಕೆಲಸ ಮಾಡಿದೆ, 200 ರೂಪಾಯಿ ಬಾಕಿ ಇದೆ.",
+   "transcript": "ನಿನ್ನೆ 9 ಗಂಟೆ ಕೆಲಸ ಮಾಡಿದೆ, 200 ರೂಪಾಯಿ ಬಾಕಿ ಇದೆ.",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.481,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00126
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 11.495,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": null,
+      "start_time": "09:00",
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": false,
+      "times": false,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 1,
+      "all_core": false
+     },
+     "seconds": 0.419,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "kn-IN-02",
+   "lang": "kn-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "noisy",
+   "ref": "ನಿನ್ನೆ 9 ಗಂಟೆ ಕೆಲಸ ಮಾಡಿದೆ, 200 ರೂಪಾಯಿ ಬಾಕಿ ಇದೆ.",
+   "transcript": "ನಿನ್ನೆ 9 ಗಂಟೆ ಕೆಲಸ ಮಾಡಿದೆ, 200 ರೂಪಾಯಿ ಬಾಕಿ ಇದೆ.",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.379,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00084
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 9.348,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": null,
+      "start_time": "09:00",
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": false,
+      "times": false,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 1,
+      "all_core": false
+     },
+     "seconds": 0.419,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "ml-IN-01",
+   "lang": "ml-IN",
+   "speaker": "priya",
+   "gender": "female",
+   "condition": "clean",
+   "ref": "ഇന്ന് രാവിലെ 8 മണി മുതൽ വൈകുന്നേരം 6 മണി വരെ ജോലി ചെയ്തു, കരാറുകാരൻ രമേശ് 500 രൂപ തന്നു.",
+   "transcript": "ഇന്ന് രാവിലെ 8 മണി മുതൽ വൈകുന്നേരം 6 മണി വരെ ജോലി ചെയ്തു. കരാറുകാരൻ രമേശ് 500 രൂപ തന്നു.",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.534,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "രമേശ്",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00119
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "രമേശ്",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 4.157,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "രമേശ്",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.357,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "ml-IN-01",
+   "lang": "ml-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "clean",
+   "ref": "ഇന്ന് രാവിലെ 8 മണി മുതൽ വൈകുന്നേരം 6 മണി വരെ ജോലി ചെയ്തു, കരാറുകാരൻ രമേശ് 500 രൂപ തന്നു.",
+   "transcript": "ഇന്ന് രാവിലെ 8 മണി മുതൽ വൈകുന്നേരം 6 മണി വരെ ജോലി ചെയ്തു. കരാറുകാരൻ രമേശ് 500 രൂപ തന്നു.",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.59,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "രമേശ്",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00218
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "Ramesh",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 5.128,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "രമേശ്",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.357,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "ml-IN-01",
+   "lang": "ml-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "noisy",
+   "ref": "ഇന്ന് രാവിലെ 8 മണി മുതൽ വൈകുന്നേരം 6 മണി വരെ ജോലി ചെയ്തു, കരാറുകാരൻ രമേശ് 500 രൂപ തന്നു.",
+   "transcript": "ഇന്ന് രാവിലെ 8 മണി മുതൽ വൈകുന്നേരം 6 മണി വരെ ജോലി ചെയ്തു. കരാറുകാരൻ രമേശ് 500 രൂപ തന്നു.",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.572,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "രമേശ്",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00175
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "രമേശ്",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 4.157,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "രമേശ്",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.357,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "ml-IN-02",
+   "lang": "ml-IN",
+   "speaker": "priya",
+   "gender": "female",
+   "condition": "clean",
+   "ref": "ഇന്നലെ 9 മണിക്കൂർ ജോലി ചെയ്തു, 200 രൂപ ബാക്കി ഉണ്ട്.",
+   "transcript": "ഇന്നലെ 9 മണിക്കൂർ ജോലി ചെയ്തു. 200 രൂപ ബാക്കിയുണ്ട്.",
+   "wer": 0.1,
+   "cer": 0.0385,
+   "stt_s": 0.351,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00097
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 3.917,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.35,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "ml-IN-02",
+   "lang": "ml-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "clean",
+   "ref": "ഇന്നലെ 9 മണിക്കൂർ ജോലി ചെയ്തു, 200 രൂപ ബാക്കി ഉണ്ട്.",
+   "transcript": "ഇന്നലെ 9 മണിക്കൂർ ജോലി ചെയ്തു. 200 രൂപ ബാക്കിയുണ്ട്.",
+   "wer": 0.1,
+   "cer": 0.0385,
+   "stt_s": 0.431,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.0006
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 5.574,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.35,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "ml-IN-02",
+   "lang": "ml-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "noisy",
+   "ref": "ഇന്നലെ 9 മണിക്കൂർ ജോലി ചെയ്തു, 200 രൂപ ബാക്കി ഉണ്ട്.",
+   "transcript": "ഇന്നലെ 9 മണിക്കൂർ ജോലി ചെയ്തു. 200 രൂപ ബാക്കിയുണ്ട്.",
+   "wer": 0.1,
+   "cer": 0.0385,
+   "stt_s": 0.36,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00091
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 5.786,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.35,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "od-IN-01",
+   "lang": "od-IN",
+   "speaker": "priya",
+   "gender": "female",
+   "condition": "clean",
+   "ref": "ଆଜି ସକାଳ ୮ଟାରୁ ସନ୍ଧ୍ୟା ୬ଟା ପର୍ଯ୍ୟନ୍ତ କାମ କଲି, ଠିକାଦାର ରମେଶ ୫୦୦ ଟଙ୍କା ଦେଲେ।",
+   "transcript": "ଆଜି ସକାଳ 8ଟାରୁ ସନ୍ଧ୍ୟା 6ଟା ପର୍ଯ୍ୟନ୍ତ କାମ କଲି, ଠିକାଦାର ରମେଶ ₹500 ଦେଲେ।",
+   "wer": 0.0741,
+   "cer": 0.0769,
+   "stt_s": 0.496,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "ରମେଶ",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00107
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "Ramesh",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 4.876,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "ରମେଶ",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.352,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "od-IN-01",
+   "lang": "od-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "clean",
+   "ref": "ଆଜି ସକାଳ ୮ଟାରୁ ସନ୍ଧ୍ୟା ୬ଟା ପର୍ଯ୍ୟନ୍ତ କାମ କଲି, ଠିକାଦାର ରମେଶ ୫୦୦ ଟଙ୍କା ଦେଲେ।",
+   "transcript": "ଆଜି ସକାଳ 8ଟାରୁ ସନ୍ଧ୍ୟା 6ଟା ପର୍ଯ୍ୟନ୍ତ କାମ କଲି। ଠିକାଦାର ରମେଶ 500 ଟଙ୍କା ଦେଲେ।",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.505,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "ରମେଶ",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00145
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "Ramesh",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 5.484,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "ରମେଶ",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.366,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "od-IN-01",
+   "lang": "od-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "noisy",
+   "ref": "ଆଜି ସକାଳ ୮ଟାରୁ ସନ୍ଧ୍ୟା ୬ଟା ପର୍ଯ୍ୟନ୍ତ କାମ କଲି, ଠିକାଦାର ରମେଶ ୫୦୦ ଟଙ୍କା ଦେଲେ।",
+   "transcript": "ଆଜି ସକାଳ 8ଟାରୁ ସନ୍ଧ୍ୟା 6ଟା ପର୍ଯ୍ୟନ୍ତ କାମ କଲି। ଠିକାଦାର ରମେଶ 500 ଟଙ୍କା ଦେଲେ।",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.418,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "ରମେଶ",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00082
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "Ramesh",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 3.222,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "ରମେଶ",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.348,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "od-IN-02",
+   "lang": "od-IN",
+   "speaker": "priya",
+   "gender": "female",
+   "condition": "clean",
+   "ref": "ଗତକାଲି ୯ ଘଣ୍ଟା କାମ କଲି, ୨୦୦ ଟଙ୍କା ବାକି ଅଛି।",
+   "transcript": "ଗତକାଲି 9 ଘଣ୍ଟା କାମ କଲି, 200 ଟଙ୍କା ବାକି ଅଛି।",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.42,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.0008
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 3.356,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.395,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "od-IN-02",
+   "lang": "od-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "clean",
+   "ref": "ଗତକାଲି ୯ ଘଣ୍ଟା କାମ କଲି, ୨୦୦ ଟଙ୍କା ବାକି ଅଛି।",
+   "transcript": "ଗତକାଲି 9 ଘଣ୍ଟା କାମ କଲି, 200 ଟଙ୍କା ବାକି ଅଛି।",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.395,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00098
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 3.402,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.395,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "od-IN-02",
+   "lang": "od-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "noisy",
+   "ref": "ଗତକାଲି ୯ ଘଣ୍ଟା କାମ କଲି, ୨୦୦ ଟଙ୍କା ବାକି ଅଛି।",
+   "transcript": "ଗତକାଲି 9 ଘଣ୍ଟା କାମ କଲି, 200 ଟଙ୍କା ବାକି ଅଛି।",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.352,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00144
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 4.82,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.395,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "ta-IN-01",
+   "lang": "ta-IN",
+   "speaker": "priya",
+   "gender": "female",
+   "condition": "clean",
+   "ref": "இன்று காலை 8 மணி முதல் மாலை 6 மணி வரை வேலை செய்தேன், மேஸ்திரி ரமேஷ் 500 ரூபாய் கொடுத்தார்.",
+   "transcript": "இன்று காலை 8 மணி முதல் மாலை 6 மணி வரை வேலை செய்தேன். மேஸ்திரி ரமேஷ் 500 ரூபாய் கொடுத்தார்.",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.493,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "ரமேஷ்",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00208
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "ரமேஷ்",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 2.916,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "ரமேஷ்",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.457,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "ta-IN-01",
+   "lang": "ta-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "clean",
+   "ref": "இன்று காலை 8 மணி முதல் மாலை 6 மணி வரை வேலை செய்தேன், மேஸ்திரி ரமேஷ் 500 ரூபாய் கொடுத்தார்.",
+   "transcript": "இன்று காலை 8 மணி முதல் மாலை 6 மணி வரை வேலை செய்தேன். மேஸ்திரி ரமேஷ் 500 ரூபாய் கொடுத்தார்.",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.409,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "ரமேஷ்",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.0013
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "ரமேஷ்",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 5.489,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "ரமேஷ்",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.457,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "ta-IN-01",
+   "lang": "ta-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "noisy",
+   "ref": "இன்று காலை 8 மணி முதல் மாலை 6 மணி வரை வேலை செய்தேன், மேஸ்திரி ரமேஷ் 500 ரூபாய் கொடுத்தார்.",
+   "transcript": "இன்று காலை 8 மணி முதல் மாலை 6 மணி வரை வேலை செய்தேன். மேஸ்திரி ரமேஷ் 500 ரூபாய் கொடுத்தார்.",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.45,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "ரமேஷ்",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00173
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "ரமேஷ்",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 5.11,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "ரமேஷ்",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.457,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "ta-IN-02",
+   "lang": "ta-IN",
+   "speaker": "priya",
+   "gender": "female",
+   "condition": "clean",
+   "ref": "நேற்று 9 மணி நேரம் வேலை செய்தேன், 200 ரூபாய் பாக்கி இருக்கு.",
+   "transcript": "நேற்று 9 மணி நேரம் வேலை செய்தேன், 200 ரூபாய் பாக்கி இருக்கு.",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.836,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00111
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 3.302,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.35,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "ta-IN-02",
+   "lang": "ta-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "clean",
+   "ref": "நேற்று 9 மணி நேரம் வேலை செய்தேன், 200 ரூபாய் பாக்கி இருக்கு.",
+   "transcript": "நேற்று 9 மணி நேரம் வேலை செய்தேன். 200 ரூபாய் பாக்கி இருக்கு.",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.443,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00087
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 3.449,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.353,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "ta-IN-02",
+   "lang": "ta-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "noisy",
+   "ref": "நேற்று 9 மணி நேரம் வேலை செய்தேன், 200 ரூபாய் பாக்கி இருக்கு.",
+   "transcript": "நேற்று 9 மணி நேரம் வேலை செய்தேன். 200 ரூபாய் பாக்கி இருக்கு.",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.354,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00106
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 4.218,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.353,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "te-IN-01",
+   "lang": "te-IN",
+   "speaker": "priya",
+   "gender": "female",
+   "condition": "clean",
+   "ref": "ఈరోజు ఉదయం 8 గంటల నుండి సాయంత్రం 6 గంటల వరకు పని చేశాను, మేస్త్రి రమేష్ 500 రూపాయలు ఇచ్చారు.",
+   "transcript": "ఈరోజు ఉదయం 8 గంటల నుండి సాయంత్రం 6 గంటల వరకు పనిచేశాను. మేస్త్రి రమేష్ ₹500 ఇచ్చారు.",
+   "wer": 0.0909,
+   "cer": 0.087,
+   "stt_s": 0.433,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "రమేష్",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00175
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "రమేష్",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 2.944,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "రమేష్",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.363,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "te-IN-01",
+   "lang": "te-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "clean",
+   "ref": "ఈరోజు ఉదయం 8 గంటల నుండి సాయంత్రం 6 గంటల వరకు పని చేశాను, మేస్త్రి రమేష్ 500 రూపాయలు ఇచ్చారు.",
+   "transcript": "ఈరోజు ఉదయం 8 గంటల నుండి సాయంత్రం 6 గంటల వరకు పనిచేశాను. మేస్త్రి రమేష్ 500 రూపాయలు ఇచ్చారు.",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.405,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "రమేష్",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00162
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "రమేష్",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 2.466,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "రమేష్",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.386,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "te-IN-01",
+   "lang": "te-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "noisy",
+   "ref": "ఈరోజు ఉదయం 8 గంటల నుండి సాయంత్రం 6 గంటల వరకు పని చేశాను, మేస్త్రి రమేష్ 500 రూపాయలు ఇచ్చారు.",
+   "transcript": "ఈరోజు ఉదయం 8 గంటల నుండి సాయంత్రం 6 గంటల వరకు పనిచేశాను. మేస్త్రి రమేష్ ₹500 ఇచ్చారు.",
+   "wer": 0.0909,
+   "cer": 0.087,
+   "stt_s": 0.442,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "రమేష్",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00131
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "Ramesh",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 3.067,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 10.0,
+      "start_time": "08:00",
+      "end_time": "18:00",
+      "amount_paid": 500.0,
+      "amount_pending": null,
+      "advance": null,
+      "amount": null,
+      "contractor": "రమేష్",
+      "site": null,
+      "work_date": "2026-12-11"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 4,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.363,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "te-IN-02",
+   "lang": "te-IN",
+   "speaker": "priya",
+   "gender": "female",
+   "condition": "clean",
+   "ref": "నిన్న 9 గంటలు పని చేశాను, 200 రూపాయలు బాకీ ఉంది.",
+   "transcript": "నిన్న 9 గంటలు పని చేశాను, ₹200 బాకీ ఉంది.",
+   "wer": 0.1667,
+   "cer": 0.1739,
+   "stt_s": 0.398,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00098
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 3.023,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.343,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "te-IN-02",
+   "lang": "te-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "clean",
+   "ref": "నిన్న 9 గంటలు పని చేశాను, 200 రూపాయలు బాకీ ఉంది.",
+   "transcript": "నిన్న 9 గంటలు పనిచేశాను. 200 రూపాయలు బాకీ ఉంది.",
+   "wer": 0.0,
+   "cer": 0.0,
+   "stt_s": 0.369,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00089
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 2.854,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 1.411,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  },
+  {
+   "id": "te-IN-02",
+   "lang": "te-IN",
+   "speaker": "shubh",
+   "gender": "male",
+   "condition": "noisy",
+   "ref": "నిన్న 9 గంటలు పని చేశాను, 200 రూపాయలు బాకీ ఉంది.",
+   "transcript": "నిన్న 9 గంటలు పనిచేశాను, ₹200 బాకీ ఉంది.",
+   "wer": 0.1667,
+   "cer": 0.1739,
+   "stt_s": 0.351,
+   "stt_error": null,
+   "methods": {
+    "rules": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.00071
+    },
+    "llm": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 4.498,
+     "fallback_to_rules": false,
+     "error": null
+    },
+    "fast": {
+     "draft": {
+      "entry_type": "work",
+      "hours": 9.0,
+      "start_time": null,
+      "end_time": null,
+      "amount_paid": null,
+      "amount_pending": 200.0,
+      "advance": null,
+      "amount": null,
+      "contractor": null,
+      "site": null,
+      "work_date": "2026-12-10"
+     },
+     "score": {
+      "entry_type": true,
+      "amount": true,
+      "hours": true,
+      "times": true,
+      "contractor": true,
+      "site": null,
+      "date": true,
+      "hallucinated": false,
+      "has_amount_out": true,
+      "null_total": 7,
+      "null_violations": 0,
+      "all_core": true
+     },
+     "seconds": 0.347,
+     "fallback_to_rules": false,
+     "error": null
+    }
+   }
+  }
+ ],
+ "rules_measured": "2026-12-11 (after rule-parser fixes: number words in 8 languages, paraphrases, contractor stopwords)",
+ "status": "mini",
+ "status_note": "Mini live run on 11 Dec 2026: 2 utterances per language x (2 voices clean + 1 noisy) = 48 synthetic Sarvam TTS clips through the real pipeline (Saaras v4 STT -> rule parser / sarvam-105b / sarvam-105b-conversations). Too small to be a benchmark; synthetic speech is easier than real migrant speech. Rule-parser numbers on all 212 written utterances are in-sample (tuned on them)."
 }

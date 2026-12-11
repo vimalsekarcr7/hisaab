@@ -83,3 +83,18 @@ as a single fused word) are not covered; romanized Dravidian/Bengali/Odia text i
 - Synthetic TTS speech is far easier than real migrant speech; real-world accuracy will be lower. The real next step is
   a consented set of recorded speech from partner organisations (300-500 clips per language) scored with the same code.
 - The rule-parser floors in the regression test are based on the text results above (one miss below 100%), not on speech.
+
+## Mini live run (11 Dec 2026)
+
+After Sarvam credits were topped up, a deliberately small live run (2 utterances per language,
+2 voices clean + 1 telephone-band noisy = 48 synthetic clips, ~132 Sarvam calls) went through the real
+pipeline. Full tables: [RESULTS_tables.md](RESULTS_tables.md); machine-readable: `results/2026-12-11.json`.
+
+Headline (clean audio, 32 clips): speech-to-text WER 4% (CER 2%); amount exact-match 100% for rules,
+sarvam-105b and the fast conversational model; invented amounts 0%; hours 97% / 100% / 94%
+(the fast model added one spurious hour value in Kannada); STT p50 0.4 s; extraction p50 5.1 s
+(105b) vs 0.4 s (fast model). Noisy telephone-band audio (16 clips): WER 5%, amounts still 100%.
+
+Caveats: far too small to be a benchmark; synthetic TTS speech is much easier than real migrant
+speech (published out-of-region dialect WERs are 55-65%); the goldset was written by an AI, not native
+speakers. Next step: consented real recordings from partner helpdesks, 300-500 clips per language.

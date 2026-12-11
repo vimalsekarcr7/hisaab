@@ -64,6 +64,7 @@
       '<h1>How accurate is Hisaab?</h1>' +
       '<p class="ev-sub">Measured on ' + esc(data.generated) + ' with the real pipeline: Sarvam speech-to-text, then three ways of turning the words into a wage entry. ' +
       'Every number comes from a script anyone can rerun (<code>eval/run_eval.py</code>).</p>' +
+      (data.status_note ? '<div class="ev-note"><b>Read this first.</b> ' + esc(data.status_note) + '</div>' : '') +
       tiles() +
       '<h2>Per language</h2>' + seg('cond', conds.map(function (c) { return [c, c === 'clean' ? 'Clean audio' : c === 'noisy' ? 'Noisy phone line' : c]; })) +
       seg('method', [['rules', METHOD.rules], ['llm', METHOD.llm], ['fast', METHOD.fast]]) +
