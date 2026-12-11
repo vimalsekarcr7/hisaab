@@ -11,7 +11,7 @@ from . import casework, casework_text, complaint, i18n, wages, welfare  # welfar
 
 def render(worker: dict, case: Optional[dict], entries: list, summary: dict, verify: dict, ctx: dict,
            notes: list, events: list, lang: str = "en-IN", org_name: str = "",
-           today: Optional[date] = None) -> str:
+           today: Optional[date] = None, team_html: str = "") -> str:  # gang: team_html
     today = today or date.today()
     L = lambda key: escape(i18n.label(key, lang))
     emp = ctx["employer"]
@@ -125,7 +125,7 @@ h2{{margin-top:14px}} .two{{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 {bonded_html}
 <div class="two"><div><h2>{L('whos_who')}</h2><table class="kv">{who}</table></div>
 <div><h2>{L('dues_title')}</h2><table class="kv">{nums}</table></div></div>
-<h2>{L('statement')}</h2>{stmt_html}{flagged_html}
+<h2>{L('statement')}</h2>{stmt_html}{team_html}{flagged_html}
 {welfare.packet_html(ctx.get("injuries") or [])}
 <h2>{L('help_options')}</h2><ul class="law">{refs}</ul>
 <p class="note">{L('packet_prepared')}</p>

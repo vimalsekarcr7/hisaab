@@ -1,0 +1,41 @@
+/* gang: jodi / gang (team) feature styles. Prefix gg- */
+.gg-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.gg-top h2{margin:0}
+.gg-av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:var(--sand-d);flex:none}
+.gg-av.gg-f{background:#FBCFE8}
+.gg-name{font-size:19px}
+.gg-card{padding:14px}
+.gg-me{border-style:dashed}
+.gg-grid{grid-template-columns:repeat(3,1fr)}
+.gg-grid div b{font-size:17px}
+.gg-pend b{color:var(--terra-d)}
+.gg-short{margin-top:8px;padding:8px 12px;border-radius:12px;background:var(--red-l);color:var(--red);font-weight:700;font-size:15px}
+.gg-none{margin:4px 0 0}
+.gg-del{font-size:20px;min-width:44px;min-height:44px}
+.gg-women{background:#FDF2F8;border-color:#F9A8D4;font-weight:600}
+.gg-form .gg-mic{width:100%;margin-bottom:6px}
+.gg-form .gg-mic.rec{background:var(--red-l);border-color:var(--red);color:var(--red)}
+.gg-who{border-color:var(--terra)}
+.gg-h{margin:0 0 6px;font-size:18px}
+.gg-chips{display:flex;flex-wrap:wrap;margin:4px 0 6px}
+.gg-chip{margin:0 8px 8px 0}
+.gg-chip.on{background:var(--terra);color:#fff;border-color:var(--terra-d)}
+.gg-me-chip{opacity:.85;cursor:default}
+.gg-split{display:grid;gap:10px;margin:8px 0}
+.gg-row{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px}
+.gg-pn{display:block;margin-bottom:6px}
+.gg-ins{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.gg-in{display:block;min-width:0}
+.gg-in .input{min-height:48px;padding:6px 8px;font-size:17px}
+.gg-ledger .gg-mini{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.gg-ledger .gg-mini:last-child{border-bottom:0}
+.gg-mini-short b:first-of-type{color:var(--red)}
+.gg-amt{text-align:right}
+.gg-amt b{display:block;font-size:18px}
+.gg-amt small{color:var(--ink2)}
+.gg-entry{margin-top:4px;color:var(--ink2)}
+.gg-claim-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.gg-claim-row:last-child{border-bottom:0}
+.gg-claimed{font-size:19px;color:var(--terra-d)}
+.gg-claim-total{border-top:2px solid var(--terra);margin-top:4px}
+.gg-pick{min-height:48px}

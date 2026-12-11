@@ -9,7 +9,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
-from .. import agent_tools, auth, casework, casework_text, db, i18n, ledger, packet, wages
+from .. import agent_tools, auth, casework, casework_text, db, gang, i18n, ledger, packet, wages  # gang: +gang
 
 router = APIRouter()
 
@@ -302,7 +302,8 @@ def case_packet(case_id: int, request: Request, lang: str = "en-IN"):
         notes = conn.execute("SELECT * FROM case_notes WHERE case_id=? ORDER BY id", (case_id,)).fetchall()
         events = conn.execute("SELECT * FROM case_events WHERE case_id=? ORDER BY id", (case_id,)).fetchall()
         return HTMLResponse(packet.render(w, c, rows, summ, ver, ctx, notes, events, lang,
-                                          casework.org_name(conn, org)))
+                                          casework.org_name(conn, org),
+                                          team_html=gang.packet_section(conn, w, lang)))  # gang:
 
 
 @router.get("/casework/workers")
