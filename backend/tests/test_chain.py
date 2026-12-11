@@ -467,7 +467,7 @@ def test_demo_reset_restores_chain_and_keeps_balance_alert_and_voice_lines(clien
     assert again["entries"] == 12 and again["days"] == 12 and again["valid"]
     assert again["spoken"] == before["spoken"]
     ov = client.get(f"/api/workers/{w['id']}/chain").json()
-    assert [x["name"] for x in ov["links"]] == ["Suresh", "Fictional sub-contractor (demo)", "Rajesh (demo)"]
+    assert [x["name"] for x in ov["links"]] == ["Suresh Yadav", "Fictional sub-contractor (demo)", "Rajesh (demo)"]  # proof gives the demo contractor his full name
     assert ov["terms"]["promised_rate"] == 700 and ov["red_flags"]["signals"] == []
     # idempotent: a second reset and a boot top-up do not duplicate anything
     demo_reset.demo_reset(conn)
