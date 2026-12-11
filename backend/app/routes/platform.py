@@ -4,10 +4,10 @@ import contextvars
 import os
 from pathlib import Path
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import FileResponse
 
-from .. import __version__, db, hooks
+from .. import __version__, auth, db, hooks, usage  # hardening: +auth, usage
 from ..config import settings
 
 router = APIRouter()
@@ -71,7 +71,16 @@ def info():
     with db.get_conn() as conn:
         dialect = conn.dialect
     from .. import whatsapp  # whatsapp:
-    return {"db": dialect, "version": __version__, "build": _build(), "whatsapp": whatsapp.enabled()}
+    return {"db": dialect, "version": __version__, "build": _build(), "whatsapp": whatsapp.enabled(),
+            "voice": usage.voice_flag()}  # hardening: ok | degraded | over_budget
+
+
+@router.get("/platform/usage")  # hardening: admin helpdesk only
+def sarvam_usage(request: Request):
+    cw = auth.require_caseworker(request)
+    if not cw.get("is_admin"):
+        raise HTTPException(403, "admin_only")
+    return usage.report()
 
 
 @router.get("/platform/ping")

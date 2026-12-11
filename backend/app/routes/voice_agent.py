@@ -17,7 +17,7 @@ from typing import Optional
 from fastapi import APIRouter, HTTPException, Request
 from starlette.concurrency import run_in_threadpool
 
-from .. import agent_tools, audio, auth, db, langdetect, number_words, sarvam, voice_agent  # langdetect: +langdetect
+from .. import agent_tools, audio, auth, db, langdetect, number_words, sarvam, usage, usage_text, voice_agent  # hardening: +usage  # langdetect: +langdetect
 from ..config import settings
 from ..voice_agent_text import LANG_NAMES, tx
 
@@ -161,6 +161,10 @@ def _turn(inp: dict) -> dict:
                 stt = sarvam.stt(data, name, mime, "unknown" if auto else lang)
             except sarvam.SarvamError as exc:
                 log.warning("agent STT failed: %s", exc)
+                if isinstance(exc, sarvam.SarvamUnavailable):   # hardening: quota / budget / degraded
+                    text = usage_text.for_reason(exc.reason, lang)
+                    resp.update(reply_text=text, state="error", error="voice_limited", voice_reason=exc.reason)
+                    return _finish(conn, sid, st, lang, resp, text, inp, t0, timings)
                 text = tx("error", lang)
                 resp.update(reply_text=text, state="error", error="stt_failed")
                 return _finish(conn, sid, st, lang, resp, text, inp, t0, timings)
@@ -227,6 +231,7 @@ async def agent_turn(request: Request):
     except (TypeError, ValueError):
         raise HTTPException(422, "worker_id is required")
     auth.require_worker_access(request, inp["worker_id"])
+    usage.rate_limit(request, "agent", inp["worker_id"], inp["language"] if inp["language"] in usage_text.LIMIT else None)  # hardening:
     if not inp["audio"] and not (inp["text"] or "").strip() and inp["intent"] not in ("yes", "no", "cancel") \
             and inp.get("keypad_amount") in (None, ""):
         raise HTTPException(400, "send audio or text")
