@@ -46,10 +46,13 @@ export function register(app) {
     const r = await app.recorder.stop();
     try {
       if (!r || r.ms < 700 || r.blob.size < 500) { app.overlay(null); app.toast(T('too_short')); return; }
-      const out = await app.recorder.transcribe(r, state.lang);
+      const auto = !!(app.langdetect && app.langdetect.enabled());   // langdetect:
+      const out = await app.recorder.transcribe(r, state.lang, undefined, { autoDetect: auto });
       const text = (out && out.transcript || '').trim();
       if (!text) { app.overlay(null); app.toast(T('empty_transcript')); return; }
-      await runExtract(text, state.lang, out);
+      const used = (auto && out.language_used) || state.lang;   // langdetect: extraction + read-back in the spoken language
+      await runExtract(text, used, out);
+      if (auto && app.langdetect) app.langdetect.note(used);
     } catch (e) {
       app.overlay(null);
       if (e instanceof app.ApiError && (e.status === 503 || e.code === 'key_not_set')) {

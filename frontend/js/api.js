@@ -43,11 +43,12 @@ export const api = {
   get: (path, timeoutMs = 20000) => request(path, {}, timeoutMs),
   post: (path, body, timeoutMs = 30000) => request(path, json(body), timeoutMs),
   postForm: (path, formData, timeoutMs = 60000) => request(path, { method: 'POST', body: formData }, timeoutMs),
-  transcribe: (blob, language, filename, workerId) => {
+  transcribe: (blob, language, filename, workerId, autoDetect) => {
     const fd = new FormData();
     fd.append('audio', blob, filename || 'recording.webm');
     fd.append('language', language);
     if (workerId != null) fd.append('worker_id', String(workerId));
+    if (autoDetect) fd.append('auto_detect', 'true');   // langdetect:
     return request('/transcribe', { method: 'POST', body: fd }, 90000);
   },
   extract: (worker_id, transcript, language) => request('/extract', json({ worker_id, transcript, language }), 60000),

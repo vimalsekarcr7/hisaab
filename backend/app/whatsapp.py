@@ -987,11 +987,16 @@ def _on_audio(conn, wa_id: str, st: dict, worker: dict, lang: str, msg: dict) ->
     sha = hashlib.sha256(data).hexdigest()
     try:
         wav, name, mime = audio.to_wav16k(data, "voice.ogg")
-        stt = sarvam.stt(wav, name, mime, lang)
+        auto = settings.lang_detect                              # langdetect: per-turn language
+        stt = sarvam.stt(wav, name, mime, "unknown" if auto else lang)
     except (sarvam.SarvamError, sarvam.KeyNotSet) as exc:       # includes 402 "no credits": text only, no crash
         log.warning("whatsapp STT failed: %s", exc)
         return send_text(wa_id, wt("voice_failed", lang))
     out = {"transcript": stt["transcript"], "language_code": stt.get("language_code"), "source": "sarvam"}
+    if auto:  # langdetect: reply (text, voice, extraction) in the language the worker actually spoke
+        from . import langdetect
+        lang = langdetect.resolve(lang, stt.get("language_code"), stt.get("language_probability"),
+                                  stt["transcript"])["language_used"]
     if identity.has_consent(conn, worker["id"], "voice_recordings"):
         out["_client_sha256"] = sha                      # same hook the app's /api/transcribe uses
         hooks.run_after_transcribe(data, a.get("mime_type") or "audio/ogg", worker["id"], out)

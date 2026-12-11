@@ -1,0 +1,8 @@
+/* langdetect: language chip and setting */
+.ld-chip{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:40;display:flex;align-items:stretch;max-width:calc(100vw - 32px);background:#1C1917;color:#fff;border-radius:999px;box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.ld-chip button{color:#fff;background:none;border:0;font-weight:700;font-size:16px;min-height:48px}
+.ld-chip-go{padding:0 8px 0 18px;text-align:left}
+.ld-chip-x{padding:0 16px 0 8px;opacity:.8}
+.ld-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ld-switch{flex:none;min-width:84px;min-height:52px;border-radius:999px;border:3px solid var(--line);background:#fff;font-weight:800;font-size:17px;color:var(--ink2);padding:0 14px}
+.ld-switch[aria-checked=true]{background:var(--green);border-color:var(--green);color:#fff}
