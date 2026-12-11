@@ -13,6 +13,7 @@ from . import fix5  # fix5:
 from . import daily as daily_routes  # daily:
 from . import settle  # settle:
 from . import home  # home:
+from .. import utr as utr_mod  # utr:
 
 ROUTERS = [ledger_ext.router, evidence.router, identity.router, casework.router,
            voice_agent.router, platform.router,
@@ -29,4 +30,5 @@ ROUTERS = [ledger_ext.router, evidence.router, identity.router, casework.router,
            fix5.router,  # fix5:
            daily_routes.router,  # daily:
            settle.router,  # settle:
-           home.router]  # home:
+           home.router,  # home:
+           utr_mod.router]  # utr:

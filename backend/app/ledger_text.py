@@ -317,6 +317,9 @@ def confirm_text(lang: str, etype: str, data: dict, who_name: str = None) -> str
 
 def read_back(lang: str, etype: str, data: dict, who_name: str = None) -> str:
     base = confirm_text(lang, etype, data, who_name)
+    if data.get("utr") and base:  # utr: mention the last four digits
+        from . import utr_text
+        base = base + " " + utr_text.ending(lang, data["utr"])
     return (base + " " + languages.pick(i18n.CONFIRM, lang, i18n.CONFIRM["en"])["ask"]).strip()  # lang:
 
 

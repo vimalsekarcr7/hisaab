@@ -48,6 +48,13 @@ class Draft(BaseModel):
     rate_basis: Optional[float] = None   # e.g. 1000 for "per 1000 bricks"
     piece_unit: Optional[str] = None     # e.g. "bricks"
     reason: Optional[str] = None         # deduction reason
+    utr: Optional[str] = None            # utr: UPI reference (12 digits) / bank UTR (16-22 alnum); None when invalid
+
+    @field_validator("utr", mode="before")  # utr: invalid values are dropped, never kept
+    @classmethod
+    def _utr(cls, v):
+        from .utr import normalize
+        return normalize(v) if v not in (None, "") else None
 
     @field_validator("entry_type", mode="before")
     @classmethod
@@ -698,7 +705,10 @@ def _find_payer(text: str) -> Optional[str]:
 def rule_extract(transcript: str, today: Optional[date] = None) -> dict:
     """Rule-based parse. Returns a dict with all Draft fields (None = unknown)."""
     today = today or date.today()
-    text = normalize_numbers(normalize_digits(unicodedata.normalize("NFC", transcript or "")))
+    text = normalize_digits(unicodedata.normalize("NFC", transcript or ""))
+    from . import utr as _utr  # utr: lift the reference number out first, so its digits are never an amount or hours
+    utr_val, text = _utr.extract(text)
+    text = normalize_numbers(text)
     start, end, hours, rest = _parse_times(text)
     if hours is None:
         hm = HOURS_RE.search(rest)
@@ -715,6 +725,7 @@ def rule_extract(transcript: str, today: Optional[date] = None) -> dict:
         "notes": None,
     }
     out.update(_classify(text, rest, out))
+    out["utr"] = utr_val  # utr:
     return out
 
 
@@ -742,7 +753,8 @@ Return ONLY one JSON object, no prose, no markdown, with exactly these keys:
   "rate": rupees per rate_basis pieces for piece work or null,
   "rate_basis": pieces the rate is for (1000 for "har hazaar"/"per 1000") or null,
   "piece_unit": "e.g. per 1000 bricks, or null",
-  "reason": "why money was deducted, or null"
+  "reason": "why money was deducted, or null",
+  "utr": "UPI / bank payment reference number (UTR, RRN, transaction id) ONLY if the worker said one, else null"
 }
 Rules:
 - Today is {today}. "aaj"/today = {today}; "kal"/yesterday = {yesterday}.
@@ -763,6 +775,9 @@ Rules:
   (nikal diya). "settlement" = final hisaab on leaving. For kharchi/deduction/withheld/no_work/told_to_leave
   leave amount_paid, amount_pending and advance null.
 - Hindi number words: dedh=1.5, dhai=2.5, saade teen sau=350, hazaar=1000, sau=100, lakh=100000.
+- utr: a reference number said after words like UTR / reference / ref / transaction id (12 digits for UPI, or
+  16-22 letters and digits). It is NOT an amount and NOT hours: never put its digits in any other field.
+  Copy it exactly (digits only, as spoken); if it is unclear or incomplete use null. Never invent one.
 - NEVER guess. If a value is not stated, use null. Do not invent names or amounts.
 """
 
@@ -786,14 +801,22 @@ def llm_extract(transcript: str, language: str, today: Optional[date] = None) ->
     today = today or date.today()
     system = (SYSTEM_PROMPT.replace("{today}", today.isoformat())
               .replace("{yesterday}", (today - timedelta(days=1)).isoformat()))
+    from . import utr as _utr  # utr: the rule parser lifts a clear reference number out; the model never sees its digits
+    rule_utr, shown = _utr.extract(normalize_digits(unicodedata.normalize("NFC", transcript or "")))
+    if rule_utr:
+        shown = re.sub(r" {3,}", " [reference number] ", shown, count=1)
+    else:
+        shown = transcript
     content = sarvam.chat([{"role": "system", "content": system},
-                           {"role": "user", "content": f"Language: {language}\nNote: {transcript}"}],
+                           {"role": "user", "content": f"Language: {language}\nNote: {shown}"}],
                           # sarvam-105b always reasons first (~1-2k tokens even at "low");
                           # a small cap leaves content empty with finish_reason=length.
                           max_tokens=4000)
     raw = _parse_llm_json(content)
     draft = Draft(**{k: raw.get(k) for k in DRAFT_FIELDS if raw.get(k) is not None}).model_dump()
     draft["contractor"] = _strip_titles(draft["contractor"])
+    if rule_utr:  # utr: the deterministic parse of the transcript beats the model's copy
+        draft["utr"] = rule_utr
     if draft["entry_type"] != "work":
         draft["kharchi"] = None                 # only meaningful next to a work day
     if draft.get("reason"):

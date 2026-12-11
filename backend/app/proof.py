@@ -139,12 +139,15 @@ def assess(conn, worker: dict, eng: dict, lang: Optional[str] = None, chain: Opt
     """Score the proof for one engagement. Returns {score, level, checks, top, summary, speak, ...}."""
     lang = lang or worker["language"]
     eid, wid = eng["id"], worker["id"]
-    entries = conn.execute("SELECT id, work_date, entry_type, audio_id FROM entries WHERE worker_id=? "
+    entries = conn.execute("SELECT id, work_date, entry_type, audio_id, meta, amount_paid, amount FROM entries WHERE worker_id=? "
                            "AND engagement_id=? ORDER BY work_date, id", (wid, eid)).fetchall()
     entry_ids = {e["id"] for e in entries}
     work_dates = sorted({e["work_date"] for e in entries if e["entry_type"] in WORK_TYPES})
     evid = _evidence_rows(conn, wid, entry_ids, eid)
     receipts = [e for e in evid if e["subkind"] == "upi_receipt"]
+    from . import utr as utr_mod  # utr: payments on this engagement that carry a valid UTR / UPI reference
+    utrs = [{"entry_id": e["id"], "work_date": e["work_date"], "utr": utr_mod.meta_utr(e.get("meta")),
+             "amount": float(e.get("amount_paid") or e.get("amount") or 0)} for e in entries if utr_mod.meta_utr(e.get("meta"))]
     boards = [e for e in evid if e["subkind"] == "site_board"]
     voices = [e for e in evid if e["kind"] == "voice"]
     witnesses = []
@@ -167,7 +170,7 @@ def assess(conn, worker: dict, eng: dict, lang: Optional[str] = None, chain: Opt
         "diary_days": {"days": len(work_dates), "first": work_dates[0] if work_dates else None,
                        "last": work_dates[-1] if work_dates else None},
         "wage_agreed": {"rate": eng.get("wage_rate"), "unit": eng.get("rate_unit")},
-        "upi_payment": {"receipts": len(receipts), "payer_name": bool(eng.get("contractor_upi_name"))},
+        "upi_payment": {"receipts": len(receipts), "payer_name": bool(eng.get("contractor_upi_name")), "utrs": len(utrs)},  # utr:
         "site_board": {"photos": len(boards)},
         "witnesses": {"confirmed": len(witnesses)},
         "voice_notes": {"voice": len(voices)},
@@ -178,7 +181,7 @@ def assess(conn, worker: dict, eng: dict, lang: Optional[str] = None, chain: Opt
         "wage_agreed": st(bool(eng.get("wage_rate")) and float(eng["wage_rate"]) > 0),
         "contractor_id": st(bool(name) and full_name, bool(name)),
         "contractor_phone": st(bool(eng.get("contractor_phone"))),
-        "upi_payment": st(bool(receipts), bool(eng.get("contractor_upi_name"))),
+        "upi_payment": st(bool(receipts) or bool(utrs), bool(eng.get("contractor_upi_name"))),  # utr: a receipt photo OR a payment with a valid UTR
         "site_board": st(bool(boards)),
         "principal_employer": st(bool(principal) and bool(eng.get("site_rera_no") or eng.get("principal_employer_address")),
                                  bool(principal)),
@@ -191,7 +194,7 @@ def assess(conn, worker: dict, eng: dict, lang: Optional[str] = None, chain: Opt
         "wage_agreed": (f"{i18n.num(eng['wage_rate'])}" if eng.get("wage_rate") else None),
         "contractor_id": name or None,
         "contractor_phone": mask_phone(eng.get("contractor_phone")) or None,
-        "upi_payment": eng.get("contractor_upi_name") or None,
+        "upi_payment": eng.get("contractor_upi_name") or (utr_mod.mask(utrs[-1]["utr"]) if utrs else None),  # utr:
         "principal_employer": principal or None,
         "site_location": (eng.get("site_address") or eng.get("site_name") or None),
         "voice_notes": (str(len(voices)) if voices else None),
@@ -238,7 +241,8 @@ def assess(conn, worker: dict, eng: dict, lang: Optional[str] = None, chain: Opt
             "bonus": settle_bonus,  # settle:
             "evidence_ids": {"upi_receipt": [e["id"] for e in receipts], "site_board": [e["id"] for e in boards],
                              "voice": [e["id"] for e in voices]},
-            "witness_names": [w["name"] for w in witnesses if w.get("name")]}
+            "witness_names": [w["name"] for w in witnesses if w.get("name")],
+            "utrs": utrs}  # utr: [{entry_id, work_date, utr, amount}]
 
 
 # ------------------------------------------------------------------ card
@@ -349,8 +353,9 @@ def section_html(conn, worker: dict, langs: Optional[list] = None, only_engageme
             if c["status"] == "missing" or c["key"] in ("chain_valid",):
                 continue
             extra = c["detail"] or c["value"] or ""
-            if c["key"] == "upi_payment" and a["evidence_ids"]["upi_receipt"]:
-                extra = f"{len(a['evidence_ids']['upi_receipt'])} photo(s)"
+            if c["key"] == "upi_payment" and (a["evidence_ids"]["upi_receipt"] or a["utrs"]):
+                extra = ", ".join([f"{len(a['evidence_ids']['upi_receipt'])} photo(s)"] * bool(a["evidence_ids"]["upi_receipt"])
+                                  + [f"UTR {u['utr']} ({u['work_date']}, {i18n.num(u['amount'])})" for u in a["utrs"]])  # utr: full numbers, the worker's own data
             elif c["key"] == "site_board" and a["evidence_ids"]["site_board"]:
                 extra = f"{len(a['evidence_ids']['site_board'])} photo(s)"
             elif c["key"] == "witnesses" and a["witness_names"]:

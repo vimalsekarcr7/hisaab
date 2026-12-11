@@ -17,7 +17,7 @@ engagement).
 | `wage_agreed` | 10 | `wage_rate` > 0 | - |
 | `contractor_id` | 8 | full name (2+ words) or firm or licence no. | first name only |
 | `contractor_phone` | 7 | valid 10-digit mobile | - |
-| `upi_payment` | 15 | a non-withdrawn `upi_receipt` photo linked to the engagement | payer name recorded (`contractor_upi_name`) only |
+| `upi_payment` | 15 | a non-withdrawn `upi_receipt` photo linked to the engagement **or** at least one payment on the engagement carrying a valid UTR / UPI reference (`meta.utr`, see `docs/dev/UTR.md`) | payer name recorded (`contractor_upi_name`) only (unchanged) |
 | `site_board` | 10 | a non-withdrawn `site_board` photo linked to the engagement | - |
 | `principal_employer` | 10 | principal employer named and (RERA no. or its address) | name only |
 | `site_location` | 5 | site address or lat/lng | site name only |
@@ -120,3 +120,12 @@ the LLM used to send "सुरेश कौन है?" to the team tool and an
 Hindi and English strings are reviewed. Bengali, Odia, Tamil, Telugu, Kannada and Malayalam (frontend
 `proof-strings.js` and backend `proof_text.py`) are drafts and need a native speaker's review before launch.
 Legal wording ("the company that owns the project can be held responsible") should be checked by a caseworker.
+
+## UTR change (`utr`)
+
+`upi_payment` is now done by a UPI receipt photo **or** by a payment with a valid UTR / UPI reference number (a bank can
+check it, a screenshot can be faked). The partial rule (payer's UPI name only) and the weight (15) are unchanged, and the
+total is still 100. `assess()` returns `utrs` (`[{entry_id, work_date, utr, amount}]`) and `facts.upi_payment.utrs`; the check
+value shows `••••8901` when no payer name is recorded. The printed "Proof attached" list (complaint and caseworker packet) lists
+the full numbers with date and amount. The demo is unchanged: it is done by the receipt photo, no UTR is seeded, `demo_reset`
+removes any UTR added during rehearsal, and the meter stays Strong (94) with `voice_notes` as the single missing item.
