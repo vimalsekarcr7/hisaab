@@ -10,4 +10,5 @@ export const hooks = {
   beforeNav: [],        // () => void                before leaving a screen / changing language
   afterRender: [],      // (root) => void            after #screen innerHTML is replaced (bind events here)
   afterData: [],        // (screen) => void          after summary+entries were (re)loaded
+  onError: [],          // (status, path, code) => void   every non-2xx API response (identity: 401 -> PIN screen)
 };

@@ -23,6 +23,7 @@ export async function request(path, opts = {}, timeoutMs = 60000) {
     if (d.detail && typeof d.detail === 'object') d = d.detail; // FastAPI HTTPException wrapping
     const code = d.error || (res.status === 503 ? 'key_not_set' : 'http_' + res.status);
     const msg = d.message || (typeof d.detail === 'string' ? d.detail : '') || ('HTTP ' + res.status);
+    for (const h of hooks.onError) { try { h(res.status, path, code); } catch (e) { /* ignore */ } }
     throw new ApiError(msg, res.status, code);
   }
   return data;
