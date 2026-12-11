@@ -9,7 +9,9 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
-from .. import agent_tools, auth, casework, casework_text, db, gang, i18n, ledger, packet, wages  # gang: +gang
+from ..config import settings  # reset:
+
+from .. import agent_tools, auth, casework, casework_text, db, demo_reset, gang, i18n, ledger, packet, wages  # gang: +gang; reset: +demo_reset
 
 router = APIRouter()
 
@@ -23,6 +25,18 @@ def _worker(conn, worker_id: int) -> dict:
     if not w:
         raise HTTPException(404, "worker not found")
     return w
+
+
+@router.post("/casework/admin/reset-demo")  # reset:
+def reset_demo(request: Request):
+    """Admin-only rehearsal helper: restore the demo worker (HS-1001) to the fresh-boot diary."""
+    cw = _cw(request)
+    if not cw.get("is_admin"):
+        raise HTTPException(403, "admin_only")
+    if not settings.demo_seed:
+        raise HTTPException(409, "demo_disabled")
+    with db.get_conn() as conn:
+        return demo_reset.demo_reset(conn, actor_id=cw.get("id"))
 
 
 @router.get("/casework/ping")
@@ -204,7 +218,8 @@ def me(request: Request):
     with db.get_conn() as conn:
         return {"id": cw.get("id"), "name": casework.cw_name(cw), "org_id": casework.cw_org(cw),
                 "org_name": cw.get("org_name") or casework.org_name(conn, casework.cw_org(cw)),
-                "statuses": casework.STATUSES}
+                "statuses": casework.STATUSES,
+                "is_admin": bool(cw.get("is_admin")), "demo_reset": bool(cw.get("is_admin")) and settings.demo_seed}  # reset:
 
 
 @router.get("/casework/metrics")

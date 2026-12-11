@@ -84,6 +84,10 @@ class Settings:
         return _get("DEMO_SEED", "true").lower() in ("1", "true", "yes", "on")
 
     @property
+    def lang_detect(self) -> bool:  # langdetect: server default for channels without a device setting (WhatsApp)
+        return _get("LANG_DETECT", "true").lower() in ("1", "true", "yes", "on")
+
+    @property
     def frontend_dir(self) -> Path:
         explicit = os.environ.get("FRONTEND_DIR", "").strip()
         if explicit:

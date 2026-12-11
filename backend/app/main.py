@@ -10,7 +10,7 @@ from fastapi.staticfiles import StaticFiles
 
 from . import (__version__, audio, auth, casework, complaint, db, extractor, hooks, i18n, identity,
                ledger,
-               sarvam, seed, wages)
+               langdetect, sarvam, seed, wages)
 from .config import settings
 from .models import EntryIn, ExtractIn, TtsIn, WorkerIn
 from .routes import ROUTERS
@@ -125,7 +125,8 @@ def get_worker(worker_id: int, request: Request):
 @api.post("/transcribe")
 async def transcribe(request: Request, audio_file: UploadFile = File(..., alias="audio"),
                      language: str = Form("unknown"), worker_id: Optional[int] = Form(None),
-                     client_sha256: Optional[str] = Form(None)):
+                     client_sha256: Optional[str] = Form(None),
+                     auto_detect: bool = Form(False)):  # langdetect: client setting "detect my language"
     if worker_id is not None:
         auth.require_worker_access(request, worker_id)
     if not settings.sarvam_key_set:
@@ -136,9 +137,16 @@ async def transcribe(request: Request, audio_file: UploadFile = File(..., alias=
     if len(raw) > 2 * 1024 * 1024:  # evidence feature keeps the original; Vercel body limit is 4.5 MB
         raise HTTPException(413, "audio too large (max 2 MB, about 30 s)")
     data, name, mime = audio.to_wav16k(raw, audio_file.filename or "audio.webm")
-    result = sarvam.stt(data, name, mime, language)
+    result = sarvam.stt(data, name, mime, "unknown" if auto_detect else language)  # langdetect:
     out = {"transcript": result["transcript"], "language_code": result["language_code"],
            "source": "sarvam"}
+    if auto_detect:  # langdetect: decide the working language of this turn (policy in langdetect.py)
+        r = langdetect.resolve(language, result["language_code"], result.get("language_probability"),
+                               result["transcript"])
+        out.update(language_used=r["language_used"], language_probability=r["language_probability"],
+                   language_reason=r["reason"])
+    else:
+        out["language_used"] = language if language in langdetect.SUPPORTED else None
     if client_sha256:
         out["_client_sha256"] = client_sha256  # read (and removed) by the evidence hook
     hooks.run_after_transcribe(raw, audio_file.content_type or mime, worker_id, out)

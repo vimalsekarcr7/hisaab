@@ -17,7 +17,7 @@ from typing import Optional
 from fastapi import APIRouter, HTTPException, Request
 from starlette.concurrency import run_in_threadpool
 
-from .. import agent_tools, audio, auth, db, number_words, sarvam, voice_agent
+from .. import agent_tools, audio, auth, db, langdetect, number_words, sarvam, voice_agent  # langdetect: +langdetect
 from ..config import settings
 from ..voice_agent_text import LANG_NAMES, tx
 
@@ -90,6 +90,10 @@ def _log_turn(conn, sid: str, role: str, text: str, tool: Optional[str] = None) 
                 (sid, role, text or "", tool, _now()))
 
 
+def _truthy(v) -> bool:  # langdetect:
+    return str(v).strip().lower() in ("1", "true", "yes", "on")
+
+
 async def _read_input(request: Request) -> dict:
     ctype = request.headers.get("content-type", "")
     if "json" in ctype:
@@ -97,7 +101,7 @@ async def _read_input(request: Request) -> dict:
         return {"text": body.get("text"), "worker_id": body.get("worker_id"),
                 "session_id": body.get("session_id"), "language": body.get("language"),
                 "intent": body.get("intent"), "speak": body.get("speak", True), "audio": None,
-                "keypad_amount": body.get("keypad_amount"),
+                "keypad_amount": body.get("keypad_amount"), "auto_detect": _truthy(body.get("auto_detect")),
                 "filename": None, "content_type": None}
     form = await request.form()
     up = form.get("audio")
@@ -107,7 +111,7 @@ async def _read_input(request: Request) -> dict:
     return {"text": form.get("text"), "worker_id": form.get("worker_id"),
             "session_id": form.get("session_id"), "language": form.get("language"),
             "intent": form.get("intent"), "speak": str(form.get("speak", "true")).lower() != "false",
-            "keypad_amount": form.get("keypad_amount"),
+            "keypad_amount": form.get("keypad_amount"), "auto_detect": _truthy(form.get("auto_detect")),
             "audio": raw or None, "filename": getattr(up, "filename", None) if up is not None else None,
             "content_type": getattr(up, "content_type", None) if up is not None else None}
 
@@ -126,7 +130,7 @@ def _turn(inp: dict) -> dict:
         transcript = (inp["text"] or "").strip()
         resp = {"session_id": sid, "transcript": "", "reply_lang": lang, "reply_audio_base64": None,
                 "pending": None, "ui": {}, "tool_result": None, "tool": None, "source": None,
-                "detected_language": None}
+                "detected_language": None, "language_used": lang}
         forced = inp["intent"] if inp["intent"] in ("yes", "no", "cancel") else None
         low_conf = False
 
@@ -153,7 +157,8 @@ def _turn(inp: dict) -> dict:
             t = time.perf_counter()
             try:
                 data, name, mime = audio.to_wav16k(inp["audio"], inp["filename"] or "audio.webm")
-                stt = sarvam.stt(data, name, mime, lang)
+                auto = bool(inp.get("auto_detect"))   # langdetect: hint "unknown" and decide the language per turn
+                stt = sarvam.stt(data, name, mime, "unknown" if auto else lang)
             except sarvam.SarvamError as exc:
                 log.warning("agent STT failed: %s", exc)
                 text = tx("error", lang)
@@ -164,6 +169,12 @@ def _turn(inp: dict) -> dict:
             resp["detected_language"] = stt.get("language_code")
             prob = stt.get("language_probability")
             low_conf = isinstance(prob, (int, float)) and prob < 0.6        # voice-accuracy: unsure STT
+            if auto:                                                         # langdetect:
+                r = langdetect.resolve(lang, stt.get("language_code"), prob, transcript, sticky=st.get("lang_used"))
+                resp.update(language_used=r["language_used"], language_probability=prob, language_reason=r["reason"])
+                lang = r["language_used"]
+                st["lang_used"] = lang
+                resp["reply_lang"] = lang
         resp["transcript"] = transcript
 
         if (not transcript or voice_agent.too_short(transcript)) and not forced:

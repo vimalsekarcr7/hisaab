@@ -54,41 +54,47 @@ def _seed_if_empty(conn, today: date) -> None:
             import logging
             logging.getLogger("hisaab").warning("repairing a half-finished demo seed for worker %s", new_id)
         worker = db.get_worker(conn, new_id)
-        # 14-day window ending yesterday; Sundays are rest days -> exactly 12 work days
-        days = [today - timedelta(days=n) for n in range(14, 0, -1)]
-        days = [d for d in days if d.weekday() != 6]
-        days = days[-len(PLAN):] if len(days) >= len(PLAN) else days
-        # two engagements (same contractor, two sites): Whitefield is over, Sarjapur is current
-        pairs = list(zip(days, PLAN))
-        last_wf = max(d for d, p in pairs if p[4].startswith("Whitefield"))
-        eng_ids = {}
-        for site in ("Whitefield site", "Sarjapur site"):
-            first = min(d for d, p in pairs if p[4] == site)
-            eng = engagements.create(conn, new_id, {
-                "contractor_name": "Suresh", "contractor_phone": None, "site_name": site,
-                "principal_employer": None, "wage_rate": 700, "rate_unit": "day", "wage_period": "weekly",
-                "start_date": first.isoformat()}, make_current=site.startswith("Sarjapur"))
-            eng_ids[site] = eng["id"]
-        engagements.update(conn, new_id, eng_ids["Whitefield site"],
-                           {"status": "left", "end_date": last_wf.isoformat()})
-        for d, (hours, paid, pending, advance, site) in pairs:
-            start = 8
-            end = start + int(hours)
-            transcript = (f"Aaj {site.split()[0]} wali site pe subah {start} se shaam {end - 12} tak "
-                          f"kaam kiya, thekedar Suresh ne {paid} diye")
-            transcript += f", {pending} baaki hai." if pending else "."
-            if advance:
-                transcript += f" Advance {advance} liya."
-            ledger.add_entry(conn, worker, {
-                "work_date": d.isoformat(), "site": site, "contractor": "Suresh (thekedar)",
-                "start_time": f"{start:02d}:00", "end_time": f"{end:02d}:00", "hours": float(hours),
-                "amount_paid": paid, "amount_pending": pending, "advance": advance,
-                "transcript": transcript, "language": "hi-IN", "engagement_id": eng_ids[site],
-            }, created_at=datetime.combine(d, datetime.min.time(), timezone.utc)
-                .replace(hour=14, minute=30).isoformat())
+        seed_diary(conn, worker, today)  # reset: shared with demo_reset
         try:  # casework demo: link to the demo helpdesk (code DEMO) with two cases
             from . import casework
             casework.seed_demo(conn, worker)
         except Exception:
             import logging
             logging.getLogger("hisaab").exception("casework demo seed failed")
+
+
+def seed_diary(conn, worker: dict, today: date) -> None:  # reset: extracted from _seed_if_empty
+    """Write the demo diary (2 engagements + 12 hash-chained work days) for `worker`.
+    Caller owns the transaction. Used by the boot seed and by demo_reset."""
+    # 14-day window ending yesterday; Sundays are rest days -> exactly 12 work days
+    days = [today - timedelta(days=n) for n in range(14, 0, -1)]
+    days = [d for d in days if d.weekday() != 6]
+    days = days[-len(PLAN):] if len(days) >= len(PLAN) else days
+    # two engagements (same contractor, two sites): Whitefield is over, Sarjapur is current
+    pairs = list(zip(days, PLAN))
+    last_wf = max(d for d, p in pairs if p[4].startswith("Whitefield"))
+    eng_ids = {}
+    for site in ("Whitefield site", "Sarjapur site"):
+        first = min(d for d, p in pairs if p[4] == site)
+        eng = engagements.create(conn, worker["id"], {
+            "contractor_name": "Suresh", "contractor_phone": None, "site_name": site,
+            "principal_employer": None, "wage_rate": 700, "rate_unit": "day", "wage_period": "weekly",
+            "start_date": first.isoformat()}, make_current=site.startswith("Sarjapur"))
+        eng_ids[site] = eng["id"]
+    engagements.update(conn, worker["id"], eng_ids["Whitefield site"],
+                       {"status": "left", "end_date": last_wf.isoformat()})
+    for d, (hours, paid, pending, advance, site) in pairs:
+        start = 8
+        end = start + int(hours)
+        transcript = (f"Aaj {site.split()[0]} wali site pe subah {start} se shaam {end - 12} tak "
+                      f"kaam kiya, thekedar Suresh ne {paid} diye")
+        transcript += f", {pending} baaki hai." if pending else "."
+        if advance:
+            transcript += f" Advance {advance} liya."
+        ledger.add_entry(conn, worker, {
+            "work_date": d.isoformat(), "site": site, "contractor": "Suresh (thekedar)",
+            "start_time": f"{start:02d}:00", "end_time": f"{end:02d}:00", "hours": float(hours),
+            "amount_paid": paid, "amount_pending": pending, "advance": advance,
+            "transcript": transcript, "language": "hi-IN", "engagement_id": eng_ids[site],
+        }, created_at=datetime.combine(d, datetime.min.time(), timezone.utc)
+            .replace(hour=14, minute=30).isoformat())

@@ -140,9 +140,9 @@ app.recorder = {
   stop: () => rec.stop(),                    // -> {blob, mime, ext, ms} | null
   cancel: () => rec.cancel(),
   // upload a stopped recording; runs hooks.afterTranscribe; returns the /api/transcribe response
-  async transcribe(r, language, workerId) {
+  async transcribe(r, language, workerId, opts) {  // langdetect: opts.autoDetect
     const res = await api.transcribe(r.blob, language || state.lang, 'recording.' + r.ext,
-      workerId !== undefined ? workerId : (state.worker && state.worker.id));
+      workerId !== undefined ? workerId : (state.worker && state.worker.id), !!(opts && opts.autoDetect));
     for (const fn of hooks.afterTranscribe) { try { fn(res); } catch (e) { console.error('afterTranscribe', e); } }
     return res;
   },

@@ -148,7 +148,7 @@ export function register(app) {
   }
 
   /* ---------- turn ---------- */
-  function base() { return { worker_id: state.worker.id, language: state.lang, session_id: va.session || '' }; }
+  function base() { return { worker_id: state.worker.id, language: state.lang, session_id: va.session || '', auto_detect: !!(app.langdetect && app.langdetect.enabled()) }; }  // langdetect: auto_detect
   async function run(call) {
     const my = ++epoch;
     clearTimeout(closeTimer);
@@ -163,6 +163,7 @@ export function register(app) {
   }
   async function handle(res, my) {
     va.session = res.session_id || va.session; va.last = res;
+    if (res.language_used && app.langdetect) app.langdetect.note(res.language_used);   // langdetect: chip only when it differs from the UI
     if (res.transcript && res.transcript !== va.typed) say('me', res.transcript);
     va.typed = null;
     if (res.reply_text) say('bot', res.reply_text, res.state === 'confirm' ? 'confirm' : res.state === 'error' ? 'err' : '');

@@ -13,6 +13,7 @@ Live app: https://hisaab-indol-six.vercel.app · Caseworker: /casework.html · A
 - [ ] Sarvam credits topped up (each voice turn ≈ ₹0.5–1). Check: hold the orb, ask "मेरा कितना बाकी है?".
 - [ ] Mobile data **and** a hotspot as backup. Volume up (the read-back is part of the demo).
 - [ ] WhatsApp (if set up): your number linked by sending **DEMO** to the test number; a test voice note answered.
+- [ ] **Reset demo data on the caseworker dashboard right before presenting** (sidebar, bottom: "Reset demo data", admin only, confirm in the pop-up). It restores Ramesh (HS-1001) to the 12-day diary, balance ₹650, 2 cases; real workers are never touched.
 - [ ] Rehearse with **"रद्द"/cancel** at the end of practice entries so the demo ledger stays clean.
 - [ ] Rehearse every spoken line below on the real phone at least twice.
 - [ ] **Warm-up, 1–2 minutes before going on stage:** open the app and ask the orb "मेरा कितना बाकी है?" once. The first request after the server has been idle can take 10–15 s (cold start); after that turns take ~2–5 s.
