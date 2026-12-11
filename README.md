@@ -126,6 +126,16 @@ Base path `/api`. All JSON unless noted.
 
 Errors: `503 {"error":"key_not_set"}` when a feature needs a key, `502 {"error":"provider_error"}` when Sarvam fails. There are no update or delete endpoints for entries.
 
+Hardening: `429 {"error":"voice_limited"}` when voice is over a daily quota or resting (no credits, outage, daily budget; the app falls back to typing, samples, keypad and browser speech), `429 {"error":"rate_limited","retry_after":n}` on public and costly endpoints. `/api/health` and `/api/platform/info` report `voice: "ok" | "degraded" | "over_budget"`; admins see usage at `GET /api/platform/usage`. Details: [docs/dev/HARDENING.md](docs/dev/HARDENING.md).
+
+## Privacy, terms and data deletion
+
+Public pages (English and Hindi in full, short summaries in the other six worker languages):
+[`/privacy.html`](frontend/privacy.html), [`/terms.html`](frontend/terms.html), [`/data-deletion.html`](frontend/data-deletion.html).
+The data-deletion page is the "data deletion instructions URL" Meta asks for when publishing the WhatsApp app.
+Set `PRIVACY_CONTACT_EMAIL` and `PRIVACY_CONTACT_NAME` so the grievance contact appears on all three pages.
+These pages are a plain-language draft, not legal advice: have a lawyer review them before a public launch.
+
 ## Project structure
 
 ```

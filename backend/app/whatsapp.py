@@ -890,7 +890,8 @@ def _create_worker(conn, wa_id: str, st: dict, ob: dict, city: str) -> None:
     st["who"], st["who_at"] = w["id"], now_iso()
     welcome = wt("welcome", lang, name=w["name"], hid=w["hisaab_id"])
     send_voice(wa_id, tts_b64(welcome, lang))
-    send_text(wa_id, welcome + "\n\n" + wt("delete_note", lang))
+    send_text(wa_id, welcome + "\n\n" + wt("delete_note", lang)
+              + f"\n\n🔒 {public_base()}/privacy.html?lang={lang}")   # hardening: privacy policy link
     send_setpin_link(conn, wa_id, w, lang)       # polish: so the worker can also log in to the app
 
 

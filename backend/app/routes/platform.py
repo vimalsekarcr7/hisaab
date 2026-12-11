@@ -5,9 +5,9 @@ import os
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException, Request
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, HTMLResponse
 
-from .. import __version__, auth, db, hooks, usage  # hardening: +auth, usage
+from .. import __version__, auth, db, hooks, legal, usage  # hardening: +auth, legal, usage
 from ..config import settings
 
 router = APIRouter()
@@ -110,3 +110,17 @@ def manifest():
     return FileResponse(_front_file("manifest.webmanifest"),
                         media_type="application/manifest+json",
                         headers={"Cache-Control": "no-cache"})
+
+
+# hardening: public legal pages (contact filled in from PRIVACY_CONTACT_EMAIL / PRIVACY_CONTACT_NAME)
+def _legal_page(name: str):
+    def page():
+        body = legal.render(name)
+        if body is None:
+            raise HTTPException(404, "not found")
+        return HTMLResponse(body, headers={"Cache-Control": "public, max-age=300"})
+    return page
+
+
+for _n in legal.PAGES:
+    root_router.add_api_route("/" + _n, _legal_page(_n), methods=["GET"], include_in_schema=False)

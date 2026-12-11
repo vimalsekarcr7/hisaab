@@ -59,6 +59,7 @@ export function register(app) {
     <button class="speak" data-action="id-hear-notice-setup" aria-label="${esc(T('id_listen'))}">${esc(T('id_listen'))}</button></div>
     <div class="card">${idn().consentRows(state.setup.consents, 'consent-toggle', l)}</div>
     <p class="id-big-p small">${esc(n.withdraw)}</p>
+    ${app.legalLinks ? app.legalLinks(l) : ''}<!-- hardening: public privacy policy -->
     <button class="btn btn-green" data-action="notice-ok">${esc(T('id_understand'))} ▶</button>`;
   }
   function detailsScreen() {
