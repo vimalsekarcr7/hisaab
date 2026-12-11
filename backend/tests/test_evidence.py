@@ -158,10 +158,13 @@ def test_photo_attached_to_entry_and_engagement(client, conn, wid):
 
 def test_unsaved_photo_links_on_save_and_records_meta(client, conn, wid):
     p = upload(client, wid).json()
-    e = save_entry(client, wid, evidence_ids=[p["id"]], engagement_id=3)
+    # engagement ids are validated by the ledger, so use a real one for this worker
+    eng = client.post(f"/api/workers/{wid}/engagements",
+                      json={"contractor_name": "Suresh", "site_name": "Tower A"}).json()
+    e = save_entry(client, wid, evidence_ids=[p["id"]], engagement_id=eng["id"])
     assert e["meta"]["evidence"] == [{"id": p["id"], "kind": "upi_receipt", "sha256": sha(JPEG)}]
     row = conn.execute("SELECT entry_id, engagement_id FROM evidence WHERE id=?", (p["id"],)).fetchone()
-    assert row["entry_id"] == e["id"] and row["engagement_id"] == 3
+    assert row["entry_id"] == e["id"] and row["engagement_id"] == eng["id"]
     other = conn.insert("INSERT INTO workers (name,language,city,created_at) VALUES "
                         "('O2','hi-IN','Bengaluru','2026-01-01')", ())
     bad = client.post("/api/entries", json={"worker_id": other, "hours": 8, "evidence_ids": [p["id"]]})
