@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 
 from ..config import settings  # reset:
 
-from .. import agent_tools, auth, casework, casework_text, db, demo_reset, gang, i18n, ledger, packet, wages  # gang: +gang; reset: +demo_reset
+from .. import chain, agent_tools, auth, casework, casework_text, db, demo_reset, gang, i18n, ledger, packet, wages  # chain: +chain  # gang: +gang; reset: +demo_reset
 
 router = APIRouter()
 
@@ -318,7 +318,8 @@ def case_packet(case_id: int, request: Request, lang: str = "en-IN"):
         events = conn.execute("SELECT * FROM case_events WHERE case_id=? ORDER BY id", (case_id,)).fetchall()
         return HTMLResponse(packet.render(w, c, rows, summ, ver, ctx, notes, events, lang,
                                           casework.org_name(conn, org),
-                                          team_html=gang.packet_section(conn, w, lang)))  # gang:
+                                          team_html=gang.packet_section(conn, w, lang)
+                                          + chain.packet_section(conn, w, lang)))  # gang: / chain:
 
 
 @router.get("/casework/workers")
