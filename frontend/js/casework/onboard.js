@@ -141,6 +141,7 @@ function resetView() {
 function draw() {
   const main = $('.cw-main', root); if (!main || !P.open) return;
   main.dataset.acc = '1';
+  root.querySelectorAll('.cw-nav button').forEach((b) => { if (b.id === 'acc-nav') b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   const body = { register: registerView, family: familyView, reset: resetView }[P.tab]();
   main.innerHTML = `<div class="cw-top"><h1>Helpdesk tools</h1><span class="cw-sp"></span></div>${tabs()}${body}`;
   const l = $('#o-lang', main);
