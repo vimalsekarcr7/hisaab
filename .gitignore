@@ -15,3 +15,18 @@ node_modules/
 # Vercel CLI link
 .vercel
 .env*
+
+# Android / Capacitor APK build (mobile/) and build output
+dist/
+mobile/node_modules/
+mobile/android/build/
+mobile/android/app/build/
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/android/capacitor-cordova-android-plugins/
+mobile/android/app/src/main/assets/public/
+mobile/android/app/src/main/assets/capacitor*.json
+mobile/android/app/src/main/res/xml/config.xml
+*.apk
+*.keystore
+*.jks

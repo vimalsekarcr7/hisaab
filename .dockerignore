@@ -13,3 +13,7 @@ data
 node_modules
 docs
 .DS_Store
+
+# Android project and APK output are not part of the server image
+mobile
+dist

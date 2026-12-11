@@ -169,7 +169,9 @@ class Conn:
 def _pg_connect():
     import psycopg
     from psycopg.rows import dict_row
-    return psycopg.connect(settings.database_url, autocommit=True, row_factory=dict_row)
+    # prepare_threshold=None: no server-side prepared statements (Neon's pooler is pgbouncer)
+    return psycopg.connect(settings.database_url, autocommit=True, row_factory=dict_row,
+                           prepare_threshold=None)
 
 
 def _sqlite_connect():

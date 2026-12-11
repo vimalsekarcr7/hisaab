@@ -13,6 +13,7 @@ from . import (__version__, audio, auth, complaint, db, extractor, hooks, i18n, 
 from .config import settings
 from .models import EntryIn, ExtractIn, TtsIn, WorkerIn
 from .routes import ROUTERS
+from .routes import platform as platform_routes
 from .samples import public_samples
 
 log = logging.getLogger("hisaab")
@@ -48,6 +49,8 @@ async def _provider_error(_: Request, exc: sarvam.SarvamError):
 
 @app.exception_handler(HTTPException)
 async def _http_error(_: Request, exc: HTTPException):
+    if isinstance(exc.detail, dict):  # structured errors, e.g. {"error": "duplicate", "entry_id": 7}
+        return JSONResponse(status_code=exc.status_code, content=exc.detail)
     return JSONResponse(status_code=exc.status_code,
                         content={"error": "http_error", "message": str(exc.detail)})
 
@@ -234,6 +237,7 @@ def complaint_summary(worker_id: int, request: Request, official_language: str =
 app.include_router(api)
 for _r in ROUTERS:  # feature routers (backend/app/routes/*), all under /api
     app.include_router(_r, prefix="/api")
+app.include_router(platform_routes.root_router)  # /sw.js and /manifest.webmanifest at the root
 
 
 # ------------------------------------------------------------------ frontend
