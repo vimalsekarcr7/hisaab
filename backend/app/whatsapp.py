@@ -671,6 +671,9 @@ def _handle(conn, wa_id: str, st: dict, msg: dict) -> None:
         except Exception:
             log.exception("claim flush failed")
 
+    from . import home  # home: family number (FAMILY_SUMMARY_BOT only); lazy: home imports whatsapp helpers
+    if typ == "text" and home.wa_family_message(conn, wa_id, cmd, text):  # home:
+        return
     if typ == "text" and cmd in STOP_WORDS:
         return _stop(conn, wa_id, st, links)
     m = LINK_RE.match(cmd) if typ == "text" else None
@@ -1198,6 +1201,11 @@ def run_reminders(conn, limit: int = MAX_REMINDERS_PER_RUN) -> dict:
         out["welfare_reg"] = welfare_reg.run_reminders(conn)
     except Exception:
         log.exception("welfare_reg reminders failed")
+    try:  # home: monthly family summary pass (no-op unless FAMILY_SUMMARY_BOT=1)
+        from . import home
+        out["home"] = home.run_monthly(conn)
+    except Exception:
+        log.exception("home family summary pass failed")
     return out
 
 

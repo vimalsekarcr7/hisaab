@@ -20,7 +20,8 @@ _BY_WORKER = ("injuries", "welfare_work_types", "welfare_regs", "wreg_reminders"
               "chain_links", "hiring_terms", "chain_signals",  # chain:
               "hearing_reminders",  # fix5:
               "checkins", "daily_prefs", "ration_checklist",  # daily:
-              "demand_letters", "settle_links", "settle_acks")  # settle: no demo letter/link is seeded; this clears a live demo
+              "demand_letters", "settle_links", "settle_acks",  # settle: no demo letter/link is seeded; this clears a live demo
+              "home_family", "home_family_codes", "home_family_wa", "home_summaries", "home_callbacks")  # home:
 
 
 def _clear(conn, wid: int) -> None:
@@ -64,6 +65,8 @@ def demo_reset(conn, today: date = None, actor_id=None) -> dict:
         conn.lock_worker(w["id"])
         _clear(conn, w["id"])
         usage.reset_worker_today(conn, w["id"])   # hardening: demo worker's voice counters for today
+        from . import home  # home: the family-summary consent is switched off again (consents are kept, not deleted)
+        home.set_consent(conn, w, False, method="tap")  # home:
         # same profile a fresh boot has
         conn.execute("UPDATE workers SET language=?, city=? WHERE id=?", ("hi-IN", "Bengaluru", w["id"]))
         w = db.get_worker(conn, w["id"])

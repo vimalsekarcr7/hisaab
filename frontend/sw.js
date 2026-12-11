@@ -16,6 +16,7 @@ const PRECACHE = [
   // every app-shell JS/CSS file (regenerate when files are added; a file missing here is still
   // cached at runtime on first online load)
   '/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png',
+  '/css/features/home.css', '/js/features/home.js', '/js/features/home-strings.js', '/js/casework/callbacks.js', // home:
   '/css/features/settle.css', '/js/features/settle.js', '/js/features/settle-strings.js', '/contractor.html', '/js/contractor.js', // settle:
   '/css/features/claim.css', '/css/features/daily.css', '/js/features/daily.js', '/js/features/daily-strings.js', '/js/casework/translations.js', // daily:
   '/js/features/claim.js', '/js/features/claim-strings.js', '/js/casework/directory.js',

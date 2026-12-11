@@ -116,6 +116,10 @@ def match(text: str) -> Optional[dict]:
     if not n:
         return None
     toks = set(n.split())
+    from . import home_voice  # home:
+    hv = home_voice.match(text)  # home:
+    if hv:  # home:
+        return hv  # home:
     from . import proof_voice  # proof:
     pm = proof_voice.match(text)  # proof:
     if pm:  # proof:
