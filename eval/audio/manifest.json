@@ -1,0 +1,2747 @@
+[
+ {
+  "id": "bn-IN-01",
+  "lang": "bn-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-01__priya.wav",
+  "sha256": "8d424fab45c1fa95adecb35d6126ad946938e330e9f42896fd74091d68e03e2f",
+  "bytes": 286048
+ },
+ {
+  "id": "bn-IN-01",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-01__shubh.wav",
+  "sha256": "5a16afb96880b2b4d35938e0471886365bb38e0e0e5159991b25ade003f1e8ad",
+  "bytes": 252178
+ },
+ {
+  "id": "bn-IN-01",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "bn-IN/bn-IN-01__shubh__noisy.wav",
+  "sha256": "65104441a05daa1230d662df6cdce49baadd3051f28dd015cf0b2d5e2b214711",
+  "bytes": 183034
+ },
+ {
+  "id": "bn-IN-02",
+  "lang": "bn-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-02__priya.wav",
+  "sha256": "d1aa777a1f034137448aad80bd8036c8ef03749bd5c87b316bd2bc4f9d942609",
+  "bytes": 176914
+ },
+ {
+  "id": "bn-IN-02",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-02__shubh.wav",
+  "sha256": "7281466b9ca46ef35abfdd498c89d277f3ab8eae84e39f7dbd37b41e2bdf37fa",
+  "bytes": 150572
+ },
+ {
+  "id": "bn-IN-02",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "bn-IN/bn-IN-02__shubh__noisy.wav",
+  "sha256": "ca5d696ea64614a34351dbb383f5e9b23325bf0ac3a0137d5e50ad1a987a8090",
+  "bytes": 109306
+ },
+ {
+  "id": "bn-IN-03",
+  "lang": "bn-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-03__priya.wav",
+  "sha256": "e99a1d920bd5c8a22fe6b2f2c9abc97e907c32d3e263050629d96b71b89e12e4",
+  "bytes": 173152
+ },
+ {
+  "id": "bn-IN-03",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-03__shubh.wav",
+  "sha256": "b41266ee977ef7e850a25f7648fb7450e479e39faebe7da52f631ad3edd6187d",
+  "bytes": 161862
+ },
+ {
+  "id": "bn-IN-03",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "bn-IN/bn-IN-03__shubh__noisy.wav",
+  "sha256": "ffb3a42f6be8fd08dfd157fbcbb1aee112ff7c75dd47d74e42d608064bf72a77",
+  "bytes": 117498
+ },
+ {
+  "id": "bn-IN-04",
+  "lang": "bn-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-04__priya.wav",
+  "sha256": "2f74174bb3936048dc123fdb3e7c6084b921998017e43aaaac85f188e724138f",
+  "bytes": 127992
+ },
+ {
+  "id": "bn-IN-04",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-04__shubh.wav",
+  "sha256": "261ff6767f07cc85db8a45cbd4c8864824b1d3dc954fb6441d0071b545bfb092",
+  "bytes": 101650
+ },
+ {
+  "id": "bn-IN-04",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "bn-IN/bn-IN-04__shubh__noisy.wav",
+  "sha256": "6b34d876801d9cf7ee0bf9a54b1268fbf4606d199ba8582a7305fada84d18882",
+  "bytes": 73806
+ },
+ {
+  "id": "bn-IN-05",
+  "lang": "bn-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-05__priya.wav",
+  "sha256": "940b5c2f1b35df9d232be22fb647335b283535372117d85e11bbe06643fbbce2",
+  "bytes": 82834
+ },
+ {
+  "id": "bn-IN-05",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-05__shubh.wav",
+  "sha256": "09a9ab44d3ab221700f354b5a4c5b9d9e83e794582e536fc56c477de50f6d913",
+  "bytes": 56492
+ },
+ {
+  "id": "bn-IN-05",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "bn-IN/bn-IN-05__shubh__noisy.wav",
+  "sha256": "8f567dca1895f2ce00faffa11d6e103d98044a05e70fe1f2f4c5a21883a87353",
+  "bytes": 41038
+ },
+ {
+  "id": "bn-IN-06",
+  "lang": "bn-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-06__priya.wav",
+  "sha256": "8a87052e5c420892a26d20dce66cc58559079919b3cef85b0af263bb217c741d",
+  "bytes": 150572
+ },
+ {
+  "id": "bn-IN-06",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-06__shubh.wav",
+  "sha256": "990be1939e67161a93273cc17e5d7f112219eeb051ff014c257cee965ad58256",
+  "bytes": 131756
+ },
+ {
+  "id": "bn-IN-06",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "bn-IN/bn-IN-06__shubh__noisy.wav",
+  "sha256": "4b655ac7c862433ba0d9a458d13f71894642c8f9c97fb55b6c4c811df10e4c13",
+  "bytes": 95654
+ },
+ {
+  "id": "bn-IN-07",
+  "lang": "bn-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-07__priya.wav",
+  "sha256": "f714e2a7ad359929fb4c146959805ef93baab9ec50f0f1cb7c11cbe9d9f8430d",
+  "bytes": 229600
+ },
+ {
+  "id": "bn-IN-07",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-07__shubh.wav",
+  "sha256": "e4038d53e71ea718c1c9df7506df978dd91842a9f31a4c24a57223bec2cc0ad7",
+  "bytes": 214546
+ },
+ {
+  "id": "bn-IN-07",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "bn-IN/bn-IN-07__shubh__noisy.wav",
+  "sha256": "9e74a9931c5c4cda505ec5d967016c60dd35763be2804bd7c2908716801c75c8",
+  "bytes": 155726
+ },
+ {
+  "id": "bn-IN-08",
+  "lang": "bn-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-08__priya.wav",
+  "sha256": "1e84cf981fb83984ae79a15aea928c5aacfcb22430e31c5a26ba9d27dca1cf94",
+  "bytes": 233362
+ },
+ {
+  "id": "bn-IN-08",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-08__shubh.wav",
+  "sha256": "128f87b185131efe4c4fe6d4c0c937f939ff5fe4401510e509597669028e2f5c",
+  "bytes": 154336
+ },
+ {
+  "id": "bn-IN-08",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "bn-IN/bn-IN-08__shubh__noisy.wav",
+  "sha256": "f112e272c105a1b746f1855fa7051d264a99dac7df96f9f9567afba11e35b55a",
+  "bytes": 112038
+ },
+ {
+  "id": "bn-IN-09",
+  "lang": "bn-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-09__priya.wav",
+  "sha256": "4e4c5121f48f4c006d2389631b39e855fb57b0d2a1adf66917d10f4633754386",
+  "bytes": 150572
+ },
+ {
+  "id": "bn-IN-09",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-09__shubh.wav",
+  "sha256": "5b136322f07dd567bfd72623b15ed8a70bd05d0cc453a375c77058e496d19a48",
+  "bytes": 124230
+ },
+ {
+  "id": "bn-IN-09",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "bn-IN/bn-IN-09__shubh__noisy.wav",
+  "sha256": "342b0d5664b3372bc1f88a6958f28949f17c0d87f765ba4c1650e79c84088c55",
+  "bytes": 90194
+ },
+ {
+  "id": "bn-IN-10",
+  "lang": "bn-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-10__priya.wav",
+  "sha256": "0a0ec869a29edaa49e48c9f26cf7727a50c9ef16a0e84283fc2618728f8874fe",
+  "bytes": 131756
+ },
+ {
+  "id": "bn-IN-10",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-10__shubh.wav",
+  "sha256": "155e4606fd453ed22420dce58a8cd1fb9b4552b7ae17731d4d7888ed2213f7e7",
+  "bytes": 150572
+ },
+ {
+  "id": "bn-IN-10",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "bn-IN/bn-IN-10__shubh__noisy.wav",
+  "sha256": "4bc5b1a2c2834996713887581524b2c9afd0b4e7011b91ac581732e279ef00fd",
+  "bytes": 109306
+ },
+ {
+  "id": "bn-IN-11",
+  "lang": "bn-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-11__priya.wav",
+  "sha256": "40fcb8553dae27fafdf2db24ffb49c5c259ee64ea104202b3dd03c7cf2327761",
+  "bytes": 319916
+ },
+ {
+  "id": "bn-IN-11",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-11__shubh.wav",
+  "sha256": "78ba63c21b0b958562cd7e5ddd7f8283bbb40b42daeb23ba05e0e04bb9d08a4b",
+  "bytes": 244652
+ },
+ {
+  "id": "bn-IN-11",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "bn-IN/bn-IN-11__shubh__noisy.wav",
+  "sha256": "87d29650ec3732d534252b9b7ec9dabb95e45a1a70d44d8cae7fbeafc0c307be",
+  "bytes": 177574
+ },
+ {
+  "id": "bn-IN-12",
+  "lang": "bn-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-12__priya.wav",
+  "sha256": "26760db70e9dd91835328af128fc22b82dd9073df7679d81474e2191015e9a49",
+  "bytes": 150572
+ },
+ {
+  "id": "bn-IN-12",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-12__shubh.wav",
+  "sha256": "5b2152684528f93197031fb8f50a0d3e32e8b7f2a9b0beec765f94665f390761",
+  "bytes": 158098
+ },
+ {
+  "id": "bn-IN-12",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "bn-IN/bn-IN-12__shubh__noisy.wav",
+  "sha256": "2126faef663e37709faba53b20c3aef8b8a1b643d08eb653275d362fc04f1498",
+  "bytes": 114766
+ },
+ {
+  "id": "bn-IN-13",
+  "lang": "bn-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-13__priya.wav",
+  "sha256": "ebd2c8a3c27cf26e248f14b361b6bbe28a6ce67fde15cfe7da7dcaabffa6c38a",
+  "bytes": 195730
+ },
+ {
+  "id": "bn-IN-13",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-13__shubh.wav",
+  "sha256": "50bbf48b0819f1a36bba34cacbe9aaff09d84785d97c768b544053b5b244a320",
+  "bytes": 173152
+ },
+ {
+  "id": "bn-IN-13",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "bn-IN/bn-IN-13__shubh__noisy.wav",
+  "sha256": "044051d4d447aaf3c980fe21927272af79ef8b12afca7225c79c1d9f3944ef1e",
+  "bytes": 125690
+ },
+ {
+  "id": "bn-IN-14",
+  "lang": "bn-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-14__priya.wav",
+  "sha256": "85af98c7cd81cf4987205dba5010a7d35c3214c3986394e65c30cbea36ab4ac1",
+  "bytes": 508076
+ },
+ {
+  "id": "bn-IN-14",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-14__shubh.wav",
+  "sha256": "4fa70baaaf92e53c786a2560226f3b61b171ead49668254bec4bca1f8bfb1d44",
+  "bytes": 361312
+ },
+ {
+  "id": "bn-IN-14",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "bn-IN/bn-IN-14__shubh__noisy.wav",
+  "sha256": "0572a101938e69295d65b426086e1c594adb4ceeeb83bc8616909632f088620a",
+  "bytes": 262226
+ },
+ {
+  "id": "bn-IN-15",
+  "lang": "bn-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-15__priya.wav",
+  "sha256": "c30b04ee8c87a2e56163fff33fd16726bf2d39facf15a2469a050aeabda40cf3",
+  "bytes": 67782
+ },
+ {
+  "id": "bn-IN-15",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-15__shubh.wav",
+  "sha256": "6cbf7deea39fdc31a9251ca9a4bfd2fd5077785ca35d177b156a25bd7a581c22",
+  "bytes": 52728
+ },
+ {
+  "id": "bn-IN-15",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "bn-IN/bn-IN-15__shubh__noisy.wav",
+  "sha256": "05a97edb3f8378fb5d3c33020170a9cb8a1475268844f30d082dcd884d6e8f4b",
+  "bytes": 38310
+ },
+ {
+  "id": "bn-IN-16",
+  "lang": "bn-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-16__priya.wav",
+  "sha256": "8e94680c7e4bb977d3c0c3b26a117447cc6743c2919e4915c7608197eb7ef95f",
+  "bytes": 161862
+ },
+ {
+  "id": "bn-IN-16",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-16__shubh.wav",
+  "sha256": "657b3c65f538415437e03bb815f4ca1d8aec9369949af1ade65acda12911a47f",
+  "bytes": 161862
+ },
+ {
+  "id": "bn-IN-16",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "bn-IN/bn-IN-16__shubh__noisy.wav",
+  "sha256": "0317ec1411b5ea01518738f578ed62868cb3233633e25f0ef8b693813ba6b43a",
+  "bytes": 117498
+ },
+ {
+  "id": "bn-IN-17",
+  "lang": "bn-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-17__priya.wav",
+  "sha256": "5f7d5ae03b07457eabfa863469e7240b9c119ff51d5e1b587f91419bd29ca207",
+  "bytes": 214546
+ },
+ {
+  "id": "bn-IN-17",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-17__shubh.wav",
+  "sha256": "94663a5436a08bde4a901ee160552b9280db8457662587a5a623412562b2b0a5",
+  "bytes": 176914
+ },
+ {
+  "id": "bn-IN-17",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "bn-IN/bn-IN-17__shubh__noisy.wav",
+  "sha256": "8aac8a766705800781153147a6d1e804944725390d92c1f5cd9d849d56f91c46",
+  "bytes": 128422
+ },
+ {
+  "id": "bn-IN-18",
+  "lang": "bn-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-18__priya.wav",
+  "sha256": "e3bd715e85b487c6137acb2b93c4b45e653093b88a17f6bf53d2c119c9043f18",
+  "bytes": 173152
+ },
+ {
+  "id": "bn-IN-18",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-18__shubh.wav",
+  "sha256": "9846a671ee0b069ca9f3bdef27de74425bc7432815b9d82408d1278ccf18aebc",
+  "bytes": 154336
+ },
+ {
+  "id": "bn-IN-18",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "bn-IN/bn-IN-18__shubh__noisy.wav",
+  "sha256": "8535c41b7ac6df6879c670af081d7f5d175c9e3a2302dd60e0197c1eb634ecc0",
+  "bytes": 112038
+ },
+ {
+  "id": "bn-IN-19",
+  "lang": "bn-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-19__priya.wav",
+  "sha256": "2c6f21188caa8e29b4da5adce50692b163743e605b6295f184a65a9e76b36db6",
+  "bytes": 229600
+ },
+ {
+  "id": "bn-IN-19",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-19__shubh.wav",
+  "sha256": "38d8d1caf1c27e49c7ad208e602e231b6152e83b0ed6e7684ebefd27ab6c091a",
+  "bytes": 161862
+ },
+ {
+  "id": "bn-IN-19",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "bn-IN/bn-IN-19__shubh__noisy.wav",
+  "sha256": "b84cd295cdff04289152df044173932b05543bbf7f70060056f9955747488ce3",
+  "bytes": 117498
+ },
+ {
+  "id": "bn-IN-20",
+  "lang": "bn-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-20__priya.wav",
+  "sha256": "58de584d8a8d590d7c9ad99fe4aeb36a6aca98f9960a8ee86d7ede9d40bb3c1d",
+  "bytes": 161862
+ },
+ {
+  "id": "bn-IN-20",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-20__shubh.wav",
+  "sha256": "23a395994bcda869dda4a5966687bcd0919e92f1d056038383015c31519e7dbb",
+  "bytes": 158098
+ },
+ {
+  "id": "bn-IN-20",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "bn-IN/bn-IN-20__shubh__noisy.wav",
+  "sha256": "819592e1120268abdbe0bae8d555ca1bd261e5f1508e188edead3c406df7ea66",
+  "bytes": 114766
+ },
+ {
+  "id": "bn-IN-21",
+  "lang": "bn-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-21__priya.wav",
+  "sha256": "34edfadf103e9c20a70ca8f68c24de20e2b4b8f232e8a056f439cb797aff519b",
+  "bytes": 154336
+ },
+ {
+  "id": "bn-IN-21",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-21__shubh.wav",
+  "sha256": "98b11a1d95c7d553cceff750938bfca1b1bbb97eecb8ae1550ce6022ae64a410",
+  "bytes": 139282
+ },
+ {
+  "id": "bn-IN-21",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "bn-IN/bn-IN-21__shubh__noisy.wav",
+  "sha256": "80503069a6bd00c556e9012f9f7cb17d0e636023e73282070c30748d44ef9d16",
+  "bytes": 101114
+ },
+ {
+  "id": "bn-IN-22",
+  "lang": "bn-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-22__priya.wav",
+  "sha256": "f249ac57fcfc49aed9bbea52063f07eb157724afd05d8cc9853a024944916867",
+  "bytes": 199494
+ },
+ {
+  "id": "bn-IN-22",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-22__shubh.wav",
+  "sha256": "8d0f6a3bc98681fbe1770675ebe4a44d1df2cb90080c07dcdd5ecc01f543af13",
+  "bytes": 180678
+ },
+ {
+  "id": "bn-IN-22",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "bn-IN/bn-IN-22__shubh__noisy.wav",
+  "sha256": "91188a7cb5d430d3953940581fa53e8d4145c23d47e50489a1a04afaa80d536d",
+  "bytes": 131154
+ },
+ {
+  "id": "bn-IN-23",
+  "lang": "bn-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-23__priya.wav",
+  "sha256": "05ebdece69ec980b1384c9c64a5c185175d806210ae00456e9cf630e370893c5",
+  "bytes": 278520
+ },
+ {
+  "id": "bn-IN-23",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-23__shubh.wav",
+  "sha256": "f29ff73a7b36932a47d42e1351e7d6f93cbbd4b4dac5594f5153cb89f882c0f8",
+  "bytes": 218310
+ },
+ {
+  "id": "bn-IN-23",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "bn-IN/bn-IN-23__shubh__noisy.wav",
+  "sha256": "7e67db36698dba65f572319ab18c6d0d9386bb799d3231dbac6be52bca74756f",
+  "bytes": 158458
+ },
+ {
+  "id": "bn-IN-24",
+  "lang": "bn-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-24__priya.wav",
+  "sha256": "7b085536d9a13ff1e47004392a177907603e5448dbc59d0e38bb2937a6aebbb2",
+  "bytes": 127992
+ },
+ {
+  "id": "bn-IN-24",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-24__shubh.wav",
+  "sha256": "24703e7cf78a2a5c51cb245bc9a24782c0331e6dbffc6861ed3d78bfd19a4b70",
+  "bytes": 97888
+ },
+ {
+  "id": "bn-IN-24",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "bn-IN/bn-IN-24__shubh__noisy.wav",
+  "sha256": "424ce333d6b52553dd1093e65d0cdccbd7e6ab199616f6d7394bc2d939327733",
+  "bytes": 71078
+ },
+ {
+  "id": "bn-IN-25",
+  "lang": "bn-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-25__priya.wav",
+  "sha256": "84c31a9ccdb63510280e0b62f80f0d550dbd0738410b9ee6b0308f363f517c0c",
+  "bytes": 101650
+ },
+ {
+  "id": "bn-IN-25",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "bn-IN/bn-IN-25__shubh.wav",
+  "sha256": "be610af63e912f5d65da46d5ea7ad54925dc975439700cd8287b8fa8524e58cc",
+  "bytes": 97888
+ },
+ {
+  "id": "bn-IN-25",
+  "lang": "bn-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "bn-IN/bn-IN-25__shubh__noisy.wav",
+  "sha256": "e380a5773ec852ca2c9fe084996632116b6f9aba3ef8c4873dcd372f50a32173",
+  "bytes": 71078
+ },
+ {
+  "id": "hi-IN-01",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-01__priya.wav",
+  "sha256": "63de2eac90d28bfc4a6c38c4a485b14121b2dbf1a8ff5d3c15796b4187d0e84d",
+  "bytes": 252178
+ },
+ {
+  "id": "hi-IN-01",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-01__shubh.wav",
+  "sha256": "10f88dd4aee0aef7ef0e0db706ddcc66aa3502b247ec12c6e4573ead8a73fad6",
+  "bytes": 199494
+ },
+ {
+  "id": "hi-IN-01",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-01__shubh__noisy.wav",
+  "sha256": "ac636c0464a46aea71aec6ed161991769c880b710470619ef334374468a3bf27",
+  "bytes": 144806
+ },
+ {
+  "id": "hi-IN-02",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-02__priya.wav",
+  "sha256": "ca89be0774979e5960e68aff792310e03867deff1b0d75f41bf80229155213f3",
+  "bytes": 188204
+ },
+ {
+  "id": "hi-IN-02",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-02__shubh.wav",
+  "sha256": "9ae0c6560bce66106a52aa33b34391c056bce510b10ae7eb9ae9ae427cc7da94",
+  "bytes": 176914
+ },
+ {
+  "id": "hi-IN-02",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-02__shubh__noisy.wav",
+  "sha256": "4a4a1a40dd3b3ffd945509dc9369f2aa1f0654b53b96299d9aff45f14823e56a",
+  "bytes": 128422
+ },
+ {
+  "id": "hi-IN-03",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-03__priya.wav",
+  "sha256": "72ebd6831e4a85828882e89bbe58600e85f7f73a05750af9c1b66accdceed58c",
+  "bytes": 146808
+ },
+ {
+  "id": "hi-IN-03",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-03__shubh.wav",
+  "sha256": "727d846761afd7e3060d2d363da35b9183493e9259057e4477c1cd2852b9e97b",
+  "bytes": 105414
+ },
+ {
+  "id": "hi-IN-03",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-03__shubh__noisy.wav",
+  "sha256": "dfbc99f18bad86e8d889e786094309c9beb6a350c3307ba579df6e8a006781b7",
+  "bytes": 76538
+ },
+ {
+  "id": "hi-IN-04",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-04__priya.wav",
+  "sha256": "8cac1168b4fc8e335176e672e5fd720ebeff931213db6a68d5a5cbd01651dfcc",
+  "bytes": 146808
+ },
+ {
+  "id": "hi-IN-04",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-04__shubh.wav",
+  "sha256": "2c13f97978fa6f0068c957a66e5814d8d6c40eaefdf14a478db88fe7780b2e05",
+  "bytes": 82834
+ },
+ {
+  "id": "hi-IN-04",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-04__shubh__noisy.wav",
+  "sha256": "5af8d4da8228b635bc823155dc30719ba1ee5f5b477665b70cf8967515948ac3",
+  "bytes": 60154
+ },
+ {
+  "id": "hi-IN-05",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-05__priya.wav",
+  "sha256": "bfa01d16b1faf06a7ea94bae53e672690242701926b9b0014e24a9502cb43c00",
+  "bytes": 101650
+ },
+ {
+  "id": "hi-IN-05",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-05__shubh.wav",
+  "sha256": "7d2dd3c52c45e23685384e5ee7d2293eeaf39c30aa58162e066a827406e0d8c1",
+  "bytes": 45202
+ },
+ {
+  "id": "hi-IN-05",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-05__shubh__noisy.wav",
+  "sha256": "123ab3afdd4cf13e8068e364040fd6f8640940b70344a7eed2e437c5c70782a0",
+  "bytes": 32846
+ },
+ {
+  "id": "hi-IN-06",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-06__priya.wav",
+  "sha256": "634416d2af276d60c769a262be8a325e41f648ae7dacfa5a47e93bd6f9cd79b4",
+  "bytes": 112940
+ },
+ {
+  "id": "hi-IN-06",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-06__shubh.wav",
+  "sha256": "bd5ac544d6bf724097117781faa05c0af0c6fffee35b4e15ec04a2f5b2c15762",
+  "bytes": 82834
+ },
+ {
+  "id": "hi-IN-06",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-06__shubh__noisy.wav",
+  "sha256": "c74eb16cd23865a72c48718bd66fa240320ce337bf90c89e5de8111276189427",
+  "bytes": 60154
+ },
+ {
+  "id": "hi-IN-07",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-07__priya.wav",
+  "sha256": "c6287a0167e2a4da0c5b2ecd1c6bcc86fbb314e671c06bbc67006b2aef97bf56",
+  "bytes": 237126
+ },
+ {
+  "id": "hi-IN-07",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-07__shubh.wav",
+  "sha256": "3e3ce82b322003242be541ea3b6fd0cd8249c748e3e712a80f2737bae2bc585c",
+  "bytes": 161862
+ },
+ {
+  "id": "hi-IN-07",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-07__shubh__noisy.wav",
+  "sha256": "08d571146caf5535c4a7379882b6e648141d52b94f3c98bddb974b4059e12eeb",
+  "bytes": 117498
+ },
+ {
+  "id": "hi-IN-08",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-08__priya.wav",
+  "sha256": "3077fbf11a9a28771a6a1ab90634233f2af403e44ff608513e0b6c75a7a196af",
+  "bytes": 161862
+ },
+ {
+  "id": "hi-IN-08",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-08__shubh.wav",
+  "sha256": "9cc1c9f9c2ced6b2094226d69fe15b2b08a4ae87e8708becc9bc89e9d8248332",
+  "bytes": 101650
+ },
+ {
+  "id": "hi-IN-08",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-08__shubh__noisy.wav",
+  "sha256": "9f9aede32f10696a42998e0c3d2ff0df0ab19977fd0ebfabfc113548129a81a5",
+  "bytes": 73806
+ },
+ {
+  "id": "hi-IN-09",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-09__priya.wav",
+  "sha256": "737132aae6886870c46a52c5d2b88a5a1fe47adf4af5ed673be9e632133ab3fe",
+  "bytes": 120466
+ },
+ {
+  "id": "hi-IN-09",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-09__shubh.wav",
+  "sha256": "170320609707bd208354406002faa830cbe1b49edc764932aa51e235d2533c2c",
+  "bytes": 112940
+ },
+ {
+  "id": "hi-IN-09",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-09__shubh__noisy.wav",
+  "sha256": "107d68d160c39bc08a1ccdcedab9c4c53bcdd504790cacd1db3e39c33ee658f6",
+  "bytes": 81998
+ },
+ {
+  "id": "hi-IN-10",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-10__priya.wav",
+  "sha256": "b0adbb4119f11f4885fcd43bbbe73e3ccc48a9c542ab14249f77f0bb47dae290",
+  "bytes": 105414
+ },
+ {
+  "id": "hi-IN-10",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-10__shubh.wav",
+  "sha256": "945c5f5e4e5c605c802cea623446cf4d4e5173d180ce09bbef9f82393c45e6b7",
+  "bytes": 71544
+ },
+ {
+  "id": "hi-IN-10",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-10__shubh__noisy.wav",
+  "sha256": "1bc3b4eb79d15321aaf2f61b6dce928a846fd3a60fa1e35e50fb8ccd169848b2",
+  "bytes": 51962
+ },
+ {
+  "id": "hi-IN-11",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-11__priya.wav",
+  "sha256": "955f06d9d4ef61d2ec050466add13c7c9be193d66b92a4f00a9b8e3ce84cf3cb",
+  "bytes": 252178
+ },
+ {
+  "id": "hi-IN-11",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-11__shubh.wav",
+  "sha256": "2470d068e5d95cbf317b530f177c9d38573534ac9caecb247df0127dcb741bbc",
+  "bytes": 207020
+ },
+ {
+  "id": "hi-IN-11",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-11__shubh__noisy.wav",
+  "sha256": "e038519a5965ab827bdfa1440499a9c4f6320a0802a47736d942514c7528c94c",
+  "bytes": 150266
+ },
+ {
+  "id": "hi-IN-12",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-12__priya.wav",
+  "sha256": "8dcdca425cfbb85e3b1761262076342c89f6255f2d5c41bb1281d1ec81941389",
+  "bytes": 120466
+ },
+ {
+  "id": "hi-IN-12",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-12__shubh.wav",
+  "sha256": "420e45714a8c1d6d6941d4758c1de9514ae4aa7dd8d70dc585c8edd6acf86da0",
+  "bytes": 71544
+ },
+ {
+  "id": "hi-IN-12",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-12__shubh__noisy.wav",
+  "sha256": "e1fbedd1e3121b0bbc102259844c433c7accba77b2850ee11a96c0bd594924eb",
+  "bytes": 51962
+ },
+ {
+  "id": "hi-IN-13",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-13__priya.wav",
+  "sha256": "9809c36b2ae698b172a9cec54834a9f51223c6015bf6e4b26314a088fcb3c3be",
+  "bytes": 169388
+ },
+ {
+  "id": "hi-IN-13",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-13__shubh.wav",
+  "sha256": "5e1e050533a3ee7e42d71d300154456c805efd220ada2d19e04bbd6d94d83108",
+  "bytes": 139282
+ },
+ {
+  "id": "hi-IN-13",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-13__shubh__noisy.wav",
+  "sha256": "6ca225efad42e09b300688de91e8b4e1dd5d78e9b13a0297c90000f32e9a6003",
+  "bytes": 101114
+ },
+ {
+  "id": "hi-IN-14",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-14__priya.wav",
+  "sha256": "3752521c6e7180c7e932e19d3760c6bf1324af8e1bcd40c91daeb760f911eb56",
+  "bytes": 135520
+ },
+ {
+  "id": "hi-IN-14",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-14__shubh.wav",
+  "sha256": "6cf2f744d31f97ff255b49329f40dc118d56364a580f32383a20979ff0426dad",
+  "bytes": 105414
+ },
+ {
+  "id": "hi-IN-14",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-14__shubh__noisy.wav",
+  "sha256": "70a9ec4603a18c5ec92f45f2288fc2e3cbe24989105644a935ffe6d4b716acb1",
+  "bytes": 76538
+ },
+ {
+  "id": "hi-IN-15",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-15__priya.wav",
+  "sha256": "d52fa5d6f2454e7edcd3a7bf44cbba18176cfdc07b4415ba66676378bee1fe4e",
+  "bytes": 538182
+ },
+ {
+  "id": "hi-IN-15",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-15__shubh.wav",
+  "sha256": "60011a2dc718908973d909093532c8429062fc7ce7ff62af5a84ce8d62bcb2c1",
+  "bytes": 380128
+ },
+ {
+  "id": "hi-IN-15",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-15__shubh__noisy.wav",
+  "sha256": "e8351c56df7bb0b6f823391cb45337982986e72d07f0672f9af098c624d9a38a",
+  "bytes": 275878
+ },
+ {
+  "id": "hi-IN-16",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-16__priya.wav",
+  "sha256": "07618f05fe9370c169c315c4bd990e55c95c8084708d8d9f60bcfc2de7e15bbb",
+  "bytes": 60256
+ },
+ {
+  "id": "hi-IN-16",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-16__shubh.wav",
+  "sha256": "e091affdcc1a7cca002b1804a9623325b9b46741ca150a555bffc1e3608ff6ad",
+  "bytes": 48966
+ },
+ {
+  "id": "hi-IN-16",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-16__shubh__noisy.wav",
+  "sha256": "0f2283165b430b47b9c930d883507db3c52311413a053fdabb4be042e10519c3",
+  "bytes": 35578
+ },
+ {
+  "id": "hi-IN-17",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-17__priya.wav",
+  "sha256": "7241765f5aeac017635ecf8acfdf9170765eadab3a3b02f6adbdbd11ff7e0130",
+  "bytes": 146808
+ },
+ {
+  "id": "hi-IN-17",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-17__shubh.wav",
+  "sha256": "17478eeb395a8ec0a77ffacb6aea52f958273067b446c80cb9fd8c6ff4d56315",
+  "bytes": 150572
+ },
+ {
+  "id": "hi-IN-17",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-17__shubh__noisy.wav",
+  "sha256": "142a77fab79f1a5fdddee17441523d0c76a302c5ad412457c65b0a6fd9ddb43c",
+  "bytes": 109306
+ },
+ {
+  "id": "hi-IN-18",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-18__priya.wav",
+  "sha256": "a377c5c08da22e7cdbb93fbd118ee077102fef98d6cd6257c38be74d2d50e22c",
+  "bytes": 176914
+ },
+ {
+  "id": "hi-IN-18",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-18__shubh.wav",
+  "sha256": "df03b595359d20092cc9bbadb2903123966aa31586fce410ca52225366f255cb",
+  "bytes": 154336
+ },
+ {
+  "id": "hi-IN-18",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-18__shubh__noisy.wav",
+  "sha256": "e694634d19ae1e85d97b045e0689a4460d44c9442d480d36475dce33141dbcaa",
+  "bytes": 112038
+ },
+ {
+  "id": "hi-IN-19",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-19__priya.wav",
+  "sha256": "e3ae6edf82d6c9a39a5c0084040ac08abef469dc5916b162833c40cce33231ce",
+  "bytes": 169388
+ },
+ {
+  "id": "hi-IN-19",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-19__shubh.wav",
+  "sha256": "4c0b1e0f6241d713bbf1446f3df034b7b8637c3f5e5a5130b8e2dbc8e4d338f7",
+  "bytes": 112940
+ },
+ {
+  "id": "hi-IN-19",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-19__shubh__noisy.wav",
+  "sha256": "fb4726cd4496494e2d98c680d6f21c22ce5387af38b42775c0e80156243f0774",
+  "bytes": 81998
+ },
+ {
+  "id": "hi-IN-20",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-20__priya.wav",
+  "sha256": "b580c648646843651ee59b6bb2c8e8197405d33cdb59ce1fd0d0ab33a771fdef",
+  "bytes": 180678
+ },
+ {
+  "id": "hi-IN-20",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-20__shubh.wav",
+  "sha256": "b9d276e605a5bddb4127036fc545c133e3a826872c53fc39f08f900d86c70982",
+  "bytes": 131756
+ },
+ {
+  "id": "hi-IN-20",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-20__shubh__noisy.wav",
+  "sha256": "2e23109810327f578046c2796e35bf581d83f3c99d97c134ff54935af4be48a0",
+  "bytes": 95654
+ },
+ {
+  "id": "hi-IN-21",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-21__priya.wav",
+  "sha256": "ae164b7d08dca82c37d9cdbcdcf5526c984b64f7bca1f4c7ca32c9e150faa710",
+  "bytes": 154336
+ },
+ {
+  "id": "hi-IN-21",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-21__shubh.wav",
+  "sha256": "3bfa0516b70beed0e259e2f9468de1de797ca949bfb2ee8ff730d67bf1ddbfae",
+  "bytes": 124230
+ },
+ {
+  "id": "hi-IN-21",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-21__shubh__noisy.wav",
+  "sha256": "57a71799b47cef76e076c27b8c17f3ff3c8698166a552ce45d7f7bfccbddfe00",
+  "bytes": 90194
+ },
+ {
+  "id": "hi-IN-22",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-22__priya.wav",
+  "sha256": "a2cca122e77672d994a9843c42d33dd7a39e9b52b6ef2fc7372886b35acc0675",
+  "bytes": 165624
+ },
+ {
+  "id": "hi-IN-22",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-22__shubh.wav",
+  "sha256": "b62fb57da963201b71d3afd1ab30981b2e2c8ec97923ac859ec21b1960f6ee29",
+  "bytes": 120466
+ },
+ {
+  "id": "hi-IN-22",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-22__shubh__noisy.wav",
+  "sha256": "6359076162898b5fd3bcac331bc6cbd40363e64dde0dee77a8a592cd7dd5757e",
+  "bytes": 87462
+ },
+ {
+  "id": "hi-IN-23",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-23__priya.wav",
+  "sha256": "ed713e6e364e139fb81bfe7dff3e07d3fd292bf6e157ee3eb3778dead0e52102",
+  "bytes": 165624
+ },
+ {
+  "id": "hi-IN-23",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-23__shubh.wav",
+  "sha256": "f3d516fc2d872f9f7a8e68ed45f6c3ac87753099769f634b6a2788d038ad0dae",
+  "bytes": 124230
+ },
+ {
+  "id": "hi-IN-23",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-23__shubh__noisy.wav",
+  "sha256": "832350de509150ff30cab1e88613fe4c9885ef06978b81613bfd324d76b68b70",
+  "bytes": 90194
+ },
+ {
+  "id": "hi-IN-24",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-24__priya.wav",
+  "sha256": "02b905c789b5e344f58c5e5b6e6b0405386085a4589b995370516c19e4a6464a",
+  "bytes": 154336
+ },
+ {
+  "id": "hi-IN-24",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-24__shubh.wav",
+  "sha256": "53a699e3c41c6fcaca17fcce8ccaba046ced6e70e2b9a09f0264aeabff0f1453",
+  "bytes": 105414
+ },
+ {
+  "id": "hi-IN-24",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-24__shubh__noisy.wav",
+  "sha256": "ffad91cb4a8b11543c4fd07a15ea72794720cd4227a08ed0a6c6a15968f47405",
+  "bytes": 76538
+ },
+ {
+  "id": "hi-IN-25",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-25__priya.wav",
+  "sha256": "e24e16ac67c10c5ddd5426f33d78a97e55567f071573d9b46e45077db4460982",
+  "bytes": 199494
+ },
+ {
+  "id": "hi-IN-25",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-25__shubh.wav",
+  "sha256": "433957842afbf63534fa2053865729c62aced4428263b051f962bde8cb9d0b71",
+  "bytes": 158098
+ },
+ {
+  "id": "hi-IN-25",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-25__shubh__noisy.wav",
+  "sha256": "a8bd5b6dfa29bcfebdde460e3f211a765cfb90c2d9a27d85e289d83d91e9d737",
+  "bytes": 114766
+ },
+ {
+  "id": "hi-IN-26",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-26__priya.wav",
+  "sha256": "3072bd18e384f58a4ee4bf31818fa0e151a208c7af6ef88c0377a7fba2c76c37",
+  "bytes": 338732
+ },
+ {
+  "id": "hi-IN-26",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-26__shubh.wav",
+  "sha256": "2e9bcd614dbde79d4d5240bc7475cdad72d6543b1ce0691e5adf3ab120f69e2f",
+  "bytes": 195730
+ },
+ {
+  "id": "hi-IN-26",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-26__shubh__noisy.wav",
+  "sha256": "e74fb0ef58057bda587c517766f2f35516ce90cb24b8643246a3db2d798b29a1",
+  "bytes": 142074
+ },
+ {
+  "id": "hi-IN-27",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-27__priya.wav",
+  "sha256": "8f11f31e61fa05b46c7eda84501df9f96424e072ee1d25b04150788e2959c446",
+  "bytes": 297336
+ },
+ {
+  "id": "hi-IN-27",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-27__shubh.wav",
+  "sha256": "b030ba5ccf29eef1747a8222e915d9cc809b1a6b4fcc2ab0a743b8a4b2ff1244",
+  "bytes": 233362
+ },
+ {
+  "id": "hi-IN-27",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-27__shubh__noisy.wav",
+  "sha256": "377d3bb157427f66fa9b072d46e02bb932581a23ca226410a07c34d16dd64d37",
+  "bytes": 169382
+ },
+ {
+  "id": "hi-IN-28",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-28__priya.wav",
+  "sha256": "b04ddb253bfa549f6c00ff3a04556f7dc0d54d1e83b3a3093e9cb0ea31640bbf",
+  "bytes": 180678
+ },
+ {
+  "id": "hi-IN-28",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-28__shubh.wav",
+  "sha256": "ada722f3bb8ba3dfe5bc1b7e6d53f325757baf07446882176fd4ffa906ce140c",
+  "bytes": 176914
+ },
+ {
+  "id": "hi-IN-28",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-28__shubh__noisy.wav",
+  "sha256": "6e19f8deffa20780bdf92486a981ddfcae51ad9f4cf120270da88c1541145ee4",
+  "bytes": 128422
+ },
+ {
+  "id": "hi-IN-29",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-29__priya.wav",
+  "sha256": "7b0a20b98861dfa95205c7301b6105eb862f08dd8b63b2ba3c5371d1db9da462",
+  "bytes": 139282
+ },
+ {
+  "id": "hi-IN-29",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-29__shubh.wav",
+  "sha256": "8d8c09b49052c3dcbc5ec9cc3e86fe29f8ba3e897084d72ceb6611265fb7ea28",
+  "bytes": 101650
+ },
+ {
+  "id": "hi-IN-29",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-29__shubh__noisy.wav",
+  "sha256": "1673763422026de298a3f27e449e6fd528c0eeb5b2a38ae0928d59bb6d50849f",
+  "bytes": 73806
+ },
+ {
+  "id": "hi-IN-30",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-30__priya.wav",
+  "sha256": "d46b637721507e2512f7f839be27f90c66d825bb8f481980dec92c9958de40b4",
+  "bytes": 105414
+ },
+ {
+  "id": "hi-IN-30",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-30__shubh.wav",
+  "sha256": "74ec74776b4ee7c3174c7fbd4fe5200367503e5a1f1f4da18433b63cf5e83d89",
+  "bytes": 82834
+ },
+ {
+  "id": "hi-IN-30",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-30__shubh__noisy.wav",
+  "sha256": "a7e31911efd2059509353b50d53c16861084f5cb8400fa1cf27f36429f40f5b2",
+  "bytes": 60154
+ },
+ {
+  "id": "hi-IN-31",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-31__priya.wav",
+  "sha256": "4faf854bee19ed8082f254335459698c677725dd9c14cd581000fc699a8dd9a8",
+  "bytes": 75308
+ },
+ {
+  "id": "hi-IN-31",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-31__shubh.wav",
+  "sha256": "435353d217412eb36c91aa84a66cd058bef1c65d58ca05d8c70a090c14e227be",
+  "bytes": 45202
+ },
+ {
+  "id": "hi-IN-31",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-31__shubh__noisy.wav",
+  "sha256": "fa216861108ef1a3c1c39fc6630b3edf106389d0dc379b9bc59e085c6cb65459",
+  "bytes": 32846
+ },
+ {
+  "id": "hi-IN-32",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-32__priya.wav",
+  "sha256": "1fcc8bddc8f2711ea14f29585dafdbb66732d12ece04f583f6697d4cc57db1e2",
+  "bytes": 127992
+ },
+ {
+  "id": "hi-IN-32",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-32__shubh.wav",
+  "sha256": "724beb98142d13b6afecef93da3c930df3e2a0569f730c40e7f6f06afc78d65b",
+  "bytes": 116704
+ },
+ {
+  "id": "hi-IN-32",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-32__shubh__noisy.wav",
+  "sha256": "a2752fa119981d3812b657f33e79be0f6004fd8ce3f16f5fe83c57eaec69e2e4",
+  "bytes": 84730
+ },
+ {
+  "id": "hi-IN-33",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-33__priya.wav",
+  "sha256": "9691e8ddfa52d4dee86c364cf8970b98d7ab50a7576cdf2fed9e6e1f60a8696f",
+  "bytes": 214546
+ },
+ {
+  "id": "hi-IN-33",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-33__shubh.wav",
+  "sha256": "e1c7fcc6c93e6727f73425cbc6f1d79129ad9fe3bf9670de5a716bf442233736",
+  "bytes": 263468
+ },
+ {
+  "id": "hi-IN-33",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-33__shubh__noisy.wav",
+  "sha256": "14474695dd0313718ef8b99c1292399880acaab5aa8a6e03bbf8bb2fe6a868bb",
+  "bytes": 191226
+ },
+ {
+  "id": "hi-IN-34",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-34__priya.wav",
+  "sha256": "32503ea337cf168fa097e824ab886d2e67910d4736f0463d8a91be2c476b465b",
+  "bytes": 365074
+ },
+ {
+  "id": "hi-IN-34",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-34__shubh.wav",
+  "sha256": "a02439ad45c5b14720363823ecc5dd22b0bcf273e9358fc97ad6962b29fb19bd",
+  "bytes": 334968
+ },
+ {
+  "id": "hi-IN-34",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-34__shubh__noisy.wav",
+  "sha256": "f262f851f697df8b947a2916b4d4e0b2e5f0f8779f87f75d8abc525bc35a3fb1",
+  "bytes": 243110
+ },
+ {
+  "id": "hi-IN-35",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-35__priya.wav",
+  "sha256": "66e064385fc920b85cabcd1eb4263eaace5c5ec3bda982a56cf089b342df3e82",
+  "bytes": 79072
+ },
+ {
+  "id": "hi-IN-35",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-35__shubh.wav",
+  "sha256": "f240b46ee27648e036ef6dcdd359a107ce37aae7448bb901e9235fb9fb30f372",
+  "bytes": 52728
+ },
+ {
+  "id": "hi-IN-35",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-35__shubh__noisy.wav",
+  "sha256": "30b4f40d2da69f17999a745b14fd8086db2dd8e4d4b353372b31dc1e3cc20ef3",
+  "bytes": 38310
+ },
+ {
+  "id": "hi-IN-36",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-36__priya.wav",
+  "sha256": "3edb9dbb50d2a13a2373d10ec983f9eda94f169274c0a8675013491abca63556",
+  "bytes": 199494
+ },
+ {
+  "id": "hi-IN-36",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-36__shubh.wav",
+  "sha256": "9dfe417ad1b27aae512c9a1138d014cbfb6cea7d3a3be45f0f8ea6a41708e215",
+  "bytes": 180678
+ },
+ {
+  "id": "hi-IN-36",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-36__shubh__noisy.wav",
+  "sha256": "b2f259079a29a2a9dfa9ebfcd2370a731e15cc69382b503602c13f71310f5344",
+  "bytes": 131154
+ },
+ {
+  "id": "hi-IN-37",
+  "lang": "hi-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-37__priya.wav",
+  "sha256": "e8f8a44162867a9d6455958396f832dd35eeb5912a878e7645cadcbf163243a6",
+  "bytes": 150572
+ },
+ {
+  "id": "hi-IN-37",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "hi-IN/hi-IN-37__shubh.wav",
+  "sha256": "7b3a01af6a0151966eee761a4814d238c29e54958e3323f2a4f994d52ccdb955",
+  "bytes": 139282
+ },
+ {
+  "id": "hi-IN-37",
+  "lang": "hi-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "hi-IN/hi-IN-37__shubh__noisy.wav",
+  "sha256": "c4492634360eb503ad1775ef14ebb8521d2f7d0886f52b21f75e15dd74af5e91",
+  "bytes": 101114
+ },
+ {
+  "id": "od-IN-01",
+  "lang": "od-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "od-IN/od-IN-01__priya.wav",
+  "sha256": "11f3c84098aa417723a79085ff6b0ae1221817df92b50aa5b9edd3c6129dc18b",
+  "bytes": 301100
+ },
+ {
+  "id": "od-IN-01",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "od-IN/od-IN-01__shubh.wav",
+  "sha256": "1d456b70cc4f6f72fc94a2c0e3b42f2c008f179e136f0f8076fa4f6f676595b9",
+  "bytes": 207020
+ },
+ {
+  "id": "od-IN-01",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "od-IN/od-IN-01__shubh__noisy.wav",
+  "sha256": "eff954d2f8253b77e1ffef5de7219f5fff4ec127ced6e6ea41b073b356b81a70",
+  "bytes": 150266
+ },
+ {
+  "id": "od-IN-02",
+  "lang": "od-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "od-IN/od-IN-02__priya.wav",
+  "sha256": "e848bc523a7455c509567d9b39551cba46cdbf1243c13d46d4738025fd4321b9",
+  "bytes": 199494
+ },
+ {
+  "id": "od-IN-02",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "od-IN/od-IN-02__shubh.wav",
+  "sha256": "cf424fafccf9683821d7fa4f654cefaf9d79717fce290e9e7cbf1506fe7d537c",
+  "bytes": 173152
+ },
+ {
+  "id": "od-IN-02",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "od-IN/od-IN-02__shubh__noisy.wav",
+  "sha256": "a22b87c33f9e28a21c5b439f173ed4b7f4ab285dec7f03d8b9cb85eca6afab3b",
+  "bytes": 125690
+ },
+ {
+  "id": "od-IN-03",
+  "lang": "od-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "od-IN/od-IN-03__priya.wav",
+  "sha256": "a05eb15982c8ffcc316d518de8d306a946ee214c4aab7358c55a4e2992781e21",
+  "bytes": 229600
+ },
+ {
+  "id": "od-IN-03",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "od-IN/od-IN-03__shubh.wav",
+  "sha256": "2821e57cc34ab54cec731dc70938027b48421c505bb4a5cd74ac650064e2d6ed",
+  "bytes": 173152
+ },
+ {
+  "id": "od-IN-03",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "od-IN/od-IN-03__shubh__noisy.wav",
+  "sha256": "f3928c23f7690a3a34a802a4a3fb777b35cea59589072ad2f6760c462d5477f4",
+  "bytes": 125690
+ },
+ {
+  "id": "od-IN-04",
+  "lang": "od-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "od-IN/od-IN-04__priya.wav",
+  "sha256": "c4219ad9a9bf81144e98cbcc5b68c2c24eca70ebdf7b040ae60eaf0b7c0d7d98",
+  "bytes": 135520
+ },
+ {
+  "id": "od-IN-04",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "od-IN/od-IN-04__shubh.wav",
+  "sha256": "498ba09eda5763c5954c263449062f40bbc76451750cab9f950590b15d75929e",
+  "bytes": 154336
+ },
+ {
+  "id": "od-IN-04",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "od-IN/od-IN-04__shubh__noisy.wav",
+  "sha256": "8f6971ab6878ea2ebcca8bba6c6bcd2ba0ab4c9daaf7f89e2021f27d7eb0642b",
+  "bytes": 112038
+ },
+ {
+  "id": "od-IN-05",
+  "lang": "od-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "od-IN/od-IN-05__priya.wav",
+  "sha256": "824888047df3e84cb45a85ed0545c021c99f89c404d3181212df2e6507ead412",
+  "bytes": 90360
+ },
+ {
+  "id": "od-IN-05",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "od-IN/od-IN-05__shubh.wav",
+  "sha256": "7cbdde4a482676a60d044faf2c9d1e22b64e0bcf5b8aef53d88e9a7beea6664d",
+  "bytes": 64018
+ },
+ {
+  "id": "od-IN-05",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "od-IN/od-IN-05__shubh__noisy.wav",
+  "sha256": "1dd5b5018c10f51ced30a94c1e573459ff87681c4f801662f2dc41e05d0f8fd4",
+  "bytes": 46502
+ },
+ {
+  "id": "od-IN-06",
+  "lang": "od-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "od-IN/od-IN-06__priya.wav",
+  "sha256": "130f064c6891ae19dc5508dba115585256eb741f04f3eacd844cd4daa37c9c3e",
+  "bytes": 169388
+ },
+ {
+  "id": "od-IN-06",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "od-IN/od-IN-06__shubh.wav",
+  "sha256": "99996756c7315155fdcbd07550afc39e1ab06db0ef4f0a0fbb009fa94dcc0c29",
+  "bytes": 135520
+ },
+ {
+  "id": "od-IN-06",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "od-IN/od-IN-06__shubh__noisy.wav",
+  "sha256": "f366dce947a83be4a08fdeaac6b64de447a642960057d3aaf2fa40355819fa5e",
+  "bytes": 98386
+ },
+ {
+  "id": "od-IN-07",
+  "lang": "od-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "od-IN/od-IN-07__priya.wav",
+  "sha256": "b95141d522701ed20facc97b5ab2d1154d4dbd73be3aa5ffaf3a24ae70466ae9",
+  "bytes": 334968
+ },
+ {
+  "id": "od-IN-07",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "od-IN/od-IN-07__shubh.wav",
+  "sha256": "5ba97b52d42c13e2813efdbcb4d2e2fe59a7248589185ff9be15cb3a5e43b37c",
+  "bytes": 199494
+ },
+ {
+  "id": "od-IN-07",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "od-IN/od-IN-07__shubh__noisy.wav",
+  "sha256": "dcd0a60e3c451431a906b417f6d62152244c52cc3c986463e3e340850e0a9bcf",
+  "bytes": 144806
+ },
+ {
+  "id": "od-IN-08",
+  "lang": "od-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "od-IN/od-IN-08__priya.wav",
+  "sha256": "fdb8d2e3e922650688490134adfe3b82b641734ac5881605ae765630a122db2d",
+  "bytes": 229600
+ },
+ {
+  "id": "od-IN-08",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "od-IN/od-IN-08__shubh.wav",
+  "sha256": "2850885fb9e89e6defa51a935e64734ff2c0e6fe511ca56d28e4d222e41d29ef",
+  "bytes": 184440
+ },
+ {
+  "id": "od-IN-08",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "od-IN/od-IN-08__shubh__noisy.wav",
+  "sha256": "05386715431c3ae3cbbce4cd2c76bd77ddf27bca5e3f841dac48872d34bd00ca",
+  "bytes": 133882
+ },
+ {
+  "id": "od-IN-09",
+  "lang": "od-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "od-IN/od-IN-09__priya.wav",
+  "sha256": "0d47db66252b0376a5f021a3267447225056a5f42f4d46de7df30a2f3f520d86",
+  "bytes": 207020
+ },
+ {
+  "id": "od-IN-09",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "od-IN/od-IN-09__shubh.wav",
+  "sha256": "9def7c17c962995b1a7669fa9994fb694eed3d441ede0efc0fcb8b818042333a",
+  "bytes": 207020
+ },
+ {
+  "id": "od-IN-09",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "od-IN/od-IN-09__shubh__noisy.wav",
+  "sha256": "551ec914c1a36740f9a5fd70974e14020e855a8deeb97726f4961d56d7f21f8d",
+  "bytes": 150266
+ },
+ {
+  "id": "od-IN-10",
+  "lang": "od-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "od-IN/od-IN-10__priya.wav",
+  "sha256": "6cf99d1fb5b04801be193cd4db668213144da5b21576e8861e121b2b2a28354b",
+  "bytes": 120466
+ },
+ {
+  "id": "od-IN-10",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "od-IN/od-IN-10__shubh.wav",
+  "sha256": "e49bce745f221dfbe6c39986d581ac280bd360f0e4f4c652eedc2a924dc5d650",
+  "bytes": 112940
+ },
+ {
+  "id": "od-IN-10",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "od-IN/od-IN-10__shubh__noisy.wav",
+  "sha256": "4f7817bc69d4b6102905bd799b3f9647aca0ebab1a188daa9c9d9ac84a66d312",
+  "bytes": 81998
+ },
+ {
+  "id": "od-IN-11",
+  "lang": "od-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "od-IN/od-IN-11__priya.wav",
+  "sha256": "5d0c5707efc0e65dc3d46fef8bb187fa6adf1917382e18957ca238286792d46d",
+  "bytes": 301100
+ },
+ {
+  "id": "od-IN-11",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "od-IN/od-IN-11__shubh.wav",
+  "sha256": "269b27866db61f0e56127188b226bea32548b62166141ee8a5227104f4b2ac55",
+  "bytes": 225836
+ },
+ {
+  "id": "od-IN-11",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "od-IN/od-IN-11__shubh__noisy.wav",
+  "sha256": "0a76a85329609fbf602e04dcfc6def45df626d18b2fcd1430de3e3aceefe018f",
+  "bytes": 163918
+ },
+ {
+  "id": "od-IN-12",
+  "lang": "od-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "od-IN/od-IN-12__priya.wav",
+  "sha256": "525f515d244224e0db8657f07aec8ac7c7450e677196ed09990a999391e2a630",
+  "bytes": 184440
+ },
+ {
+  "id": "od-IN-12",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "od-IN/od-IN-12__shubh.wav",
+  "sha256": "c22fcafdb5e6e17cf5bcabf8af4afadcc670adecde7c6b1cd0d01d6efdff6930",
+  "bytes": 109176
+ },
+ {
+  "id": "od-IN-12",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "od-IN/od-IN-12__shubh__noisy.wav",
+  "sha256": "d86d2e478012c9743b3f1645a50e55399249a8c141cc741845d1447971a84378",
+  "bytes": 79270
+ },
+ {
+  "id": "od-IN-13",
+  "lang": "od-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "od-IN/od-IN-13__priya.wav",
+  "sha256": "ab7c73a8fac519cd3cbba22717e39f00fab1aed99b466eea8969c714231f2c1c",
+  "bytes": 165624
+ },
+ {
+  "id": "od-IN-13",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "od-IN/od-IN-13__shubh.wav",
+  "sha256": "4c7d20b5e240e0f5c771d99af0c1ccf5b3a756c4141c25266f93e6d2ae49dc92",
+  "bytes": 184440
+ },
+ {
+  "id": "od-IN-13",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "od-IN/od-IN-13__shubh__noisy.wav",
+  "sha256": "7ec6082b12263f208af5b48415ff05744c3e1abb62fe623b0cd9fb11ae2383d6",
+  "bytes": 133882
+ },
+ {
+  "id": "od-IN-14",
+  "lang": "od-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "od-IN/od-IN-14__priya.wav",
+  "sha256": "34a5daefe237c7f92eb89e5620ab9549effd49aae51e17c5883efa772aab2ed9",
+  "bytes": 489260
+ },
+ {
+  "id": "od-IN-14",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "od-IN/od-IN-14__shubh.wav",
+  "sha256": "a10f5a457dc67d53ee2a6819ba73084dccce618ab7847e5b27ea241970d25a33",
+  "bytes": 421522
+ },
+ {
+  "id": "od-IN-14",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "od-IN/od-IN-14__shubh__noisy.wav",
+  "sha256": "134b6a4cfc1c4142e5705bba6998b47772e005db0bab530bbab156cefcd7497a",
+  "bytes": 305914
+ },
+ {
+  "id": "od-IN-15",
+  "lang": "od-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "od-IN/od-IN-15__priya.wav",
+  "sha256": "53cf2df7c8366edc4b91c7766fa54a8504690b0d7c2dd027e4288be75a1bbbac",
+  "bytes": 75308
+ },
+ {
+  "id": "od-IN-15",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "od-IN/od-IN-15__shubh.wav",
+  "sha256": "c26b0e4a103710e27a9404109a81a7f250980212542de2a642e4fbf6a0552303",
+  "bytes": 60256
+ },
+ {
+  "id": "od-IN-15",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "od-IN/od-IN-15__shubh__noisy.wav",
+  "sha256": "b0638ab93189ea980e28c323d53b3a22b521387ef329b27774cf9255c5508b01",
+  "bytes": 43770
+ },
+ {
+  "id": "od-IN-16",
+  "lang": "od-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "od-IN/od-IN-16__priya.wav",
+  "sha256": "b55df96671a0ff9e8b55c718bb807261dd06304bf071710fb6b1900b082d65ad",
+  "bytes": 154336
+ },
+ {
+  "id": "od-IN-16",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "od-IN/od-IN-16__shubh.wav",
+  "sha256": "156bb9a6d85299bb6351204720c1d27e5887fbf97b102d8035a666983069e061",
+  "bytes": 165624
+ },
+ {
+  "id": "od-IN-16",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "od-IN/od-IN-16__shubh__noisy.wav",
+  "sha256": "2b59abc28e009a6d4055301b8d41953972746df8037ae12a8aec8c23682a7d27",
+  "bytes": 120230
+ },
+ {
+  "id": "od-IN-17",
+  "lang": "od-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "od-IN/od-IN-17__priya.wav",
+  "sha256": "8ea574738bed900f530b3d9c90c55befd4493ee749a6ea39754505ce4bcd776d",
+  "bytes": 259704
+ },
+ {
+  "id": "od-IN-17",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "od-IN/od-IN-17__shubh.wav",
+  "sha256": "a0288522d8c455f4384083b1a404269a11da7224baf86a9b0886f78658d07762",
+  "bytes": 218310
+ },
+ {
+  "id": "od-IN-17",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "od-IN/od-IN-17__shubh__noisy.wav",
+  "sha256": "9b12488a11e3480a03572e3f6a8bde9538396494ad477290ddf81508958eff9a",
+  "bytes": 158458
+ },
+ {
+  "id": "od-IN-18",
+  "lang": "od-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "od-IN/od-IN-18__priya.wav",
+  "sha256": "d5253f0b63ac22441215d395488b1430d4f0997199c55724bc41c1ea4d3004f0",
+  "bytes": 169388
+ },
+ {
+  "id": "od-IN-18",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "od-IN/od-IN-18__shubh.wav",
+  "sha256": "a973e45d9af1895394d1402fbf848584439f7ad0299ef488783948adb63cbe6d",
+  "bytes": 124230
+ },
+ {
+  "id": "od-IN-18",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "od-IN/od-IN-18__shubh__noisy.wav",
+  "sha256": "afc60078ac4c63c0dfaddadcd753fdd0eeb4dee742806e7e33704388c739f328",
+  "bytes": 90194
+ },
+ {
+  "id": "od-IN-19",
+  "lang": "od-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "od-IN/od-IN-19__priya.wav",
+  "sha256": "c19885800f134d4bc69b33e1acf6629d98381394040d1d1d539cebae5f1dee37",
+  "bytes": 191968
+ },
+ {
+  "id": "od-IN-19",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "od-IN/od-IN-19__shubh.wav",
+  "sha256": "52524128f399567fcb5bd3544af0a6384bde2ba5554c34aaa928150baa4e0dea",
+  "bytes": 176914
+ },
+ {
+  "id": "od-IN-19",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "od-IN/od-IN-19__shubh__noisy.wav",
+  "sha256": "e28dacfb381f397680048d88d33b01a2db61b823829b975ce92d1808c0bbb2f7",
+  "bytes": 128422
+ },
+ {
+  "id": "od-IN-20",
+  "lang": "od-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "od-IN/od-IN-20__priya.wav",
+  "sha256": "6bf6cf5f472bf52ebc4d87c06c77f156840a276370137d85a4d280c9e1c253fd",
+  "bytes": 195730
+ },
+ {
+  "id": "od-IN-20",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "od-IN/od-IN-20__shubh.wav",
+  "sha256": "8e58a09f20abf4b4503bae1717e26ed8beee24620c03bd9b11503c7dc0fac974",
+  "bytes": 158098
+ },
+ {
+  "id": "od-IN-20",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "od-IN/od-IN-20__shubh__noisy.wav",
+  "sha256": "680094af59e494971ec31a3ebcd14c0a0f281252a2e4ce007bd13ab70ce3b344",
+  "bytes": 114766
+ },
+ {
+  "id": "od-IN-21",
+  "lang": "od-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "od-IN/od-IN-21__priya.wav",
+  "sha256": "16777ddbe17262da26ae68c8692c275e8c59a328bf440375b7bc4db20fcc67aa",
+  "bytes": 188204
+ },
+ {
+  "id": "od-IN-21",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "od-IN/od-IN-21__shubh.wav",
+  "sha256": "b42fba2e56441b0781bf7ebf7559e0421ca4d99481cc8d6540acac041d2c6475",
+  "bytes": 154336
+ },
+ {
+  "id": "od-IN-21",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "od-IN/od-IN-21__shubh__noisy.wav",
+  "sha256": "ffa6501aa4fc49b91cbde64d62ae3ffc34990015046069bb40008456348174d5",
+  "bytes": 112038
+ },
+ {
+  "id": "od-IN-22",
+  "lang": "od-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "od-IN/od-IN-22__priya.wav",
+  "sha256": "70d5c5f6ee4435af4c0322d0efc87e19cfd34e19b3bf86d267925da4f037756b",
+  "bytes": 214546
+ },
+ {
+  "id": "od-IN-22",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "od-IN/od-IN-22__shubh.wav",
+  "sha256": "dd74cf27bac3a769980cb093ffb8a2b899f501376fd093462ed64af158d2313b",
+  "bytes": 180678
+ },
+ {
+  "id": "od-IN-22",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "od-IN/od-IN-22__shubh__noisy.wav",
+  "sha256": "2920d98f7cb86ed29bb8e2b277d18248e5f6346cac3c050bbff9b94567340705",
+  "bytes": 131154
+ },
+ {
+  "id": "od-IN-23",
+  "lang": "od-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "od-IN/od-IN-23__priya.wav",
+  "sha256": "80a924d9544b500a710ab5d29526a2e34927737952c9eb8b3e36d9d4fc61ebf0",
+  "bytes": 263468
+ },
+ {
+  "id": "od-IN-23",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "od-IN/od-IN-23__shubh.wav",
+  "sha256": "cbce1353e1f2fb05492c6ab86139f665339c05f626dfad27e08eb14de0ddb614",
+  "bytes": 327442
+ },
+ {
+  "id": "od-IN-23",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "od-IN/od-IN-23__shubh__noisy.wav",
+  "sha256": "3f09e15f3825f9c67bdcca485145db7ba5e3b4de4c19444a268f5356f446fd83",
+  "bytes": 237646
+ },
+ {
+  "id": "od-IN-24",
+  "lang": "od-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "od-IN/od-IN-24__priya.wav",
+  "sha256": "a5ab701cd0d3f46655a785533819d782db9bf54e6a9517585559f2ece1d3ce7a",
+  "bytes": 105414
+ },
+ {
+  "id": "od-IN-24",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "od-IN/od-IN-24__shubh.wav",
+  "sha256": "0533f6af30ea3220b9023c2481b2031b5e048e7a3f1851c4a2f7ffa799026868",
+  "bytes": 75308
+ },
+ {
+  "id": "od-IN-24",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "od-IN/od-IN-24__shubh__noisy.wav",
+  "sha256": "2e300fac15d21c352521cd30854e8bc8ab1aa234c4b98a705729bb06246fe003",
+  "bytes": 54694
+ },
+ {
+  "id": "od-IN-25",
+  "lang": "od-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "od-IN/od-IN-25__priya.wav",
+  "sha256": "3fea476b9bd602574db035f8557143283045d11903c6056d05c9e89b18c083fc",
+  "bytes": 131756
+ },
+ {
+  "id": "od-IN-25",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "od-IN/od-IN-25__shubh.wav",
+  "sha256": "f31da1b9b5e76533826beff9fc30f693473499222a5ace09ac154bf0dcf13615",
+  "bytes": 86598
+ },
+ {
+  "id": "od-IN-25",
+  "lang": "od-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "od-IN/od-IN-25__shubh__noisy.wav",
+  "sha256": "d374ecf1f2205335efb89c6a78f3a43bfbc00bf060d049ac228c928df9fda48a",
+  "bytes": 62886
+ },
+ {
+  "id": "ta-IN-01",
+  "lang": "ta-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "ta-IN/ta-IN-01__priya.wav",
+  "sha256": "f7c7cb18bc78286688dae6aca33c323e0e4dd7f948184c7a1594a3d129aa3ed5",
+  "bytes": 301100
+ },
+ {
+  "id": "ta-IN-01",
+  "lang": "ta-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "ta-IN/ta-IN-01__shubh.wav",
+  "sha256": "ffcbc4ceb612987c6a484d453de7a674329fa3add317232607779df59f69497a",
+  "bytes": 282284
+ },
+ {
+  "id": "ta-IN-01",
+  "lang": "ta-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "ta-IN/ta-IN-01__shubh__noisy.wav",
+  "sha256": "46ce25a7ca06e894ddbb2098217582f9393e4ceb23d02747e707f0b0bf708a63",
+  "bytes": 204878
+ },
+ {
+  "id": "ta-IN-02",
+  "lang": "ta-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "ta-IN/ta-IN-02__priya.wav",
+  "sha256": "b180910070727750544c84630ea8c8cbe929409b5b3e43f5e0c678b2c8ab5cef",
+  "bytes": 218310
+ },
+ {
+  "id": "ta-IN-02",
+  "lang": "ta-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "ta-IN/ta-IN-02__shubh.wav",
+  "sha256": "012a3d673e89eef480386cc75dda38a99993c37f922480d2e6e2009e47d67c12",
+  "bytes": 184440
+ },
+ {
+  "id": "ta-IN-02",
+  "lang": "ta-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "ta-IN/ta-IN-02__shubh__noisy.wav",
+  "sha256": "357a3c4062d6f94e1cce6ca40d5fa2734f086973567acbb956d78dd84f1682ca",
+  "bytes": 133882
+ },
+ {
+  "id": "ta-IN-03",
+  "lang": "ta-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "ta-IN/ta-IN-03__priya.wav",
+  "sha256": "5ffb7bcc656bf0dce2de9f0d8eb43bc9d36014c6629c5620144938f34b1d391a",
+  "bytes": 154336
+ },
+ {
+  "id": "ta-IN-03",
+  "lang": "ta-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "ta-IN/ta-IN-03__shubh.wav",
+  "sha256": "360a8cacbc920b0ee857bada2e71496c414b90542f70247af93fa7ed6b2a6ca5",
+  "bytes": 124230
+ },
+ {
+  "id": "ta-IN-03",
+  "lang": "ta-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "ta-IN/ta-IN-03__shubh__noisy.wav",
+  "sha256": "3f7d47a697499f1ca1866144e7663163f1fa87d4a9df0e3a265740fc7c645dcd",
+  "bytes": 90194
+ },
+ {
+  "id": "ta-IN-04",
+  "lang": "ta-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "ta-IN/ta-IN-04__priya.wav",
+  "sha256": "02b29ba2445d8b87b690c1cb1e30af977b2b941d09434958f15d903ee7c1ebdb",
+  "bytes": 116704
+ },
+ {
+  "id": "ta-IN-04",
+  "lang": "ta-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "ta-IN/ta-IN-04__shubh.wav",
+  "sha256": "1548ff707e7563be7000ba2ed87c80311b21c83936f7df0033951bddf7973ab1",
+  "bytes": 94124
+ },
+ {
+  "id": "ta-IN-04",
+  "lang": "ta-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "ta-IN/ta-IN-04__shubh__noisy.wav",
+  "sha256": "9a99a9a28894554edbe3790a052884831587bdc9880a1174d1a763f1e379f5b1",
+  "bytes": 68346
+ },
+ {
+  "id": "ta-IN-05",
+  "lang": "ta-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "ta-IN/ta-IN-05__priya.wav",
+  "sha256": "cc4683db1fe222d3bc67e722b0fc7e8bff27cf7666ba98f20eb87bad76dc9732",
+  "bytes": 101650
+ },
+ {
+  "id": "ta-IN-05",
+  "lang": "ta-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "ta-IN/ta-IN-05__shubh.wav",
+  "sha256": "6621d61b02ca45acb9e6abe879630ed7ed90db3ae6ac29d7cf075e96e3cecf94",
+  "bytes": 71544
+ },
+ {
+  "id": "ta-IN-05",
+  "lang": "ta-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "ta-IN/ta-IN-05__shubh__noisy.wav",
+  "sha256": "ab09c5fad5ae940e9c3de07d98e2664e148a46451cb1eed9255ae92320226c16",
+  "bytes": 51962
+ },
+ {
+  "id": "ta-IN-06",
+  "lang": "ta-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "ta-IN/ta-IN-06__priya.wav",
+  "sha256": "2a330ccece0537780a0d337a005ad3b1df314e05848e545223e2ca020d4bb904",
+  "bytes": 146808
+ },
+ {
+  "id": "ta-IN-06",
+  "lang": "ta-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "ta-IN/ta-IN-06__shubh.wav",
+  "sha256": "1042e5213389d7465ff19d561ca811fd8c26cfe6949f587743c1e8d15e28f117",
+  "bytes": 127992
+ },
+ {
+  "id": "ta-IN-06",
+  "lang": "ta-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "ta-IN/ta-IN-06__shubh__noisy.wav",
+  "sha256": "1f2655815c62a163f50acc4c046eb784c385ef6ffdc008d64707929bd41f5de9",
+  "bytes": 92922
+ },
+ {
+  "id": "ta-IN-07",
+  "lang": "ta-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "ta-IN/ta-IN-07__priya.wav",
+  "sha256": "fc1c1ef1fb56657e4a72759bf571211d7f30252ca8bedf73a5a6af74eede25b6",
+  "bytes": 240888
+ },
+ {
+  "id": "ta-IN-07",
+  "lang": "ta-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "ta-IN/ta-IN-07__shubh.wav",
+  "sha256": "18331a945473dc100a7b930dda03a081de99c9e23af36e3bfe380496e342eb15",
+  "bytes": 203256
+ },
+ {
+  "id": "ta-IN-07",
+  "lang": "ta-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "ta-IN/ta-IN-07__shubh__noisy.wav",
+  "sha256": "84f9ecd033609b28be1f802128295b537626cc0b7de294cfde2967158a819fd6",
+  "bytes": 147534
+ },
+ {
+  "id": "ta-IN-08",
+  "lang": "ta-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "ta-IN/ta-IN-08__priya.wav",
+  "sha256": "69e062bbb7b48e6e784184d840239954526ce7905eb15dfbc5c91b3c14ca3288",
+  "bytes": 199494
+ },
+ {
+  "id": "ta-IN-08",
+  "lang": "ta-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "ta-IN/ta-IN-08__shubh.wav",
+  "sha256": "25d78ceb5038f8421a0077df39878b48d3167870d3a2c65816d6d88085d9afed",
+  "bytes": 173152
+ },
+ {
+  "id": "ta-IN-08",
+  "lang": "ta-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "ta-IN/ta-IN-08__shubh__noisy.wav",
+  "sha256": "e0dc8075b04b617addbbe9b3453419c1517347a1b8aba6a33b0cc11f60cc9816",
+  "bytes": 125690
+ },
+ {
+  "id": "ta-IN-09",
+  "lang": "ta-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "ta-IN/ta-IN-09__priya.wav",
+  "sha256": "6f7c1a56bbfc49f49afd2351f2c958895edc2762b912d4e89f3e1dd35fc0d1d7",
+  "bytes": 184440
+ },
+ {
+  "id": "ta-IN-09",
+  "lang": "ta-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "ta-IN/ta-IN-09__shubh.wav",
+  "sha256": "a6d1cc96f8fe493ebdb36775db9c6ee6f231a0a06104b48335b958745405dbb6",
+  "bytes": 154336
+ },
+ {
+  "id": "ta-IN-09",
+  "lang": "ta-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "ta-IN/ta-IN-09__shubh__noisy.wav",
+  "sha256": "f7e419d0f1215504a3c30058763e30d697aa2fed2a5c0defefe276ada5ca3aed",
+  "bytes": 112038
+ },
+ {
+  "id": "ta-IN-10",
+  "lang": "ta-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "ta-IN/ta-IN-10__priya.wav",
+  "sha256": "901326bd7b2694c3977694d4bb87c8eef6bc8fa6bf88055608375fd07b76ca78",
+  "bytes": 143046
+ },
+ {
+  "id": "ta-IN-10",
+  "lang": "ta-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "ta-IN/ta-IN-10__shubh.wav",
+  "sha256": "3b86fd182fb3c8813d0428a61ca39a35eeacba7b6a420d4123f827eba340699e",
+  "bytes": 143046
+ },
+ {
+  "id": "ta-IN-10",
+  "lang": "ta-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "ta-IN/ta-IN-10__shubh__noisy.wav",
+  "sha256": "3605ecad45dae185b85190192f2378b69f80991252fa3816dd79092ed3ca4072",
+  "bytes": 103846
+ },
+ {
+  "id": "ta-IN-11",
+  "lang": "ta-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "ta-IN/ta-IN-11__priya.wav",
+  "sha256": "b5449b591275171fa5abdc3190a8409a140aca23bd9fac0afe0b9dfea11d6cd8",
+  "bytes": 334968
+ },
+ {
+  "id": "ta-IN-11",
+  "lang": "ta-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "ta-IN/ta-IN-11__shubh.wav",
+  "sha256": "8cf5e5b0a39a74461b4354ae935e4fc745fadc66f7ae8246dbbda32a1cf42b3a",
+  "bytes": 270994
+ },
+ {
+  "id": "ta-IN-11",
+  "lang": "ta-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "ta-IN/ta-IN-11__shubh__noisy.wav",
+  "sha256": "018df1183798731188eca48259c3dd7d76f7b20d2f709998b9bc1299dbe0bf33",
+  "bytes": 196686
+ },
+ {
+  "id": "ta-IN-12",
+  "lang": "ta-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "ta-IN/ta-IN-12__priya.wav",
+  "sha256": "787720c6f5c4fb15b8067fca4af6f7c18970390e82834c0d8ba5ed5085e7b116",
+  "bytes": 169388
+ },
+ {
+  "id": "ta-IN-12",
+  "lang": "ta-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "ta-IN/ta-IN-12__shubh.wav",
+  "sha256": "1b7a2a61e9b998ee2424c0f7604197e3c4e5d6de0b525ee578cb9259bb36ff97",
+  "bytes": 143046
+ },
+ {
+  "id": "ta-IN-12",
+  "lang": "ta-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "ta-IN/ta-IN-12__shubh__noisy.wav",
+  "sha256": "a16d7342fb62623d4b622749b9e39182c7e4911476c5228557d6c68bf94c5fb2",
+  "bytes": 103846
+ },
+ {
+  "id": "ta-IN-13",
+  "lang": "ta-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "ta-IN/ta-IN-13__priya.wav",
+  "sha256": "27a2d8d38127c267a67593efbe74b2a18e0186fad31909103bd54522382ad5e5",
+  "bytes": 173152
+ },
+ {
+  "id": "ta-IN-13",
+  "lang": "ta-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "ta-IN/ta-IN-13__shubh.wav",
+  "sha256": "3b9a6758784ef1e0e64ed32fdd8f0aa9f140e628a478812accfd749741caf543",
+  "bytes": 180678
+ },
+ {
+  "id": "ta-IN-13",
+  "lang": "ta-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "ta-IN/ta-IN-13__shubh__noisy.wav",
+  "sha256": "79f814c25679bf5721297acfd86a5a67863b4a3b55a999eedc84772454d168b8",
+  "bytes": 131154
+ },
+ {
+  "id": "ta-IN-14",
+  "lang": "ta-IN",
+  "speaker": "priya",
+  "condition": "clean",
+  "file": "ta-IN/ta-IN-14__priya.wav",
+  "sha256": "fd47a4592b27f5b0eb58506fb00cfa33bd2f33a48c03642a1aad3c733ea4e736",
+  "bytes": 413996
+ },
+ {
+  "id": "ta-IN-14",
+  "lang": "ta-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "ta-IN/ta-IN-14__shubh.wav",
+  "sha256": "013618ed8308c9dc7712db8a2378d27d32d82fc3ecd5b3a616eeda040aef8d0c",
+  "bytes": 432812
+ },
+ {
+  "id": "ta-IN-14",
+  "lang": "ta-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "ta-IN/ta-IN-14__shubh__noisy.wav",
+  "sha256": "0e43b6586d31df951f692f6432836e396a9b2416ed6463a343939698d8815e2a",
+  "bytes": 314106
+ },
+ {
+  "id": "ta-IN-15",
+  "lang": "ta-IN",
+  "speaker": "shubh",
+  "condition": "clean",
+  "file": "ta-IN/ta-IN-15__shubh.wav",
+  "sha256": "2822659451d919778f83e2bd55f9435df5cece373a81a71e857ffb42b3c16f7e",
+  "bytes": 79072
+ },
+ {
+  "id": "ta-IN-15",
+  "lang": "ta-IN",
+  "speaker": "shubh",
+  "condition": "noisy",
+  "file": "ta-IN/ta-IN-15__shubh__noisy.wav",
+  "sha256": "c3ffbbcc30c831fff9c8ffbf202ec66d10377ebfb8f00b5b58eafa42f6052c59",
+  "bytes": 57426
+ }
+]

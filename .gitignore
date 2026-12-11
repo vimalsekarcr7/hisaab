@@ -30,3 +30,8 @@ mobile/android/app/src/main/res/xml/config.xml
 *.apk
 *.keystore
 *.jks
+
+# accuracy eval: synthetic audio + on-disk caches (manifest and results are committed)
+eval/audio/*/
+eval/audio/*.wav
+eval/cache/
