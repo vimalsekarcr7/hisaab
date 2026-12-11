@@ -1,0 +1,44 @@
+/* welfare-reg: government registration helper (e-Shram, construction welfare board). Prefix wr-. Tokens only. */
+.wr-verify{display:inline-block;font-size:12px;font-weight:700;color:var(--amber-ink);border:1.5px solid var(--amber-ink);border-radius:999px;padding:1px 8px;margin-left:4px}
+.wr-banner{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin:0 0 12px;padding:10px 14px;text-align:left;font-weight:700;font-size:var(--t-b);line-height:1.35;border-radius:var(--r-md);border:2px solid var(--amber-ink);background:var(--marigold-tint);color:var(--amber-ink)}
+.wr-banner.urgent{border-color:var(--signal);background:var(--signal-tint);color:var(--signal-ink)}
+.wr-entry{margin:10px 0}
+.wr-next{border-color:var(--tarp);background:var(--tarp-tint)}
+.wr-next h2{margin:0 0 6px}
+.wr-next-text{font-size:var(--t-m);font-weight:700;color:var(--ink);margin:0 0 8px}
+.wr-days .lbl{color:var(--ink-2);font-weight:700}
+.wr-big{font-size:var(--t-num);line-height:1.1;color:var(--tarp)}
+.wr-prog{height:16px;border-radius:999px;background:var(--surface);border:2px solid var(--line);overflow:hidden;margin:8px 0}
+.wr-prog i{display:block;height:100%;background:var(--paid)}
+.wr-good{color:var(--paid);font-weight:700;font-size:19px;margin:6px 0}
+.wr-warn{color:var(--amber-ink);font-weight:700;font-size:19px;margin:6px 0}
+.wr-agerow{display:flex;gap:10px;align-items:stretch;margin-bottom:8px}
+.wr-agerow .input{flex:0 0 96px;min-height:56px}
+.wr-go{flex:1;font-size:16px}
+.wr-q-label{margin:10px 0 4px;font-weight:700}
+.wr-yn{display:flex;gap:8px;margin-bottom:6px}
+.wr-yn .chip{margin:0;min-width:96px;justify-content:center}
+.wr-yn .chip.on{background:var(--tarp);color:#fff;border-color:var(--tarp-deep)}
+.wr-checks{list-style:none;padding:0;margin:10px 0}
+.wr-checks li{display:flex;align-items:flex-start;gap:10px;min-height:40px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.wr-ok{color:var(--paid)}.wr-bad{color:var(--signal)}.wr-q{color:var(--amber-ink)}
+.wr-verdict{font-weight:800;font-size:var(--t-b);margin:8px 0}
+.wr-v-likely{color:var(--paid)}.wr-v-maybe{color:var(--amber-ink)}.wr-v-no{color:var(--signal-ink)}
+.wr-steps{list-style:none;padding:0;margin:0 0 8px}
+.wr-steps li{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.wr-steps p{margin:2px 0 0}
+.wr-check{display:flex;align-items:flex-start;gap:12px;min-height:48px;padding:8px 0}
+.wr-check input{width:28px;height:28px;flex:0 0 28px}
+.wr-link{margin:8px 0}
+.wr-gap{margin-top:10px}
+.wr-pill{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:999px;font-weight:700;font-size:var(--t-s);border:2px solid var(--line)}
+.wr-ok-pill{background:var(--paid-tint);color:var(--paid);border-color:var(--paid)}
+.wr-warn-pill{background:var(--marigold-tint);color:var(--amber-ink);border-color:var(--amber-ink)}
+.wr-bad-pill{background:var(--signal-tint);color:var(--signal-ink);border-color:var(--signal)}
+.wr-none-pill{background:var(--concrete);color:var(--ink-2)}
+.wr-status h3{margin:0 0 8px}
+.wr-sum{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.wr-form .input{margin-bottom:8px}
+.wr-foot{margin:8px 0 24px}
+.wr-mine{padding-bottom:6px}
+.wr-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

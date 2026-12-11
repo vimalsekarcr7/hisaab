@@ -120,6 +120,10 @@ def match(text: str) -> Optional[dict]:
         if _hit(n, toks, INJURY_LIST):
             return {"tool": "list_injuries", "args": {}}
         return {"tool": "open_injury_form", "args": {}}
+    from . import welfare_reg_voice  # welfare-reg: registration status / start phrases come first
+    r = welfare_reg_voice.match(text)
+    if r:
+        return r
     if _hit(n, toks, BENEFITS):
         if _hit(n, toks, BENEFIT_GUIDE):
             return {"tool": "open_benefit_guide", "args": {}}

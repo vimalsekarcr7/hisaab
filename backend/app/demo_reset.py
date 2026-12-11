@@ -12,7 +12,8 @@ log = logging.getLogger("hisaab")
 
 LOCK_KEY = 727275          # same advisory lock as the boot seed
 # tables holding the demo worker's own rows (children are cleared first, see _clear)
-_BY_WORKER = ("injuries", "welfare_work_types", "witnesses", "gang_members", "worker_flags",
+_BY_WORKER = ("injuries", "welfare_work_types", "welfare_regs", "wreg_reminders",  # welfare-reg:
+               "witnesses", "gang_members", "worker_flags",
               "casework_access_log", "wa_reminders", "wa_link_codes", "wa_setpin_links",
               "engagements", "evidence", "cases", "agent_sessions", "entries")
 

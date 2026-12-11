@@ -17,7 +17,8 @@ const PRECACHE = [
   // cached at runtime on first online load)
   '/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png',
   '/css/features/evidence.css', '/css/features/gang.css', '/css/features/identity.css', '/css/features/langdetect.css', '/css/features/ledger.css',
-  '/css/features/offline.css', '/css/features/voice-agent.css', '/css/features/welfare.css', '/css/features/whatsapp.css',
+  '/css/features/offline.css', '/css/features/voice-agent.css', '/css/features/welfare.css', '/css/features/welfare-reg.css', '/js/features/welfare-reg.js', '/js/features/welfare-reg-strings.js', // welfare-reg:
+   '/css/features/whatsapp.css',
   '/css/features/witness.css', '/css/legal.css', '/css/styles.css', '/css/tokens.css', '/privacy.html', '/terms.html', '/data-deletion.html',
   '/img/hero-worker.svg', '/img/setup-pair.svg', '/img/empty-ledger.svg', '/js/legal.js', '/js/features/hardening.js', '/js/api.js', '/js/app.js', '/js/core.js', '/js/evidence/media.js',
   '/js/evidence/strings.js', '/js/evidence/witness.js', '/js/features/casework.js', '/js/features/evidence.js',

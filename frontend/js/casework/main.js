@@ -1,5 +1,6 @@
 // Caseworker dashboard (owned by the casework agent). Plain ES module, no build step.
 // API: backend/app/routes/casework.py (guarded by auth.require_caseworker). Login: POST /api/identity/caseworker/login.
+import './welfare-reg.js'; // welfare-reg: adds a registration column to the workers table
 const root = document.getElementById('casework-root');
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
