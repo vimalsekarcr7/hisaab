@@ -102,8 +102,9 @@ export function register(app) {
     if (va.hintShown || !showOrb() || state.screen !== 'home' || app.store.get('hisaab_va_hint')) return;
     va.hintShown = true; app.store.set('hisaab_va_hint', '1');
     hint.textContent = T('va_hint'); hint.hidden = false;
-    const hide = () => { hint.hidden = true; };
-    hint.onclick = hide; setTimeout(hide, 14000);
+    const hide = () => { hint.hidden = true; document.removeEventListener('pointerdown', hide, true); };
+    // polish: shorter, and any tap anywhere closes it so it never covers the buttons
+    hint.onclick = hide; setTimeout(hide, 6000); setTimeout(() => document.addEventListener('pointerdown', hide, true), 0);
   }
 
   function openSheet() {

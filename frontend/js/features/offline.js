@@ -193,7 +193,10 @@ export function register(app) {
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); off.deferredInstall = e; if (state.screen === 'install') app.render(); });
   window.addEventListener('appinstalled', () => { off.deferredInstall = null; app.toast('✓ ' + T('inst_ok'), 'ok'); if (state.screen === 'install') app.render(); });
 
-  app.slots.moreItems.push({ id: 'install', icon: '📲', labelKey: 'inst_title', screen: 'install' });
+  // polish: no 'Install Hisaab' row when already running as the Android app or an installed PWA
+  const installedApp = !!(window.Capacitor && (window.Capacitor.isNativePlatform ? window.Capacitor.isNativePlatform() : true))
+    || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  if (!installedApp) app.slots.moreItems.push({ id: 'install', icon: '📲', labelKey: 'inst_title', screen: 'install' });
   app.screens.install = () => {
     let body;
     if (standalone()) body = `<div class="inst-done">✅ ${esc(T('inst_done'))}</div>`;
