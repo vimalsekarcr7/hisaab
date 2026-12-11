@@ -14,6 +14,7 @@ from typing import List, Optional
 
 from . import db
 from .identity_notice import NOTICE
+from . import languages  # lang: registry + fallback chain
 
 log = logging.getLogger("hisaab.identity")
 
@@ -414,10 +415,10 @@ def seed_identity() -> None:
 # ------------------------------------------------------------------ privacy notice (spoken + shown)
 
 def notice_text(lang: str) -> str:
-    n = NOTICE.get(lang) or NOTICE["en-IN"]
+    n = languages.pick(NOTICE, lang, NOTICE["en-IN"])  # lang:
     return " ".join([n["intro"]] + [n["items"][p] for p in PURPOSES] + [n["withdraw"]])
 
 
 def notice_payload() -> dict:
     return {"version": NOTICE_VERSION, "purposes": list(PURPOSES), "defaults": DEFAULT_CONSENT,
-            "languages": NOTICE}
+            "languages": {**NOTICE, **{c: languages.pick(NOTICE, c, NOTICE["en-IN"]) for c in languages.NEW_CODES}}}  # lang: +mr, gu, pa, as

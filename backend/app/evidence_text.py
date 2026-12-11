@@ -1,4 +1,6 @@
 """Spoken and printed strings of the evidence feature, in the 8 worker languages."""
+from . import languages  # lang: registry + fallback chain
+
 LANGS = ("hi-IN", "bn-IN", "od-IN", "ta-IN", "te-IN", "kn-IN", "ml-IN", "en-IN")
 
 
@@ -103,10 +105,10 @@ LABELS = {
 
 def say(key: str, lang: str, **vars) -> str:
     table = SPEAK[key]
-    text = table.get(lang) or table["en-IN"]
+    text = languages.pick(table, lang, table["en-IN"])  # lang: lang -> hi -> en
     return text.format(**vars) if vars else text
 
 
 def label(key: str, lang: str) -> str:
     table = LABELS[key]
-    return table.get(lang) or table["en-IN"]
+    return languages.pick(table, lang, table["en-IN"])  # lang:

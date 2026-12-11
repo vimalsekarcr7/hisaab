@@ -19,12 +19,13 @@ import httpx
 
 from . import usage  # hardening: metering, quotas, circuit breaker
 from .config import settings
+from . import languages  # lang: registry (TTS support, speakers)
 
 BASE_URL = "https://api.sarvam.ai"
 TIMEOUT = httpx.Timeout(45.0, connect=10.0)
 
 # Language codes Sarvam TTS accepts (all worker + official languages we use).
-TTS_LANGS = {"hi-IN", "bn-IN", "od-IN", "en-IN", "kn-IN", "te-IN", "ta-IN", "ml-IN"}
+TTS_LANGS = set(languages.TTS_CODES)   # lang: from the registry (docs.sarvam.ai, 2026-12-11)
 
 
 # Lets one caller (the voice agent) run other modules' chat calls on a faster model without
@@ -130,9 +131,11 @@ def translate(text: str, source: str, target: str) -> str:
 def tts(text: str, language: str) -> str:
     """Text to speech. Returns base64 WAV audio."""
     headers = _headers(json_body=True)
+    if language in languages.BY_CODE and language not in TTS_LANGS:   # lang: no Bulbul voice (e.g. Assamese)
+        raise SarvamError(f"Sarvam TTS has no voice for {language}")   # callers fall back to browser speech
     lang = language if language in TTS_LANGS else "hi-IN"
     payload = {"text": text[:2500], "language_code": lang, "model": settings.tts_model,
-               "speaker": settings.tts_speaker}
+               "speaker": languages.SPEAKER.get(lang) or settings.tts_speaker}
     body = _post("/text-to-speech", kind="tts", units=len(payload["text"]), headers=headers, json=payload)
     audios = body.get("audios") or []
     if not audios:

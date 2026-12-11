@@ -20,6 +20,7 @@ from datetime import date
 from typing import Optional
 
 from . import agent_tools, extractor, i18n, sarvam
+from . import languages  # lang: registry + fallback chain
 from . import voice_correction as vc
 from . import voice_agent_routes as vroutes  # polish
 from .voice_correction_text import FIX_EXAMPLES, FIX_TITLE
@@ -754,9 +755,7 @@ GROUP_TITLES = {
     "other": {"hi-IN": "और भी", "bn-IN": "আরও", "od-IN": "ଅଧିକ", "ta-IN": "மேலும்", "te-IN": "మరిన్ని", "kn-IN": "ಇನ್ನಷ್ಟು", "ml-IN": "കൂടുതൽ", "en-IN": "More"},
 }
 
-_SCRIPT = {"hi-IN": (0x0900, 0x097F), "bn-IN": (0x0980, 0x09FF), "od-IN": (0x0B00, 0x0B7F),
-           "ta-IN": (0x0B80, 0x0BFF), "te-IN": (0x0C00, 0x0C7F), "kn-IN": (0x0C80, 0x0CFF),
-           "ml-IN": (0x0D00, 0x0D7F)}
+_SCRIPT = dict(languages.SCRIPT)   # lang: from the registry
 
 
 def _in_script(s: str, lang: str) -> bool:
@@ -792,8 +791,8 @@ def help_examples(lang: str) -> list:
             continue
         groups.setdefault(group_of(t), []).append({"tool": t.name, "confirm": t.confirm,
                                                    "examples": ex[:3]})
-    groups["fix"] = [{"tool": "correction", "confirm": False, "examples": list(FIX_EXAMPLES[lang])}]   # voice-accuracy
-    return [{"group": g, "title": GROUP_TITLES[g].get(lang, GROUP_TITLES[g]["en-IN"]), "tools": groups[g]}
+    groups["fix"] = [{"tool": "correction", "confirm": False, "examples": list(languages.pick(FIX_EXAMPLES, lang, FIX_EXAMPLES["hi-IN"]))}]   # voice-accuracy
+    return [{"group": g, "title": languages.pick(GROUP_TITLES[g], lang, GROUP_TITLES[g]["en-IN"]), "tools": groups[g]}
             for g in GROUPS if g in groups]
 
 

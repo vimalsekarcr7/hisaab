@@ -64,7 +64,7 @@ export function register(app) {
   }
   function detailsScreen() {
     const s = state.setup;
-    const cities = CITIES.map((c) => `<button class="opt" data-action="setup-city" data-city="${c.name}" aria-pressed="${c.name === s.city}">${esc(c.names[state.lang])}<small>${esc(c.name !== c.names[state.lang] ? c.name : '')}</small></button>`).join('');
+    const cities = CITIES.map((c) => `<button class="opt" data-action="setup-city" data-city="${c.name}" aria-pressed="${c.name === s.city}">${esc(c.names[state.lang] || c.names['hi-IN'])}<small>${esc(c.name !== (c.names[state.lang] || c.names['hi-IN']) ? c.name : '')}</small></button>`).join('');
     return `${back('notice')}<h2>📍 ${esc(T('choose_city'))}</h2><div class="opt-grid">${cities}</div>
     <h2>👤 ${esc(T('your_name'))}</h2>
     <input id="setup-name" class="input" value="${esc(s.name)}" placeholder="${esc(T('name_ph'))}" autocomplete="off" aria-label="${esc(T('your_name'))}">

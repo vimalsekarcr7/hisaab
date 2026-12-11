@@ -8,6 +8,11 @@ export const LANGS = [
   { code: 'kn-IN', label: 'ಕನ್ನಡ', short: 'ಕ' },
   { code: 'ml-IN', label: 'മലയാളം', short: 'മ' },
   { code: 'en-IN', label: 'English', short: 'EN' },
+  // lang: new languages (docs/dev/LANGUAGES.md). tts:false = no Sarvam voice, browser speech is used.
+  { code: 'mr-IN', label: 'मराठी', short: 'म', fallback: ['hi-IN', 'en-IN'] },
+  { code: 'gu-IN', label: 'ગુજરાતી', short: 'ગુ', fallback: ['hi-IN', 'en-IN'] },
+  { code: 'pa-IN', label: 'ਪੰਜਾਬੀ', short: 'ਪੰ', fallback: ['hi-IN', 'en-IN'] },
+  { code: 'as-IN', label: 'অসমীয়া', short: 'অ', tts: false, fallback: ['hi-IN', 'en-IN'] },
 ];
 
 export const CITIES = [
@@ -108,9 +113,16 @@ S.understanding['od-IN'] = 'ହିସାବ ବୁଝୁଛୁ…';
 // Feature modules add their own strings: addStrings({ key: { 'hi-IN': '…', … all 8 languages } }).
 export function addStrings(map) { for (const k in map) S[k] = { ...(S[k] || {}), ...map[k] }; }
 
+// lang: lookup chain. A language without its own text for a key falls back along its `fallback` list in LANGS
+// (new languages: Hindi, then English; the original eight: English), silently, so a strings file that
+// has no entry for a new language never shows a raw key.
+const CHAINS = {};
+export function chain(lang) { return CHAINS[lang] || (CHAINS[lang] = [lang, ...((LANGS.find((l) => l.code === lang) || {}).fallback || ['en-IN'])]); }
+export function pick(map, lang) { if (!map) return undefined; for (const c of chain(lang)) { if (map[c]) return map[c]; } return map['en-IN']; }
+
 export function t(key, lang, vars) {
   const e = S[key];
-  let s = (e && (e[lang] || e['en-IN'])) || key;
+  let s = (e && pick(e, lang)) || key;
   if (vars) for (const k in vars) s = s.replaceAll('{' + k + '}', vars[k]);
   return s;
 }

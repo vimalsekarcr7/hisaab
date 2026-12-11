@@ -6,7 +6,7 @@
 //    never for /api/health so the app can tell it is offline, never identity/casework data)
 //  - navigation with nothing cached: a tiny offline page
 // Bump VERSION to drop every old cache.
-const VERSION = 'v12';  // v5 legal; v6 theme; v7 proof; v8 rules; v9 claim; v10 welfare-reg; v11 access; v12 chain
+const VERSION = 'v13';  // v5 legal; v6 theme; v7 proof; v8 rules; v9 claim; v10 welfare-reg; v11 access; v12 chain; v13 languages
 const SHELL = 'hisaab-shell-' + VERSION;
 const API = 'hisaab-api-' + VERSION;
 const FONTS = 'hisaab-fonts-' + VERSION;
@@ -28,6 +28,10 @@ const PRECACHE = [
   '/js/features/whatsapp.js', '/js/hooks.js', '/js/i18n.js', '/js/mic.js', '/js/recorder.js', '/js/screens/complaint.js',
   '/js/screens/confirm.js', '/js/screens/home.js', '/js/screens/ledger.js', '/js/screens/more.js',
   '/js/screens/setup.js',
+  // lang: new-language strings (Marathi, Gujarati, Punjabi, Assamese)
+  '/js/lang/index.js', '/js/lang/core.js', '/js/lang/ledger.js', '/js/lang/gang.js', '/js/lang/identity.js',
+  '/js/lang/evidence.js', '/js/lang/welfare.js', '/js/lang/offline.js', '/js/lang/whatsapp.js', '/js/lang/casework.js',
+  '/js/lang/voiceagent.js', '/js/lang/hardening.js', '/js/lang/langdetect.js',
 ];
 
 const OFFLINE_HTML = `<!doctype html><html lang="hi"><head><meta charset="utf-8">

@@ -30,7 +30,7 @@ import httpx
 from . import access, audio, db, engagements, evidence as ev, hooks, identity, ledger, sarvam, usage, usage_text, voice_agent, wages  # hardening: +usage; access: +access
 from .config import settings
 from .voice_agent_text import tx
-from .whatsapp_text import LANG_ROWS, LANGS, wt
+from .whatsapp_text import ALL_LANGS, LANG_ROWS, LANG_ROWS_MORE, LANGS, MORE_ROW, wt  # lang: +ALL_LANGS, LANG_ROWS_MORE, MORE_ROW
 
 log = logging.getLogger("hisaab.whatsapp")
 
@@ -624,7 +624,10 @@ WHO_WORDS = {"who", "kaun", "कौन", "who am i", "switch"}
 NEW_WORDS = {"new", "naya", "नया"}
 LANG_NAMES_IN = {"hindi": "hi-IN", "bengali": "bn-IN", "bangla": "bn-IN", "odia": "od-IN", "oriya": "od-IN",
                  "tamil": "ta-IN", "telugu": "te-IN", "kannada": "kn-IN", "malayalam": "ml-IN",
-                 "english": "en-IN"}
+                 "english": "en-IN",
+                 "marathi": "mr-IN", "gujarati": "gu-IN", "punjabi": "pa-IN", "punjabi.": "pa-IN",
+                 "assamese": "as-IN", "asomiya": "as-IN", "bhojpuri": "hi-IN", "maithili": "hi-IN",
+                 "magahi": "hi-IN"}   # lang: new languages; Bhojpuri/Maithili/Magahi use the Hindi pipeline
 KIND_ORDER = ["upi_receipt", "site_board", "wage_slip", "attendance_register", "notice_board", "injury", "other"]
 
 
@@ -636,7 +639,7 @@ def _lang_from_text(text: str) -> Optional[str]:
     n = _cmd(text)
     if n.isdigit() and 1 <= int(n) <= len(LANG_ROWS):
         return LANG_ROWS[int(n) - 1][0]
-    for code, label in LANG_ROWS:
+    for code, label in LANG_ROWS + LANG_ROWS_MORE:   # lang:
         if n == _cmd(label):
             return code
     return LANG_NAMES_IN.get(n)
@@ -808,7 +811,12 @@ def _do_demo(conn, wa_id: str, st: dict) -> None:
 def _ask_language(wa_id: str) -> None:
     body = ("भाषा चुनें / Choose your language\n"
             "Hisaab app? Send: LINK 123456")
-    send_list(wa_id, body, "भाषा / Language", [(f"lang:{c}", label) for c, label in LANG_ROWS])
+    send_list(wa_id, body, "भाषा / Language", [(f"lang:{c}", label) for c, label in LANG_ROWS] + [MORE_ROW])  # lang: 9 rows
+
+
+def _ask_more_languages(wa_id: str) -> None:   # lang:
+    send_list(wa_id, "भाषा चुनें / Choose your language", "भाषा / Language",
+              [(f"lang:{c}", label) for c, label in LANG_ROWS_MORE])
 
 
 def _ask_consent(wa_id: str, lang: str) -> None:
@@ -846,7 +854,9 @@ def _onboard(conn, wa_id: str, st: dict, msg: dict, rid: Optional[str], text: st
     step, lang = ob["step"], ob.get("lang") or "hi-IN"
     if step == "lang":
         code = rid[5:] if rid and rid.startswith("lang:") else _lang_from_text(text)
-        if code not in LANGS:
+        if code == "more" or _cmd(text or "") in ("more", "और"):   # lang: second page of languages
+            return _ask_more_languages(wa_id)
+        if code not in ALL_LANGS:   # lang:
             return _ask_language(wa_id)
         ob.update(lang=code, step="consent")
         return _ask_consent(wa_id, code)

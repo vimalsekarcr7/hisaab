@@ -63,3 +63,21 @@ def test_rule_parser_overall_floor():
         allsc += _scores(lang)[1]
     agg = scoring.aggregate(allsc)
     assert agg["all_core"] >= 0.95, agg
+
+
+# lang: new languages (Marathi, Gujarati, Punjabi, Assamese: 5 utterances each) and the Bhojpuri/Maithili/Magahi rows
+# that go through the Hindi parser. Text only. Written while building the parser support, so this is a regression
+# floor (all 100%), not an out-of-sample accuracy estimate; see docs/dev/LANGUAGES.md.
+@pytest.mark.parametrize("lang", ["mr-IN", "gu-IN", "pa-IN", "as-IN", "hi-IN-dialect"])
+def test_new_language_goldset(lang):
+    import scoring
+    rows, sc = _scores(lang)
+    assert len(rows) >= 5
+    agg = scoring.aggregate(sc)
+    assert agg["entry_type"] == 1.0 and agg["amount"] == 1.0 and agg["hours"] == 1.0, agg
+    assert agg["hallucinated_amount"] == 0.0 and agg["contractor"] >= 0.8, agg
+
+
+def test_new_languages_are_not_in_the_published_eval_set():
+    import scoring
+    assert not set(scoring.NEW_LANGS) & set(scoring.LANGS)      # the 212-utterance eval numbers stay as measured

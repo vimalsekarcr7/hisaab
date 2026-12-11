@@ -8,6 +8,8 @@ export function register(app) {
   const L = (en, hi, bn, od, ta, te, kn, ml) => ({ 'en-IN': en, 'hi-IN': hi, 'bn-IN': bn, 'od-IN': od, 'ta-IN': ta, 'te-IN': te, 'kn-IN': kn, 'ml-IN': ml });
   const NAMES = { 'hi-IN': 'हिन्दी', 'bn-IN': 'বাংলা', 'od-IN': 'ଓଡ଼ିଆ', 'ta-IN': 'தமிழ்', 'te-IN': 'తెలుగు', 'kn-IN': 'ಕನ್ನಡ', 'ml-IN': 'മലയാളം', 'en-IN': 'English' };
   const EN_NAMES = { 'hi-IN': 'Hindi', 'bn-IN': 'Bengali', 'od-IN': 'Odia', 'ta-IN': 'Tamil', 'te-IN': 'Telugu', 'kn-IN': 'Kannada', 'ml-IN': 'Malayalam', 'en-IN': 'English' };
+  Object.assign(NAMES, { 'mr-IN': 'मराठी', 'gu-IN': 'ગુજરાતી', 'pa-IN': 'ਪੰਜਾਬੀ', 'as-IN': 'অসমীয়া' });   // lang:
+  Object.assign(EN_NAMES, { 'mr-IN': 'Marathi', 'gu-IN': 'Gujarati', 'pa-IN': 'Punjabi', 'as-IN': 'Assamese' });   // lang:
   app.addStrings({
     ld_title: L('Language detection', 'भाषा पहचान', 'ভাষা শনাক্তকরণ', 'ଭାଷା ଚିହ୍ନଟ', 'மொழி கண்டறிதல்', 'భాష గుర్తింపు', 'ಭಾಷೆ ಪತ್ತೆ', 'ഭാഷ തിരിച്ചറിയൽ'),
     ld_setting: L('Detect my language automatically', 'मेरी भाषा अपने आप पहचानें', 'আমার ভাষা নিজে থেকে শনাক্ত করুন', 'ମୋ ଭାଷା ନିଜେ ଚିହ୍ନଟ କରନ୍ତୁ', 'என் மொழியை தானாகக் கண்டறி', 'నా భాషను ఆటోమేటిక్‌గా గుర్తించు', 'ನನ್ನ ಭಾಷೆಯನ್ನು ತಾನಾಗಿ ಪತ್ತೆಹಚ್ಚಿ', 'എന്റെ ഭാഷ സ്വയം തിരിച്ചറിയുക'),

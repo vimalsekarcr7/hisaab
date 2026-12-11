@@ -3,6 +3,7 @@ in the 8 worker languages (native script). Numbers are written as digits (fine f
 import re
 
 from . import i18n
+from . import languages  # lang: registry + fallback chain
 
 # key -> {lang_short: template}
 TEXT = {
@@ -239,7 +240,7 @@ TEXT = {
 
 def tt(lang: str, key: str, **kw) -> str:
     entry = TEXT[key]
-    s = entry.get(i18n.short(lang)) or entry["en"]
+    s = languages.pick(entry, lang, entry["en"])  # lang:
     return s.format(**kw) if kw else s
 
 
@@ -316,7 +317,7 @@ def confirm_text(lang: str, etype: str, data: dict, who_name: str = None) -> str
 
 def read_back(lang: str, etype: str, data: dict, who_name: str = None) -> str:
     base = confirm_text(lang, etype, data, who_name)
-    return (base + " " + i18n.CONFIRM[i18n.short(lang) if i18n.short(lang) in i18n.CONFIRM else "en"]["ask"]).strip()
+    return (base + " " + languages.pick(i18n.CONFIRM, lang, i18n.CONFIRM["en"])["ask"]).strip()  # lang:
 
 
 def settlement_text(lang: str, eng: dict, prev: dict) -> str:

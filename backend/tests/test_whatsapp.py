@@ -258,7 +258,7 @@ def test_onboarding_creates_worker_only_after_consent(client, fake, sarvam_mock)
     lst = fake.interactive()[-1]
     assert lst["type"] == "list"
     ids = [r["id"] for r in lst["action"]["sections"][0]["rows"]]
-    assert ids == [f"lang:{c}" for c, _ in LANG_ROWS] and len(ids) == 8
+    assert ids == [f"lang:{c}" for c, _ in LANG_ROWS] + ["lang:more"] and len(ids) == 9   # lang: 8 + "more"
     post(client, m_list(wa, "lang:ta-IN"))
     assert any("தனியுரிமை" in t for t in fake.texts())                          # notice in Tamil
     assert fake.audios()                                                          # and spoken
@@ -736,3 +736,25 @@ def test_injury_view_uses_welfare_record(conn):
     from app import whatsapp
     html = whatsapp.render_view(conn, 1, "injury")
     assert html and "<html" in html.lower()
+
+
+# lang: the WhatsApp list holds 10 rows at most -> 8 languages + "more", the second list has the new ones
+def test_language_menu_has_a_more_page_for_the_new_languages(client, fake, sarvam_mock):
+    from app.whatsapp_text import LANG_ROWS_MORE
+    wa = new_wa()
+    post(client, m_text(wa, "hi"))
+    post(client, m_list(wa, "lang:more"))
+    lst = fake.interactive()[-1]
+    ids = [r["id"] for r in lst["action"]["sections"][0]["rows"]]
+    assert ids == [f"lang:{c}" for c, _ in LANG_ROWS_MORE] == ["lang:mr-IN", "lang:gu-IN", "lang:pa-IN", "lang:as-IN"]
+    assert all(len(r["title"]) <= 24 for r in lst["action"]["sections"][0]["rows"])
+    post(client, m_list(wa, "lang:mr-IN"))
+    assert any("हिसाब तुमची कामाची डायरी" in t for t in fake.texts())          # the consent notice, in Marathi
+    btn = fake.interactive()[-1]
+    assert btn["type"] == "button" and [b["reply"]["id"] for b in btn["action"]["buttons"]] == ["ob:agree", "ob:no"]
+
+
+def test_language_chosen_by_typing_the_name(client, fake, sarvam_mock):
+    from app import whatsapp
+    assert whatsapp._lang_from_text("Gujarati") == "gu-IN" and whatsapp._lang_from_text("ਪੰਜਾਬੀ") == "pa-IN"
+    assert whatsapp._lang_from_text("Bhojpuri") == "hi-IN" and whatsapp._lang_from_text("Maithili") == "hi-IN"

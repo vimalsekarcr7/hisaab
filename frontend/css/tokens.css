@@ -11,6 +11,6 @@
   /* type scale */
   --t-s:14px; --t-b:17px; --t-m:20px; --t-l:26px; --t-xl:34px; --t-num:56px;
   /* one family for every script; each Anek script covers only its own glyphs, so the stack picks per character */
-  --font:'Anek Latin','Anek Devanagari','Anek Bangla','Anek Odia','Anek Tamil','Anek Telugu','Anek Kannada','Anek Malayalam',
-    'Noto Sans','Noto Sans Devanagari','Noto Sans Bengali','Noto Sans Oriya','Noto Sans Tamil','Noto Sans Telugu','Noto Sans Kannada','Noto Sans Malayalam',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --font:'Anek Latin','Anek Devanagari','Anek Bangla','Anek Odia','Anek Tamil','Anek Telugu','Anek Kannada','Anek Malayalam','Anek Gujarati','Anek Gurmukhi',
+    'Noto Sans','Noto Sans Devanagari','Noto Sans Bengali','Noto Sans Oriya','Noto Sans Tamil','Noto Sans Telugu','Noto Sans Kannada','Noto Sans Malayalam','Noto Sans Gujarati','Noto Sans Gurmukhi',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 }

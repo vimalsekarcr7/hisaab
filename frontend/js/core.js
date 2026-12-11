@@ -13,7 +13,8 @@ export const store = {
   set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } },
   del(k) { try { localStorage.removeItem(k); } catch (e) { /* ignore */ } },
 };
-const HTML_LANG = { 'hi-IN': 'hi', 'bn-IN': 'bn', 'od-IN': 'or', 'ta-IN': 'ta', 'te-IN': 'te', 'kn-IN': 'kn', 'ml-IN': 'ml', 'en-IN': 'en' };
+const HTML_LANG = { 'hi-IN': 'hi', 'bn-IN': 'bn', 'od-IN': 'or', 'ta-IN': 'ta', 'te-IN': 'te', 'kn-IN': 'kn', 'ml-IN': 'ml', 'en-IN': 'en',
+  'mr-IN': 'mr', 'gu-IN': 'gu', 'pa-IN': 'pa', 'as-IN': 'as' };   // lang: +4
 
 const state = {
   lang: LANGS.some((l) => l.code === store.get('hisaab_lang')) ? store.get('hisaab_lang') : 'hi-IN',

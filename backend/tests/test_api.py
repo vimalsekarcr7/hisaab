@@ -10,7 +10,8 @@ def test_health(client):
 def test_config(client):
     c = client.get("/api/config").json()
     assert {l["code"] for l in c["worker_languages"]} == {"hi-IN", "bn-IN", "od-IN", "ta-IN", "te-IN",
-                                                          "kn-IN", "ml-IN", "en-IN"}
+                                                          "kn-IN", "ml-IN", "en-IN",
+                                                          "mr-IN", "gu-IN", "pa-IN", "as-IN"}  # lang: +4
     blr = next(x for x in c["cities"] if x["name"] == "Bengaluru")
     assert blr["official_language"] == "kn-IN" and blr["min_daily_wage"] == 650
     assert c["sarvam_key_set"] is False

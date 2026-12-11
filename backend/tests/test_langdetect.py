@@ -51,7 +51,7 @@ def test_policy_uses_detected_supported_language():
 
 @pytest.mark.parametrize("code,prob,text", [
     ("ta-IN", 0.4, TAMIL),            # low confidence
-    ("mr-IN", 0.95, HINDI),           # unsupported language
+    ("ne-IN", 0.95, HINDI),           # unsupported language
     (None, None, TAMIL),              # nothing detected
     ("ta-IN", 0.95, HINDI),           # script contradicts the code
     ("ta-IN", 0.95, "ஆமாம்"),          # one word
@@ -87,9 +87,9 @@ def test_transcribe_detects_and_reports_both_languages(client, stt):
 def test_transcribe_low_confidence_and_unsupported_use_ui_language(client, stt):
     set_res(stt, TAMIL, "ta-IN", 0.3)
     assert transcribe(client)["language_used"] == "hi-IN"
-    set_res(stt, HINDI, "mr-IN", 0.99)
+    set_res(stt, HINDI, "ne-IN", 0.99)
     out = transcribe(client)
-    assert out["language_code"] == "mr-IN" and out["language_used"] == "hi-IN"
+    assert out["language_code"] == "ne-IN" and out["language_used"] == "hi-IN"
 
 
 def test_transcribe_hinglish_stays_hindi(client, stt):

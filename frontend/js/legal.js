@@ -1,8 +1,8 @@
-// Language toggle for the legal pages. Blocks carry data-l="en|hi|bn|od|ta|te|kn|ml".
+// Language toggle for the legal pages. Blocks carry data-l="en|hi|bn|od|ta|te|kn|ml|mr|gu|pa|as".
 // English and Hindi are full texts; the other languages show a short summary above the full English text.
 (function () {
-  var CODES = { en: 'en-IN', hi: 'hi-IN', bn: 'bn-IN', od: 'od-IN', ta: 'ta-IN', te: 'te-IN', kn: 'kn-IN', ml: 'ml-IN' };
-  var LABEL = { en: 'English', hi: 'हिन्दी', bn: 'বাংলা', od: 'ଓଡ଼ିଆ', ta: 'தமிழ்', te: 'తెలుగు', kn: 'ಕನ್ನಡ', ml: 'മലയാളം' };
+  var CODES = { en: 'en-IN', hi: 'hi-IN', bn: 'bn-IN', od: 'od-IN', ta: 'ta-IN', te: 'te-IN', kn: 'kn-IN', ml: 'ml-IN', mr: 'mr-IN', gu: 'gu-IN', pa: 'pa-IN', as: 'as-IN' };  // lang: +4
+  var LABEL = { en: 'English', hi: 'हिन्दी', bn: 'বাংলা', od: 'ଓଡ଼ିଆ', ta: 'தமிழ்', te: 'తెలుగు', kn: 'ಕನ್ನಡ', ml: 'മലയാളം', mr: 'मराठी', gu: 'ગુજરાતી', pa: 'ਪੰਜਾਬੀ', as: 'অসমীয়া' };  // lang: +4
   var FULL = { en: 1, hi: 1 };
 
   function short(code) { return String(code || '').slice(0, 2).toLowerCase(); }

@@ -16,6 +16,9 @@ from .models import EntryIn, ExtractIn, TtsIn, WorkerIn
 from .routes import ROUTERS
 from .routes import platform as platform_routes
 from .samples import public_samples
+from . import langpack  # lang: new-language text overlays + Hindi fallback
+
+langpack.apply()  # lang:
 
 log = logging.getLogger("hisaab")
 
