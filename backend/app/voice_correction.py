@@ -22,7 +22,7 @@ log = logging.getLogger("hisaab.voice_correction")
 MONEY_KEYS = ("amount_paid", "amount_pending", "advance")
 AMOUNT_KEYS = ("amount", "received", "amount_paid", "amount_pending", "advance", "kharchi")
 DRAFT_FIELDS = ("work_date", "site", "contractor", "start_time", "end_time", "hours",
-                "amount_paid", "amount_pending", "advance", "notes")
+                "amount_paid", "amount_pending", "advance", "notes", "kharchi")   # polish: keep kharchi
 MONEY_TOOLS = {"payment": "record_payment", "advance": "record_advance", "kharchi": "record_kharchi",
                "deduction": "record_deduction"}
 TOOL_TYPE = {v: k for k, v in MONEY_TOOLS.items()}

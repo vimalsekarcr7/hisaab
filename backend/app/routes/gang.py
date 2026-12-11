@@ -366,6 +366,7 @@ agent_tools.register(agent_tools.Tool(
     description="Record one day of work done by the worker TOGETHER with team members (wife, husband, brother, "
                 "co-workers; 'hum dono', 'main aur Sunita'). Hours are per person; amounts are the TOTAL paid / "
                 "pending for everyone and are split equally between all people so each person gets their own share. "
+                "PREFER this over log_work_entry whenever the worker says someone else worked with them. "   # polish
                 "Pass the worker's own words in `transcript`. Always read each person's share back and wait for a yes.",
     parameters={"type": "object", "properties": {
         "transcript": {"type": "string", "description": "the worker's words, any Indian language"},

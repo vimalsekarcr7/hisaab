@@ -114,7 +114,7 @@ _NEED_DETAILS = {
 }
 
 _DRAFT_FIELDS = ("work_date", "site", "contractor", "start_time", "end_time", "hours",
-                 "amount_paid", "amount_pending", "advance", "notes")
+                 "amount_paid", "amount_pending", "advance", "notes", "kharchi")   # polish: keep kharchi
 
 
 def _log_work_preview(conn, worker: dict, args: dict) -> dict:
@@ -149,7 +149,19 @@ def _log_work_commit(conn, worker: dict, args: dict) -> dict:
     lang = args.get("language") or worker["language"]
     data = {**draft, "transcript": args.get("transcript") or "", "language": lang,
             "entry_type": "work"}
-    saved = ledger.save_entry(conn, worker, data)
+    kharchi = 0.0
+    try:
+        kharchi = float(data.pop("kharchi", 0) or 0)      # polish: "8 ghante kaam, 200 kharchi" = work + own kharchi entry
+    except (TypeError, ValueError):
+        pass
+    with conn.transaction():
+        saved = ledger.save_entry(conn, worker, data)
+        if kharchi > 0:
+            ledger.save_entry(conn, worker, {
+                "entry_type": "kharchi", "amount": kharchi, "work_date": data.get("work_date"),
+                "contractor": data.get("contractor"), "site": data.get("site"),
+                "engagement_id": saved.get("engagement_id"), "transcript": data["transcript"],
+                "language": lang})
     s = ledger.summary(conn, worker)
     return {"ok": True, "speak": s["spoken_summary"], "ui": {"go": "home"},
             "data": {"entry": saved, "net_owed": s["net_owed"]}}
@@ -190,7 +202,8 @@ register(Tool(
     description="Record one day of work from what the worker said (hours, site, contractor, "
                 "money paid / pending / advance). Pass the worker's own words in `transcript`; "
                 "other fields are optional overrides. Always read the draft back and wait for "
-                "a yes before saving.",
+                "a yes before saving. If other people worked too ('main aur Sunita', 'hum dono', "
+                "'meri biwi aur maine') use log_team_work instead.",   # polish
     parameters={"type": "object", "properties": {
         "transcript": {"type": "string", "description": "the worker's words, any Indian language"},
         "work_date": {"type": "string", "description": "YYYY-MM-DD"},

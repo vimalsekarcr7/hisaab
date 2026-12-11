@@ -285,7 +285,7 @@ def test_onboarding_creates_worker_only_after_consent(client, fake, sarvam_mock)
         assert {r["method"] for r in rows} == {"whatsapp"} and len(rows) == len(identity.PURPOSES)
         assert identity.has_consent(c, w["id"], "voice_recordings") and not identity.has_consent(c, w["id"], "location")
         assert identity.credentials(c, w["id"])                                   # random PIN set (never shown)
-    last = fake.texts()[-1]
+    last = [t for t in fake.texts() if w["hisaab_id"] in t][-1]   # polish: a set-PIN link follows the welcome
     assert w["hisaab_id"] in last
     assert not any(t.strip().isdigit() and len(t.strip()) == 4 for t in fake.texts())
 

@@ -324,6 +324,7 @@ export function register(app) {
   function kpClose() {
     if (!kp.el) return;
     kp.el.remove(); kp.el = null; kp.val = '';
+    shell.classList.remove('va-kp-open'); shell.style.removeProperty('--va-kp-h');   // polish: keypad
     if (va.open) paint();
   }
   function kpOpen(cfg) {                         // cfg: { prompt, submit(n) -> bool|undefined, cancel() }
@@ -337,6 +338,8 @@ export function register(app) {
     el.innerHTML = `<div class="va-kp-top"><span class="va-kp-prompt">${esc(cfg.prompt)}</span><button type="button" class="va-kp-x" data-kp="close" aria-label="${esc(T('va_kp_close'))}">✕</button></div>
       <div class="va-kp-disp" aria-live="assertive"><span class="va-kp-rs">₹</span><span class="va-kp-val"></span></div><div class="va-kp-grid">${keys}</div>`;
     shell.append(el); kp.el = el;
+    // polish: keypad - lift the sheet above the keypad so the last Hisaab bubble (the read-back) stays visible
+    shell.style.setProperty('--va-kp-h', el.offsetHeight + 'px'); shell.classList.add('va-kp-open');
     el.addEventListener('click', (ev) => {
       const b = ev.target.closest('[data-kp]'); if (!b || b.disabled) return;
       ev.preventDefault();
@@ -349,6 +352,7 @@ export function register(app) {
     });
     kpPaint();
     if (va.open) paint();
+    const lg = $('#va-log'); if (lg) lg.scrollTop = lg.scrollHeight;   // polish: keypad
   }
   async function kpSubmit() {
     const n = Number(kp.val); if (!n) return;
