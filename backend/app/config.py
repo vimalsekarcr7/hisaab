@@ -40,11 +40,12 @@ class Settings:
     @property
     def agent_model(self) -> str:
         """Model for the voice agent's tool routing (falls back to llm_model)."""
-        return _get("SARVAM_AGENT_MODEL", "") or self.llm_model
+        # sarvam-105b-conversations answers in ~0.3 s (105b with reasoning takes 3-10 s)
+        return _get("SARVAM_AGENT_MODEL", "sarvam-105b-conversations")
 
     @property
     def agent_reasoning(self) -> str:
-        return _get("SARVAM_AGENT_REASONING", "") or self.llm_reasoning
+        return _get("SARVAM_AGENT_REASONING", "off")
 
     @property
     def llm_reasoning(self) -> str:

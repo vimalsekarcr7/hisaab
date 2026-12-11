@@ -155,6 +155,8 @@ OPEN_VERBS = ["kholo", "khol", "kholiye", "dikhao", "dikha", "dekho", "dekhna", 
 WORK_WORDS = ["kaam", "work", "worked", "working", "ghante", "ghanta", "hours", "hour", "site", "kiya",
               "काम", "घंटे", "घंटा", "साइट", "কাজ", "ঘণ্টা", "ଘଣ୍ଟା", "କାମ", "வேலை", "மணி", "పని", "గంట",
               "ಕೆಲಸ", "ಗಂಟೆ", "ജോലി", "മണിക്കൂർ"]
+HOUR_WORDS = ["ghante", "ghanta", "hours", "hour", "घंटे", "घंटा", "ঘণ্টা", "ଘଣ୍ଟା", "மணி", "గంట", "ಗಂಟೆ",
+              "മണിക്കൂർ"]
 OTHER_MONEY_WORDS = ["advance", "udhaar", "udhar", "kharchi", "kharcha", "deduction", "settle", "एडवांस",
                      "उधार", "खर्च", "खर्चा", "অগ্রিম", "ଅଗ୍ରୀମ", "அட்வான்ஸ்", "అడ్వాన్స్", "ಮುಂಗಡ", "അഡ്വാൻസ്"]
 SKIP_WORDS = ["pata nahi", "nahi pata", "pata nahin", "koi nahi", "dont know", "don't know", "no contractor",

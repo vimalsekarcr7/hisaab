@@ -22,8 +22,8 @@ from typing import Optional
 from . import agent_tools, extractor, i18n, sarvam
 from .config import settings
 from .voice_agent_text import (BALANCE, CANCEL, FILLER, HELP, LANG_NAMES, NAME_FILLER, NO, OPEN_VERBS,
-                               OTHER_MONEY_WORDS, REPEAT, SCREEN_WORDS, SKIP_WORDS, WORK_WORDS, YES,
-                               ZERO_WORDS, tx)
+                               HOUR_WORDS, OTHER_MONEY_WORDS, REPEAT, SCREEN_WORDS, SKIP_WORDS, WORK_WORDS, YES,
+                               ZERO_WORDS, TEXT, tx)
 
 log = logging.getLogger("hisaab.voice_agent")
 
@@ -96,7 +96,7 @@ def rule_intent(text: str) -> Optional[dict]:
                     len(toks_l) <= 2 or _kw(n, toks, OPEN_VERBS)):
                 return {"intent": "open", "screen": screen}
     if _kw(n, toks, WORK_WORDS) and not _kw(n, toks, OTHER_MONEY_WORDS):
-        if digits or len(toks_l) >= 3:
+        if digits or _kw(n, toks, HOUR_WORDS):
             return {"intent": "log"}
     return None
 
@@ -158,6 +158,8 @@ def _finish_tool(st: dict, tool_name: str, res: dict, lang: str, source: str) ->
                                               "preview": text}, ui=_clean_ui(res), tool=tool_name,
                      tool_result=data, source=source)
     st["task"] = None
+    if tool_name == "open_screen" and text:
+        text = tx("opening", lang, screen=text)
     return Reply(text, "done", ui=_clean_ui(res), tool=tool_name, tool_result=data, source=source)
 
 
@@ -174,7 +176,7 @@ def _commit(conn, worker, st: dict, lang: str) -> Reply:
     ui = _clean_ui(res)
     ui["refresh"] = True
     body = _speak(res, lang)
-    text = tx("saved", lang) + (" " + body if body and len(body) <= 320 else "")
+    text = tx("saved", lang) + (" " + body if body and len(body) <= 120 else "")
     return Reply(text, "done", ui=ui, tool=pend["tool"], tool_result=data)
 
 
@@ -310,6 +312,7 @@ Rules:
 - If no tool fits, set tool null and put a short helpful answer or question in "reply".
 - If a CONFIRMATION is pending and the worker is answering it, set "intent" to "yes" or "no" (only when clearly said) and tool null.
 - "reply" must be in {lang_name}, plain words, under 20 words.
+- You cannot save anything yourself: NEVER say that something was saved or recorded. Money, work or payment talk with numbers means tool log_work_entry (the app asks the worker to confirm first).
 Today is {today}.{context}"""
 
 
@@ -333,6 +336,9 @@ def parse_router_json(content: str) -> dict:
         tool = None
     args = obj.get("args")
     missing = obj.get("missing")
+    if isinstance(tool, str):
+        tool = re.sub(r"[^A-Za-z0-9_]", "", tool)       # "get_balance()" -> "get_balance"
+        tool = tool or None
     return {"tool": tool if isinstance(tool, str) else None,
             "args": args if isinstance(args, dict) else {},
             "missing": [m for m in missing if isinstance(m, str)] if isinstance(missing, list) else [],
@@ -350,10 +356,19 @@ def llm_route(text: str, lang: str, st: dict) -> dict:
         ctx += f"\nCONFIRMATION PENDING: \"{pend.get('speak', '')}\""
     system = ROUTER_PROMPT.format(lang_name=LANG_NAMES.get(lang, "Hindi"), tools=_tools_block(),
                                   today=date.today().isoformat(), context=ctx)
-    content = sarvam.chat([{"role": "system", "content": system}, {"role": "user", "content": text}],
-                          max_tokens=4000, model=settings.agent_model,
-                          reasoning=settings.agent_reasoning)
-    return parse_router_json(content)
+    msgs = [{"role": "system", "content": system}, {"role": "user", "content": text}]
+    # fast conversational model first; the strong reasoning model only if that one fails or rambles
+    attempts = [(settings.agent_model, settings.agent_reasoning)]
+    if settings.agent_model != settings.llm_model:
+        attempts.append((settings.llm_model, None))
+    last = None
+    for model, reasoning in attempts:
+        try:
+            return parse_router_json(sarvam.chat(msgs, max_tokens=4000, model=model, reasoning=reasoning))
+        except (sarvam.SarvamError, ValueError) as exc:
+            log.warning("router model %s failed: %s", model, exc)
+            last = exc
+    raise last
 
 
 def _missing_required(tool, args: dict) -> list:
@@ -370,6 +385,8 @@ def _apply_route(conn, worker, st: dict, route: dict, text: str, lang: str) -> R
         st["task"] = {"tool": st.get("last_tool") or LOG_TOOL, "redo": True}
         return Reply(tx("ask_change", lang), "need_info", source="llm")
     if not name:
+        if _has_digit(text) and LOG_TOOL in agent_tools.TOOLS and not st.get("pending"):
+            return _log_start(conn, worker, st, text, lang)        # numbers: never trust a free-text claim
         return Reply(route["reply"] or tx("unknown", lang), "done", source="llm")
     tool = agent_tools.TOOLS.get(name)
     if tool is None:
@@ -400,6 +417,7 @@ def _reask(pend: dict, lang: str) -> Reply:
 def process(conn, worker: dict, st: dict, text: str, lang: str, forced: Optional[str] = None,
             key_set: Optional[bool] = None) -> Reply:
     lang = _lang_ok(lang)
+    worker = {**worker, "language": lang}     # tools speak in the language the worker is talking in
     key = settings.sarvam_key_set if key_set is None else key_set
     rule = {"intent": forced} if forced else rule_intent(text)
     kind = rule["intent"] if rule else None
@@ -453,11 +471,8 @@ def process(conn, worker: dict, st: dict, text: str, lang: str, forced: Optional
         return _finish_tool(st, "get_balance", _run(conn, worker, "get_balance", {}), lang, "rules")
     if kind == "open" and "open_screen" in agent_tools.TOOLS:
         st["pending"] = None
-        r = _finish_tool(st, "open_screen", _run(conn, worker, "open_screen", {"screen": rule["screen"]}),
-                         lang, "rules")
-        if r.state == "done" and r.text:
-            r.text = tx("opening", lang, screen=r.text)
-        return r
+        return _finish_tool(st, "open_screen", _run(conn, worker, "open_screen", {"screen": rule["screen"]}),
+                            lang, "rules")
     if kind == "log" and LOG_TOOL in agent_tools.TOOLS:
         return _log_start(conn, worker, st, text, lang)
 
@@ -542,7 +557,7 @@ def help_examples(lang: str) -> list:
 
 
 def _voice_help_tool(conn, worker, args):
-    return {"ok": True, "speak": "", "ui": {"go": "voice_help"}, "data": {}}
+    return {"ok": True, "speak": dict(TEXT["help_intro"]), "ui": {"go": "voice_help"}, "data": {}}
 
 
 agent_tools.register(agent_tools.Tool(
