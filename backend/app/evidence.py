@@ -23,11 +23,11 @@ log = logging.getLogger("hisaab.evidence")
 MAX_AUDIO_BYTES = 2 * 1024 * 1024    # Vercel request limit is 4.5 MB; 30 s of opus is ~0.3 MB
 MAX_PHOTO_BYTES = 3 * 1024 * 1024
 PHOTO_KINDS = ("site_board", "upi_receipt", "wage_slip", "attendance_register", "notice_board",
-               "injury", "other")
+               "injury", "other", "measurement")  # rules: measurement = piece-rate counting photo
 PHOTO_MIMES = ("image/jpeg", "image/png", "image/webp", "image/heic", "image/heif")
 KIND_LABELS = {"site_board": "Site board", "upi_receipt": "UPI receipt", "wage_slip": "Wage slip",
                "attendance_register": "Attendance register", "notice_board": "Notice board",
-               "injury": "Injury", "other": "Other"}
+               "injury": "Injury", "other": "Other", "measurement": "Measurement"}  # rules:
 CUSTODY_ACTIONS = ("received", "viewed", "exported", "withdrawn")
 WITNESS_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"   # no 0/O/1/I
 WITNESS_TTL_DAYS = 14

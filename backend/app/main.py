@@ -211,7 +211,8 @@ def extract(body: ExtractIn, request: Request):
     worker_codes = {l["code"] for l in i18n.WORKER_LANGUAGES}
     lang = body.language if body.language in worker_codes else worker["language"]
     draft, source = extractor.extract(body.transcript, lang)
-    min_daily = wages.city_info(worker["city"])["min_daily_wage"]
+    with db.get_conn() as rconn:  # rules: table lookup, same figure by default
+        min_daily = wages.min_daily_wage(rconn, worker["city"], draft.get("work_date"))
     day_wage = (draft["amount_paid"] or 0) + (draft["amount_pending"] or 0)
     check = wages.wage_check(min_daily, draft["hours"], day_wage)
     text = i18n.confirmation_text(lang, draft, check["shortfall"])

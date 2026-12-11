@@ -129,7 +129,7 @@ def _log_work_preview(conn, worker: dict, args: dict) -> dict:
     if not ledger.entry_has_content(check_data):
         return {"ok": False, "speak": _NEED_DETAILS.get(lang, _NEED_DETAILS["en-IN"]),
                 "data": {"draft": draft, "missing_fields": extractor.missing_fields(draft)}}
-    min_daily = wages.city_info(worker["city"])["min_daily_wage"]
+    min_daily = wages.min_daily_wage(conn, worker["city"], draft.get("work_date"))  # rules: table lookup, same figure by default
     day_wage = (draft["amount_paid"] or 0) + (draft["amount_pending"] or 0)
     check = wages.wage_check(min_daily, draft["hours"], day_wage)
     pending_args = {"draft": draft, "transcript": transcript, "language": lang}

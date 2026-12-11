@@ -109,3 +109,47 @@ def min_wage_rows(conn, state: Optional[str] = None) -> list:
         rows = conn.execute("SELECT * FROM min_wages ORDER BY state, zone, skill, "
                             "effective_from DESC").fetchall()
     return [_decorate(r) for r in rows]
+
+
+# ---------------------------------------------------------------------------
+# rules: data-driven day minimum (table min_wage_rates, migration 160_rules.sql)
+# ---------------------------------------------------------------------------
+RATE_SKILLS = ("unskilled", "semi_skilled", "skilled", "highly_skilled")   # rules:
+RATE_CATEGORY = "construction"                                              # rules:
+
+
+def rate_for(conn, state: str, skill: str = "unskilled", on_date: Optional[str] = None,  # rules:
+             category: str = RATE_CATEGORY, zone: Optional[str] = None) -> Optional[dict]:
+    """The min_wage_rates row in force on `on_date` (newest effective_from <= date), or None.
+    A skill with no row of its own falls back to unskilled (row['skill_fallback'] = True).
+    A zone-specific row beats a zone-less one when `zone` is given."""
+    on_date = (on_date or date.today().isoformat())[:10]
+    st = (state or "").strip().lower()
+    for sk, fb in ((skill or "unskilled", False), ("unskilled", True)):
+        sql = ("SELECT * FROM min_wage_rates WHERE lower(state)=? AND lower(category)=? AND lower(skill)=? "
+               "AND effective_from<=? AND (zone IS NULL OR zone='' OR lower(zone)=?) "
+               "ORDER BY effective_from DESC, (CASE WHEN zone IS NULL OR zone='' THEN 0 ELSE 1 END) DESC, id DESC LIMIT 1")
+        row = conn.execute(sql, (st, category.lower(), sk.lower(), on_date, (zone or "-").lower())).fetchone()
+        if row:
+            row = dict(row)
+            row["verified"] = bool(row.get("verified"))
+            row["skill_fallback"] = fb and (skill or "unskilled") != "unskilled"
+            return row
+        if sk == "unskilled":
+            break
+    return None
+
+
+def min_daily_wage(conn, city: Optional[str], on_date: Optional[str] = None,  # rules:
+                   skill: str = "unskilled") -> float:
+    """Day minimum used by the ledger. Reads min_wage_rates; same figure as city_info()['min_daily_wage']
+    until someone adds a newer rate. Falls back to the built-in CITIES figure when the table has none."""
+    info = city_info(city)
+    try:
+        row = rate_for(conn, info["state"], skill, on_date)
+    except Exception:  # table missing (very old DB) -> built-in figure
+        row = None
+    if not row:
+        return info["min_daily_wage"]
+    v = float(row["amount_per_day"])
+    return int(v) if v == int(v) else v
