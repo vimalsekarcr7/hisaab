@@ -11,9 +11,11 @@ import { register as gang } from './gang.js'; // gang:
 import { register as whatsapp } from './whatsapp.js'; // whatsapp:
 import { register as langdetect } from './langdetect.js'; // langdetect:
 import { register as hardening } from './hardening.js'; // hardening:
+import { registerLang } from '../lang/index.js'; // lang: new-language strings (Marathi, Gujarati, Punjabi, Assamese)
 
 export function registerFeatures(app) {
   for (const reg of [offline, ledger, evidence, identity, casework, voiceAgent, welfare, gang, whatsapp, langdetect, hardening]) {
     try { reg(app); } catch (e) { console.error('feature register failed', e); }
   }
+  try { registerLang(app); } catch (e) { console.error('lang register failed', e); } // lang:
 }

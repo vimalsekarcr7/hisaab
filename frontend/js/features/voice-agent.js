@@ -1,6 +1,7 @@
 // Voice agent: a floating push-to-talk orb on every screen + a conversation sheet.
 // The worker just talks; POST /api/agent/turn understands (rules + LLM), asks short follow-ups,
 // reads money back for a yes/no, acts, and answers out loud. Tools of every feature are reachable.
+import { DIGIT_WORDS as LANG_DIGIT_WORDS } from '../lang/voiceagent.js'; // lang:
 export function register(app) {
   const { state, esc, T, $ } = app;
 
@@ -304,6 +305,7 @@ export function register(app) {
     'te-IN': 'సున్న ఒకటి రెండు మూడు నాలుగు ఐదు ఆరు ఏడు ఎనిమిది తొమ్మిది', 'kn-IN': 'ಸೊನ್ನೆ ಒಂದು ಎರಡು ಮೂರು ನಾಲ್ಕು ಐದು ಆರು ಏಳು ಎಂಟು ಒಂಬತ್ತು',
     'ml-IN': 'പൂജ്യം ഒന്ന് രണ്ട് മൂന്ന് നാല് അഞ്ച് ആറ് ഏഴ് എട്ട് ഒമ്പത്', 'en-IN': 'zero one two three four five six seven eight nine',
   };
+  Object.assign(DIGIT_WORDS, LANG_DIGIT_WORDS); // lang: mr, gu, pa, as
   const digitCache = new Map();
   async function speakDigit(d) {
     const lang = state.lang, word = (DIGIT_WORDS[lang] || DIGIT_WORDS['en-IN']).split(' ')[d], key = lang + d;

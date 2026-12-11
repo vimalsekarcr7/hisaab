@@ -17,6 +17,7 @@ from html import escape
 from typing import Optional
 
 from . import casework, casework_text, i18n, sarvam, wages
+from . import languages  # lang: registry
 from .config import settings
 
 HELPLINE = "1800-833-9020"   # India Labourline: operational status in 2026 not confirmed (shown with "verify")
@@ -68,15 +69,29 @@ def build_statements(worker: dict, summary: dict, start: str, end: str, official
                      employer: Optional[dict] = None) -> dict:
     """Worker-language statement, English statement, optional official-language translation."""
     employer = employer or {}
-    out = {"worker": casework_text.s45_statement(worker["language"], worker, summary, start, end, employer),
-           "english": casework_text.s45_statement("en-IN", worker, summary, start, end, employer),
-           "official": None}
+    english = casework_text.s45_statement("en-IN", worker, summary, start, end, employer)
+    source = casework_text.worker_statement_source(worker["language"])   # lang: static | translate | none
+    out = {"worker": None, "english": english, "official": None, "note": None}
+    if source == "static":
+        out["worker"] = casework_text.s45_statement(worker["language"], worker, summary, start, end, employer)
+    elif source == "translate" and settings.sarvam_key_set:
+        try:
+            out["worker"] = sarvam.translate(english, "en-IN", worker["language"])
+        except (sarvam.SarvamError, sarvam.KeyNotSet):
+            pass
+    if source != "none" and not out["worker"] and i18n.short(worker["language"]) != "en":
+        out["note"] = casework_text.STATEMENT_NOTE
+    elif source == "none" and i18n.short(worker["language"]) != "en":
+        out["note"] = casework_text.STATEMENT_NOTE
     # a Tamil worker in Chennai already writes in the office language: no translation
     if (settings.sarvam_key_set and summary["days_worked"]
             and i18n.short(worker["language"]) != i18n.short(official)):
         try:
-            src = worker["language"] if worker["language"] != "en-IN" else "en-IN"
-            out["official"] = sarvam.translate(out["worker"], src, official)
+            # lang: translate from the worker-language text when Sarvam Translate knows that language, else from English
+            if out["worker"] and worker["language"] in languages.TRANSLATE_CODES:
+                out["official"] = sarvam.translate(out["worker"], worker["language"], official)
+            else:
+                out["official"] = sarvam.translate(english, "en-IN", official)
         except (sarvam.SarvamError, sarvam.KeyNotSet):
             out["official"] = None
     return out
@@ -157,8 +172,10 @@ def render(worker: dict, entries_old_first: list, summary: dict, verify: dict,
     stmt_html = ""
     if statements.get("official"):
         stmt_html += f"<div class='statement' lang='{official_lang}'>{escape(statements['official'])}</div>"
-    if i18n.short(wl) != "en":
+    if i18n.short(wl) != "en" and statements.get("worker"):   # lang: may be missing for a language without a template
         stmt_html += f"<div class='statement' lang='{wl}'>{escape(statements['worker'])}</div>"
+    if statements.get("note"):
+        stmt_html += f"<div class='statement note'><small>{escape(statements['note'])}</small></div>"
     stmt_html += f"<div class='statement' lang='en'>{escape(statements['english'])}</div>"
 
     th = lambda key, cls="": f"<th class='{cls}'>{tri(key)}</th>"

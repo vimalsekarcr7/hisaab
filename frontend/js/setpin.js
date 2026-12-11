@@ -19,10 +19,13 @@ const D = {
 };
 export const SETPIN_STRINGS = Object.fromEntries(Object.entries(D).map(([k, a]) => [k, Object.fromEntries(L.map((l, i) => [l, a[i]]))]));
 
+// lang: Marathi, Gujarati, Punjabi, Assamese (draft translations); a missing key falls back to Hindi
+import { SETPIN_STRINGS as NEW_SETPIN } from './lang/setpin.js';
+for (const k in NEW_SETPIN) Object.assign(SETPIN_STRINGS[k] || (SETPIN_STRINGS[k] = {}), NEW_SETPIN[k]);
 const body = document.getElementById('sp-body');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 let lang = 'hi-IN';
-const T = (k) => (SETPIN_STRINGS[k] && (SETPIN_STRINGS[k][lang] || SETPIN_STRINGS[k]['en-IN'])) || k;
+const T = (k) => (SETPIN_STRINGS[k] && (SETPIN_STRINGS[k][lang] || SETPIN_STRINGS[k]['hi-IN'] || SETPIN_STRINGS[k]['en-IN'])) || k;
 
 function tokenFromHash() {
   const m = /[#&]t=([^&]+)/.exec(location.hash || '');

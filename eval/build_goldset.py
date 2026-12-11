@@ -247,7 +247,48 @@ EN = [
  ("Contractor asked me to stop coming to work.", dict(t="told_to_leave", u=1)),
 ]
 
-LANGS = {"hi-IN": HI, "bn-IN": BN, "od-IN": OD, "ta-IN": TA, "te-IN": TE, "kn-IN": KN, "ml-IN": ML, "en-IN": EN}
+# lang: new languages, 5 hand-written utterances each (text only), + Bhojpuri/Maithili/Magahi under the Hindi parser.
+# Claude-written: need native-speaker review (docs/dev/LANGUAGES.md).
+MR = [
+ ("आज सकाळी 8 ते संध्याकाळी 6 पर्यंत काम केले, ठेकेदार रमेश यांनी सातशे रुपये दिले.", dict(h=10, s="08:00", e="18:00", p=700, c="रमेश", d=0)),
+ ("काल मी सरजापुर साइटवर नऊ तास काम केले, 300 रुपये बाकी आहेत.", dict(h=9, q=300, st="सरजापुर", d=-1)),
+ ("ठेकेदार मोहन कडून पाचशे रुपये आगाऊ घेतले.", dict(t="advance", a=500, c="मोहन")),
+ ("आज काम मिळाले नाही.", dict(t="no_work", d=0)),
+ ("ठेकेदार सुरेश यांनी दीडशे रुपये दिले.", dict(t="payment", p=150, c="सुरेश")),
+]
+GU = [
+ ("આજે સવારે 8 થી સાંજે 6 સુધી કામ કર્યું, કોન્ટ્રાક્ટર રમેશે સાતસો રૂપિયા આપ્યા.", dict(h=10, s="08:00", e="18:00", p=700, c="રમેશ", d=0)),
+ ("ગઈકાલે મેં સરજાપુર સાઇટ પર દસ કલાક કામ કર્યું, ત્રણસો રૂપિયા બાકી છે.", dict(h=10, q=300, st="સરજાપુર", d=-1)),
+ ("કોન્ટ્રાક્ટર મોહન પાસેથી પાંચસો રૂપિયા એડવાન્સ લીધા.", dict(t="advance", a=500, c="મોહન")),
+ ("આજે કામ મળ્યું નથી.", dict(t="no_work", d=0)),
+ ("કોન્ટ્રાક્ટર સુરેશે અઢીસો રૂપિયા આપ્યા.", dict(t="payment", p=250, c="સુરેશ")),
+]
+PA = [
+ ("ਅੱਜ ਸਵੇਰੇ 8 ਤੋਂ ਸ਼ਾਮ 6 ਤੱਕ ਕੰਮ ਕੀਤਾ, ਠੇਕੇਦਾਰ ਰਮੇਸ਼ ਨੇ ਸੱਤ ਸੌ ਰੁਪਏ ਦਿੱਤੇ।", dict(h=10, s="08:00", e="18:00", p=700, c="ਰਮੇਸ਼", d=0)),
+ ("ਕੱਲ੍ਹ ਮੈਂ ਸਰਜਾਪੁਰ ਸਾਈਟ 'ਤੇ ਦਸ ਘੰਟੇ ਕੰਮ ਕੀਤਾ, ਤਿੰਨ ਸੌ ਰੁਪਏ ਬਾਕੀ ਹਨ।", dict(h=10, q=300, st="ਸਰਜਾਪੁਰ", d=-1)),
+ ("ਠੇਕੇਦਾਰ ਮੋਹਨ ਤੋਂ ਪੰਜ ਸੌ ਰੁਪਏ ਐਡਵਾਂਸ ਲਏ।", dict(t="advance", a=500, c="ਮੋਹਨ")),
+ ("ਅੱਜ ਕੰਮ ਨਹੀਂ ਮਿਲਿਆ।", dict(t="no_work", d=0)),
+ ("ਠੇਕੇਦਾਰ ਸੁਰੇਸ਼ ਨੇ ਡੇਢ ਸੌ ਰੁਪਏ ਦਿੱਤੇ।", dict(t="payment", p=150, c="ਸੁਰੇਸ਼")),
+]
+AS = [
+ ("আজি পুৱা ৮ বজাৰ পৰা সন্ধিয়া ৬ বজালৈ কাম কৰিলোঁ, ঠিকাদাৰ ৰমেশে সাত শ টকা দিলে।", dict(h=10, s="08:00", e="18:00", p=700, c="ৰমেশ", d=0)),
+ ("কালি মই সৰজাপুৰ ছাইটত দহ ঘণ্টা কাম কৰিলোঁ, তিনি শ টকা বাকী।", dict(h=10, q=300, st="সৰজাপুৰ", d=-1)),
+ ("ঠিকাদাৰ মোহনৰ পৰা পাঁচশ টকা আগতীয়া ললোঁ।", dict(t="advance", a=500, c="মোহন")),
+ ("আজি কাম পোৱা নাই।", dict(t="no_work", d=0)),
+ ("ঠিকাদাৰ সুৰেশে দুই শ টকা দিলে।", dict(t="payment", p=200, c="সুৰেশ")),
+]
+# Bhojpuri / Maithili / Magahi speakers use the Hindi option: same parser, dialect words (file hi-IN-dialect.jsonl)
+HI_DIALECT = [
+ ("आज 8 घंटा काम कइनी, ठेकेदार रमेश 500 रुपिया दिहलस, 200 बाकी बा।", dict(h=8, p=500, q=200, c="रमेश", d=0)),
+ ("काल्हि 9 घंटा काम कइनी, 300 रुपिया बाकी बा, 400 मिलल।", dict(h=9, p=400, q=300, d=-1)),
+ ("आइ 8 घंटा काज केलहुँ, ठेकेदार मोहन 500 टाका देलक, 300 बाँकी छै।", dict(h=8, p=500, q=300, c="मोहन", d=0)),
+ ("आज काम नहि भेटल।", dict(t="no_work", d=0)),
+ ("ठेकेदार सुरेश काम से निकाल देलक।", dict(t="told_to_leave", c="सुरेश")),
+ ("ठेकेदार सुरेश 200 रुपिया काट लेलक।", dict(t="deduction", m=200, c="सुरेश")),
+]
+
+LANGS = {"hi-IN": HI, "bn-IN": BN, "od-IN": OD, "ta-IN": TA, "te-IN": TE, "kn-IN": KN, "ml-IN": ML, "en-IN": EN,
+         "mr-IN": MR, "gu-IN": GU, "pa-IN": PA, "as-IN": AS, "hi-IN-dialect": HI_DIALECT}   # lang:
 KEYMAP = dict(t="entry_type", h="hours", s="start_time", e="end_time", p="amount_paid", q="amount_pending",
               a="advance", m="amount", c="contractor", st="site", d="day_offset")
 NUMERIC = {"h", "p", "q", "a", "m"}

@@ -380,6 +380,22 @@ def s45_statement(lang: str, worker: dict, summary: dict, start: str, end: str,
 STATUS_EXTRA: dict = {}
 SPEAK_EXTRA: dict = {}
 
+def worker_statement_source(lang: str) -> str:
+    """lang: how the worker-language part of the s.45 application is produced:
+    'static' (we ship a template for it), 'translate' (Sarvam Translate of the English text, key needed) or
+    'none' (English + the state's official language only, with a note on the page)."""
+    short = i18n.short(lang)
+    if short == "en":
+        return "none"
+    if languages.has_entry(STATEMENT_S45, lang):
+        return "static"
+    return "translate" if lang in languages.TRANSLATE_CODES else "none"
+
+
+STATEMENT_NOTE = ("The worker's own language is not available for this text: the application is shown in English "
+                  "and the state's official language.")
+
+
 # ---------------------------------------------------------------- case status words (worker languages)
 STATUS_TEXT = {
     "new": ("new", "नया", "নতুন", "ନୂଆ", "ಹೊಸದು", "కొత్తది", "புதியது", "പുതിയത്"),

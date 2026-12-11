@@ -27,6 +27,10 @@ const PRECACHE = [
   '/js/features/whatsapp.js', '/js/hooks.js', '/js/i18n.js', '/js/mic.js', '/js/recorder.js', '/js/screens/complaint.js',
   '/js/screens/confirm.js', '/js/screens/home.js', '/js/screens/ledger.js', '/js/screens/more.js',
   '/js/screens/setup.js',
+  // lang: new-language strings (Marathi, Gujarati, Punjabi, Assamese)
+  '/js/lang/index.js', '/js/lang/core.js', '/js/lang/ledger.js', '/js/lang/gang.js', '/js/lang/identity.js',
+  '/js/lang/evidence.js', '/js/lang/welfare.js', '/js/lang/offline.js', '/js/lang/whatsapp.js', '/js/lang/casework.js',
+  '/js/lang/voiceagent.js', '/js/lang/hardening.js', '/js/lang/langdetect.js',
 ];
 
 const OFFLINE_HTML = `<!doctype html><html lang="hi"><head><meta charset="utf-8">

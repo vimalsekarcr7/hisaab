@@ -34,7 +34,7 @@ RATE = {
 
 
 def _pick(table: dict, lang) -> str:
-    return languages.pick(table, lang, table["hi-IN"])  # lang:
+    return languages.pick(table, lang if lang in languages.BY_CODE else "hi-IN", table["hi-IN"])  # lang: unknown -> Hindi as before
 
 
 def limit_msg(lang) -> str:

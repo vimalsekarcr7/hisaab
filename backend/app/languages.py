@@ -78,3 +78,9 @@ def pick(table: dict, code: Optional[str], default=None):
 
 def has_overlay(table: dict) -> bool:
     return id(table) in _EXTRA
+
+
+def has_entry(table: dict, code: Optional[str]) -> bool:
+    """True when `table` (or its overlay) has text for exactly this language (no fallback)."""
+    ov = (_EXTRA.get(id(table)) or (None, {}))[1]
+    return any(k is not None and (k in table or k in ov) for k in (code, SHORT.get(code or "")))

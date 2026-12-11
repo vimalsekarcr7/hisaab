@@ -2,7 +2,8 @@
 import { Recorder } from '../recorder.js';
 import { sha256Hex } from './media.js';
 
-const LANGS = [['hi-IN', 'हिन्दी'], ['bn-IN', 'বাংলা'], ['od-IN', 'ଓଡ଼ିଆ'], ['ta-IN', 'தமிழ்'], ['te-IN', 'తెలుగు'], ['kn-IN', 'ಕನ್ನಡ'], ['ml-IN', 'മലയാളം'], ['en-IN', 'English']];
+const LANGS = [['hi-IN', 'हिन्दी'], ['bn-IN', 'বাংলা'], ['od-IN', 'ଓଡ଼ିଆ'], ['ta-IN', 'தமிழ்'], ['te-IN', 'తెలుగు'], ['kn-IN', 'ಕನ್ನಡ'], ['ml-IN', 'മലയാളം'], ['en-IN', 'English'],
+  ['mr-IN', 'मराठी'], ['gu-IN', 'ગુજરાતી'], ['pa-IN', 'ਪੰਜਾਬੀ'], ['as-IN', 'অসমীয়া']];   // lang: +4 (strings fall back to Hindi)
 const L = LANGS.map((x) => x[0]);
 const m = (...v) => Object.fromEntries(L.map((c, i) => [c, v[i]]));
 const S = {
@@ -37,13 +38,13 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const code = (new URLSearchParams(location.search).get('code') || '').trim().toUpperCase();
 let lang = 'hi-IN', info = null, state = 'load', voice = null, rec = null, recording = false, busy = false;
-const T = (k, v) => { let s = (S[k] && (S[k][lang] || S[k]['en-IN'])) || k; for (const x in (v || {})) s = s.replace('{' + x + '}', v[x]); return s; };
+const T = (k, v) => { let s = (S[k] && (S[k][lang] || S[k]['hi-IN'] || S[k]['en-IN'])) || k; for (const x in (v || {})) s = s.replace('{' + x + '}', v[x]); return s; };
 const inr = (n) => '₹' + new Intl.NumberFormat('en-IN').format(Number(n) || 0);
 
 function pickLang(preferred) {
   const saved = (() => { try { return localStorage.getItem('hisaab_witness_lang'); } catch (e) { return null; } })();
   const nav = (navigator.language || '').slice(0, 2).toLowerCase();
-  const byNav = { hi: 'hi-IN', bn: 'bn-IN', or: 'od-IN', ta: 'ta-IN', te: 'te-IN', kn: 'kn-IN', ml: 'ml-IN', en: 'en-IN' }[nav];
+  const byNav = { hi: 'hi-IN', bn: 'bn-IN', or: 'od-IN', ta: 'ta-IN', te: 'te-IN', kn: 'kn-IN', ml: 'ml-IN', en: 'en-IN', mr: 'mr-IN', gu: 'gu-IN', pa: 'pa-IN', as: 'as-IN' }[nav];
   lang = [saved, preferred, byNav, 'hi-IN'].find((l) => L.includes(l));
 }
 

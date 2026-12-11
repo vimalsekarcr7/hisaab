@@ -7,6 +7,9 @@ from datetime import date, timedelta
 
 ROOT = pathlib.Path(__file__).resolve().parent
 LANGS = ["hi-IN", "bn-IN", "od-IN", "ta-IN", "te-IN", "kn-IN", "ml-IN", "en-IN"]
+# lang: new languages (text-only goldset, 5 utterances each) and the Bhojpuri/Maithili/Magahi rows that run through the
+# Hindi parser. They are NOT in LANGS, so the published 212-utterance eval numbers stay as measured.
+NEW_LANGS = ["mr-IN", "gu-IN", "pa-IN", "as-IN", "hi-IN-dialect"]
 MONEY = ("amount_paid", "amount_pending", "advance", "amount")
 # fields that must stay null when the speaker did not say them
 NULL_CHECK = ("hours", "start_time", "end_time", "amount_paid", "amount_pending", "advance", "amount",
