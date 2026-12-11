@@ -75,7 +75,9 @@ def _worker_or_404(conn, worker_id: int) -> dict:
 
 @api.get("/health")
 def health():
-    return {"status": "ok", "sarvam_key_set": settings.sarvam_key_set, "version": __version__}
+    from . import whatsapp  # whatsapp:
+    return {"status": "ok", "sarvam_key_set": settings.sarvam_key_set, "version": __version__,
+            "whatsapp": whatsapp.enabled()}
 
 
 @api.get("/config")

@@ -3,7 +3,8 @@ import pytest
 
 def test_health(client):
     r = client.get("/api/health").json()
-    assert r == {"status": "ok", "sarvam_key_set": False, "version": "0.1.0"}
+    assert r == {"status": "ok", "sarvam_key_set": False, "version": "0.1.0",
+                 "whatsapp": False}  # whatsapp:
 
 
 def test_config(client):

@@ -6,7 +6,7 @@
 //    never for /api/health so the app can tell it is offline, never identity/casework data)
 //  - navigation with nothing cached: a tiny offline page
 // Bump VERSION to drop every old cache.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const SHELL = 'hisaab-shell-' + VERSION;
 const API = 'hisaab-api-' + VERSION;
 const FONTS = 'hisaab-fonts-' + VERSION;
@@ -17,14 +17,15 @@ const PRECACHE = [
   // cached at runtime on first online load)
   '/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png',
   '/css/features/evidence.css', '/css/features/gang.css', '/css/features/identity.css', '/css/features/ledger.css',
-  '/css/features/offline.css', '/css/features/voice-agent.css', '/css/features/welfare.css', '/css/features/witness.css',
-  '/css/styles.css', '/js/api.js', '/js/app.js', '/js/core.js', '/js/evidence/media.js', '/js/evidence/strings.js',
-  '/js/evidence/witness.js', '/js/features/casework.js', '/js/features/evidence.js', '/js/features/gang-strings.js',
-  '/js/features/gang.js', '/js/features/identity-strings.js', '/js/features/identity.js', '/js/features/index.js',
-  '/js/features/ledger-strings.js', '/js/features/ledger.js', '/js/features/offline.js', '/js/features/voice-agent.js',
-  '/js/features/welfare-strings.js', '/js/features/welfare.js', '/js/hooks.js', '/js/i18n.js',
-  '/js/mic.js', '/js/recorder.js', '/js/screens/complaint.js', '/js/screens/confirm.js', '/js/screens/home.js',
-  '/js/screens/ledger.js', '/js/screens/more.js', '/js/screens/setup.js',
+  '/css/features/offline.css', '/css/features/voice-agent.css', '/css/features/welfare.css', '/css/features/whatsapp.css',
+  '/css/features/witness.css', '/css/styles.css', '/js/api.js', '/js/app.js', '/js/core.js', '/js/evidence/media.js',
+  '/js/evidence/strings.js', '/js/evidence/witness.js', '/js/features/casework.js', '/js/features/evidence.js',
+  '/js/features/gang-strings.js', '/js/features/gang.js', '/js/features/identity-strings.js', '/js/features/identity.js',
+  '/js/features/index.js', '/js/features/ledger-strings.js', '/js/features/ledger.js', '/js/features/offline.js',
+  '/js/features/voice-agent.js', '/js/features/welfare-strings.js', '/js/features/welfare.js',
+  '/js/features/whatsapp.js', '/js/hooks.js', '/js/i18n.js', '/js/mic.js', '/js/recorder.js', '/js/screens/complaint.js',
+  '/js/screens/confirm.js', '/js/screens/home.js', '/js/screens/ledger.js', '/js/screens/more.js',
+  '/js/screens/setup.js',
 ];
 
 const OFFLINE_HTML = `<!doctype html><html lang="hi"><head><meta charset="utf-8">
