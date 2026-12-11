@@ -210,5 +210,7 @@ export function register(app) {
       });
     },
   });
-  app.proof = { reload: () => { refresh(); } };
+  app.proof = { reload: () => { refresh(); },
+    // fix5: the voice agent says which engagement to show (ui.engagement_id)
+    focus: (eid) => { eid = Number(eid); if (!eid) return; S.eid = eid; S.data = null; S.edit = false; if (state.screen === 'proof') loadCard(true); } };
 }

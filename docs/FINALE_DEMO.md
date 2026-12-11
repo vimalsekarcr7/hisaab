@@ -51,7 +51,9 @@ Live app: https://hisaab-indol-six.vercel.app · Caseworker: /casework.html · A
 | Read-back silent | Turn volume up; the text is on screen anyway. |
 | Wrong understanding | Say **"नहीं"** and correct it — that *is* the safety story. |
 | WhatsApp not working | Skip that beat; say it's built and in Meta's test mode. |
-| Proof line not understood | More → **मेरा ठेकेदार कौन है?** (or Ledger → the **सबूत: मज़बूत** pill on Suresh's card). Don't ask "सुरेश कौन है?" — that phrasing isn't supported yet. |
+| Proof line not understood | More → **मेरा ठेकेदार कौन है?** (or Ledger → the **सबूत: मज़बूत** pill on Suresh's card). These also work now, no LLM needed: **"सुरेश कौन है?"**, "मेरा ठेकेदार कौन है?", "Suresh kaun hai", "who is Suresh?" → short spoken identity + the proof screen for Suresh. |
+| Case status line not understood | **"मेरे केस का क्या हुआ?"**, "अगली तारीख कब है?", "mera case kahan tak pahuncha", "when is my next hearing?" work without the LLM too. |
+| Phone number by voice | Say it digit by digit in any language ("नौ आठ चार पाँच शून्य शून्य शून्य शून्य शून्य शून्य", "98450 शून्य शून्य शून्य शून्य शून्य", "double five") — it is read back as 9 8 4 5 0, 0 0 0 0 0 and saved only after "हाँ". |
 | Keypad appears (amount ≥ ₹2,000) | Type the amount — "big amounts are double-checked by keypad". |
 
 ---

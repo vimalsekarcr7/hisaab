@@ -13,6 +13,7 @@ Safety rules kept here (see docs/dev/ACCESS.md):
 import hashlib
 import json
 import logging
+import os
 import re
 import secrets
 import unicodedata
@@ -35,6 +36,10 @@ CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 RECOVER_WORDS = {unicodedata.normalize("NFKC", w).lower() for w in (
     "recover", "recovery", "रिकवर", "रिकवरी", "রিকভার", "ରିକଭର", "ரிகவர்", "రికవర్", "ರಿಕವರ್", "റിക്കവർ")}
 
+# fix5: WhatsApp words that cancel family access (the worker's own number only; plain STOP still unlinks WhatsApp)
+FAMILY_STOP_WORDS = {unicodedata.normalize("NFKC", w).lower() for w in (
+    "stop family", "stopfamily", "family stop", "stop family access", "रोको", "परिवार रोको", "रोको परिवार")}
+
 # per-minute default (per IP, per worker) for the public redeem / family endpoints
 usage.RATE_DEFAULTS.setdefault("access", (30, 0))
 
@@ -43,8 +48,22 @@ def _h(s: str) -> str:
     return hashlib.sha256(("hisaab-access:" + s).encode()).hexdigest()
 
 
+def _now() -> datetime:
+    """fix5: the clock behind every timestamp here; tests replace it to time-travel past the cooling-off."""
+    return datetime.now(timezone.utc)
+
+
 def _iso(delta: Optional[timedelta] = None) -> str:
-    return identity.now_iso(delta)
+    t = _now().replace(microsecond=0)         # same format as identity.now_iso
+    return (t + delta).isoformat() if delta else t.isoformat()
+
+
+def cooling_hours() -> float:
+    """fix5: hours between the caseworker's step-2 confirmation and the nominee code working (env, default 48)."""
+    try:
+        return max(0.0, float(os.environ.get("FAMILY_ACCESS_COOLING_HOURS", "48")))
+    except ValueError:
+        return 48.0
 
 
 def over_limit(bucket: str, limit: int, window: int = 3600) -> bool:
@@ -386,6 +405,31 @@ def notify_worker(conn, worker: dict, key: str, **vars) -> int:
     return n
 
 
+def when_ist(iso: str, lang: str) -> str:
+    """fix5: '13 दिसंबर 18:30' in IST for a stored UTC timestamp."""
+    from . import i18n
+    try:
+        d = datetime.fromisoformat(iso).astimezone(timezone(timedelta(hours=5, minutes=30)))
+    except (TypeError, ValueError):
+        return iso or ""
+    return f"{i18n.spoken_date(lang, d.date().isoformat())} {d:%H:%M}"
+
+
+def notify_cooling(conn, worker: dict, org: str, nominee: str, start: str) -> int:
+    """fix5: WhatsApp note that family access was approved but starts later and how to stop it (best effort)."""
+    from . import whatsapp
+    from .fix5_text import t
+    n = 0
+    for wa in _wa_numbers(conn, worker["id"]):
+        try:
+            if whatsapp.send_text(wa, t("cool_notify", worker["language"], org=org, nominee=nominee,
+                                        when=when_ist(start, worker["language"]))):
+                n += 1
+        except Exception:
+            log.exception("cooling notify failed")
+    return n
+
+
 def worker_recently_active(conn, worker_id: int) -> bool:
     since = _iso(timedelta(days=-RECENT_LOGIN_DAYS))
     return bool(conn.execute("SELECT 1 AS x FROM sessions WHERE kind='worker' AND subject_id=? AND created_at>=?",
@@ -433,7 +477,7 @@ def request_view(conn, rid: int) -> dict:
                      "JOIN workers w ON w.id=r.worker_id WHERE r.id=?", (rid,)).fetchone()
     if not r:
         raise HTTPException(404, "request not found")
-    c = conn.execute("SELECT id, created_at, expires_at, revoked_at, last_used_at, uses FROM access_codes "
+    c = conn.execute("SELECT id, created_at, expires_at, revoked_at, last_used_at, uses, active_from FROM access_codes "
                      "WHERE request_id=? ORDER BY id DESC", (rid,)).fetchone()
     r["code"] = c
     return r
@@ -478,18 +522,27 @@ def confirm_request(conn, cw: dict, rid: int, body: dict) -> dict:
     if not nom:
         raise HTTPException(409, {"error": "nominee_removed"})
     code = gen_family_code()
+    hrs = cooling_hours()                                    # fix5: cooling-off before the code works
+    start = _iso(timedelta(hours=hrs)) if hrs > 0 else None
     with conn.transaction():
         if conn.execute("UPDATE access_requests SET status='confirmed', confirmed_by=?, confirmed_at=?, confirm_note=? "
                         "WHERE id=? AND status='pending'", (cw["id"], _iso(), note[:500], rid)).rowcount != 1:
             raise HTTPException(409, {"error": "not_pending"})
-        exp = _iso(timedelta(days=FAMILY_DAYS))
-        conn.insert("INSERT INTO access_codes (request_id, worker_id, nominee_id, code_hash, created_at, expires_at) "
-                    "VALUES (?,?,?,?,?,?)", (rid, r["worker_id"], nom["id"], _h(norm_code(code)), _iso(), exp))
+        exp = _iso(timedelta(hours=hrs, days=FAMILY_DAYS))   # fix5: the 30 days start when the code becomes usable
+        conn.insert("INSERT INTO access_codes (request_id, worker_id, nominee_id, code_hash, created_at, expires_at, "
+                    "active_from) VALUES (?,?,?,?,?,?,?)",
+                    (rid, r["worker_id"], nom["id"], _h(norm_code(code)), _iso(), exp, start))
         identity.audit(conn, "caseworker", cw["id"], r["worker_id"], "family_request_confirmed",
                        f"request {rid}; code valid {FAMILY_DAYS} days"
                        + ("; confirmed by the same caseworker (single-person helpdesk)" if same else ""))
-    return {**request_view(conn, rid), "access_code": code, "expires_at": exp,
-            "note": "Give this code to the nominee in person. It is shown only once."}
+        if start:   # fix5
+            identity.audit(conn, "caseworker", cw["id"], r["worker_id"], "family_cooling_started",
+                           f"request {rid}; the code cannot be used before {start} ({hrs:g} h cooling-off)")
+    if start:       # fix5: tell the worker (WhatsApp if linked; the app shows a banner from the request)
+        notify_cooling(conn, db.get_worker(conn, r["worker_id"]), cw.get("org_name") or "", nom["name"], start)
+    return {**request_view(conn, rid), "access_code": code, "expires_at": exp, "active_from": start,
+            "note": "Give this code to the nominee in person. It is shown only once."
+                    + (f" It starts working at {start} (cooling-off)." if start else "")}
 
 
 def reject_request(conn, cw: dict, rid: int, note: str) -> dict:
@@ -570,9 +623,38 @@ def resolve_code(conn, code: str, ip_key: str = "") -> dict:
         raise HTTPException(403, {"error": "code_invalid", "message": "this code is wrong, expired or stopped"})
     if ip_key:
         identity.clear_failures(conn, key)
+    if row.get("active_from") and row["active_from"] > now:     # fix5: cooling-off: right code, too early
+        identity.audit(conn, "nominee", nom["id"], w["id"], "family_view_before_start",
+                       f"code {row['id']}; starts {row['active_from']}", dedupe_seconds=60)
+        raise HTTPException(403, {"error": "access_not_started", "active_from": row["active_from"],
+                                  "message": "family access has not started yet (cooling-off)"})
     conn.execute("UPDATE access_codes SET last_used_at=?, uses=uses+1 WHERE id=?", (now, row["id"]))
     identity.audit(conn, "nominee", nom["id"], w["id"], "family_view", f"code {row['id']}", dedupe_seconds=60)
     return {"code": row, "nominee": nom, "worker": w}
+
+
+def wa_stop_family(conn, wa_id: str, links: list) -> None:
+    """fix5: STOP-FAMILY / "रोको" from a linked WhatsApp number: cancel every open family request and code of
+    the worker(s) linked to this number (cooling-off or already active). Safe direction only: it never grants."""
+    from . import whatsapp
+    from .fix5_text import t
+    seen = set()
+    for l in links:
+        wid = l["worker_id"]
+        if wid in seen:
+            continue
+        seen.add(wid)
+        lang = l.get("language") or "hi-IN"
+        live = conn.execute("SELECT 1 AS x FROM access_codes WHERE worker_id=? AND revoked_at IS NULL", (wid,)).fetchone() \
+            or conn.execute("SELECT 1 AS x FROM access_requests WHERE worker_id=? AND status IN ('pending','confirmed')",
+                            (wid,)).fetchone()
+        if not live:
+            whatsapp.send_text(wa_id, t("cool_none", lang))
+            continue
+        with conn.transaction():
+            n = _revoke(conn, wid, "worker")
+            identity.audit(conn, "worker", wid, wid, "family_access_stopped_whatsapp", f"{n} item(s) via WhatsApp")
+        whatsapp.send_text(wa_id, t("cool_stopped", lang))
 
 
 # ================================================================== account recovery
@@ -720,9 +802,17 @@ def _add_preview(conn, worker, args):
     name, rel = (args.get("name") or "").strip(), (args.get("relation") or "").strip()
     if not name or not rel:
         return {"ok": False, "speak": dict(_NEED)}
-    return {"ok": True, "speak": _say(_ADD_ASK, "", name=name, relation=rel),
+    phone = args.get("phone")
+    if phone or args.get("transcript"):      # fix5: a phone said as words ("nau aath ...") -> 10 digits, read back grouped
+        from . import number_words
+        phone = number_words.parse_phone(str(phone or "")) or number_words.parse_phone(args.get("transcript") or "") or phone
+    speak = _say(_ADD_ASK, "", name=name, relation=rel)
+    if phone and str(phone).isdigit() and len(str(phone)) == 10:      # fix5:
+        from . import number_words
+        speak = {k: f"{v} ({number_words.spoken_phone(phone)})" for k, v in speak.items()}
+    return {"ok": True, "speak": speak,
             "data": {"needs_confirmation": True, "pending": {"tool": "add_nominee", "args": {
-                "name": name, "relation": rel, "phone": args.get("phone")}}}}
+                "name": name, "relation": rel, "phone": phone}}}}
 
 
 def _add_commit(conn, worker, args):

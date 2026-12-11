@@ -82,6 +82,9 @@ def match(text: str) -> Optional[dict]:
     if not n:
         return None
     d = digits_in(text)
+    if len(d) < 10 and _hit(n, PHONE_WORDS) and not _hit(n, OTHER_MONEY):   # fix5: digits said as words
+        from . import number_words
+        d = number_words.parse_phone(text) or ""
     if len(d) >= 10 and _hit(n, PHONE_WORDS) and not _hit(n, OTHER_MONEY):
         return {"tool": "set_contractor_phone", "args": {"phone": d, "transcript": text}}
     if _hit(n, COMPANY_WORDS) and _hit(n, NAME_WORDS) and not any(c.isdigit() for c in n):

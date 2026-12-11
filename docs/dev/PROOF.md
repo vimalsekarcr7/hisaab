@@ -86,6 +86,35 @@ new slot `ledgerEngExtras` (one line in `screens/ledger.js`) and falls back to D
 restyled ledger drops the slot. Photo actions call `app.evidence.startPhoto` with the right `kind` and
 `engagementId`; the witness action calls the existing witness API and `app.evidence.showWitness`.
 
+## fix5: "Who is Suresh?" and phone numbers said aloud
+
+Code: `backend/app/fix5.py` (`who_match`, `who_is_tool`), texts in `fix5_text.py`, `number_words.parse_phone`.
+No LLM needed: the rule runs before the work-log rules and before the LLM (so it also works with a Sarvam key, where
+the LLM used to send "सुरेश कौन है?" to the team tool and answer "not found in your record").
+
+- "<name> कौन है?" / "मेरा ठेकेदार कौन है?" / "who is Suresh?" / "who is my contractor?" / "Suresh kaun hai", and the
+  same question in bn (সুরেশ কে?), od (ସୁରେଶ କିଏ?), ta (சுரேஷ் யார்?), te (సురేష్ ఎవరు?), kn (ಸುರೇಶ್ ಯಾರು?),
+  ml (സുരേഷ് ആരാണ്?), mr (सुरेश कोण आहे?), gu (સુરેશ કોણ છે?), pa (ਸੁਰੇਸ਼ ਕੌਣ ਹੈ?), as (সুৰেশ কোন?, only as a very short
+  question, because "কোন" also means "which" in Bengali).
+- The name is matched with `engagements.sound_key` against the contractor names of the worker's engagements, so
+  Suresh / सुरेश / Suresh Yadav all match (Assamese RA and WA are mapped to the Bengali letters first). Latest
+  engagement wins. The answer is short: name, firm, principal employer (if known), proof level; `ui` is
+  `{"go": "proof", "engagement_id": <id>}` and the proof screen now honours `ui.engagement_id`
+  (`app.proof.focus`, one line in `voice-agent.js` `applyUi`).
+- Not a contractor but a team member (`gang_members`): the existing team balance answer. Nothing matches: "<name> is
+  not in your record. To add them, log a day, e.g. 'worked 8 hours today at contractor <name>'".
+- Not stolen: "सुरेश का कितना बाकी है?" (balance), work-log lines, "मेरा सबूत कितना पक्का है?", team lines, "kaun kaun"
+  (who all: chain / team), "who am I", "कौन सी साइट" (tests: `test_fix5.py`).
+- Phone numbers said as words, in `number_words.parse_phone(text, lang)` -> 10 digits or None: digits ("98450 00000",
+  "+91 98450-00000", "0 98450 00000", Devanagari digits), digit words in the 12 languages and romanised Hindi / English
+  ("नौ आठ चार पाँच शून्य ...", "nau aath chaar paanch zero ...", "nine eight four five oh oh ..."), "double five" /
+  "डबल पाँच" / "triple", and mixes ("98450 शून्य शून्य शून्य शून्य शून्य"). Numbers above nine ("ninety eight") are
+  deliberately not digits. Used by: contractor phone route (`proof_voice`), `set_contractor_phone`, nominee
+  (`add_nominee`), chain link (`add_chain_link`) and team member (`add_team_member`) tools. The read-back is digit
+  grouped ("9 8 4 5 0, 0 0 0 0 0") and nothing is saved before the yes.
+- Needs native review: the digit-word tables for bn od ta te kn ml mr gu pa as, the "who" keywords for all non-Hindi
+  languages and the answer texts in `fix5_text.py`.
+
 ## Needs native review
 
 Hindi and English strings are reviewed. Bengali, Odia, Tamil, Telugu, Kannada and Malayalam (frontend

@@ -17,7 +17,8 @@ _BY_WORKER = ("injuries", "welfare_work_types", "welfare_regs", "wreg_reminders"
               "casework_access_log", "wa_reminders", "wa_link_codes", "wa_setpin_links",
               "engagements", "evidence", "cases", "agent_sessions", "entries",
               "case_updates", "claim_wa_queue", "case_handovers", "safety_notes",  # claim:
-              "chain_links", "hiring_terms", "chain_signals")  # chain:
+              "chain_links", "hiring_terms", "chain_signals",  # chain:
+              "hearing_reminders")  # fix5:
 
 
 def _clear(conn, wid: int) -> None:

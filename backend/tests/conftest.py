@@ -14,6 +14,7 @@ if _pg:
         _c.execute("CREATE SCHEMA public")
     os.environ["DATABASE_URL"] = _pg
 os.environ["DEMO_SEED"] = "true"
+os.environ["FAMILY_ACCESS_COOLING_HOURS"] = "0"   # fix5: older family-access tests use the code at once; test_fix5 sets 48
 os.environ.pop("SARVAM_API_KEY", None)
 
 import pytest  # noqa: E402

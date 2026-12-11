@@ -195,6 +195,25 @@ export function register(app) {
       <button class="btn btn-ghost" data-action="acc-add-person">➕ ${esc(T('acc_add_person'))}</button>`;
   };
 
+  // fix5: cooling-off banner on Home: family access was approved but starts later; the worker can stop it here
+  const CB = { at: 0, items: [] };
+  const coolWhen = (iso) => { try { return new Date(iso).toLocaleString(state.lang, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' }) + ' IST'; } catch (e) { return iso; } };
+  async function loadCooling() {
+    if (!state.worker) return;
+    try {
+      const f = await app.api.get(`/access/workers/${state.worker.id}/family`);
+      const now = Date.now();
+      const items = (f.requests || []).filter((r) => r.status === 'confirmed' && r.code && !r.code.revoked_at && r.code.active_from && new Date(r.code.active_from).getTime() > now);
+      const changed = JSON.stringify(items.map((r) => r.id)) !== JSON.stringify(CB.items.map((r) => r.id));
+      CB.items = items; if (changed && state.screen === 'home') app.render();
+    } catch (e) { /* offline or signed out */ }
+  }
+  app.slots.homeTop.push(() => {
+    if (state.worker && Date.now() - CB.at > 60000) { CB.at = Date.now(); setTimeout(loadCooling, 0); }
+    const r = CB.items[0]; if (!state.worker || !r) return '';
+    return `<div class="acc-cool" role="status"><span aria-hidden="true">⏳</span><span>${esc(T('acc_cool_banner', { when: coolWhen(r.code.active_from) }))}</span><button class="btn btn-ghost acc-sm" data-action="acc-stop">${esc(T('acc_cool_stop'))}</button></div>`;
+  });
+
   app.slots.moreItems.push({ id: 'family', icon: '👪', labelKey: 'acc_family', screen: 'family' });
   app.slots.moreItems.push({ id: 'people', icon: '👥', labelKey: 'acc_people', screen: 'people' });
 
@@ -255,7 +274,7 @@ export function register(app) {
     },
     'acc-stop'(el) {
       app.guard(el, async () => {
-        try { await app.api.post(`/access/workers/${state.worker.id}/family/revoke`, {}); app.toast(T('acc_stopped'), 'ok'); say(T('acc_stopped')); await app.loaders.family(); }
+        try { await app.api.post(`/access/workers/${state.worker.id}/family/revoke`, {}); app.toast(T('acc_stopped'), 'ok'); say(T('acc_stopped')); CB.items = []; CB.at = 0; await app.loaders.family(); if (state.screen === 'home') app.render(); }
         catch (e) { app.toast(err(e), 'err'); }
       });
     },

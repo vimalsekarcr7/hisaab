@@ -18,9 +18,12 @@ const T = (k, v = {}) => {
   return s;
 };
 
+// fix5: the cooling-off start time in IST
+const whenIst = (iso) => { try { return new Date(iso).toLocaleString(S.lang, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' }) + ' IST'; } catch (e) { return iso; } };
+
 async function call(path, asText) {
   const r = await fetch('/api' + path, { headers: { 'X-Family-Code': S.code } });
-  if (!r.ok) { let d = {}; try { d = await r.json(); } catch (e) { /* ignore */ } const e = new Error(d.error || 'http'); e.status = r.status; throw e; }
+  if (!r.ok) { let d = {}; try { d = await r.json(); } catch (e) { /* ignore */ } const e = new Error(d.error || 'http'); e.status = r.status; e.activeFrom = d.active_from || ''; throw e; }
   return asText === 'blob' ? r.blob() : (asText ? r.text() : r.json());
 }
 
@@ -61,7 +64,7 @@ function view() {
 async function open(code) {
   S.code = (code || '').trim(); S.error = ''; S.busy = true; render();
   try { S.data = await call('/access/family/view'); }
-  catch (e) { S.data = null; S.error = e.status === 429 ? T('acc_f_locked') : T('acc_f_bad'); }
+  catch (e) { S.data = null; S.error = e.status === 429 ? T('acc_f_locked') : (e.message === 'access_not_started' ? T('acc_f_wait', { when: whenIst(e.activeFrom) }) : T('acc_f_bad')); }  // fix5: cooling-off
   S.busy = false; render();
 }
 async function openFile(id) {

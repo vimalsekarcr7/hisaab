@@ -134,7 +134,9 @@ def _phone_preview(conn, worker, args):
     if not eng:
         return {"ok": False, "speak": ledger_text.tt(lang, "no_eng"), "data": {"error": "no_engagement"}}
     try:
-        phone = proof.norm_phone(args.get("phone") or proof_voice.digits_in(args.get("transcript") or ""))
+        from .. import number_words  # fix5: digits said as words
+        phone = (number_words.parse_phone(str(args.get("phone") or "")) or number_words.parse_phone(args.get("transcript") or "")
+                 or proof.norm_phone(args.get("phone") or proof_voice.digits_in(args.get("transcript") or "")))
     except ValueError:
         phone = None
     if not phone:

@@ -30,6 +30,23 @@ export function register(app) {
     <button class="btn btn-ghost" data-action="nav" data-to="claimguide">🏛️ ${esc(T('claim_where'))}</button>
     <button class="btn btn-ghost" data-action="nav" data-to="mycase">📌 ${esc(T('claim_more_mycase'))}</button></div>`);
 
+  // fix5: Home banner for a shared hearing today or tomorrow (same slot pattern as the welfare-reg banner)
+  const HB = { at: 0, items: [] };
+  async function loadHearing() {
+    if (!wid()) return;
+    try {
+      const r = await app.api.get(`/workers/${wid()}/fix5/hearing-banner`);
+      const items = r.banners || [];
+      const changed = JSON.stringify(items) !== JSON.stringify(HB.items);
+      HB.items = items; if (changed && state.screen === 'home') app.render();
+    } catch (e) { /* offline or signed out: no banner */ }
+  }
+  app.slots.homeTop.push(() => {
+    if (state.worker && Date.now() - HB.at > 60000) { HB.at = Date.now(); setTimeout(loadHearing, 0); }
+    const b = HB.items[0]; if (!state.worker || !b) return '';
+    return `<button class="claim-hearing${b.when === 'today' ? ' urgent' : ''}" data-action="nav" data-to="mycase"><span aria-hidden="true">⚖️</span><span>${esc(T(b.when === 'today' ? 'claim_hear_today' : 'claim_hear_tomorrow', { d: day(b.date) }))}</span></button>`;
+  });
+
   async function get(path, key) {
     if (!wid() || S.loading) return;
     S.loading = true; S.err = null;

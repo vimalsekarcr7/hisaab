@@ -9,6 +9,7 @@ from . import claim as claim_routes  # claim:
 from . import welfare_reg  # welfare-reg:
 from . import access  # access:
 from . import chain  # chain:
+from . import fix5  # fix5:
 
 ROUTERS = [ledger_ext.router, evidence.router, identity.router, casework.router,
            voice_agent.router, platform.router,
@@ -21,4 +22,5 @@ ROUTERS = [ledger_ext.router, evidence.router, identity.router, casework.router,
            welfare_reg.router,  # welfare-reg:
            access.router,  # access:
            chain.router,  # chain:
-           claim_routes.router]  # claim:
+           claim_routes.router,  # claim:
+           fix5.router]  # fix5:
