@@ -93,7 +93,7 @@ export function register(app) {
       <button class="btn btn-ghost small-btn" data-action="lg-edit-eng" data-id="${it.id}">✏️ ${esc(T('eng_edit'))}</button>
       ${eng.status === 'active' && !eng.is_current ? `<button class="btn btn-ghost small-btn" data-action="lg-set-current" data-id="${it.id}">● ${esc(T('eng_set_current'))}</button>` : ''}</div>`;
     return `<section class="lg-eng ${eng.status !== 'active' && !eng.legacy ? 'closed' : ''}" aria-label="${esc(title)}">
-    <header><div class="grow"><h2>👷 ${esc(title)}</h2>${site}</div>${statusPill(eng)}</header>
+    <header><div class="grow"><h2>👷 ${esc(title)}</h2>${site}</div>${statusPill(eng)}</header>${app.slot('ledgerEngExtras', it)}
     <div class="lg-bal"><div><span class="lbl">${esc(owed >= 0 ? T('owed') : T('took_more'))}</span><span class="big ${owed < 0 ? 'neg' : ''}">${money(Math.abs(owed))}</span></div>
     <button class="speak" data-action="lg-speak-eng" data-id="${esc(it.id)}" aria-label="${esc(T('hear'))}">🔊</button></div>
     <div class="wk-sum">${pills}</div>${overdue}${acts}
