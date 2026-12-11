@@ -162,6 +162,14 @@ export function register(app) {
     state.ledger.settle = { id, date: todayIso(), data: null, loading: true, received: '', done: false };
     app.go('settlement');
   }
+  // public surface for other modules (the voice agent applies tool ui hints through this)
+  app.ledger = {
+    openSettlement,
+    applyUi(ui) {
+      if (ui && ui.go === 'settlement') { openSettlement(ui.engagement_id || currentId()); return true; }
+      return false;
+    },
+  };
   app.openSettlement = openSettlement;
 
   async function loadSettlement(quiet) {

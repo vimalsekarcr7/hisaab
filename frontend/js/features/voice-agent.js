@@ -169,7 +169,12 @@ export function register(app) {
   }
   function applyUi(ui) {
     if (ui.refresh) app.loadData(true);
-    if (ui.go && app.screens[ui.go] && state.screen !== ui.go) app.go(ui.go);
+    let handled = false;
+    // feature-specific hints: settlement for an engagement, camera/witness/playback, lock/discreet
+    try { if (app.ledger && app.ledger.applyUi) handled = app.ledger.applyUi(ui) || handled; } catch (e) { console.error('ledger ui', e); }
+    try { if (ui.evidence_action && app.evidence && app.evidence.handleUi) { app.evidence.handleUi(ui); handled = true; } } catch (e) { console.error('evidence ui', e); }
+    try { if (ui.identity && app.identity && app.identity.applyUi) app.identity.applyUi(ui); } catch (e) { console.error('identity ui', e); }
+    if (!handled && ui.go && app.screens[ui.go] && state.screen !== ui.go) app.go(ui.go);
   }
   function sendText(text) {
     openSheet(); stopAudio(); say('me', text); va.typed = text; paint();
