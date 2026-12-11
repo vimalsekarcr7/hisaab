@@ -698,7 +698,9 @@ def process(conn, worker: dict, st: dict, text: str, lang: str, forced: Optional
             if _m and _m["tool"] in agent_tools.TOOLS:
                 st["pending"] = None
                 return _finish_tool(st, _m["tool"], _run(conn, worker, _m["tool"], dict(_m["args"])), lang, "rules", heard=text)
-    if not key and not pend and not forced and kind in (None, "log", "balance"):
+    # fix: with a key, a sentence that merely contains a balance word ("हिसाब") still goes through the specific
+    # keyword routes first (e.g. "घर वालों को महीने का हिसाब भेजो"), exactly as the no-key path does
+    if (not key or kind == "balance") and not pend and not forced and kind in (None, "log", "balance"):
         r = _rule_tool(conn, worker, st, text, lang)     # polish: injury / benefits / team without an LLM
         if r:
             return r

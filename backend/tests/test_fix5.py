@@ -760,3 +760,17 @@ def test_case_status_prefers_open_case_over_newer_closed_case(client):
             assert tl[0]["status"] not in casework.CLOSED_STATUSES
             ans = claim.voice_answer(conn, w, "hi-IN")
             assert ans["data"]["status"] not in casework.CLOSED_STATUSES
+
+
+def test_balance_words_do_not_steal_specific_routes_when_a_key_is_set(demo, conn, monkeypatch):
+    """With a Sarvam key (as in production), a sentence containing "हिसाब" must still reach its own feature
+    route; a plain balance question must still be answered as a balance (and the LLM is never needed)."""
+    def no_llm(*a, **k):
+        raise AssertionError("LLM should not be needed for these")
+    monkeypatch.setattr(voice_agent, "llm_route", no_llm)
+    r = turn(conn, demo, "घर वालों को महीने का हिसाब भेजो", key=True)
+    assert r.tool == "send_summary_home", (r.tool, r.text)
+    for q in ("मेरा कितना बाकी है?", "सुरेश का कितना बाकी है?", "मेरा हिसाब बताओ"):
+        r = turn(conn, demo, q, key=True)
+        assert r.tool == "get_balance", (q, r.tool, r.text)
+        assert "650" in r.text, (q, r.text)
