@@ -1,7 +1,7 @@
 """Seed a demo worker with 12 work days over the last two weeks (hash-chained)."""
 from datetime import date, datetime, timedelta, timezone
 
-from . import db, ledger
+from . import db, engagements, ledger
 
 # (hours, paid, pending, advance, site) per work day, oldest first.
 # Days 0-5 = week 1 (mostly fair); days 6-11 = week 2 (underpaid, pending, advance, overtime).
@@ -29,7 +29,20 @@ def seed_demo(today: date = None) -> None:
         days = [today - timedelta(days=n) for n in range(14, 0, -1)]
         days = [d for d in days if d.weekday() != 6]
         days = days[-len(PLAN):] if len(days) >= len(PLAN) else days
-        for d, (hours, paid, pending, advance, site) in zip(days, PLAN):
+        # two engagements (same contractor, two sites): Whitefield is over, Sarjapur is current
+        pairs = list(zip(days, PLAN))
+        last_wf = max(d for d, p in pairs if p[4].startswith("Whitefield"))
+        eng_ids = {}
+        for site in ("Whitefield site", "Sarjapur site"):
+            first = min(d for d, p in pairs if p[4] == site)
+            eng = engagements.create(conn, new_id, {
+                "contractor_name": "Suresh", "contractor_phone": None, "site_name": site,
+                "principal_employer": None, "wage_rate": 700, "rate_unit": "day", "wage_period": "weekly",
+                "start_date": first.isoformat()}, make_current=site.startswith("Sarjapur"))
+            eng_ids[site] = eng["id"]
+        engagements.update(conn, new_id, eng_ids["Whitefield site"],
+                           {"status": "left", "end_date": last_wf.isoformat()})
+        for d, (hours, paid, pending, advance, site) in pairs:
             start = 8
             end = start + int(hours)
             transcript = (f"Aaj {site.split()[0]} wali site pe subah {start} se shaam {end - 12} tak "
@@ -41,6 +54,6 @@ def seed_demo(today: date = None) -> None:
                 "work_date": d.isoformat(), "site": site, "contractor": "Suresh (thekedar)",
                 "start_time": f"{start:02d}:00", "end_time": f"{end:02d}:00", "hours": float(hours),
                 "amount_paid": paid, "amount_pending": pending, "advance": advance,
-                "transcript": transcript, "language": "hi-IN",
+                "transcript": transcript, "language": "hi-IN", "engagement_id": eng_ids[site],
             }, created_at=datetime.combine(d, datetime.min.time(), timezone.utc)
                 .replace(hour=14, minute=30).isoformat())
