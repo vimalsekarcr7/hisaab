@@ -661,6 +661,12 @@ def _handle(conn, wa_id: str, st: dict, msg: dict) -> None:
     cmd = _cmd(text)
     links = active_links(conn, wa_id)
     conn.execute("UPDATE wa_links SET last_inbound_at=? WHERE wa_id=? AND active=1", (now_iso(), wa_id))
+    if links:  # claim: the 24 h window is open again, send case updates that were waiting
+        try:
+            from . import claim
+            claim.flush_queue(conn, wa_id)
+        except Exception:
+            log.exception("claim flush failed")
 
     if typ == "text" and cmd in STOP_WORDS:
         return _stop(conn, wa_id, st, links)
