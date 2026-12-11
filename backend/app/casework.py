@@ -436,6 +436,8 @@ def set_status(conn, case_id: int, status: str, by: str, note: Optional[str] = N
         _event(conn, case_id, "status", status, by, note)
         if note:
             add_note(conn, case_id, by, note)
+    from . import claim  # claim: tell the worker (timeline + WhatsApp)
+    claim.on_status_change(conn, case_id, status, by, next_action_date)  # claim:
     return _case_row(conn, case_id)
 
 
@@ -612,6 +614,8 @@ def seed_demo(conn, worker: dict) -> None:
                        title="Unpaid wages - Suresh (thekedar)")
     set_status(conn, case["id"], "mediation", "Demo caseworker", "Called the contractor; he agreed to talk.",
                next_action="Follow-up call with the contractor", next_action_date=date.today().isoformat())
+    from . import claim  # claim: one fictional demo hearing date
+    claim.seed_demo(conn, case["id"], worker["id"])  # claim:
     old = conn.insert("INSERT INTO cases (worker_id, org_id, title, claimed_amount, status, recovered_amount, "
                       "opened_at, resolved_at, resolution, source, created_by) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
                       (worker["id"], org, "Earlier wage dispute (settled)", 4200, "resolved", 3500,

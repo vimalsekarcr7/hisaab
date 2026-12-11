@@ -6,7 +6,7 @@
 //    never for /api/health so the app can tell it is offline, never identity/casework data)
 //  - navigation with nothing cached: a tiny offline page
 // Bump VERSION to drop every old cache.
-const VERSION = 'v8';   // v5 legal + hardening; v6 theme; v7 proof; v8 rules
+const VERSION = 'v9';   // v5 legal + hardening; v6 theme; v7 proof; v8 rules; v9 claim
 const SHELL = 'hisaab-shell-' + VERSION;
 const API = 'hisaab-api-' + VERSION;
 const FONTS = 'hisaab-fonts-' + VERSION;
@@ -16,6 +16,7 @@ const PRECACHE = [
   // every app-shell JS/CSS file (regenerate when files are added; a file missing here is still
   // cached at runtime on first online load)
   '/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png',
+  '/css/features/claim.css', '/js/features/claim.js', '/js/features/claim-strings.js', '/js/casework/directory.js',
   '/css/features/evidence.css', '/css/features/gang.css', '/css/features/identity.css', '/css/features/langdetect.css', '/css/features/ledger.css',
   '/css/features/offline.css', '/css/features/proof.css', '/css/features/rules.css', '/css/features/voice-agent.css', '/css/features/welfare.css', '/css/features/whatsapp.css',
   '/css/features/witness.css', '/css/legal.css', '/css/styles.css', '/css/tokens.css', '/privacy.html', '/terms.html', '/data-deletion.html',

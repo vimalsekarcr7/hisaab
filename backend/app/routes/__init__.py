@@ -5,6 +5,7 @@ from . import eval as eval_routes  # accuracy results page
 from . import whatsapp  # whatsapp:
 from . import proof  # proof:
 from . import rules as rules_routes  # rules:
+from . import claim as claim_routes  # claim:
 
 ROUTERS = [ledger_ext.router, evidence.router, identity.router, casework.router,
            voice_agent.router, platform.router,
@@ -13,4 +14,5 @@ ROUTERS = [ledger_ext.router, evidence.router, identity.router, casework.router,
            eval_routes.router,
            whatsapp.router,  # whatsapp:
            proof.router,  # proof:
-           rules_routes.router]  # rules:
+           rules_routes.router,  # rules:
+           claim_routes.router]  # claim:

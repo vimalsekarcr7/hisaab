@@ -13,9 +13,10 @@ import { register as langdetect } from './langdetect.js'; // langdetect:
 import { register as hardening } from './hardening.js'; // hardening:
 import { register as proof } from './proof.js'; // proof:
 import { register as rules } from './rules.js'; // rules:
+import { register as claim } from './claim.js'; // claim:
 
 export function registerFeatures(app) {
-  for (const reg of [offline, ledger, evidence, identity, casework, voiceAgent, welfare, gang, whatsapp, langdetect, hardening, proof, rules]) {
+  for (const reg of [offline, ledger, evidence, identity, casework, voiceAgent, welfare, gang, whatsapp, langdetect, hardening, proof, rules, claim]) {
     try { reg(app); } catch (e) { console.error('feature register failed', e); }
   }
 }
