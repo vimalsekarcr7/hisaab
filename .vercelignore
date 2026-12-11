@@ -9,3 +9,8 @@ data
 backend/tests
 **/__pycache__
 .pytest_cache
+
+# Android project and APK output are not part of the hosted app
+mobile
+dist
+scripts

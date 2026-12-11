@@ -1,0 +1,19 @@
+{
+  "appId": "in.hisaab.app",
+  "appName": "Hisaab",
+  "webDir": "www",
+  "backgroundColor": "#FEF3C7",
+  "server": {
+    "url": "https://hisaab-indol-six.vercel.app",
+    "androidScheme": "https",
+    "cleartext": false,
+    "errorPath": "offline.html"
+  },
+  "plugins": {
+    "SystemBars": { "style": "DARK" }
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#FEF3C7"
+  }
+}

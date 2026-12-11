@@ -1,0 +1,120 @@
+// Hisaab service worker: installable PWA + works with a bad or missing network.
+//  - app shell (HTML/JS/CSS/icons): network-first, falls back to the cached copy, so a new
+//    deploy shows up on the next load but the app still opens in a tunnel or on a dead network
+//  - fonts (Google Fonts): cache-first
+//  - GET /api/*: network-first, last good answer is served when offline (never for POST,
+//    never for /api/health so the app can tell it is offline, never identity/casework data)
+//  - navigation with nothing cached: a tiny offline page
+// Bump VERSION to drop every old cache.
+const VERSION = 'v1';
+const SHELL = 'hisaab-shell-' + VERSION;
+const API = 'hisaab-api-' + VERSION;
+const FONTS = 'hisaab-fonts-' + VERSION;
+const NET_TIMEOUT_MS = 4000;
+
+const PRECACHE = [
+  '/', '/index.html', '/manifest.webmanifest',
+  '/css/styles.css',
+  '/css/features/offline.css', '/css/features/ledger.css', '/css/features/evidence.css',
+  '/css/features/identity.css', '/css/features/casework.css', '/css/features/voice-agent.css',
+  '/js/app.js', '/js/core.js', '/js/api.js', '/js/hooks.js', '/js/i18n.js', '/js/mic.js', '/js/recorder.js',
+  '/js/screens/setup.js', '/js/screens/home.js', '/js/screens/confirm.js', '/js/screens/ledger.js',
+  '/js/screens/complaint.js', '/js/screens/more.js',
+  '/js/features/index.js', '/js/features/offline.js', '/js/features/ledger.js', '/js/features/evidence.js',
+  '/js/features/identity.js', '/js/features/casework.js', '/js/features/voice-agent.js',
+  '/icons/icon-192.png', '/icons/icon-512.png',
+];
+
+const OFFLINE_HTML = `<!doctype html><html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Hisaab</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#FEF3C7;color:#1C1917;font-family:system-ui,sans-serif;text-align:center;padding:24px}
+.l{width:80px;height:80px;border-radius:20px;background:#C2410C;color:#fff;font-size:50px;font-weight:800;display:grid;place-items:center;margin:0 auto 16px}
+p{font-size:19px;margin:6px 0}button{margin-top:20px;min-height:56px;padding:0 28px;border:0;border-radius:16px;background:#C2410C;color:#fff;font-size:19px;font-weight:700}</style></head>
+<body><main><div class="l">&#8377;</div><p>इंटरनेट नहीं है। कृपया इंटरनेट चालू करें।</p><p>No internet. Please connect and try again.</p>
+<button onclick="location.reload()">&#8635;</button></main></body></html>`;
+
+self.addEventListener('install', (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(SHELL);
+    // one by one: a single missing file must not break the install
+    await Promise.all(PRECACHE.map((u) => cache.add(new Request(u, { cache: 'reload' })).catch(() => {})));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const keep = new Set([SHELL, API, FONTS]);
+    for (const k of await caches.keys()) if (k.startsWith('hisaab-') && !keep.has(k)) await caches.delete(k);
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data === 'skipWaiting') self.skipWaiting();
+});
+
+function timeout(ms) { return new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms)); }
+
+// network first; if it fails (or is slow and a copy exists) answer from the cache
+async function networkFirst(req, cacheName, { fallbackToCacheOnSlow = true } = {}) {
+  const cache = await caches.open(cacheName);
+  const cached = await cache.match(req, { ignoreSearch: false });
+  const net = fetch(req).then((res) => {
+    if (res && res.ok && res.type !== 'opaque') cache.put(req, res.clone()).catch(() => {});
+    return res;
+  });
+  try {
+    if (cached && fallbackToCacheOnSlow) return await Promise.race([net, timeout(NET_TIMEOUT_MS)]);
+    return await net;
+  } catch (e) {
+    net.catch(() => {}); // a late failure must not surface as unhandled
+    if (cached) return cached;
+    throw e;
+  }
+}
+
+async function cacheFirst(req, cacheName) {
+  const cache = await caches.open(cacheName);
+  const hit = await cache.match(req);
+  if (hit) return hit;
+  const res = await fetch(req);
+  if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone()).catch(() => {});
+  return res;
+}
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+
+  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
+    event.respondWith(cacheFirst(req, FONTS).catch(() => Response.error()));
+    return;
+  }
+  if (url.origin !== self.location.origin) return;
+
+  if (url.pathname.startsWith('/api/')) {
+    const p = url.pathname;
+    // health must reflect reality; auth-scoped and per-device data is never kept in a shared cache
+    if (p === '/api/health' || p.startsWith('/api/identity') || p.startsWith('/api/casework')
+        || p.startsWith('/api/platform')) return;
+    event.respondWith(networkFirst(req, API, { fallbackToCacheOnSlow: false }).catch(() => Response.error()));
+    return;
+  }
+  if (url.pathname === '/sw.js') return;
+
+  if (req.mode === 'navigate') {
+    event.respondWith((async () => {
+      try {
+        return await networkFirst(req, SHELL);
+      } catch (e) {
+        const cache = await caches.open(SHELL);
+        return (await cache.match(req)) || (await cache.match('/index.html')) || (await cache.match('/'))
+          || new Response(OFFLINE_HTML, { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+      }
+    })());
+    return;
+  }
+  event.respondWith(networkFirst(req, SHELL).catch(() => Response.error()));
+});
