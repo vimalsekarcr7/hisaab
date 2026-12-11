@@ -100,14 +100,15 @@ def tts(text: str, language: str) -> str:
     return audios[0]
 
 
-def chat(messages: list, max_tokens: int = 700, temperature: Optional[float] = 0.1) -> str:
+def chat(messages: list, max_tokens: int = 700, temperature: Optional[float] = 0.1,
+         model: Optional[str] = None, reasoning: Optional[str] = None) -> str:
     """OpenAI-compatible chat completion; returns the assistant message content."""
     headers = _headers(json_body=True)
     headers["Authorization"] = f"Bearer {settings.sarvam_api_key}"
-    payload = {"model": settings.llm_model, "messages": messages, "max_tokens": max_tokens}
+    payload = {"model": model or settings.llm_model, "messages": messages, "max_tokens": max_tokens}
     if temperature is not None:
         payload["temperature"] = temperature
-    reasoning = settings.llm_reasoning
+    reasoning = reasoning if reasoning is not None else settings.llm_reasoning
     if reasoning and reasoning.lower() != "off":
         payload["reasoning_effort"] = reasoning
     body = _post("/v1/chat/completions", headers=headers, json=payload)

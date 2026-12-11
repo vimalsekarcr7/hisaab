@@ -38,6 +38,7 @@ class Tool:
     confirm: bool = False                 # True -> read back + wait for yes before commit
     examples: List[str] = field(default_factory=list)   # sample utterances, several languages
     commit: Optional[Handler] = None      # required when confirm=True
+    group: str = ""                       # optional help-screen group: money|diary|navigation|evidence|safety|legal|other
 
 
 TOOLS: Dict[str, Tool] = {}

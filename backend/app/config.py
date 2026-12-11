@@ -38,6 +38,15 @@ class Settings:
         return _get("SARVAM_LLM_MODEL", "sarvam-105b")
 
     @property
+    def agent_model(self) -> str:
+        """Model for the voice agent's tool routing (falls back to llm_model)."""
+        return _get("SARVAM_AGENT_MODEL", "") or self.llm_model
+
+    @property
+    def agent_reasoning(self) -> str:
+        return _get("SARVAM_AGENT_REASONING", "") or self.llm_reasoning
+
+    @property
     def llm_reasoning(self) -> str:
         # "low" keeps extraction quick; set to "none" to disable thinking
         return _get("SARVAM_LLM_REASONING", "low")
