@@ -1,0 +1,64 @@
+# Hisaab — finale demo script (13 Dec)
+
+Target: **5 minutes** demo + Q&A. A 3-minute cut is marked ✂️ (skip those beats).
+Live app: https://hisaab-indol-six.vercel.app · Caseworker: /casework.html · Accuracy: /eval.html
+
+---
+
+## Night before (checklist)
+
+- [ ] Phone charged, **Hisaab APK installed** (`~/Downloads/Hisaab.apk`), mic + camera permission already granted.
+- [ ] Logged in as **Ramesh** (demo button, `HS-1001` / PIN `1234`), app language **हिन्दी**.
+- [ ] Laptop: caseworker dashboard open and signed in (code `DEMO`, PIN `2468`); accuracy page in a second tab.
+- [ ] Sarvam credits topped up (each voice turn ≈ ₹0.5–1). Check: hold the orb, ask "मेरा कितना बाकी है?".
+- [ ] Mobile data **and** a hotspot as backup. Volume up (the read-back is part of the demo).
+- [ ] WhatsApp (if set up): your number linked by sending **DEMO** to the test number; a test voice note answered.
+- [ ] Rehearse with **"रद्द"/cancel** at the end of practice entries so the demo ledger stays clean.
+- [ ] Rehearse every spoken line below on the real phone at least twice.
+
+---
+
+## The script
+
+| Time | On screen | You do / say |
+|---|---|---|
+| **0:00** | Title slide | "98% of complaints at one Kochi labour helpline are about wages. In one Ernakulam court session, **34 of 38 cases were returned for lack of evidence**. Migrant workers are paid in cash, on a promise. Hisaab gives them the evidence — with their voice." |
+| **0:30** | Phone (mirrored): Home | "This is Ramesh, from Bihar, working in Bengaluru, in Hindi. Big buttons, no typing. It already tells him: **Suresh owes him ₹650**, and ₹200 is **overdue** under the Code on Wages." (point to the red alert) |
+| **0:50** | Hold the 🎙️ orb | Say: **"आज सरजापुर साइट पर सुरेश ठेकेदार के यहाँ 10 घंटे काम किया, 400 मिले, 300 बाकी"** |
+| **1:00** | Read-back plays | Let it speak. "It understood site, contractor, hours, paid, pending — and it **flags ₹275 below minimum wage**. Nothing is saved until he says yes." |
+| **1:15** | Correction ✂️ | Say: **"नहीं, 9 घंटे"** → "He can fix just one thing — it re-reads." |
+| **1:30** | Confirm | Say: **"हाँ"** → "Saved. Every entry is hash-chained — **the record is locked**, change one day and the chain breaks." (open Ledger, point to 🔒) |
+| **1:50** | Team ✂️ | Hold orb: **"मैं और सुनीता ने 8 घंटे काम किया, 900 मिले"** → "Couples are often paid as '1.5 workers'. Hisaab gives **each person their own balance** — women's work becomes visible." → **"हाँ"** |
+| **2:15** | Evidence ✂️ | More → My evidence: "His original voice notes and photos — UPI receipts, the site board — are kept with **SHA-256 hashes from the moment of capture**, ready for a Section 63 evidence certificate." |
+| **2:30** | Claim | Hold orb: **"शिकायत बनाओ"** → claim opens. "One tap: a **Section 45 Code on Wages application** in **Kannada, Hindi and English**, naming the contractor *and* the principal employer, citing s.17, s.43, s.59." |
+| **2:55** | Laptop: caseworker dashboard | "When he asks for help, the **helpdesk caseworker** sees the case — ledger, evidence, recovery tracked in rupees. Recovery happens through people; Hisaab is their evidence layer." |
+| **3:20** | WhatsApp (if live) | On the phone, send a Hindi **voice note** to the Hisaab number: "मेरा कितना बाकी है?" → voice reply. "**No app needed** — the same agent on WhatsApp." |
+| **3:45** | Safety ✂️ | More → Safety → discreet mode, tap **✕ quick exit** → calculator. "If a contractor grabs the phone, it's a calculator. PIN = back in." |
+| **4:05** | Languages | 🌐 → **தமிழ்** (whole app switches) → "8 languages. A Tamil worker in Bengaluru gets the diary in Tamil and the complaint in Kannada." |
+| **4:20** | Accuracy page | "We measure ourselves: 212 test phrases, 8 languages, real speech pipeline. On our mini live run amounts were exact, zero invented — and we say clearly this is synthetic speech; real dialect speech is harder, so **every amount is read back and confirmed**." |
+| **4:40** | Close | "≈ ₹10–15 per worker per month, free for workers, paid by NGOs/CSR. Next: a 100-worker pilot with a helpline, missed-call access for feature phones. **Hisaab — your work, your record.**" |
+
+---
+
+## If something goes wrong
+
+| Problem | Do this |
+|---|---|
+| Mic/voice slow or failing (network, Sarvam) | Tap a **sample chip** on Home ("Hindi (Roman) – long day, underpaid") — same flow, no speech needed. Or type in the orb sheet's text box. |
+| No internet | The app still opens (offline). Save an entry by hand → "saved on this phone, syncs later" — show that as a feature. |
+| Read-back silent | Turn volume up; the text is on screen anyway. |
+| Wrong understanding | Say **"नहीं"** and correct it — that *is* the safety story. |
+| WhatsApp not working | Skip that beat; say it's built and in Meta's test mode. |
+| Keypad appears (amount ≥ ₹2,000) | Type the amount — "big amounts are double-checked by keypad". |
+
+---
+
+## Q&A prep
+
+- **How accurate?** Mini live run: STT WER ~4%, amounts exact on 48 synthetic clips. Published dialect WERs for out-of-region speakers are 55–65% — that is why every amount is read back, correctable by voice, and large amounts are confirmed on a keypad. Next: consented real recordings with partners.
+- **Is a self-recorded diary evidence?** Under Code on Wages **s.59 the employer must prove payment**; the worker needs to prove employment and days. Hash-chained, timestamped entries + original audio + co-worker confirmation are built for a **BSA 2023 s.63** certificate.
+- **Privacy?** DPDP-style spoken consent, itemised toggles, GPS off by default, PIN, discreet mode, duress PIN, 30-day delete protection against coerced deletion, audit log "who viewed my record". No Aadhaar, no voiceprints.
+- **Why not just a helpline?** Helplines (e.g. India Labourline) recover wages but cases fail on missing evidence; Hisaab feeds them structured, verifiable cases.
+- **Business model?** Free for workers; NGOs/unions/CSR/state labour departments pay; ~₹10–15 per active worker per month in AI cost.
+- **Retaliation risk?** No public contractor ratings; complaints go only to authorities; discreet mode; data shared only with a consented helpdesk.
+- **What's built vs planned?** Built and live: everything shown. Planned: WhatsApp business verification, missed-call IVR (telecom KYC), Assamese/Santali, native-speaker review, legal verification of state wage tables.
