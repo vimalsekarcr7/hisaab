@@ -6,9 +6,10 @@ import { register as evidence } from './evidence.js';
 import { register as identity } from './identity.js';
 import { register as casework } from './casework.js';
 import { register as voiceAgent } from './voice-agent.js';
+import { register as gang } from './gang.js'; // gang:
 
 export function registerFeatures(app) {
-  for (const reg of [offline, ledger, evidence, identity, casework, voiceAgent]) {
+  for (const reg of [offline, ledger, evidence, identity, casework, voiceAgent, gang]) {
     try { reg(app); } catch (e) { console.error('feature register failed', e); }
   }
 }
