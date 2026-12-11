@@ -42,6 +42,11 @@ def _export_or_view(request: Request) -> str:
     return "export" if ("complaint" in path or "export" in path or "evidence" in path) else "view"
 
 
+def _access_gate(worker_id: int) -> None:  # access:
+    from . import access  # lazy: access imports auth-adjacent modules
+    access.gate(worker_id)
+
+
 def require_worker_access(request: Request, worker_id: int) -> None:
     """Allow the worker's own token, or a caseworker whose org has an active consented link."""
     usage.set_worker(worker_id)   # hardening: attribute Sarvam usage in this request to the worker
@@ -53,6 +58,7 @@ def require_worker_access(request: Request, worker_id: int) -> None:
     if p["kind"] == "worker":
         if p["id"] != worker_id:
             raise HTTPException(403, "forbidden")
+        _access_gate(worker_id)  # access: a temporary PIN must be changed first
         return None
     with db.get_conn() as conn:
         cw = identity.caseworker_dict(conn, p["id"])
@@ -73,6 +79,7 @@ def require_worker_self(request: Request, worker_id: int) -> None:
         raise HTTPException(401, "auth_required")
     if p["kind"] != "worker" or p["id"] != worker_id:
         raise HTTPException(403, "forbidden")
+    _access_gate(worker_id)  # access: a temporary PIN must be changed first
 
 
 def require_caseworker(request: Request) -> dict:

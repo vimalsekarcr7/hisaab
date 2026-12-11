@@ -1,0 +1,76 @@
+/* access feature (assisted onboarding, shared phone, family access, recovery). Tokens only, see docs/design/THEME.md */
+
+/* shared phone: names stay hidden until the PIN is entered (the masked list replaces the named one) */
+body.acc-shared .id-setup .id-profiles{display:none}
+.acc-who{margin:0 0 16px}
+.acc-who h2{margin:0 0 4px}
+.acc-profs{display:grid;gap:10px;margin:12px 0}
+.acc-prof{display:flex;align-items:center;gap:14px;min-height:72px;padding:10px 14px;width:100%;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);text-align:left;color:var(--ink);font:inherit}
+.acc-prof:active{background:var(--tarp-tint)}
+.acc-av{width:48px;height:48px;border-radius:50%;background:var(--tarp);color:var(--surface);display:grid;place-items:center;font-size:24px;font-weight:800;flex:none}
+.acc-pn{display:flex;flex-direction:column;min-width:0;font-size:var(--t-m)}
+.acc-pn small{font-size:var(--t-s);color:var(--ink-2);font-weight:500}
+.acc-cont{width:100%;min-height:56px;margin:10px 0}
+.acc-forgot{display:block;margin:8px 0}
+
+/* overlay sheet (recovery code) */
+.acc-overlay{position:fixed;inset:0;z-index:190;background:var(--tarp-deep);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.acc-sheet{width:100%;max-width:420px;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);padding:20px 18px}
+.acc-sheet h2{margin:0 0 6px}
+.acc-sheet label{display:block;margin:12px 0 4px;font-weight:700;color:var(--ink-2)}
+.acc-row{display:flex;gap:10px;margin-top:16px}
+.acc-row .btn{flex:1;min-height:56px}
+.acc-err{min-height:24px;margin:8px 0 0;color:var(--signal-ink);font-weight:700}
+
+/* family + people screens */
+.acc-lead{font-size:var(--t-b);margin:0 0 8px}
+.acc-rules{margin:0 0 8px;padding-left:20px}
+.acc-rules li{margin:6px 0}
+.acc-list{list-style:none;margin:0;padding:0}
+.acc-list li{padding:10px 0;border-bottom:1px solid var(--line)}
+.acc-list li:last-child{border-bottom:0}
+.acc-nom,.acc-prow{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.acc-prow .acc-pn{flex:1}
+.acc-sm{min-height:48px;padding:0 14px;font-size:var(--t-s);flex:none}
+.acc-chip{display:inline-block;padding:2px 10px;border-radius:999px;font-size:var(--t-s);font-weight:700;background:var(--tarp-tint);color:var(--tarp-deep);margin-left:6px}
+.acc-chip.acc-confirmed{background:var(--paid-tint);color:var(--paid)}
+.acc-chip.acc-pending{background:var(--marigold-tint);color:var(--amber-ink)}
+.acc-chip.acc-rejected,.acc-chip.acc-cancelled{background:var(--concrete);color:var(--ink-2)}
+.acc-danger{border-color:var(--signal);color:var(--signal-ink)}
+.acc-sheet .input,.card .input{margin-bottom:2px}
+.card label{display:block;margin:12px 0 4px;font-weight:700;color:var(--ink-2)}
+
+/* nominee page (family.html) */
+.acc-f-body{margin:0;background:var(--concrete);color:var(--ink);font-family:var(--font);font-size:var(--t-b);line-height:1.45}
+.acc-f-wrap{max-width:760px;margin:0 auto;padding:16px}
+.acc-f-bar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.acc-f-bar select{min-height:48px;border-radius:var(--r-md);border:2px solid var(--line-strong);background:var(--surface);color:var(--ink);font:inherit;padding:0 10px}
+.acc-f-brand{font-weight:800;color:var(--tarp);font-size:var(--t-m)}
+.acc-f-ro{background:var(--marigold-tint);color:var(--amber-ink);border-radius:var(--r-md);padding:10px 14px;font-weight:700;margin:12px 0}
+.acc-f-card{background:var(--surface);border:2px solid var(--line);border-radius:var(--r-lg);padding:16px;margin-bottom:14px}
+.acc-f-card h2{margin:0 0 8px;font-size:var(--t-m)}
+.acc-f-card .input{width:100%;min-height:56px;border-radius:var(--r-md);border:2px solid var(--line-strong);padding:10px 14px;font:inherit;font-size:var(--t-m);background:var(--surface);color:var(--ink);letter-spacing:.1em;text-transform:uppercase}
+.acc-f-btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 22px;border-radius:var(--r-md);border:0;background:var(--marigold);color:var(--ink);font:inherit;font-weight:800;font-size:var(--t-b);margin-top:12px;cursor:pointer}
+.acc-f-btn.alt{background:var(--surface);border:2px solid var(--tarp);color:var(--tarp)}
+.acc-f-err{color:var(--signal-ink);font-weight:700;min-height:24px;margin:8px 0 0}
+.acc-f-hero{background:var(--tarp);color:var(--surface);border-radius:var(--r-lg);padding:16px;margin-bottom:14px}
+.acc-f-hero .big{font-size:var(--t-xl);font-weight:800;color:var(--marigold);font-stretch:75%}
+.acc-f-table{width:100%;border-collapse:collapse;font-size:var(--t-s)}
+.acc-f-table th,.acc-f-table td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.acc-f-table .n{text-align:right;font-variant-numeric:tabular-nums}
+.acc-f-scroll{overflow-x:auto}
+.acc-f-guide li{margin:10px 0}
+.acc-f-lawyer{background:var(--signal-tint);border:2px solid var(--signal);border-radius:var(--r-md);padding:12px 14px;font-weight:700;color:var(--signal-ink)}
+.acc-f-ev{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+
+/* caseworker dashboard panels (frontend/js/casework/onboard.js) */
+.acc-cw-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.acc-cw-tabs button{min-height:48px;padding:0 16px;border-radius:var(--r-md);border:2px solid var(--line-strong);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.acc-cw-tabs button[aria-pressed=true]{background:var(--tarp);border-color:var(--tarp);color:var(--surface)}
+.acc-cw-check{display:flex;gap:10px;align-items:flex-start;margin:10px 0;font-weight:600}
+.acc-cw-check input{width:24px;height:24px;flex:none;margin-top:2px}
+.acc-cw-notice{background:var(--concrete);border:2px solid var(--line);border-radius:var(--r-md);padding:12px 14px;margin:10px 0;font-size:var(--t-b);line-height:1.5}
+.acc-cw-secret{font-size:var(--t-xl);font-weight:800;letter-spacing:.12em;color:var(--tarp);font-variant-numeric:tabular-nums}
+.acc-cw-once{background:var(--marigold-tint);color:var(--amber-ink);border-radius:var(--r-md);padding:10px 14px;font-weight:700;margin:10px 0}
+.acc-cw-btn{min-height:48px}
+.acc-f-body .muted{color:var(--ink-2)}

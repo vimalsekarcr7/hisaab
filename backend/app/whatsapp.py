@@ -27,7 +27,7 @@ from typing import Callable, Dict, Optional
 
 import httpx
 
-from . import audio, db, engagements, evidence as ev, hooks, identity, ledger, sarvam, usage, usage_text, voice_agent, wages  # hardening: +usage
+from . import access, audio, db, engagements, evidence as ev, hooks, identity, ledger, sarvam, usage, usage_text, voice_agent, wages  # hardening: +usage; access: +access
 from .config import settings
 from .voice_agent_text import tx
 from .whatsapp_text import LANG_ROWS, LANGS, wt
@@ -669,6 +669,8 @@ def _handle(conn, wa_id: str, st: dict, msg: dict) -> None:
         return _do_link(conn, wa_id, st, re.sub(r"\s", "", m.group(1)), links)
     if typ == "text" and cmd == "demo" and demo_link_enabled():
         return _do_demo(conn, wa_id, st)
+    if typ == "text" and cmd in access.RECOVER_WORDS:   # access: account recovery by one-time set-PIN link
+        return access.wa_recover(conn, wa_id, st, links)
     if typ == "text" and cmd in NEW_WORDS and links:
         st["ob"] = {"step": "lang"}
         return _ask_language(wa_id)
