@@ -5,9 +5,11 @@ CREATE TABLE IF NOT EXISTS helpdesks (
   code TEXT NOT NULL,
   name TEXT NOT NULL,
   city TEXT,
-  active INTEGER NOT NULL DEFAULT 1
+  active INTEGER NOT NULL DEFAULT 1,
+  listed INTEGER NOT NULL DEFAULT 0
 );
-INSERT INTO helpdesks (org_key, code, name, city, active) VALUES ('demo', 'DEMO', 'Demo Helpdesk', 'Bengaluru', 1);
+-- listed = shown in the worker app's list; unlisted helpdesks are reached by typing their code
+INSERT INTO helpdesks (org_key, code, name, city, active, listed) VALUES ('demo', 'DEMO', 'Demo Helpdesk', 'Bengaluru', 1, 1);
 
 -- org_id holds the caseworker's org key as lower-case text; a link is active while revoked_at IS NULL
 CREATE TABLE IF NOT EXISTS worker_org_links (

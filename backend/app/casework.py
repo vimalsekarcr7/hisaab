@@ -76,8 +76,9 @@ def audit(conn, cw: dict, action: str, worker_id: Optional[int] = None,
 # ------------------------------------------------------------------ helpdesks and links
 
 def list_helpdesks(conn) -> list:
-    rows = conn.execute("SELECT id, code, name, city FROM helpdesks WHERE active=1 ORDER BY id").fetchall()
-    return rows
+    """Helpdesks shown in the worker app. Unlisted ones are only reachable by typing their code."""
+    return conn.execute("SELECT id, code, name, city FROM helpdesks WHERE active=1 AND listed=1 "
+                        "ORDER BY id").fetchall()
 
 
 def find_helpdesk(conn, code: str) -> Optional[dict]:

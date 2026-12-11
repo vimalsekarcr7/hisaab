@@ -38,6 +38,16 @@ def helpdesks():
         return casework.list_helpdesks(conn)
 
 
+@router.get("/casework/helpdesks/lookup")
+def helpdesk_lookup(code: str):
+    """Resolve a typed helpdesk code to its name (the consent screen shows it before linking)."""
+    with db.get_conn() as conn:
+        hd = casework.find_helpdesk(conn, code)
+        if not hd:
+            raise HTTPException(404, "helpdesk code not found")
+        return {"code": hd["code"], "name": hd["name"], "city": hd["city"]}
+
+
 @router.get("/casework/referrals")
 def referrals(city: Optional[str] = None):
     return {"city": wages.city_info(city)["name"], "items": casework.referrals_for(city),
@@ -84,10 +94,20 @@ class FlagsIn(BaseModel):
     debt_bondage: bool = False
 
 
+_APP_LABELS = ("ind_confinement", "ind_documents", "ind_debt", "bonded_title", "bonded_route")
+
+
+def _app_strings() -> dict:
+    """Backend labels the worker app also shows, as {key: {lang_code: text}} for app.addStrings."""
+    code = {v: k for k, v in i18n.LANG_SHORT.items()}
+    return {k: {code[s]: t for s, t in casework_text.LABELS[k].items()} for k in _APP_LABELS}
+
+
 def _help_state(conn, worker: dict) -> dict:
     summ = ledger.summary(conn, worker)
     lang = worker["language"]
     return {
+        "strings": _app_strings(),
         "links": [casework.link_view(conn, l) for l in casework.active_links(conn, worker["id"])],
         "cases": casework.worker_cases(conn, worker["id"], lang),
         "flags": casework.get_flags(conn, worker["id"]),
