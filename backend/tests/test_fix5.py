@@ -774,3 +774,30 @@ def test_balance_words_do_not_steal_specific_routes_when_a_key_is_set(demo, conn
         r = turn(conn, demo, q, key=True)
         assert r.tool == "get_balance", (q, r.tool, r.text)
         assert "650" in r.text, (q, r.text)
+
+
+@pytest.mark.parametrize("text,lang", [
+    ("Make a complaint", "en-IN"), ("I want to file a complaint", "en-IN"), ("make complaint", "en-IN"),
+    ("शिकायत बनाओ", "hi-IN"), ("मुझे शिकायत करनी है", "hi-IN"), ("शिकायत दर्ज करो", "hi-IN"),
+    ("shikayat karni hai", "hi-IN")])
+def test_complaint_phrases_open_the_complaint_screen_offline(demo, conn, text, lang):
+    r = turn(conn, demo, text, lang, key=False)
+    assert r.ui.get("go") == "complaint", (text, r.tool, r.text, r.ui)
+
+
+@pytest.mark.parametrize("text", ["I want to send money home", "show my ledger"])
+def test_complaint_verbs_do_not_open_other_screens_wrongly(demo, conn, text):
+    r = turn(conn, demo, text, "en-IN", key=False)
+    assert r.ui.get("go") != "complaint", (text, r.ui)
+    if "send money home" in text:
+        assert r.ui.get("go") != "home", (text, r.ui)
+
+
+def test_call_me_back_by_voice_reaches_the_helpdesk_queue(demo, conn):
+    st = voice_agent.new_state()
+    r1 = voice_agent.process(conn, demo, st, "call me back", "en-IN", key_set=False)
+    assert r1.state == "confirm" and r1.text.count("?") <= 2, r1.text     # one question, not "Say yes. Is this correct?"
+    r2 = voice_agent.process(conn, demo, st, "yes", "en-IN", key_set=False)
+    assert r2.state == "done"
+    rows = conn.execute("SELECT status FROM home_callbacks WHERE worker_id=?", (demo["id"],)).fetchall()
+    assert [r["status"] for r in rows] == ["requested"]

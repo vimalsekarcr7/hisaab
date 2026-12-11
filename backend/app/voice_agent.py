@@ -25,7 +25,7 @@ from . import voice_correction as vc
 from . import voice_agent_routes as vroutes  # polish
 from .voice_correction_text import FIX_EXAMPLES, FIX_TITLE
 from .config import settings
-from .voice_agent_text import (BALANCE, CANCEL, FILLER, HELP, LANG_NAMES, NAME_FILLER, NO, OPEN_VERBS,
+from .voice_agent_text import (BALANCE, CANCEL, COMPLAINT_VERBS, FILLER, HELP, LANG_NAMES, NAME_FILLER, NO, OPEN_VERBS,
                                HOUR_WORDS, OTHER_MONEY_WORDS, REPEAT, SCREEN_WORDS, SKIP_WORDS, WORK_WORDS, YES,
                                ZERO_WORDS, TEXT, tx)
 
@@ -95,10 +95,11 @@ def rule_intent(text: str) -> Optional[dict]:
         if _kw(n, toks, BALANCE) or ({"kitna", "kitne"} & toks and
                                     {"milega", "milna", "paise", "paisa", "dena"} & toks):
             return {"intent": "balance"}
-    if not digits and len(toks_l) <= 5:
+    if not digits and len(toks_l) <= 7:   # fix: "I want to make a complaint" is 6 words
         for screen, words in SCREEN_WORDS.items():
             if screen in agent_tools.SCREEN_LABELS and _kw(n, toks, words) and (
-                    len(toks_l) <= 2 or _kw(n, toks, OPEN_VERBS)):
+                    len(toks_l) <= 2 or _kw(n, toks, OPEN_VERBS)
+                    or (screen == "complaint" and _kw(n, toks, COMPLAINT_VERBS))):   # fix: "make a complaint"
                 return {"intent": "open", "screen": screen}
     if _kw(n, toks, WORK_WORDS) and not _kw(n, toks, OTHER_MONEY_WORDS):
         if digits or _kw(n, toks, HOUR_WORDS):

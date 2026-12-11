@@ -153,6 +153,10 @@ OPEN_VERBS = ["kholo", "khol", "kholiye", "dikhao", "dikha", "dekho", "dekhna", 
               "जाओ", "खोलो", "खोलिए", "खोल", "दिखाओ", "दिखा", "देखो", "খোল", "দেখাও", "ଖୋଲ", "ଦେଖାନ୍ତୁ",
               "ଦେଖା", "திற", "காட்டு", "காண்பி", "తెరువు", "తెరవండి", "చూపించు", "ತೆರೆ", "ತೋರಿಸು",
               "തുറക്ക", "കാണിക്ക", "തുറ"]
+# fix: verbs that open the complaint screen only ("make / file a complaint", "शिकायत करनी है / दर्ज करो")
+COMPLAINT_VERBS = ["make", "create", "file", "lodge", "raise", "write", "prepare", "start", "want", "need",
+                   "banao", "banana", "karni", "karna", "darj", "likho", "बनाओ", "बनाना", "करनी", "करना",
+                   "दर्ज", "लिखो"]
 WORK_WORDS = ["kaam", "work", "worked", "working", "ghante", "ghanta", "hours", "hour", "site", "kiya",
               "काम", "घंटे", "घंटा", "साइट", "কাজ", "ঘণ্টা", "ଘଣ୍ଟା", "କାମ", "வேலை", "மணி", "పని", "గంట",
               "ಕೆಲಸ", "ಗಂಟೆ", "ജോലി", "മണിക്കൂർ"]
