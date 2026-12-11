@@ -745,7 +745,8 @@ def test_family_page_and_dashboard_show_the_start():
     for f in ("access.js", "claim.js"):
         assert "fix5:" in open("/app/frontend/js/features/" + f, encoding="utf-8").read()
     sw = open("/app/frontend/sw.js", encoding="utf-8").read()
-    assert "const VERSION = 'v14'" in sw
+    import re as _re
+    assert int(_re.search(r"const VERSION = 'v(\d+)'", sw).group(1)) >= 14   # later releases bump it further
 
 
 def test_case_status_prefers_open_case_over_newer_closed_case(client):

@@ -519,7 +519,8 @@ def test_secure_link_signature_and_expiry(client, fake, worker):
     tok = whatsapp.make_token(worker["id"], "claim")
     assert client.get(f"/api/whatsapp/view/{tok}").status_code == 200
     body, sig = tok.split(".")
-    assert client.get(f"/api/whatsapp/view/{body}.{sig[:-2]}AA").status_code == 403
+    bad = sig[:-2] + ("BB" if sig.endswith("AA") else "AA")   # always a different signature (old test flaked ~1/1000)
+    assert client.get(f"/api/whatsapp/view/{body}.{bad}").status_code == 403
     forged = whatsapp.make_token(worker["id"] + 1, "claim").split(".")[0] + "." + sig
     assert client.get(f"/api/whatsapp/view/{forged}").status_code == 403
     expired = whatsapp.make_token(worker["id"], "claim", ttl=-5)
