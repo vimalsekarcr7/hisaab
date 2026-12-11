@@ -31,9 +31,9 @@ Live app: https://hisaab-indol-six.vercel.app · Caseworker: /casework.html · A
 | **1:15** | Correction ✂️ | Say: **"नहीं, 9 घंटे"** → "He can fix just one thing — it re-reads." |
 | **1:30** | Confirm | Say: **"हाँ"** → "Saved. Every entry is hash-chained — **the record is locked**, change one day and the chain breaks." (open Ledger, point to 🔒) |
 | **1:50** | Team ✂️ | Hold orb: **"आज मैं और सुनीता ने सरजापुर साइट पर सुरेश के यहाँ 8 घंटे काम किया, 900 मिले"** → it reads back *"आप 450, सुनीता 450"*. "Couples are often paid as '1.5 workers'. Hisaab gives **each person their own balance** — women's work becomes visible." → **"हाँ"** |
-| **2:15** | Evidence ✂️ | More → My evidence: "His original voice notes and photos — UPI receipts, the site board — are kept with **SHA-256 hashes from the moment of capture**, ready for a Section 63 evidence certificate." |
-| **2:30** | Claim | Hold orb: **"शिकायत बनाओ"** → claim opens. "One tap: a **Section 45 Code on Wages application** in **Kannada, Hindi and English**, naming the contractor *and* the principal employer, citing s.17, s.43, s.59." |
-| **2:55** | Laptop: caseworker dashboard | "When he asks for help, the **helpdesk caseworker** sees the case — ledger, evidence, recovery tracked in rupees. Recovery happens through people; Hisaab is their evidence layer." |
+| **2:15** | Proof | Hold orb: **"मेरा सबूत कितना पक्का है?"** → it answers *"आपका सबूत मज़बूत है। एक और चीज़ जोड़ सकते हैं…"* and opens **मेरा ठेकेदार कौन है?** "A diary alone is weak in front of the labour authority. So Hisaab answers **who is Suresh**: Suresh Yadav, his phone, the **name on his UPI payment receipt**, and the **company on the site board, Nirmaan Homes, with its RERA number**. That company is the principal employer, legally liable if the contractor doesn't pay. A co-worker, Sunita, has confirmed. **Proof: Strong, 94 out of 100**, and it tells him the one thing still missing." (Scroll once to show the meter. Names are sample data, marked demo.) |
+| **2:40** | Claim | Hold orb: **"शिकायत बनाओ"** → claim opens. "One tap: a **Section 45 Code on Wages application** in **Kannada, Hindi and English**, naming the contractor *and* the principal employer, citing s.17, s.43, s.59." |
+| **3:00** | Laptop: caseworker dashboard | "When he asks for help, the **helpdesk caseworker** sees the case — ledger, evidence, recovery tracked in rupees. Recovery happens through people; Hisaab is their evidence layer." |
 | **3:20** | WhatsApp (if live) | On the phone, send a Hindi **voice note** to the Hisaab number: "मेरा कितना बाकी है?" → voice reply. "**No app needed** — the same agent on WhatsApp." |
 | **3:45** | Safety ✂️ | More → Safety → discreet mode, tap **✕ quick exit** → calculator. "If a contractor grabs the phone, it's a calculator. PIN = back in." |
 | **4:05** | Languages | 🌐 → **தமிழ்** (whole app switches) → "8 languages. A Tamil worker in Bengaluru gets the diary in Tamil and the complaint in Kannada." |
@@ -51,6 +51,7 @@ Live app: https://hisaab-indol-six.vercel.app · Caseworker: /casework.html · A
 | Read-back silent | Turn volume up; the text is on screen anyway. |
 | Wrong understanding | Say **"नहीं"** and correct it — that *is* the safety story. |
 | WhatsApp not working | Skip that beat; say it's built and in Meta's test mode. |
+| Proof line not understood | More → **मेरा ठेकेदार कौन है?** (or Ledger → the **सबूत: मज़बूत** pill on Suresh's card). Don't ask "सुरेश कौन है?" — that phrasing isn't supported yet. |
 | Keypad appears (amount ≥ ₹2,000) | Type the amount — "big amounts are double-checked by keypad". |
 
 ---
@@ -58,7 +59,8 @@ Live app: https://hisaab-indol-six.vercel.app · Caseworker: /casework.html · A
 ## Q&A prep
 
 - **How accurate?** Mini live run: STT WER ~4%, amounts exact on 48 synthetic clips. Published dialect WERs for out-of-region speakers are 55–65% — that is why every amount is read back, correctable by voice, and large amounts are confirmed on a keypad. Next: consented real recordings with partners.
-- **Is a self-recorded diary evidence?** Under Code on Wages **s.59 the employer must prove payment**; the worker needs to prove employment and days. Hash-chained, timestamped entries + original audio + co-worker confirmation are built for a **BSA 2023 s.63** certificate.
+- **Is a self-recorded diary evidence?** On its own it is weak, and we say so. The proof meter pushes the worker to collect what matters: the payer's UPI name, the site board naming the principal employer (liable under the Code on Wages if the contractor doesn't pay), co-worker confirmation, and original voice notes. The diary ties them together with tamper-evident dates.
+  Also: Under Code on Wages **s.59 the employer must prove payment**; the worker needs to prove employment and days. Hash-chained, timestamped entries + original audio + co-worker confirmation are built for a **BSA 2023 s.63** certificate.
 - **Privacy?** DPDP-style spoken consent, itemised toggles, GPS off by default, PIN, discreet mode, duress PIN, 30-day delete protection against coerced deletion, audit log "who viewed my record". No Aadhaar, no voiceprints.
 - **Why not just a helpline?** Helplines (e.g. India Labourline) recover wages but cases fail on missing evidence; Hisaab feeds them structured, verifiable cases.
 - **Business model?** Free for workers; NGOs/unions/CSR/state labour departments pay; ~₹10–15 per active worker per month in AI cost.
