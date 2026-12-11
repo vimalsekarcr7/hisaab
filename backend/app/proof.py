@@ -211,7 +211,12 @@ def assess(conn, worker: dict, eng: dict, lang: Optional[str] = None, chain: Opt
         checks.append({"key": key, "status": s, "weight": weight, "points": pts, "label": T("l_" + key, lang),
                        "detail": detail, "value": value.get(key), "facts": facts.get(key),
                        "how_to": how if s != "done" else None, "action": action if s != "done" else None})
-    open_checks = [c for c in checks if c["status"] != "done"]
+    from . import daily  # daily: optional check-ins bonus (only once the worker has used it; capped at 100)
+    bonus = daily.proof_bonus(conn, wid, eid, lang)  # daily:
+    if bonus:  # daily:
+        checks.append(bonus["check"])  # daily:
+        score = min(100, score + bonus["points"])  # daily:
+    open_checks = [c for c in checks if c["status"] != "done" and not c.get("bonus")]  # daily: bonus never nags
     top = max(open_checks, key=lambda c: (c["weight"] - c["points"], -checks.index(c)), default=None)
     level = _level(score)
     if level == "strong":
