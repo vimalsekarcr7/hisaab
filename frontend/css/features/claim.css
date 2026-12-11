@@ -31,3 +31,7 @@
 .claim-note-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 /* nothing about private help is visible in discreet mode */
 body.id-discreet .more-item[data-to="safety"]{display:none}
+
+/* fix5: hearing banner on Home (same look as the welfare-reg banner) */
+.claim-hearing{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin:0 0 12px;padding:10px 14px;text-align:left;font-weight:700;font-size:var(--t-b);line-height:1.35;border-radius:var(--r-md);border:2px solid var(--amber-ink);background:var(--marigold-tint);color:var(--amber-ink)}
+.claim-hearing.urgent{border-color:var(--signal);background:var(--signal-tint);color:var(--signal-ink)}

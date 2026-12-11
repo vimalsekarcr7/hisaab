@@ -21,7 +21,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, ConfigDict
 
-from .. import agent_tools, auth, casework, complaint, db, extractor, gang, gang_text, hooks, i18n, ledger, wages
+from .. import agent_tools, auth, casework, complaint, db, extractor, gang, gang_text, hooks, i18n, ledger, number_words, wages  # fix5: number_words
 from ..gang_text import tt, tt_all
 
 router = APIRouter()
@@ -216,7 +216,7 @@ def _add_preview(conn, worker: dict, args: dict) -> dict:
         return {"ok": True, "speak": tt(lang, "member_exists", name=existing["name"]), "ui": {"go": "team"},
                 "data": {"member": gang.member_view(existing), "exists": True}}
     rel = gang.canon_relation(args.get("relation"))
-    pend = {"name": name, "relation": rel, "gender": args.get("gender"), "phone": args.get("phone"),
+    pend = {"name": name, "relation": rel, "gender": args.get("gender"), "phone": number_words.phone_from_args(args),  # fix5:
             "wage_rate": args.get("wage_rate"), "language": lang}
     return {"ok": True, "speak": tt(lang, "add_preview", name=name, rel=_rel_suffix(lang, rel)),
             "data": {"needs_confirmation": True, "draft": pend,

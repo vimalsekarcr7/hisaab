@@ -23,7 +23,7 @@ from typing import Dict, List, Optional
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, ConfigDict
 
-from .. import agent_tools, auth, chain, chain_rules, chain_text, db, hooks, i18n, ledger, voice_agent
+from .. import agent_tools, auth, chain, chain_rules, chain_text, db, hooks, i18n, ledger, number_words, voice_agent  # fix5: number_words
 from ..chain_text import tt
 
 router = APIRouter()
@@ -362,10 +362,12 @@ def _link_preview(conn, worker: dict, args: dict) -> dict:
     lang = _lang(worker, args)
     try:
         d = chain._clean_link({"name": args.get("name"), "role": args.get("role") or "contractor",
-                               "phone": args.get("phone"), "how_paid": args.get("how_paid")})
+                               "phone": number_words.phone_from_args(args), "how_paid": args.get("how_paid")})  # fix5:
     except HTTPException as e:
         return {"ok": False, "speak": str(e.detail), "data": {"error": "link_invalid"}}
-    return {"ok": True, "speak": tt(lang, "link_prev", name=d["name"], role=tt(lang, "role_" + d["role"])),
+    ph = d.get("phone")  # fix5: read the number back grouped
+    return {"ok": True, "speak": tt(lang, "link_prev", name=d["name"], role=tt(lang, "role_" + d["role"]))
+            + (f" ({number_words.spoken_phone(ph)})" if ph and str(ph).isdigit() and len(str(ph)) == 10 else ""),
             "data": {"needs_confirmation": True, "pending": {"tool": "add_chain_link", "args": {**d, "language": lang}}}}
 
 

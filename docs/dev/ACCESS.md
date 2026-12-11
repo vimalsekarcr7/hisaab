@@ -20,6 +20,17 @@ Caseworker dashboard > Helpdesk tools > Register a worker.
 - Worker: More > Family access (add up to 5 nominees: name, relation, phone) or by voice. A living worker can stop everything with one button ("Stop all family access") or by voice.
 - It is never automatic. Step 1: a caseworker whose org is linked to the worker records the nominee, the reason (`death`, `serious_injury`, `missing`), what proof they saw (at least a sentence) and that they checked the nominee's photo ID. Step 2: a second check confirms (re-check the proof, write what was confirmed). A different caseworker of the same org must do step 2; if the org has only one caseworker the same person may, and the audit line says so. Only then a code is issued.
 - A `death` request is refused if the worker logged in within the last 14 days (`worker_recently_active`): confirm with them first. If the worker has a linked WhatsApp number, the bot messages them when a request is opened.
+- **Cooling-off (fix5).** After step 2 the code is not usable for `FAMILY_ACCESS_COOLING_HOURS` hours (default 48,
+  `0` switches it off; tests set 0). `access_codes.active_from` (migration `200_fix5.sql`) holds the start; the 30 days of
+  use count from then. A correct code before the start gets `403 {"error": "access_not_started", "active_from": ...}`
+  (not a failed try: no lockout, no use counted) and `family.html` says "access with this code starts at <time> IST".
+  The worker is told on WhatsApp when a number is linked (text in `fix5_text.py` `cool_notify`) and sees a Home banner
+  with a "Stop it" button (`access.js`); they can cancel with the existing revoke path (their PIN login) or by sending
+  `STOP-FAMILY` / `रोको` on WhatsApp (revokes every open family code and request of the worker(s) linked to that number;
+  plain `STOP` still only unlinks WhatsApp). The caseworker dashboard shows "active from <time> IST" and the code panel
+  says so. Reason `death` keeps the 14-day login rule and has the cooling-off too. Audit (`identity.audit`):
+  `family_cooling_started`, `family_view_before_start` (actor nominee, deduped 60 s), `family_access_revoked`,
+  `family_access_stopped_whatsapp`. Time-travel in tests: `access._now` is the injectable clock.
 - The code is `XXXX-XXXX-XXXX` (12 characters from an unambiguous alphabet), shown once to the caseworker, stored hashed, valid 30 days, revocable by the worker or the helpdesk, one active code per request.
 - The nominee opens `/family.html`, enters the code and gets a read-only view: totals, ledger (GPS positions removed), evidence list with file viewer, the claim document (print or save as PDF) and a guidance screen on compensation in 8 languages. The code goes in the `X-Family-Code` header (never the URL), is held in memory only, and the only endpoints that accept it are the four `GET /api/access/family/*` routes: it is not a session and cannot call any other API. Wrong codes lock the caller's IP bucket after 5 tries (5 min, via `identity` lockouts); the endpoints are also rate limited.
 - Audit (`identity.audit`): `nominee_added`, `nominee_removed`, `family_request_opened`, `family_request_confirmed`, `family_request_rejected`, `family_view` (actor `nominee`), `family_access_revoked`. The worker's own access log (`/identity/workers/{id}/access-log`) lists nominee views.
@@ -68,7 +79,7 @@ All strings are in the 8 languages. Hindi and English are the reference; Bengali
 
 ## Known gaps
 
-- No cooling-off delay between step 2 and the nominee getting the code; the worker is only warned over WhatsApp (if linked) when the request opens. A 24-hour hold for non-death reasons would be a sensible next step.
+- The cooling-off is the same for every reason (default 48 h). A shorter hold for `serious_injury` could be argued; the worker without WhatsApp only sees the banner when they open the app. fix5 texts for languages other than hi and en need native review.
 - Caseworker panel is English only (like the rest of the dashboard); the notice to read aloud is shown in the worker's language.
 - Native-language review pending (see above); guidance needs a lawyer's check per state.
 - Nominee evidence viewer opens files in a new tab; no bulk download. The claim document uses the existing complaint renderer.

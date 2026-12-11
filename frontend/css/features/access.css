@@ -74,3 +74,7 @@ body.acc-shared .id-setup .id-profiles{display:none}
 .acc-cw-once{background:var(--marigold-tint);color:var(--amber-ink);border-radius:var(--r-md);padding:10px 14px;font-weight:700;margin:10px 0}
 .acc-cw-btn{min-height:48px}
 .acc-f-body .muted{color:var(--ink-2)}
+
+/* fix5: cooling-off banner on Home */
+.acc-cool{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:10px 14px;font-weight:700;line-height:1.35;border-radius:var(--r-md);border:2px solid var(--amber-ink);background:var(--marigold-tint);color:var(--amber-ink)}
+.acc-cool .acc-sm{flex:none}

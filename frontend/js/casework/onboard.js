@@ -102,6 +102,9 @@ function registerView() {
     <div style="height:10px"></div><button class="btn primary acc-cw-btn" data-acc="register" ${P.busy ? 'disabled' : ''}>Register worker</button></div>${recent}`;
 }
 
+// fix5: cooling-off start time in IST
+const istTime = (iso) => { try { return new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' }) + ' IST'; } catch (e) { return iso; } };
+
 function familyView() {
   const nom = P.nominees.map((n) => `<option value="${n.id}">${esc(n.name)} (${esc(n.relation)})</option>`).join('');
   const form = `<div class="cw-card"><h3>Step 1: open a family access request</h3>
@@ -118,10 +121,10 @@ function familyView() {
          <button class="btn green acc-cw-btn" data-acc="fam-confirm" data-id="${r.id}">Step 2: confirm</button><button class="btn acc-cw-btn" data-acc="fam-reject" data-id="${r.id}">Decline</button></div>
          ${r.opened_by === P.me ? '<p class="small muted">You opened this one. A different caseworker confirms it, unless you are the only one at this helpdesk.</p>' : ''}`
       : r.status === 'confirmed' ? `<button class="btn acc-cw-btn" data-acc="fam-revoke" data-id="${r.id}">Stop access</button>` : '';
-    return `<tr><td>#${r.id}</td><td>${esc(r.worker_name)} (${esc(r.hisaab_id)})</td><td>${esc(r.nominee_name)} (${esc(r.nominee_relation)})</td><td>${esc(r.reason)}</td><td>${esc(r.status)}${r.code ? '<br><span class="small muted">until ' + esc(String(r.code.expires_at).slice(0, 10)) + '</span>' : ''}</td><td>${act}</td></tr>`;
+    return `<tr><td>#${r.id}</td><td>${esc(r.worker_name)} (${esc(r.hisaab_id)})</td><td>${esc(r.nominee_name)} (${esc(r.nominee_relation)})</td><td>${esc(r.reason)}</td><td>${esc(r.status)}${r.code ? '<br><span class="small muted">' + (r.code.active_from ? 'active from ' + esc(istTime(r.code.active_from)) + ', ' : '') + 'until ' + esc(String(r.code.expires_at).slice(0, 10)) + '</span>' : ''}</td><td>${act}</td></tr>`;
   }).join('');
   const issued = P.issued ? `<div class="cw-card"><h3>Access code</h3><div class="acc-cw-secret">${esc(P.issued.access_code)}</div>
-    <div class="acc-cw-once">Shown only once. Give it to the nominee in person. It is read-only and works for 30 days (until ${esc(String(P.issued.expires_at).slice(0, 10))}). The nominee opens ${esc(location.origin)}/family.html.</div></div>` : '';
+    <div class="acc-cw-once">Shown only once. Give it to the nominee in person. It is read-only and works for 30 days (until ${esc(String(P.issued.expires_at).slice(0, 10))}).${P.issued.active_from ? ' <b>Cooling-off: the code starts working at ' + esc(istTime(P.issued.active_from)) + '.</b> The worker has been told and can stop it.' : ''} The nominee opens ${esc(location.origin)}/family.html.</div></div>` : '';
   return `${note()}${issued}${form}<div class="cw-card cw-scroll"><h3>Requests at this helpdesk</h3>${rows ? `<table class="cw-t"><thead><tr><th>#</th><th>Worker</th><th>Nominee</th><th>Reason</th><th>Status</th><th></th></tr></thead><tbody>${rows}</tbody></table>` : '<span class="muted">No requests yet.</span>'}</div>`;
 }
 

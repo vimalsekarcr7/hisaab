@@ -680,6 +680,8 @@ def _handle(conn, wa_id: str, st: dict, msg: dict) -> None:
         return _do_demo(conn, wa_id, st)
     if typ == "text" and cmd in access.RECOVER_WORDS:   # access: account recovery by one-time set-PIN link
         return access.wa_recover(conn, wa_id, st, links)
+    if typ == "text" and links and cmd in access.FAMILY_STOP_WORDS:   # fix5: STOP-FAMILY cancels family access
+        return access.wa_stop_family(conn, wa_id, links)
     if typ == "text" and cmd in NEW_WORDS and links:
         st["ob"] = {"step": "lang"}
         return _ask_language(wa_id)
@@ -1142,6 +1144,11 @@ def run_reminders(conn, limit: int = MAX_REMINDERS_PER_RUN) -> dict:
         out["disabled"] = True
         return out
     today = date.today().isoformat()
+    try:  # fix5: hearing reminders first (day before / morning of): time-critical, one WhatsApp per worker per day
+        from . import fix5
+        out["hearing"] = fix5.run_hearing_reminders(conn)
+    except Exception:
+        log.exception("hearing reminders failed")
     links = conn.execute("SELECT l.* FROM wa_links l JOIN workers w ON w.id=l.worker_id "
                          "WHERE l.active=1 AND w.deletion_requested_at IS NULL ORDER BY l.id").fetchall()
     sent = 0

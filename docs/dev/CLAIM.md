@@ -19,7 +19,11 @@ Tests `backend/tests/test_claim.py`.
   window (`wa_links.last_inbound_at`), otherwise queued in `claim_wa_queue` and sent on the next inbound message.
 - **Voice**: `get_case_status` is re-registered (this module loads last) to answer status plus next date.
   Phrases: "मेरे केस का क्या हुआ?", "Mera case kahan tak pahuncha?", "What happened to my case?", "When is my next hearing?".
-  Without an LLM key the offline rule router has no case intent, so this needs the normal LLM path.
+  fix5: a keyword route (`fix5.case_match`, run before the LLM, so it works with `SARVAM_API_KEY` empty) answers
+  these in all 12 languages ("मेरे केस का क्या हुआ?", "अगली तारीख कब है?", "আমার পরের শুনানি কবে?", "என் வழக்கு என்ன ஆனது?",
+  "నా కేసు ఏమైంది?", "ನನ್ನ ಕೇಸ್ ಏನಾಯಿತು?", "എന്റെ കേസ് എന്തായി?", "माझ्या केसचे काय झाले?", "મારા કેસનું શું થયું?",
+  "ਮੇਰੇ ਕੇਸ ਦਾ ਕੀ ਹੋਇਆ?" ...) with the same `get_case_status` tool. It does not take "शिकायत बनाओ", balance questions or
+  "आज की तारीख क्या है".
 - **Handover**: caseworker requests (share or transfer) -> worker agrees in My case -> caseworker completes. No consent,
   no move (409 `worker_consent_required`). The receiving org gets a worker link and, for share, a new case (source
   `handover`); transfer moves `cases.org_id`. Every step goes to `claim_audit`.
@@ -30,6 +34,24 @@ Tests `backend/tests/test_claim.py`.
   caseworker, packet, complaint or export code reads it. Sharing is per note to one linked org; the caseworker sees it
   only at `/casework/workers/{id}/shared-safety-notes`. Voice notes are transcribed with a null worker id and only the
   text is kept. Quick exit clears the screen state and locks discreet mode. The More item is hidden in discreet mode.
+
+## fix5: hearing reminders
+
+For a hearing date shared with the worker (the latest `case_updates` row of kind `hearing` of an open case; a
+caseworker-only `next_action_date` is never used; rescheduling replaces the date) the worker gets a reminder **the day
+before** and **the morning of** the hearing:
+
+- WhatsApp: `fix5.run_hearing_reminders`, called at the start of `whatsapp.run_reminders` (the daily cron), before the
+  wage and welfare-registration passes because it is the time-critical one. Same rules as the welfare pass: free text
+  inside the 24 h window; outside it the text is queued in `claim_wa_queue` and goes out on the worker's next message
+  (the text carries the date, so it is never wrong when late); never between 20:00 and 08:00 IST; at most one WhatsApp
+  reminder per worker per day, shared through `wa_reminders` with the wage and welfare passes; each reminder once
+  (`hearing_reminders`, migration `200_fix5.sql`); only active links (STOP unlinks). Text: date, helpdesk name and what to
+  bring (ID, printed application, evidence). No status, amount, case title or place (the place is not stored).
+- In-app: Home banner `claim-hearing` (`claim.js` `homeTop` slot, `GET /api/workers/{id}/fix5/hearing-banner`) today or
+  tomorrow, tap opens My case.
+- hi / en reviewed, the other ten languages (`fix5_text.py` `hear_d1`, `hear_d0`; `claim-strings.js`) need native review.
+- The reminder `day` key is the IST date; the wage pass uses the server date, which is IST in our containers (`TZ`).
 
 ## Sources (fetched 2026-12-11)
 | Entry | Source | Result |
@@ -57,5 +79,4 @@ for Telangana, Tamil Nadu and Kerala, any district office phone.
   need native-speaker review.
 
 ## Known gaps
-Offline (no LLM key) voice routing for the case question; WhatsApp "hearing reminder the day before" is not scheduled;
-the dashboard add-on is DOM-injected and English only; worker consent is in-app only (no voice consent).
+The hearing place and time are not stored (the reminder tells the worker to ask the helpdesk); the dashboard add-on is DOM-injected and English only; worker consent is in-app only (no voice consent).
