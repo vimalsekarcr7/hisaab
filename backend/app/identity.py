@@ -256,6 +256,11 @@ def links_table_exists(conn) -> bool:
     return bool(conn.execute(q).fetchone())
 
 
+def org_link_key(cw: dict) -> str:
+    """worker_org_links.org_id holds the org's lower-case code (e.g. 'demo'), shared with casework."""
+    return str(cw.get("org") or cw.get("org_code") or cw.get("org_id") or "").strip().lower()
+
+
 def caseworker_can_access(conn, cw: dict, worker_id: int) -> bool:
     """A caseworker may read a worker only through an active, consented link between the
     worker and the caseworker's org. If the casework table is absent, only the demo worker.
@@ -267,7 +272,7 @@ def caseworker_can_access(conn, cw: dict, worker_id: int) -> bool:
         return bool(conn.execute(
             "SELECT 1 AS x FROM worker_org_links WHERE worker_id=? AND org_id=? "
             "AND consented_at IS NOT NULL AND revoked_at IS NULL",
-            (worker_id, cw.get("org_id"))).fetchone())
+            (worker_id, org_link_key(cw))).fetchone())
     return is_demo_worker(conn, worker_id)
 
 
@@ -280,7 +285,7 @@ def revoke_links(conn, worker_id: int) -> None:
 def linked_worker_ids(conn, cw: dict) -> list:
     if links_table_exists(conn):
         rows = conn.execute("SELECT worker_id FROM worker_org_links WHERE org_id=? AND consented_at IS NOT NULL "
-                            "AND revoked_at IS NULL", (cw.get("org_id"),)).fetchall()
+                            "AND revoked_at IS NULL", (org_link_key(cw),)).fetchall()
         return [r["worker_id"] for r in rows]
     d = worker_by_hisaab_id(conn, DEMO_HISAAB_ID)
     return [d["id"]] if d else []
@@ -397,10 +402,11 @@ def seed_identity() -> None:
         d = worker_by_hisaab_id(conn, DEMO_HISAAB_ID)
         if d and links_table_exists(conn):
             try:
+                demo_key = DEMO_ORG_CODE.lower()   # same key casework uses ('demo')
                 if not conn.execute("SELECT 1 AS x FROM worker_org_links WHERE worker_id=? AND org_id=?",
-                                    (d["id"], org_id)).fetchone():
+                                    (d["id"], demo_key)).fetchone():
                     conn.insert("INSERT INTO worker_org_links (worker_id, org_id, consented_at) VALUES (?,?,?)",
-                                (d["id"], org_id, now_iso()))
+                                (d["id"], demo_key, now_iso()))
             except Exception:
                 log.warning("could not seed demo helpdesk link", exc_info=True)
 

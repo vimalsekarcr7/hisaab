@@ -57,3 +57,9 @@ def seed_demo(today: date = None) -> None:
                 "transcript": transcript, "language": "hi-IN", "engagement_id": eng_ids[site],
             }, created_at=datetime.combine(d, datetime.min.time(), timezone.utc)
                 .replace(hour=14, minute=30).isoformat())
+        try:  # casework demo: link to the demo helpdesk (code DEMO) with two cases
+            from . import casework
+            casework.seed_demo(conn, worker)
+        except Exception:
+            import logging
+            logging.getLogger("hisaab").exception("casework demo seed failed")

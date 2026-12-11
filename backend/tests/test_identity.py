@@ -40,8 +40,8 @@ def links(conn):
     """The casework agent owns worker_org_links; create a compatible one if it does not exist yet."""
     pk = "INTEGER PRIMARY KEY AUTOINCREMENT" if conn.dialect == "sqlite" else "BIGSERIAL PRIMARY KEY"
     conn.execute(f"CREATE TABLE IF NOT EXISTS worker_org_links (id {pk}, "
-                 "worker_id INTEGER NOT NULL, org_id INTEGER NOT NULL, consented_at TEXT, revoked_at TEXT)")
-    org = conn.execute("SELECT id FROM orgs WHERE code='DEMO'").fetchone()["id"]
+                 "worker_id INTEGER NOT NULL, org_id TEXT NOT NULL, consented_at TEXT, revoked_at TEXT)")
+    org = "demo"
     if not conn.execute("SELECT 1 AS x FROM worker_org_links WHERE worker_id=1 AND org_id=?", (org,)).fetchone():
         conn.insert("INSERT INTO worker_org_links (worker_id, org_id, consented_at) VALUES (1,?,?)",
                     (org, identity.now_iso()))
@@ -208,15 +208,17 @@ def test_caseworker_cannot_use_worker_token_routes_without_link(client, monkeypa
     # table exists: only an active consented link grants access (demo seed links worker 1)
     assert client.get("/api/workers/1/summary", headers=H(cwt)).status_code == 200
     assert client.get(f"/api/workers/{other}/summary", headers=H(cwt)).status_code == 403
-    org = conn.execute("SELECT id FROM orgs WHERE code='DEMO'").fetchone()["id"]
+    org = "demo"
     lid = conn.insert("INSERT INTO worker_org_links (worker_id, org_id, consented_at) VALUES (?,?,?)",
                       (other, org, identity.now_iso()))
     assert client.get(f"/api/workers/{other}/summary", headers=H(cwt)).status_code == 200
     # revoked link: denied again
     conn.execute("UPDATE worker_org_links SET revoked_at=? WHERE id=?", (identity.now_iso(), lid))
     assert client.get(f"/api/workers/{other}/summary", headers=H(cwt)).status_code == 403
-    # unconsented link: denied
-    conn.execute("UPDATE worker_org_links SET revoked_at=NULL, consented_at=NULL WHERE id=?", (lid,))
+    # unconsented link: the casework schema forbids it outright (consented_at NOT NULL)
+    with pytest.raises(Exception):
+        with conn.transaction():
+            conn.execute("UPDATE worker_org_links SET revoked_at=NULL, consented_at=NULL WHERE id=?", (lid,))
     assert client.get(f"/api/workers/{other}/summary", headers=H(cwt)).status_code == 403
 
 
@@ -252,7 +254,7 @@ def test_caseworker_reset_pin_for_linked_worker(client, links, conn):
                        headers=H(cwt)).status_code == 403  # not linked yet
     # worker cannot reset their own PIN this way
     assert client.post(f"/api/identity/workers/{wid}/reset-pin", json={}, headers=H(r["token"])).status_code == 401
-    org = conn.execute("SELECT id FROM orgs WHERE code='DEMO'").fetchone()["id"]
+    org = "demo"
     conn.insert("INSERT INTO worker_org_links (worker_id, org_id, consented_at) VALUES (?,?,?)",
                 (wid, org, identity.now_iso()))
     for _ in range(5):
@@ -320,7 +322,7 @@ def test_only_worker_can_change_consent(client, conn):
 def test_withdrawing_helpdesk_consent_revokes_links(client, conn, links):
     r = register(client, consents={"share_helpdesk": True})
     wid = r["worker"]["id"]
-    org = conn.execute("SELECT id FROM orgs WHERE code='DEMO'").fetchone()["id"]
+    org = "demo"
     conn.insert("INSERT INTO worker_org_links (worker_id, org_id, consented_at) VALUES (?,?,?)",
                 (wid, org, identity.now_iso()))
     cwt = cw_login(client)
@@ -345,7 +347,7 @@ def test_notice_in_all_eight_languages(client):
 def test_caseworker_views_are_logged_and_visible_to_worker(client, conn, links):
     r = register(client, consents={"share_helpdesk": True})
     wid, tok = r["worker"]["id"], r["token"]
-    org = conn.execute("SELECT id FROM orgs WHERE code='DEMO'").fetchone()["id"]
+    org = "demo"
     conn.insert("INSERT INTO worker_org_links (worker_id, org_id, consented_at) VALUES (?,?,?)",
                 (wid, org, identity.now_iso()))
     cwt = cw_login(client)
@@ -420,7 +422,7 @@ def test_not_yet_due_is_not_purged(client, conn):
 def test_caseworker_cannot_read_deletion_requested_worker(client, conn, links):
     r = register(client, pin="3355")
     wid = r["worker"]["id"]
-    org = conn.execute("SELECT id FROM orgs WHERE code='DEMO'").fetchone()["id"]
+    org = "demo"
     conn.insert("INSERT INTO worker_org_links (worker_id, org_id, consented_at) VALUES (?,?,?)",
                 (wid, org, identity.now_iso()))
     client.post(f"/api/identity/workers/{wid}/delete-request", json={"pin": "3355"}, headers=H(r["token"]))
@@ -444,7 +446,7 @@ def test_duress_pin_opens_empty_decoy_and_flags_silently(client, conn, links):
     r = register(client, pin="1212", consents={"share_helpdesk": True})
     wid, tok, hid = r["worker"]["id"], r["token"], r["worker"]["hisaab_id"]
     client.post("/api/entries", json={"worker_id": wid, "hours": 8, "amount_paid": 700}, headers=H(tok))
-    org = conn.execute("SELECT id FROM orgs WHERE code='DEMO'").fetchone()["id"]
+    org = "demo"
     conn.insert("INSERT INTO worker_org_links (worker_id, org_id, consented_at) VALUES (?,?,?)",
                 (wid, org, identity.now_iso()))
     # same as real PIN is refused; wrong current PIN is refused
