@@ -1,5 +1,5 @@
 // claim: after the claim PDF. Screens: where to file (claimguide), My case (mycase), report without
-// my name (anon) and private help (safety). Backend: routes/claim.py. Strings: claim-strings.js.
+// my name (anon) and private help (privatehelp). Backend: routes/claim.py. Strings: claim-strings.js.
 import { STRINGS } from './claim-strings.js';
 
 export function register(app) {
@@ -24,8 +24,8 @@ export function register(app) {
 
   // entry points: More list and the complaint screen
   app.slots.moreItems.push({ id: 'mycase', icon: '📌', labelKey: 'claim_more_mycase', screen: 'mycase' });
-  app.slots.moreItems.push({ id: 'safety', icon: '🛡️', labelKey: 'claim_more_safety', screen: 'safety' });
-  ['claimguide', 'anon', 'mycase', 'safety'].forEach((s) => app.navScreens.add(s));
+  app.slots.moreItems.push({ id: 'privatehelp', icon: '🛡️', labelKey: 'claim_more_safety', screen: 'privatehelp' }); // fix: own screen name (was 'safety', which hid the identity Safety screen)
+  ['claimguide', 'anon', 'mycase', 'privatehelp'].forEach((s) => app.navScreens.add(s));
   app.slots.complaintExtras.push(() => `<div class="claim-links">
     <button class="btn btn-ghost" data-action="nav" data-to="claimguide">🏛️ ${esc(T('claim_where'))}</button>
     <button class="btn btn-ghost" data-action="nav" data-to="mycase">📌 ${esc(T('claim_more_mycase'))}</button></div>`);
@@ -52,12 +52,12 @@ export function register(app) {
     S.loading = true; S.err = null;
     try { S[key] = await app.api.get(`/workers/${wid()}/claim/${path}`); } catch (e) { S.err = app.errMsg(e); }
     S.loading = false;
-    if (['claimguide', 'mycase', 'safety', 'anon'].includes(state.screen)) app.render();
+    if (['claimguide', 'mycase', 'privatehelp', 'anon'].includes(state.screen)) app.render();
   }
   app.loaders.claimguide = () => get('guide', 'guide');
   app.loaders.mycase = () => get('mycase', 'my');
   app.loaders.anon = () => { S.anonOut = null; S.anon = S.anon || { picks: [], count: '' }; return get('guide', 'guide'); };
-  app.loaders.safety = () => get('safety/notes', 'notesRaw').then(() => { if (S.notesRaw) { S.notes = S.notesRaw.notes; S.orgs = S.notesRaw.orgs; } app.render(); });
+  app.loaders.privatehelp = () => get('safety/notes', 'notesRaw').then(() => { if (S.notesRaw) { S.notes = S.notesRaw.notes; S.orgs = S.notesRaw.orgs; } app.render(); });
 
   const head = (icon, key, back) => `<div class="claim-head"><button class="claim-back" data-action="nav" data-to="${back || 'complaint'}" aria-label="${esc(T('claim_back'))}">←</button><h1>${icon} ${esc(T(key))}</h1></div>`;
   const wait = () => `<div class="center-load"><div class="spinner"></div></div>`;
@@ -145,7 +145,7 @@ export function register(app) {
     return `<div class="card claim-note"><p>${n.kind === 'voice' ? '🎙️ ' : ''}${esc(n.text)}</p><small class="muted">${esc(day(n.created_at))}</small>
       <div class="claim-note-actions">${shareBtn}<button class="btn btn-ghost" data-action="claim-note-del" data-id="${n.id}">${esc(T('claim_safe_del'))}</button></div></div>`;
   }
-  app.screens.safety = () => {
+  app.screens.privatehelp = () => {
     const notes = S.notes;
     return `<div class="claim-head"><button class="claim-back" data-action="nav" data-to="more" aria-label="${esc(T('claim_back'))}">←</button><h1>🛡️ ${esc(T('claim_safe_title'))}</h1>
       <button class="claim-exit" data-action="claim-exit">${esc(T('claim_safe_exit'))}</button></div>
@@ -159,7 +159,7 @@ export function register(app) {
   };
 
   /* ---------------- actions ---------------- */
-  const reload = () => app.loaders.safety();
+  const reload = () => app.loaders.privatehelp();
   Object.assign(app.actions, {
     'claim-hand'(el) {
       app.guard(el, async () => {
@@ -219,5 +219,5 @@ export function register(app) {
   });
 
   // private data never lingers after the worker changes or leaves the screen
-  app.hooks.onScreen.push((name) => { if (name !== 'safety') { S.notes = null; S.draft = ''; } });
+  app.hooks.onScreen.push((name) => { if (name !== 'privatehelp') { S.notes = null; S.draft = ''; } });
 }

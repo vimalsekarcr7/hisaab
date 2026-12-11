@@ -185,3 +185,12 @@ h2{font-size:var(--t-m);margin:20px 0 10px;line-height:1.3;font-weight:700}
 .more-item>span:nth-child(2){flex:1;min-width:0}
 .more-item::after{content:'';flex:none;width:9px;height:9px;border-right:3px solid var(--ink-2);border-top:3px solid var(--ink-2);transform:rotate(45deg);margin-right:4px}
 .more-item:active{background:var(--concrete)}
+/* More menu groups: a heading per worker question, Settings folded */
+.more-group{margin-top:20px}
+.more-group .more-list{margin-top:8px}
+.more-group-h{margin:0;font-size:var(--t-m);font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px;line-height:1.25}
+.more-settings>summary{cursor:pointer;min-height:48px;list-style:none;padding:4px 0}
+.more-settings>summary::-webkit-details-marker{display:none}
+.more-settings>summary::after{content:'';width:9px;height:9px;border-right:3px solid var(--ink-2);border-bottom:3px solid var(--ink-2);transform:rotate(45deg);margin-left:6px;margin-top:-4px}
+.more-settings[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.more-settings>summary:focus-visible{outline:3px solid var(--tarp);outline-offset:2px;border-radius:8px}

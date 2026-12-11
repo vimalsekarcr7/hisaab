@@ -35,7 +35,7 @@ Live app: https://hisaab-indol-six.vercel.app · Caseworker: /casework.html · A
 | **2:40** | Claim | Hold orb: **"शिकायत बनाओ"** → claim opens. "One tap: a **Section 45 Code on Wages application** in **Kannada, Hindi and English**, naming the contractor *and* the principal employer, citing s.17, s.43, s.59." |
 | **3:00** | Laptop: caseworker dashboard | "When he asks for help, the **helpdesk caseworker** sees the case — ledger, evidence, recovery tracked in rupees. Recovery happens through people; Hisaab is their evidence layer." |
 | **3:20** | WhatsApp (if live) | On the phone, send a Hindi **voice note** to the Hisaab number: "मेरा कितना बाकी है?" → voice reply. "**No app needed** — the same agent on WhatsApp." |
-| **3:45** | Safety ✂️ | More → Safety → discreet mode, tap **✕ quick exit** → calculator. "If a contractor grabs the phone, it's a calculator. PIN = back in." |
+| **3:45** | Safety ✂️ | More → मेरी सुरक्षा → सुरक्षा → discreet mode, tap **✕ quick exit** → calculator. "If a contractor grabs the phone, it's a calculator. PIN = back in." |
 | **4:05** | Languages | 🌐 → **தமிழ்** (whole app switches) → "12 languages. A Tamil worker in Bengaluru gets the diary in Tamil and the complaint in Kannada." |
 | **4:20** | Accuracy page | "We measure ourselves: 212 test phrases, 8 languages, real speech pipeline. On our mini live run amounts were exact, zero invented — and we say clearly this is synthetic speech; real dialect speech is harder, so **every amount is read back and confirmed**." |
 | **4:40** | Close | "≈ ₹10–15 per worker per month, free for workers, paid by NGOs/CSR. Next: a 100-worker pilot with a helpline, missed-call access for feature phones. **Hisaab — your work, your record.**" |
