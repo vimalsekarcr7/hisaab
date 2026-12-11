@@ -36,7 +36,7 @@ def _leaf_tables(mod):
                 yield from walk(f"{path}[{k!r}]", x, depth + 1)
 
     for name, val in vars(mod).items():
-        if name.startswith("_") or not name.isupper() or name in ("LANG_NAMES",):   # LANG_NAMES comes from languages.py
+        if name.startswith("_") or not name.isupper() or name in ("LANG_NAMES", "LANG_SHORT"):   # these come from languages.py
             continue
         yield from walk(name, val)
 
