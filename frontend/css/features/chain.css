@@ -1,0 +1,40 @@
+/* chain: contractor chain, promises, lump sums, rights screen. Prefix ch-. Colours only from tokens.css. */
+.ch-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ch-top h2{margin:0}
+.ch-card h2{margin-top:0}
+.ch-h3{font-size:var(--t-b);margin:14px 0 6px}
+.ch-link{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 0;border-bottom:2px dashed var(--line)}
+.ch-link:last-of-type{border-bottom:0}
+.ch-pos{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--tarp-tint);color:var(--tarp);font-weight:800}
+.ch-name{font-size:var(--t-m)}
+.ch-btns{display:flex;flex-basis:100%;justify-content:flex-end;gap:6px}
+.ch-ic{min-width:48px;min-height:48px;border-radius:var(--r-md);border:2px solid var(--line);background:var(--surface);color:var(--tarp);font-size:var(--t-b);font-weight:800}
+.ch-ic:active{background:var(--tarp-tint)}
+.ch-alert{margin:8px 0;padding:10px 14px;border-radius:var(--r-md);background:var(--signal-tint);border-left:6px solid var(--signal);color:var(--signal-ink);font-weight:700;font-size:var(--t-s);line-height:1.4}
+.ch-ok{color:var(--paid);font-weight:700}
+.ch-ledger{border-left:6px solid var(--signal)}
+.ch-kv{display:flex;flex-direction:column;padding:8px 0;border-bottom:2px dashed var(--line)}
+.ch-kv b{font-size:var(--t-b)}
+.ch-form{border-color:var(--tarp)}
+.ch-mic{width:100%;margin-bottom:6px}
+.ch-mic.rec{background:var(--signal-tint);border-color:var(--signal);color:var(--signal-ink)}
+.ch-split{display:grid;gap:10px;margin:12px 0}
+.ch-share{display:grid;grid-template-columns:1fr 130px;align-items:center;gap:10px;background:var(--surface);border:2px solid var(--line);border-radius:var(--r-md);padding:8px 12px}
+.ch-share label{font-weight:700;font-size:var(--t-b)}
+.ch-share .input{min-height:48px;text-align:right}
+.ch-recent{padding:6px 0;color:var(--ink-2)}
+.ch-entry{margin-top:4px;color:var(--ink-2)}
+.ch-rights{border-color:var(--tarp);background:var(--tarp-tint)}
+.ch-rights .btn{margin-top:10px}
+.ch-claim-btn{margin-top:8px}
+.ch-lead{font-size:var(--t-m);font-weight:600}
+.ch-list{margin:0 0 8px;padding-left:22px;line-height:1.5}
+.ch-list li{margin:8px 0}
+.ch-check{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 0;font-size:var(--t-b);font-weight:600}
+.ch-check input{width:28px;height:28px;flex:none;accent-color:var(--tarp)}
+/* discreet mode: the rights screen stays plain and neutral (no red, no icons) */
+.id-discreet .ch-alert,.id-discreet .ch-ledger{border-color:var(--line-strong);background:var(--surface);color:var(--ink)}
+.id-discreet .ch-ledger{border-left-width:2px}
+.ch-quiet .card{border-color:var(--line)}
+@media (max-width:360px){.ch-share{grid-template-columns:1fr}}
+.ch-ledger{margin-top:14px}

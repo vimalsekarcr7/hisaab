@@ -16,11 +16,11 @@ const PRECACHE = [
   // every app-shell JS/CSS file (regenerate when files are added; a file missing here is still
   // cached at runtime on first online load)
   '/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png',
-  '/css/features/evidence.css', '/css/features/gang.css', '/css/features/identity.css', '/css/features/langdetect.css', '/css/features/ledger.css',
+  '/css/features/chain.css', '/css/features/evidence.css', '/css/features/gang.css', '/css/features/identity.css', '/css/features/langdetect.css', '/css/features/ledger.css',
   '/css/features/offline.css', '/css/features/voice-agent.css', '/css/features/welfare.css', '/css/features/whatsapp.css',
   '/css/features/witness.css', '/css/legal.css', '/css/styles.css', '/css/tokens.css', '/privacy.html', '/terms.html', '/data-deletion.html',
   '/img/hero-worker.svg', '/img/setup-pair.svg', '/img/empty-ledger.svg', '/js/legal.js', '/js/features/hardening.js', '/js/api.js', '/js/app.js', '/js/core.js', '/js/evidence/media.js',
-  '/js/evidence/strings.js', '/js/evidence/witness.js', '/js/features/casework.js', '/js/features/evidence.js',
+  '/js/evidence/strings.js', '/js/evidence/witness.js', '/js/features/casework.js', '/js/features/chain.js', '/js/features/chain-strings.js', '/js/features/evidence.js',
   '/js/features/gang-strings.js', '/js/features/gang.js', '/js/features/identity-strings.js', '/js/features/identity.js',
   '/js/features/index.js', '/js/features/ledger-strings.js', '/js/features/langdetect.js', '/js/features/ledger.js', '/js/features/offline.js',
   '/js/features/voice-agent.js', '/js/features/welfare-strings.js', '/js/features/welfare.js',
