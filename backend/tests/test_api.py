@@ -26,7 +26,7 @@ def test_seed_worker(client):
     w = client.get("/api/workers/1").json()
     assert w["name"] == "Ramesh Kumar" and w["city"] == "Bengaluru"
     s = client.get("/api/workers/1/summary").json()
-    assert s["days_worked"] == 12 and s["underpaid_days"] >= 3 and s["total_advance"] == 1000
+    assert s["days_worked"] == 12 and s["underpaid_days"] >= 3 and s["total_advance"] == 500
     assert client.get("/api/workers/1/verify").json()["valid"]
 
 

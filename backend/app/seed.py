@@ -9,7 +9,7 @@ PLAN = [
     (8, 700, 0, 0, "Whitefield site"), (8, 700, 0, 0, "Whitefield site"),
     (9, 850, 0, 0, "Whitefield site"), (8, 600, 150, 0, "Whitefield site"),
     (8, 700, 0, 0, "Whitefield site"), (8, 650, 50, 0, "Whitefield site"),
-    (8, 500, 100, 0, "Sarjapur site"), (8, 450, 150, 1000, "Sarjapur site"),
+    (8, 500, 100, 0, "Sarjapur site"), (8, 450, 150, 500, "Sarjapur site"),
     (11, 600, 300, 0, "Sarjapur site"),   # 11-hour overtime day, paid far too little
     (8, 650, 0, 0, "Sarjapur site"), (8, 400, 200, 0, "Sarjapur site"),
     (9, 500, 200, 0, "Sarjapur site"),
