@@ -98,3 +98,5 @@ def seed_diary(conn, worker: dict, today: date) -> None:  # reset: extracted fro
             "transcript": transcript, "language": "hi-IN", "engagement_id": eng_ids[site],
         }, created_at=datetime.combine(d, datetime.min.time(), timezone.utc)
             .replace(hour=14, minute=30).isoformat())
+    from . import proof  # proof: demo contractor identity + sample evidence on the Sarjapur engagement
+    proof.seed_demo(conn, worker, eng_ids["Sarjapur site"])  # proof:

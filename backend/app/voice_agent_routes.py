@@ -116,6 +116,10 @@ def match(text: str) -> Optional[dict]:
     if not n:
         return None
     toks = set(n.split())
+    from . import proof_voice  # proof:
+    pm = proof_voice.match(text)  # proof:
+    if pm:  # proof:
+        return pm  # proof:
     if _hit(n, toks, INJURY):
         if _hit(n, toks, INJURY_LIST):
             return {"tool": "list_injuries", "args": {}}

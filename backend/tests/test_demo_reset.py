@@ -56,7 +56,7 @@ def dirty(client, conn, w):
 def fresh_expectations(st):
     assert st["entries"] == 12 and st["engagements"] == 2 and st["cases"] == 2
     assert st["owed"] == 650 and st["chain"] is True and st["open_cases"] == 1
-    assert st["evidence"] == 0 and st["injuries"] == 0 and st["gang"] == 0
+    assert st["evidence"] == 2 and st["injuries"] == 0 and st["gang"] == 0   # proof: 2 demo sample images
 
 
 def test_reset_restores_fresh_boot_state(client, conn):
@@ -68,8 +68,8 @@ def test_reset_restores_fresh_boot_state(client, conn):
     assert out["entries"] == 12 and out["balance"] == 650 and out["cases"] == 2 and out["chain_valid"]
     assert db.get_worker(conn, w["id"])["language"] == "hi-IN"
     # leftovers of every dependent table are gone
-    for sql in ("SELECT COUNT(*) AS n FROM witnesses WHERE worker_id=?",
-                "SELECT COUNT(*) AS n FROM agent_sessions WHERE worker_id=?",
+    assert conn.execute("SELECT COUNT(*) AS n FROM witnesses WHERE worker_id=?", (w["id"],)).fetchone()["n"] == 1  # proof: Sunita (demo)
+    for sql in ("SELECT COUNT(*) AS n FROM agent_sessions WHERE worker_id=?",
                 "SELECT COUNT(*) AS n FROM casework_access_log WHERE worker_id=?"):
         assert conn.execute(sql, (w["id"],)).fetchone()["n"] == 0
     assert conn.execute("SELECT COUNT(*) AS n FROM agent_turns WHERE session_id LIKE 's-reset-%'").fetchone()["n"] == 0
