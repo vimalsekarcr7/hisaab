@@ -218,6 +218,13 @@ def assess(conn, worker: dict, eng: dict, lang: Optional[str] = None, chain: Opt
         score = min(100, score + bonus["points"])  # daily:
     open_checks = [c for c in checks if c["status"] != "done" and not c.get("bonus")]  # daily: bonus never nags
     top = max(open_checks, key=lambda c: (c["weight"] - c["points"], -checks.index(c)), default=None)
+    settle_bonus = []  # settle: optional checks on top of the base 100 (contractor_ack 15, demand_sent 3); score capped at 100
+    try:  # settle:
+        from . import settle  # settle:
+        settle_bonus = settle.bonus_checks(conn, wid, eid, lang)  # settle:
+        score = min(100, score + sum(b["points"] for b in settle_bonus))  # settle:
+    except Exception:  # settle: a failure here must never break the meter
+        settle_bonus = []  # settle:
     level = _level(score)
     if level == "strong":
         summary = T("sum_strong_more", lang, next=top["how_to"]) if top else T("sum_strong_done", lang)
@@ -228,6 +235,7 @@ def assess(conn, worker: dict, eng: dict, lang: Optional[str] = None, chain: Opt
             "counts": {"done": sum(c["status"] == "done" for c in checks),
                        "partial": sum(c["status"] == "partial" for c in checks),
                        "missing": sum(c["status"] == "missing" for c in checks)},
+            "bonus": settle_bonus,  # settle:
             "evidence_ids": {"upi_receipt": [e["id"] for e in receipts], "site_board": [e["id"] for e in boards],
                              "voice": [e["id"] for e in voices]},
             "witness_names": [w["name"] for w in witnesses if w.get("name")]}

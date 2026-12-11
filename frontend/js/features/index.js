@@ -18,10 +18,11 @@ import { register as welfareReg } from './welfare-reg.js'; // welfare-reg:
 import { register as access } from './access.js'; // access:
 import { register as chain } from './chain.js'; // chain:
 import { register as daily } from './daily.js'; // daily:
+import { register as settle } from './settle.js'; // settle:
 import { registerLang } from '../lang/index.js'; // lang: new-language strings (Marathi, Gujarati, Punjabi, Assamese)
 
 export function registerFeatures(app) {
-  for (const reg of [offline, ledger, evidence, identity, casework, voiceAgent, welfare, gang, whatsapp, langdetect, hardening, proof, rules, welfareReg, access, chain, claim, daily]) {
+  for (const reg of [offline, ledger, evidence, identity, casework, voiceAgent, welfare, gang, whatsapp, langdetect, hardening, proof, rules, welfareReg, access, chain, claim, daily, settle]) { // settle: last, so ledgerEngExtras / app.ledger exist
     try { reg(app); } catch (e) { console.error('feature register failed', e); }
   }
   try { registerLang(app); } catch (e) { console.error('lang register failed', e); } // lang:

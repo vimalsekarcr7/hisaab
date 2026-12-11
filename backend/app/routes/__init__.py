@@ -11,6 +11,7 @@ from . import access  # access:
 from . import chain  # chain:
 from . import fix5  # fix5:
 from . import daily as daily_routes  # daily:
+from . import settle  # settle:
 
 ROUTERS = [ledger_ext.router, evidence.router, identity.router, casework.router,
            voice_agent.router, platform.router,
@@ -25,4 +26,5 @@ ROUTERS = [ledger_ext.router, evidence.router, identity.router, casework.router,
            chain.router,  # chain:
            claim_routes.router,  # claim:
            fix5.router,  # fix5:
-           daily_routes.router]  # daily:
+           daily_routes.router,  # daily:
+           settle.router]  # settle:

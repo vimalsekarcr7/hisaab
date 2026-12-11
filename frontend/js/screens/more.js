@@ -3,7 +3,7 @@
 // Settings. Items a feature adds that are not in GROUPS also land in Settings, so nothing ever disappears.
 const GROUPS = [
   { key: 'money', icon: '💰', ids: ['rules', 'chain', 'team'] },
-  { key: 'proof', icon: '📎', ids: ['proof', 'evidence', 'checkin'] },
+  { key: 'proof', icon: '📎', ids: ['proof', 'evidence', 'checkin', 'settle'] },
   { key: 'help', icon: '📣', ids: ['mycase', 'help', 'injury', 'wreg', 'benefits', 'ration'] },
   { key: 'safety', icon: '🛡️', ids: ['safety', 'privatehelp', 'family', 'privacy'] },
 ];

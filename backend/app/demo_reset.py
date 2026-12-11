@@ -19,7 +19,8 @@ _BY_WORKER = ("injuries", "welfare_work_types", "welfare_regs", "wreg_reminders"
               "case_updates", "claim_wa_queue", "case_handovers", "safety_notes",  # claim:
               "chain_links", "hiring_terms", "chain_signals",  # chain:
               "hearing_reminders",  # fix5:
-              "checkins", "daily_prefs", "ration_checklist")  # daily:
+              "checkins", "daily_prefs", "ration_checklist",  # daily:
+              "demand_letters", "settle_links", "settle_acks")  # settle: no demo letter/link is seeded; this clears a live demo
 
 
 def _clear(conn, wid: int) -> None:
