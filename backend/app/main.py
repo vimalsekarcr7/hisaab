@@ -32,6 +32,10 @@ async def lifespan(app: FastAPI):
             identity.seed_identity()  # demo Hisaab ID/PIN + demo helpdesk caseworker
         except Exception:
             log.exception("identity seed failed")
+        try:
+            casework.ensure_demo()    # demo helpdesk link + two cases for the dashboard
+        except Exception:
+            log.exception("casework demo seed failed")
     yield
 
 

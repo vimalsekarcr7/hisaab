@@ -594,10 +594,12 @@ def worker_detail(conn, worker: dict) -> dict:
 
 def seed_demo(conn, worker: dict) -> None:
     """Link the demo worker to the demo helpdesk and add two cases so the dashboard has data."""
-    if conn.execute("SELECT 1 AS x FROM worker_org_links WHERE worker_id=?", (worker["id"],)).fetchone():
+    # keyed on cases, not the link: identity's seed may already have linked the demo worker
+    if conn.execute("SELECT 1 AS x FROM cases WHERE worker_id=?", (worker["id"],)).fetchone():
         return
-    link_worker(conn, worker, "DEMO")
     org = "demo"
+    if not is_linked(conn, worker["id"], org):
+        link_worker(conn, worker, "DEMO")
     case = create_case(conn, worker, org, "Demo caseworker", source="worker",
                        title="Unpaid wages - Suresh (thekedar)")
     set_status(conn, case["id"], "mediation", "Demo caseworker", "Called the contractor; he agreed to talk.",
@@ -609,3 +611,16 @@ def seed_demo(conn, worker: dict) -> None:
                        "Contractor paid Rs 3500 after tele-mediation", "caseworker", "Demo caseworker"))
     _event(conn, old, "created", "new", "Demo caseworker")
     _event(conn, old, "outcome", "resolved", "Demo caseworker", "Contractor paid Rs 3500 after tele-mediation", 3500)
+
+
+def ensure_demo() -> None:
+    """Boot-time: give the demo worker (HS-1001, or the seeded Ramesh) the two demo cases if missing.
+    Runs under a transaction-level advisory lock on Postgres so parallel boots do it once."""
+    with db.get_conn() as conn:
+        with conn.transaction():
+            if conn.dialect == "postgres":
+                conn.execute("SELECT pg_advisory_xact_lock(727276)")
+            w = conn.execute("SELECT * FROM workers WHERE hisaab_id='HS-1001'").fetchone() or \
+                conn.execute("SELECT * FROM workers WHERE name='Ramesh Kumar' ORDER BY id LIMIT 1").fetchone()
+            if w:
+                seed_demo(conn, w)
