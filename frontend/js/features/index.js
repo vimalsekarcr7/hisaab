@@ -15,9 +15,10 @@ import { register as proof } from './proof.js'; // proof:
 import { register as rules } from './rules.js'; // rules:
 import { register as claim } from './claim.js'; // claim:
 import { register as welfareReg } from './welfare-reg.js'; // welfare-reg:
+import { register as access } from './access.js'; // access:
 
 export function registerFeatures(app) {
-  for (const reg of [offline, ledger, evidence, identity, casework, voiceAgent, welfare, gang, whatsapp, langdetect, hardening, proof, rules, welfareReg, claim]) {
+  for (const reg of [offline, ledger, evidence, identity, casework, voiceAgent, welfare, gang, whatsapp, langdetect, hardening, proof, rules, welfareReg, access, claim]) {
     try { reg(app); } catch (e) { console.error('feature register failed', e); }
   }
 }

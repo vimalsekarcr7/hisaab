@@ -12,7 +12,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
-from .. import agent_tools, auth, db, identity, usage  # hardening: +usage
+from .. import access, agent_tools, auth, db, identity, usage  # hardening: +usage; access: +access
 from ..config import settings
 from ..wages import city_info
 
@@ -174,7 +174,7 @@ def login(body: LoginIn):
             return _locked(secs)
         if identity.check_pin(body.pin, cr["pin_hash"], cr["salt"]):
             identity.clear_failures(conn, key)
-            return _worker_payload(conn, w, identity.create_session(conn, "worker", w["id"]))
+            return access.login_payload(conn, w, _worker_payload(conn, w, identity.create_session(conn, "worker", w["id"])))  # access: temp PIN expiry / must_change_pin
         if cr.get("duress_hash") and cr.get("decoy_worker_id") and \
                 identity.check_pin(body.pin, cr["duress_hash"], cr["duress_salt"]):
             identity.clear_failures(conn, key)
