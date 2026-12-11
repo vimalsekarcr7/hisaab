@@ -38,6 +38,7 @@ def conn(client):  # `client` first so the app lifespan has initialised/seeded t
 
 def pytest_configure(config):
     config.addinivalue_line("markers", "auth: run with real auth enforcement (tokens, PINs)")
+    config.addinivalue_line("markers", "ratelimit: run with the DB-backed rate limits switched on")
 
 
 @pytest.fixture(autouse=True)
@@ -49,3 +50,20 @@ def _auth_enforcement(request):
     auth.ENFORCE = request.node.get_closest_marker("auth") is not None
     yield
     auth.ENFORCE = prev
+
+
+@pytest.fixture(autouse=True)
+def _hardening_defaults(request):
+    """hardening: rate limits are off unless a test is marked `ratelimit`; the Sarvam circuit breaker
+    and today's usage counters start clean for every test."""
+    from app import db, usage
+    usage.RATE_LIMITS_ENABLED = request.node.get_closest_marker("ratelimit") is not None
+    try:
+        with db.get_conn() as c:
+            c.execute("DELETE FROM sarvam_state")
+            c.execute("DELETE FROM sarvam_usage")
+            c.execute("DELETE FROM rate_limits")
+    except Exception:
+        pass   # tables not created yet (first test, before the app lifespan)
+    yield
+    usage.RATE_LIMITS_ENABLED = False

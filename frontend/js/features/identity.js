@@ -299,6 +299,7 @@ export function register(app) {
     <button class="btn btn-ghost" data-action="id-hear-notice">${esc(T('id_listen'))} — ${esc(T('id_notice_title'))}</button>
     <div style="height:12px"></div>
     <div class="card">${consentRows(id.consents, 'id-consent-toggle', l)}</div>
+    ${app.legalLinks ? app.legalLinks(l, true) : ''}<!-- hardening: public policy, terms, deletion -->
     <h2>👁️ ${esc(T('id_access_title'))}</h2><div class="card"><ul class="id-list">${acc || `<li class="muted">…</li>`}</ul>
     <button class="speak" data-action="id-hear-access" aria-label="${esc(T('id_listen'))}">🔊</button></div>
     <h2>🕑 ${esc(T('id_changes'))}</h2><div class="card"><ul class="id-list">${hist || `<li class="muted">…</li>`}</ul></div>`;

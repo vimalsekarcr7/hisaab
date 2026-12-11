@@ -27,7 +27,7 @@ from typing import Callable, Dict, Optional
 
 import httpx
 
-from . import audio, db, engagements, evidence as ev, hooks, identity, ledger, sarvam, voice_agent, wages
+from . import audio, db, engagements, evidence as ev, hooks, identity, ledger, sarvam, usage, usage_text, voice_agent, wages  # hardening: +usage
 from .config import settings
 from .voice_agent_text import tx
 from .whatsapp_text import LANG_ROWS, LANGS, wt
@@ -598,6 +598,7 @@ def process_message(msg: dict, profile_name: Optional[str] = None) -> None:
     mid = msg.get("id")
     if not wa_id or not mid:
         return
+    usage.set_worker(None)   # hardening: no worker until the message is resolved to one
     try:
         with _lock(wa_id):
             with db.get_conn() as conn:
@@ -691,6 +692,7 @@ def _handle(conn, wa_id: str, st: dict, msg: dict) -> None:
     worker = db.get_worker(conn, wid)
     if not worker:
         return
+    usage.set_worker(wid)   # hardening: attribute Sarvam usage of this message to the worker
     st["who_at"] = now_iso()
 
     if typ == "text" and cmd in PIN_WORDS:      # polish: send the set-PIN link (never the PIN)
@@ -888,7 +890,8 @@ def _create_worker(conn, wa_id: str, st: dict, ob: dict, city: str) -> None:
     st["who"], st["who_at"] = w["id"], now_iso()
     welcome = wt("welcome", lang, name=w["name"], hid=w["hisaab_id"])
     send_voice(wa_id, tts_b64(welcome, lang))
-    send_text(wa_id, welcome + "\n\n" + wt("delete_note", lang))
+    send_text(wa_id, welcome + "\n\n" + wt("delete_note", lang)
+              + f"\n\n🔒 {public_base()}/privacy.html?lang={lang}")   # hardening: privacy policy link
     send_setpin_link(conn, wa_id, w, lang)       # polish: so the worker can also log in to the app
 
 
@@ -991,6 +994,8 @@ def _on_audio(conn, wa_id: str, st: dict, worker: dict, lang: str, msg: dict) ->
         stt = sarvam.stt(wav, name, mime, "unknown" if auto else lang)
     except (sarvam.SarvamError, sarvam.KeyNotSet) as exc:       # includes 402 "no credits": text only, no crash
         log.warning("whatsapp STT failed: %s", exc)
+        if isinstance(exc, sarvam.SarvamUnavailable):           # hardening: quota / budget / degraded
+            return send_text(wa_id, usage_text.for_reason(exc.reason, lang))
         return send_text(wa_id, wt("voice_failed", lang))
     out = {"transcript": stt["transcript"], "language_code": stt.get("language_code"), "source": "sarvam"}
     if auto:  # langdetect: reply (text, voice, extraction) in the language the worker actually spoke

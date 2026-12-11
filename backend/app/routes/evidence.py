@@ -8,7 +8,7 @@ from typing import Optional
 from fastapi import APIRouter, File, Form, HTTPException, Request, Response, UploadFile
 from fastapi.responses import HTMLResponse
 
-from .. import agent_tools, auth, db, evidence as ev, evidence_text as txt, hooks
+from .. import agent_tools, auth, db, evidence as ev, evidence_text as txt, hooks, usage  # hardening: +usage
 
 log = logging.getLogger("hisaab.evidence")
 router = APIRouter()
@@ -207,6 +207,7 @@ def _rate_check(request: Request) -> str:
 
 
 def _witness_call(request: Request, fn):
+    usage.rate_limit(request, "witness", None, "hi-IN")  # hardening: DB-backed, shared across instances
     ip = _rate_check(request)
     try:
         return fn()

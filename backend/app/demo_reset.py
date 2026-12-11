@@ -6,7 +6,7 @@ from datetime import date
 
 from fastapi import HTTPException
 
-from . import casework, db, identity, ledger, seed
+from . import casework, db, identity, ledger, seed, usage  # hardening: +usage
 
 log = logging.getLogger("hisaab")
 
@@ -57,6 +57,7 @@ def demo_reset(conn, today: date = None, actor_id=None) -> dict:
             raise HTTPException(404, "demo worker not found")
         conn.lock_worker(w["id"])
         _clear(conn, w["id"])
+        usage.reset_worker_today(conn, w["id"])   # hardening: demo worker's voice counters for today
         # same profile a fresh boot has
         conn.execute("UPDATE workers SET language=?, city=? WHERE id=?", ("hi-IN", "Bengaluru", w["id"]))
         w = db.get_worker(conn, w["id"])

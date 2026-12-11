@@ -82,8 +82,9 @@ async function go(view, id) {
   S.view = view; S.id = id || null; S.data = {}; render(true);
   try {
     if (view === 'overview') {
-      const [m, cases] = await Promise.all([api('/casework/metrics'), api('/casework/cases?status=open')]);
-      S.data = { metrics: m, recent: cases.slice(0, 6) };
+      const [m, cases, usage] = await Promise.all([api('/casework/metrics'), api('/casework/cases?status=open'),
+        S.cw && S.cw.is_admin ? api('/platform/usage').catch(() => null) : null]);   // hardening: admin voice-usage card
+      S.data = { metrics: m, recent: cases.slice(0, 6), usage };
     } else if (view === 'cases') {
       S.data = { cases: await api(casesUrl()) };
     } else if (view === 'case') {
@@ -122,14 +123,31 @@ function overview() {
   const max = Math.max(1, ...Object.values(m.by_status));
   const bars = STATUSES.map((s) => `<div class="bar"><span class="lab">${esc(STATUS_LABEL[s])}</span><span class="track"><span class="fill" style="width:${(m.by_status[s] / max) * 100}%"></span></span><span class="num">${m.by_status[s]}</span></div>`).join('');
   const recent = (S.data.recent || []).map((c) => `<tr class="click" data-act="open-case" data-id="${c.id}"><td>#${c.id}</td><td>${esc(c.worker_name)}</td><td>${badge(c.status)}</td><td class="n">${inr(c.claimed_amount)}</td><td>${esc(c.next_action || '-')}</td></tr>`).join('');
-  return `<div class="cw-grid g4">${kpi('Open cases', m.open_cases, `${m.total_cases} total`)}
+  return `${usageBanner(S.data.usage)}<div class="cw-grid g4">${kpi('Open cases', m.open_cases, `${m.total_cases} total`)}
     ${kpi('Claimed', inr(m.claimed_total), 'across all cases')}${kpi('Recovered', inr(m.recovered_total), 'worker-reported outcomes', 'good')}
     ${kpi('Recovery ratio', pct(m.recovery_ratio), 'recovered / claimed on closed cases', 'good')}</div>
     <div style="height:14px"></div><div class="cw-grid g4">${kpi('Median days to resolution', m.median_days_to_resolution == null ? '-' : m.median_days_to_resolution, 'resolved cases')}
     ${kpi('Closed within 15 days', pct(m.resolved_within_15_days), 'of closed cases')}${kpi('Closed within 30 days', pct(m.resolved_within_30_days), 'of closed cases')}
     ${kpi('Linked workers', m.linked_workers, 'sharing their diary', 'warn')}</div>
     <div class="cw-grid g2" style="margin-top:16px"><div class="cw-card"><h3>Cases by status</h3>${bars}</div>
-    <div class="cw-card"><h3>Open cases</h3>${recent ? `<table class="cw-t"><thead><tr><th>#</th><th>Worker</th><th>Status</th><th class="n">Claimed</th><th>Next action</th></tr></thead><tbody>${recent}</tbody></table>` : '<div class="cw-empty">No open cases.</div>'}</div></div>`;
+    <div class="cw-card"><h3>Open cases</h3>${recent ? `<table class="cw-t"><thead><tr><th>#</th><th>Worker</th><th>Status</th><th class="n">Claimed</th><th>Next action</th></tr></thead><tbody>${recent}</tbody></table>` : '<div class="cw-empty">No open cases.</div>'}</div></div>${usageCard(S.data.usage)}`;
+}
+
+// hardening: voice usage today (admin only; workers are masked by the API)
+function usageBanner(u) {
+  if (!u || !u.credits_exhausted) return '';
+  return '<div class="callout red" role="alert"><b>Sarvam credits exhausted</b> - top up at dashboard.sarvam.ai; app is running in fallback mode.</div>';
+}
+function usageCard(u) {
+  if (!u) return '';
+  const k = u.calls_by_kind || {};
+  const rows = ['stt', 'tts', 'chat', 'translate'].map((n) => `<tr><td>${esc({ stt: 'Speech to text', tts: 'Text to speech', chat: 'Chat / extraction', translate: 'Translate' }[n])}</td><td class="n">${nf.format((k[n] || {}).calls || 0)}</td><td class="n">${nf.format((k[n] || {}).units || 0)} <span class="muted small">${n === 'stt' ? 's' : n === 'chat' ? 'tokens' : 'chars'}</span></td></tr>`).join('');
+  const top = (u.top_workers || []).map((w) => `<tr><td>${esc(w.worker)}</td><td class="n">${nf.format(w.calls)}</td></tr>`).join('');
+  const state = u.voice === 'ok' ? '<span class="badge b-resolved">Voice OK</span>' : `<span class="badge b-legal_notice">${u.voice === 'over_budget' ? 'Over daily budget: fallback mode' : 'Degraded: ' + esc(u.degraded_reason || '') + ' (fallback mode)'}</span>`;
+  return `<div class="cw-card" id="voice-usage" style="margin-top:16px"><h3>Voice usage today <span class="small muted">${esc(u.day)}</span></h3>
+    <div class="row" style="gap:10px;margin-bottom:8px">${state}<span class="small muted">Budget used: <b>${u.budget_used_pct}%</b> (${nf.format(u.total_calls)} of ${nf.format(u.budget)} calls)</span></div>
+    <div class="cw-grid g2"><div><table class="cw-t"><thead><tr><th>Kind</th><th class="n">Calls</th><th class="n">Units</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div><table class="cw-t"><thead><tr><th>Top workers (masked)</th><th class="n">Calls</th></tr></thead><tbody>${top || '<tr><td colspan="2" class="muted">No usage yet today.</td></tr>'}</tbody></table></div></div></div>`;
 }
 
 function casesView() {
@@ -239,7 +257,7 @@ function render(first) {
   root.innerHTML = `<div class="cw-shell"><aside class="cw-side"><div class="cw-brand"><span class="cw-logo">₹</span>Hisaab</div>
     <nav class="cw-nav" aria-label="Main">${navBtn('overview', '📊', 'Overview')}${navBtn('cases', '📋', 'Cases')}${navBtn('workers', '👷', 'Workers')}</nav>
     <div class="cw-user"><b>${esc(S.cw.name)}</b>${esc(S.cw.org_name || S.cw.org_id)}${S.cw.demo_reset ? '<button data-act="reset-demo-open" class="cw-reset-btn">Reset demo data</button>' : ''}<button data-act="logout">Sign out</button></div></aside>
-    <main class="cw-main"><div class="cw-top"><h1>${esc(TITLES[S.view])}</h1><span class="cw-sp"></span><span class="small muted">English dashboard. Worker words are shown in the worker's language.</span></div>${body}</main></div>`;
+    <main class="cw-main"><div class="cw-top"><h1>${esc(TITLES[S.view])}</h1><span class="cw-sp"></span><span class="small muted">English dashboard. Worker words are shown in the worker's language.</span></div>${body}<footer class="small muted" style="margin-top:24px"><a href="/privacy.html">Privacy policy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/data-deletion.html">Data deletion</a></footer></main></div>`;   // hardening: legal links
   if (!first) window.scrollTo(0, scroll);
 }
 

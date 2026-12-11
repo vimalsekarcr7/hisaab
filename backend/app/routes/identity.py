@@ -12,7 +12,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
-from .. import agent_tools, auth, db, identity
+from .. import agent_tools, auth, db, identity, usage  # hardening: +usage
 from ..config import settings
 from ..wages import city_info
 
@@ -135,7 +135,8 @@ def demo():
 # ------------------------------------------------------------------ worker auth
 
 @router.post("/identity/register")
-def register(body: RegisterIn):
+def register(body: RegisterIn, request: Request):
+    usage.rate_limit(request, "register", None, body.language)  # hardening: public sign-up endpoint
     if not body.over18:
         raise HTTPException(403, "under_age")
     if not identity.valid_pin(body.pin):

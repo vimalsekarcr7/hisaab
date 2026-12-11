@@ -4,10 +4,10 @@ import contextvars
 import os
 from pathlib import Path
 
-from fastapi import APIRouter, HTTPException
-from fastapi.responses import FileResponse
+from fastapi import APIRouter, HTTPException, Request
+from fastapi.responses import FileResponse, HTMLResponse
 
-from .. import __version__, db, hooks
+from .. import __version__, auth, db, hooks, legal, usage  # hardening: +auth, legal, usage
 from ..config import settings
 
 router = APIRouter()
@@ -71,7 +71,16 @@ def info():
     with db.get_conn() as conn:
         dialect = conn.dialect
     from .. import whatsapp  # whatsapp:
-    return {"db": dialect, "version": __version__, "build": _build(), "whatsapp": whatsapp.enabled()}
+    return {"db": dialect, "version": __version__, "build": _build(), "whatsapp": whatsapp.enabled(),
+            "voice": usage.voice_flag()}  # hardening: ok | degraded | over_budget
+
+
+@router.get("/platform/usage")  # hardening: admin helpdesk only
+def sarvam_usage(request: Request):
+    cw = auth.require_caseworker(request)
+    if not cw.get("is_admin"):
+        raise HTTPException(403, "admin_only")
+    return usage.report()
 
 
 @router.get("/platform/ping")
@@ -101,3 +110,17 @@ def manifest():
     return FileResponse(_front_file("manifest.webmanifest"),
                         media_type="application/manifest+json",
                         headers={"Cache-Control": "no-cache"})
+
+
+# hardening: public legal pages (contact filled in from PRIVACY_CONTACT_EMAIL / PRIVACY_CONTACT_NAME)
+def _legal_page(name: str):
+    def page():
+        body = legal.render(name)
+        if body is None:
+            raise HTTPException(404, "not found")
+        return HTMLResponse(body, headers={"Cache-Control": "public, max-age=300"})
+    return page
+
+
+for _n in legal.PAGES:
+    root_router.add_api_route("/" + _n, _legal_page(_n), methods=["GET"], include_in_schema=False)

@@ -17,6 +17,7 @@ from typing import Optional
 
 import httpx
 
+from . import usage  # hardening: metering, quotas, circuit breaker
 from .config import settings
 
 BASE_URL = "https://api.sarvam.ai"
@@ -47,6 +48,19 @@ class KeyNotSet(Exception):
 class SarvamError(Exception):
     """Sarvam returned an error or could not be reached."""
 
+    def __init__(self, message: str = "", status: Optional[int] = None):
+        super().__init__(message)
+        self.status = status   # hardening: HTTP status (None = network / timeout)
+
+
+class SarvamUnavailable(SarvamError):
+    """hardening: we chose not to call Sarvam (degraded after 402/outage, over the daily budget, or
+    the worker's daily quota). Subclass of SarvamError, so every existing fallback path applies."""
+
+    def __init__(self, reason: str):
+        super().__init__(f"Sarvam skipped: {reason}")
+        self.reason = reason
+
 
 def _headers(json_body: bool = False) -> dict:
     if not settings.sarvam_key_set:
@@ -57,19 +71,28 @@ def _headers(json_body: bool = False) -> dict:
     return h
 
 
-def _post(path: str, **kwargs) -> dict:
+def _post(path: str, kind: str = "", units: int = 0, **kwargs) -> dict:
+    """The ONE place every Sarvam request goes through (hardening: guard + meter + breaker)."""
+    worker_id = usage.current_worker()
+    if kind:
+        reason = usage.preflight(kind, worker_id)
+        if reason:
+            raise SarvamUnavailable(reason)
+        usage.record(kind, worker_id, 1, units)
     try:
         resp = httpx.post(f"{BASE_URL}{path}", timeout=TIMEOUT, **kwargs)
     except httpx.HTTPError as exc:
+        usage.note_failure(None)
         raise SarvamError(f"Could not reach Sarvam: {exc.__class__.__name__}") from exc
     if resp.status_code >= 400:
+        usage.note_failure(resp.status_code)
         msg = resp.text[:300]
         try:
             err = resp.json().get("error", {})
             msg = err.get("message", msg) if isinstance(err, dict) else str(err)
         except ValueError:
             pass
-        raise SarvamError(f"Sarvam {path} failed ({resp.status_code}): {msg}")
+        raise SarvamError(f"Sarvam {path} failed ({resp.status_code}): {msg}", resp.status_code)
     try:
         return resp.json()
     except ValueError as exc:
@@ -84,7 +107,7 @@ def stt(audio: bytes, filename: str = "audio.wav", mime: str = "audio/wav",
     data = {"model": model, "language_code": language or "unknown"}
     if model.startswith("saaras"):
         data["mode"] = "transcribe"  # keep the original language/script
-    body = _post("/speech-to-text", headers=headers, data=data,
+    body = _post("/speech-to-text", kind="stt", units=int(len(audio) / 32000), headers=headers, data=data,
                  files={"file": (filename, audio, mime)})
     return {"transcript": (body.get("transcript") or "").strip(),
             "language_code": body.get("language_code") or language,
@@ -97,7 +120,7 @@ def translate(text: str, source: str, target: str) -> str:
     payload = {"input": text[:2000], "source_language_code": source,
                "target_language_code": target, "model": settings.translate_model,
                "mode": "formal"}
-    body = _post("/translate", headers=headers, json=payload)
+    body = _post("/translate", kind="translate", units=len(payload["input"]), headers=headers, json=payload)
     out = body.get("translated_text")
     if not out:
         raise SarvamError("Sarvam translate returned no text")
@@ -110,7 +133,7 @@ def tts(text: str, language: str) -> str:
     lang = language if language in TTS_LANGS else "hi-IN"
     payload = {"text": text[:2500], "language_code": lang, "model": settings.tts_model,
                "speaker": settings.tts_speaker}
-    body = _post("/text-to-speech", headers=headers, json=payload)
+    body = _post("/text-to-speech", kind="tts", units=len(payload["text"]), headers=headers, json=payload)
     audios = body.get("audios") or []
     if not audios:
         raise SarvamError("Sarvam TTS returned no audio")
@@ -132,7 +155,13 @@ def chat(messages: list, max_tokens: int = 700, temperature: Optional[float] = 0
     reasoning = reasoning if reasoning is not None else settings.llm_reasoning
     if reasoning and reasoning.lower() != "off":
         payload["reasoning_effort"] = reasoning
-    body = _post("/v1/chat/completions", headers=headers, json=payload)
+    body = _post("/v1/chat/completions", kind="chat", headers=headers, json=payload)
+    try:
+        toks = (body.get("usage") or {}).get("total_tokens")   # hardening: tokens, when Sarvam reports them
+        if toks:
+            usage.record("chat", usage.current_worker(), 0, int(toks))
+    except Exception:
+        pass
     try:
         return body["choices"][0]["message"]["content"] or ""
     except (KeyError, IndexError, TypeError) as exc:

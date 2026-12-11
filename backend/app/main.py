@@ -10,7 +10,7 @@ from fastapi.staticfiles import StaticFiles
 
 from . import (__version__, audio, auth, casework, complaint, db, extractor, hooks, i18n, identity,
                ledger,
-               langdetect, sarvam, seed, wages)
+               langdetect, sarvam, seed, usage, usage_text, wages)  # hardening: +usage, usage_text
 from .config import settings
 from .models import EntryIn, ExtractIn, TtsIn, WorkerIn
 from .routes import ROUTERS
@@ -51,6 +51,17 @@ async def _key_not_set(_: Request, exc: sarvam.KeyNotSet):
         "error": "key_not_set", "message": "SARVAM_API_KEY not set — use a demo sample"})
 
 
+@app.exception_handler(sarvam.SarvamUnavailable)  # hardening: degraded / over budget / quota
+async def _voice_limited(_: Request, exc: sarvam.SarvamUnavailable):
+    return _voice_limited_response(exc.reason, None)
+
+
+def _voice_limited_response(reason: str, lang):  # hardening:
+    lang = lang or "hi-IN"
+    return JSONResponse(status_code=429, content={
+        "error": "voice_limited", "reason": reason, "message": usage_text.for_reason(reason, lang)})
+
+
 @app.exception_handler(sarvam.SarvamError)
 async def _provider_error(_: Request, exc: sarvam.SarvamError):
     return JSONResponse(status_code=502, content={"error": "provider_error", "message": str(exc)})
@@ -77,7 +88,7 @@ def _worker_or_404(conn, worker_id: int) -> dict:
 def health():
     from . import whatsapp  # whatsapp:
     return {"status": "ok", "sarvam_key_set": settings.sarvam_key_set, "version": __version__,
-            "whatsapp": whatsapp.enabled()}
+            "whatsapp": whatsapp.enabled(), "voice": usage.voice_flag()}  # hardening: voice ok|degraded|over_budget
 
 
 @api.get("/config")
@@ -129,6 +140,9 @@ async def transcribe(request: Request, audio_file: UploadFile = File(..., alias=
                      auto_detect: bool = Form(False)):  # langdetect: client setting "detect my language"
     if worker_id is not None:
         auth.require_worker_access(request, worker_id)
+    else:
+        _attach_principal(request)  # hardening:
+    usage.rate_limit(request, "transcribe", worker_id, language if language in usage_text.LIMIT else None)  # hardening:
     if not settings.sarvam_key_set:
         raise sarvam.KeyNotSet()
     raw = await audio_file.read()
@@ -137,7 +151,10 @@ async def transcribe(request: Request, audio_file: UploadFile = File(..., alias=
     if len(raw) > 2 * 1024 * 1024:  # evidence feature keeps the original; Vercel body limit is 4.5 MB
         raise HTTPException(413, "audio too large (max 2 MB, about 30 s)")
     data, name, mime = audio.to_wav16k(raw, audio_file.filename or "audio.webm")
-    result = sarvam.stt(data, name, mime, "unknown" if auto_detect else language)  # langdetect:
+    try:  # hardening: quota / budget / degraded -> friendly 429 in the worker's language, no Sarvam call
+        result = sarvam.stt(data, name, mime, "unknown" if auto_detect else language)  # langdetect:
+    except sarvam.SarvamUnavailable as exc:
+        return _voice_limited_response(exc.reason, language if language in usage_text.LIMIT else _wlang(worker_id))
     out = {"transcript": result["transcript"], "language_code": result["language_code"],
            "source": "sarvam"}
     if auto_detect:  # langdetect: decide the working language of this turn (policy in langdetect.py)
@@ -154,9 +171,24 @@ async def transcribe(request: Request, audio_file: UploadFile = File(..., alias=
     return out
 
 
+def _attach_principal(request: Request):  # hardening: attribute usage to the logged-in worker (token)
+    try:
+        p = auth.principal(request)
+        if p and p["kind"] == "worker":
+            usage.set_worker(p["id"])
+    except Exception:
+        pass
+
+
+def _wlang(worker_id):  # hardening:
+    return usage._worker_lang(worker_id) if worker_id else None
+
+
 @api.post("/tts")
-def tts(body: TtsIn):
+def tts(body: TtsIn, request: Request):
     """Without a key (or on provider failure) tell the client to use browser speech."""
+    _attach_principal(request)
+    usage.rate_limit(request, "tts", usage.current_worker(), body.language if body.language in usage_text.LIMIT else None)  # hardening:
     if not settings.sarvam_key_set or not body.text.strip():
         return {"audio_base64": None, "mime": "audio/wav", "fallback": "browser"}
     try:
@@ -172,6 +204,7 @@ def tts(body: TtsIn):
 @api.post("/extract")
 def extract(body: ExtractIn, request: Request):
     auth.require_worker_access(request, body.worker_id)
+    usage.rate_limit(request, "extract", body.worker_id)  # hardening:
     with db.get_conn() as conn:
         worker = _worker_or_404(conn, body.worker_id)
     # read back in the language the worker spoke (UI language), so text and voice match

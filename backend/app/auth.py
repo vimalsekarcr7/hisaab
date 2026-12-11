@@ -9,7 +9,7 @@ from typing import Optional
 
 from fastapi import HTTPException, Request
 
-from . import db, identity
+from . import db, identity, usage  # hardening: +usage
 
 ENFORCE = True
 
@@ -44,6 +44,7 @@ def _export_or_view(request: Request) -> str:
 
 def require_worker_access(request: Request, worker_id: int) -> None:
     """Allow the worker's own token, or a caseworker whose org has an active consented link."""
+    usage.set_worker(worker_id)   # hardening: attribute Sarvam usage in this request to the worker
     if not ENFORCE:
         return None
     p = principal(request)
