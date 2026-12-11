@@ -304,6 +304,9 @@ def timeline(conn, worker: dict) -> dict:
                       "status": c["status"], "status_text": casework_text.status_text(c["status"], lang),
                       "claimed_amount": c["claimed_amount"], "recovered_amount": c["recovered_amount"],
                       "opened_at": c["opened_at"], "next_date": next_date(conn, c), "updates": ups})
+    # fix5: open cases first (soonest next date first), closed ones after, newest first within each group;
+    # otherwise a settled older case seeded later would be read out instead of the live one.
+    cases.sort(key=lambda x: (x["status"] in casework.CLOSED_STATUSES, x["next_date"] or "9999-12-31", -x["id"]))
     hand = conn.execute("SELECT id, case_id, to_org_name, mode, state, requested_at FROM case_handovers "
                         "WHERE worker_id=? AND state='requested' ORDER BY id DESC", (worker["id"],)).fetchall()
     for h in hand:

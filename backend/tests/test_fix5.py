@@ -746,3 +746,16 @@ def test_family_page_and_dashboard_show_the_start():
         assert "fix5:" in open("/app/frontend/js/features/" + f, encoding="utf-8").read()
     sw = open("/app/frontend/sw.js", encoding="utf-8").read()
     assert "const VERSION = 'v14'" in sw
+
+
+def test_case_status_prefers_open_case_over_newer_closed_case(client):
+    """fix5: the voice answer and My case list put the live case first, even when a settled case has a higher id."""
+    from app import db, claim, casework
+    with db.get_conn() as conn:
+        w = conn.execute("SELECT * FROM workers WHERE hisaab_id=?", ("HS-1001",)).fetchone()
+        cases = conn.execute("SELECT * FROM cases WHERE worker_id=? ORDER BY id", (w["id"],)).fetchall()
+        tl = claim.timeline(conn, w)["cases"]
+        if any(c["status"] not in casework.CLOSED_STATUSES for c in cases):
+            assert tl[0]["status"] not in casework.CLOSED_STATUSES
+            ans = claim.voice_answer(conn, w, "hi-IN")
+            assert ans["data"]["status"] not in casework.CLOSED_STATUSES
