@@ -742,3 +742,32 @@ def test_llm_cleanup_of_kharchi_and_reason(monkeypatch):
 def test_piece_read_back_drops_per_prefix():
     t = ledger_text.confirm_text("en-IN", "piece_work", {"amount": 600, "units": 1000, "piece_unit": "per 1000 bricks"})
     assert t == "1000 bricks of piece work, 600 rupees in total."
+
+
+# ------------------------------------------------------------------ cross-script contractor names
+
+@pytest.mark.parametrize("latin,native", [
+    ("Suresh", "सुरेश"), ("Suresh", "সুরেশ"), ("Suresh", "சுரேஷ்"), ("Suresh", "సురేష్"),
+    ("Suresh", "ಸುರೇಶ್"), ("Biju", "ബിജു"), ("Raju", "ராஜு"), ("Whitefield", "व्हाइटफ़ील्ड"),
+    ("Sarjapur", "सरजापुर"), ("Chennai", "சென்னை"),
+])
+def test_same_name_in_different_scripts_matches(latin, native):
+    from app import engagements
+    assert engagements._same(engagements.norm_name(latin), engagements.norm_name(native))
+
+
+def test_different_names_do_not_match():
+    from app import engagements
+    assert not engagements._same("suresh", "रमेश")
+    assert not engagements._same("ram", "राजू")
+
+
+def test_devanagari_payment_attaches_to_latin_engagement(client, conn):
+    wid = conn.insert("INSERT INTO workers (name,language,city,created_at) VALUES ('X','hi-IN','Bengaluru','2026-01-01')", ())
+    eng = client.post(f"/api/workers/{wid}/engagements",
+                      json={"contractor_name": "Suresh", "site_name": "Whitefield", "make_current": True}).json()
+    r = client.post("/api/entries", json={"worker_id": wid, "entry_type": "payment", "contractor": "सुरेश",
+                                          "amount_paid": 300, "work_date": "2026-12-01"})
+    assert r.status_code == 200, r.text
+    assert r.json()["engagement_id"] == eng["id"]
+    assert len(client.get(f"/api/workers/{wid}/engagements").json()["engagements"]) == 1

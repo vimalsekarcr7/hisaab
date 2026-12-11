@@ -4,6 +4,7 @@ An engagement is mutable bookkeeping (rate, wage period, status); the money trai
 the hash-chained `entries` (v2 hashes cover entries.engagement_id).
 """
 import re
+import unicodedata
 from datetime import date, datetime, timezone
 from typing import Optional
 
@@ -34,8 +35,48 @@ def norm_name(s: Optional[str]) -> str:
     return " ".join(words)
 
 
+_INDIC_VOWELS = {"A", "AA", "I", "II", "U", "UU", "E", "EE", "AI", "O", "OO", "AU", "R", "RR", "L", "LL"}
+_LATIN_MAP = str.maketrans({"w": "v", "f": "p", "q": "k", "z": "j", "x": "ks", "c": "s"})
+
+
+def _latin_skeleton(s: str) -> str:
+    """Consonant skeleton of romanised text: no vowels/h/y, a few sound-alike letters merged."""
+    s = "".join(ch for ch in s.lower().translate(_LATIN_MAP) if ch.isalpha() and ch not in "aeiouhy")
+    return re.sub(r"(.)\1+", r"\1", s)
+
+
+def sound_key(s: Optional[str]) -> str:
+    """Script-independent key so 'Suresh', 'सुरेश', 'সুরেশ' and 'சுரேஷ்' compare equal ('srs').
+    Indic letters are romanised from their Unicode names (e.g. DEVANAGARI LETTER SHA -> 'sh'),
+    which follow the same scheme in every Indian script; vowel signs, viramas and marks drop out."""
+    if not s:
+        return ""
+    out = []
+    for ch in norm_name(s):
+        if ch.isascii():
+            out.append(ch)
+            continue
+        try:
+            name = unicodedata.name(ch)
+        except ValueError:
+            continue
+        if " LETTER " not in name or "VOWEL" in name:
+            continue
+        tok = name.rsplit(" ", 1)[-1]
+        if tok in _INDIC_VOWELS:
+            continue
+        out.append(tok[:-1].lower() if tok.endswith("A") and len(tok) > 1 else tok.lower())
+    return _latin_skeleton("".join(out))
+
+
 def _same(a: str, b: str) -> bool:
-    return bool(a) and bool(b) and (a == b or a.startswith(b + " ") or b.startswith(a + " "))
+    if not a or not b:
+        return False
+    if a == b or a.startswith(b + " ") or b.startswith(a + " "):
+        return True
+    # same name written in a different script (STT gives Devanagari, the LLM often Latin)
+    ka, kb = sound_key(a), sound_key(b)
+    return len(ka) >= 2 and ka == kb
 
 
 def now_iso() -> str:
