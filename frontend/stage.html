@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hisaab · live demo</title>
+<link rel="icon" href="/icons/icon-192.png">
+<style>
+  /* Demo stage for a laptop or projector: the worker's phone app and the helpdesk side by side, both live. */
+  :root{--tarp:#1F3A93;--tarp-deep:#152A6E;--mari:#FFB000;--ink:#14213D;--con:#EEF0F2}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--tarp-deep);color:#fff;font:16px/1.3 'Anek Latin',system-ui,-apple-system,sans-serif;overflow:hidden}
+  header{height:56px;display:flex;align-items:center;gap:14px;padding:0 20px;background:var(--tarp)}
+  .logo{width:34px;height:34px;border-radius:9px;background:var(--mari);color:var(--ink);display:grid;place-items:center;font-weight:900;font-size:20px}
+  .name{font-weight:800;font-size:20px}.sub{opacity:.75;font-size:14px}
+  .modes{margin-left:auto;display:flex;gap:4px;background:rgba(255,255,255,.12);padding:4px;border-radius:999px}
+  .modes button{font:inherit;font-weight:700;font-size:14px;color:#fff;background:transparent;border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
+  .modes button[aria-pressed=true]{background:#fff;color:var(--tarp)}
+  main{height:calc(100% - 56px);display:flex;gap:28px;padding:18px 24px 20px;align-items:stretch;justify-content:center}
+  .pane{display:flex;flex-direction:column;min-width:0}
+  .pane[hidden]{display:none}
+  .label{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:700;font-size:15px}
+  .label .dot{width:9px;height:9px;border-radius:50%;background:var(--mari)}
+  .label button{margin-left:auto;font:inherit;font-size:13px;font-weight:700;color:#fff;background:rgba(255,255,255,.14);border:0;border-radius:8px;padding:5px 10px;cursor:pointer}
+  .holder{position:relative;flex:1;min-height:0}
+  /* the frames keep their real size (a phone is 390 x 844) and are scaled to fit, so the app lays out exactly as on a phone */
+  .phone-shell{position:absolute;left:50%;top:0;transform-origin:top center;width:414px;height:868px;padding:12px;border-radius:48px;background:#0d1530;box-shadow:0 0 0 2px #2b3a6b,0 30px 60px rgba(0,0,0,.45)}
+  .phone-shell iframe{width:390px;height:844px;border:0;border-radius:36px;background:var(--con);display:block}
+  .desk-shell{position:absolute;left:0;top:0;transform-origin:top left;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+  .desk-shell .bar{height:28px;background:#e8ebf0;display:flex;align-items:center;gap:6px;padding:0 12px}
+  .desk-shell .bar i{width:11px;height:11px;border-radius:50%;background:#c9ced8}
+  .desk-shell iframe{display:block;border:0;background:#fff}
+  #p-desk{flex:1}
+  @media (prefers-reduced-motion:no-preference){.phone-shell,.desk-shell{transition:transform .2s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" aria-hidden="true">₹</div>
+  <div><div class="name">Hisaab</div><div class="sub">Live demo · full screen: Control + Command + F</div></div>
+  <div class="modes" role="group" aria-label="Layout">
+    <button data-mode="phone">Phone</button>
+    <button data-mode="both" aria-pressed="true">Phone + helpdesk</button>
+    <button data-mode="desk">Helpdesk</button>
+  </div>
+</header>
+<main>
+  <section class="pane" id="p-phone">
+    <p class="label"><span class="dot"></span>Worker's phone app<button data-reload="phone" title="Reload the app">↻ Reload</button></p>
+    <div class="holder"><div class="phone-shell" id="phone-shell">
+      <iframe id="f-phone" src="/" title="Hisaab worker app" allow="microphone; autoplay; clipboard-write"></iframe>
+    </div></div>
+  </section>
+  <section class="pane" id="p-desk">
+    <p class="label"><span class="dot"></span>Helpdesk dashboard (NGO caseworker)<button data-reload="desk" title="Reload the dashboard">↻ Reload</button></p>
+    <div class="holder" id="desk-holder"><div class="desk-shell" id="desk-shell">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <iframe id="f-desk" src="/casework.html" title="Hisaab helpdesk dashboard" allow="clipboard-write"></iframe>
+    </div></div>
+  </section>
+</main>
+<script>
+  const DESK_W = 1280;
+  const $ = (s) => document.querySelector(s);
+  function fit() {
+    const ph = $('#p-phone'), dk = $('#p-desk');
+    const ps = $('#phone-shell'), ds = $('#desk-shell'), df = $('#f-desk');
+    if (!ph.hidden) {
+      const h = ph.querySelector('.holder').clientHeight;
+      const k = Math.min(1.25, h / 868);
+      ps.style.transform = `translateX(-50%) scale(${k})`;
+      ph.style.width = Math.ceil(414 * k) + 'px';
+    }
+    if (!dk.hidden) {
+      const holder = $('#desk-holder');
+      const w = holder.clientWidth, h = holder.clientHeight;
+      const k = Math.min(1, w / DESK_W);
+      df.style.width = DESK_W + 'px';
+      df.style.height = Math.max(400, Math.floor(h / k) - 28) + 'px';
+      ds.style.transform = `scale(${k})`;
+    }
+  }
+  function mode(m) {
+    document.querySelectorAll('.modes button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+    $('#p-phone').hidden = m === 'desk';
+    $('#p-desk').hidden = m === 'phone';
+    try { localStorage.setItem('hisaab_stage_mode', m); } catch (e) { /* ignore */ }
+    requestAnimationFrame(fit);
+  }
+  document.querySelectorAll('.modes button').forEach((b) => b.addEventListener('click', () => mode(b.dataset.mode)));
+  document.querySelectorAll('[data-reload]').forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.reload === 'phone' ? $('#f-phone') : $('#f-desk');
+    f.contentWindow.location.reload();
+  }));
+  window.addEventListener('resize', fit);
+  let m0 = 'both'; try { m0 = localStorage.getItem('hisaab_stage_mode') || 'both'; } catch (e) { /* ignore */ }
+  mode(m0);
+</script>
+</body>
+</html>
