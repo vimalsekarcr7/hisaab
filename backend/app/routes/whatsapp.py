@@ -145,6 +145,11 @@ async def _reminders(request: Request, allow_session: bool):
 
     def _run():
         with db.get_conn() as conn:
+            try:  # sandbox: delete expired "Try it yourself" copies in the daily cron
+                from .. import sandbox
+                sandbox.cleanup(conn)
+            except Exception:
+                pass
             return whatsapp.run_reminders(conn)    # no-op ({"disabled": true}) when WhatsApp is not configured
     return await run_in_threadpool(_run)
 

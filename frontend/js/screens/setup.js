@@ -21,10 +21,11 @@ export function register(app) {
     const ps = state.identity.profiles;
     const list = ps.map((p) => `<button class="id-profile" data-action="pick-profile" data-hid="${esc(p.hisaab_id)}"><span class="id-avatar" aria-hidden="true">${esc((p.name || '?').trim().charAt(0).toUpperCase())}</span><span class="id-pname">${esc(p.name)}<small>${esc(p.hisaab_id)}</small></span></button>`).join('');
     const d = state.identity.demo;
-    const demo = d && d.available ? `<button class="btn btn-ghost" data-action="demo-worker">🧑‍🔧 ${esc(T('id_demo_btn', { name: d.name.split(' ')[0], pin: d.pin }))}</button><div style="height:10px"></div>` : '';
+    const demo = d && d.available ? `<button class="btn btn-ghost sbx-presenter" data-action="demo-worker">🧑‍🔧 ${esc(app.sandbox ? app.sandbox.presenterLabel(d) : T('id_demo_btn', { name: d.name.split(' ')[0], pin: d.pin }))}</button><div style="height:10px"></div>` : '';  // sandbox: presenter label
     return `<h1>${esc(T('id_who'))}</h1>
     <div class="id-profiles">${list}</div>
     <button class="btn btn-green" data-action="setup-new">➕ ${esc(T('id_new_person'))}</button>
+    ${app.sandbox ? app.sandbox.primary(true) : ''}<!-- sandbox: another private copy -->
     <div style="height:10px"></div>${demo}
     <button class="link-btn" data-action="setup-stage" data-to="restore">${esc(T('id_restore'))}</button>
     <button class="link-btn" data-action="setup-stage" data-to="wapin">${esc(T('id_wapin_btn'))}</button><!-- polish -->
@@ -34,10 +35,11 @@ export function register(app) {
     const cur = sl();
     const langs = LANGS.map((l) => `<button class="opt" data-action="setup-lang" data-lang="${l.code}" aria-pressed="${l.code === cur}">${esc(l.label)}</button>`).join('');
     const d = state.identity.demo;
-    const demo = d && d.available && !state.identity.profiles.length ? `<div style="height:10px"></div><button class="btn btn-ghost" data-action="demo-worker">🧑‍🔧 ${esc(T('id_demo_btn', { name: d.name.split(' ')[0], pin: d.pin }))}</button>` : '';
+    const demo = d && d.available && !state.identity.profiles.length ? `<div style="height:10px"></div><button class="btn btn-ghost sbx-presenter" data-action="demo-worker">🧑‍🔧 ${esc(app.sandbox ? app.sandbox.presenterLabel(d) : T('id_demo_btn', { name: d.name.split(' ')[0], pin: d.pin }))}</button>` : '';  // sandbox: smaller, labelled for the presenter
     return `${state.identity.profiles.length ? back('who') : ''}<h1>${esc(T('tagline'))}</h1>
     <h2>🗣️ ${esc(T('choose_lang'))}</h2><div class="opt-grid lang-pick">${langs}</div><div style="height:14px"></div>
-    <button class="btn btn-green" data-action="setup-next">${esc(T('id_next'))} ▶</button>${demo}
+    ${app.sandbox ? app.sandbox.primary() : ''}<!-- sandbox: primary action -->
+    <button class="btn ${app.sandbox && app.sandbox.available() ? 'btn-ghost' : 'btn-green'}" data-action="setup-next">${esc(app.sandbox && app.sandbox.available() ? T('sbx_own') : T('id_next'))} ▶</button>${demo}
     <div style="height:10px"></div><button class="link-btn" data-action="setup-stage" data-to="wapin">${esc(T('id_wapin_btn'))}</button><!-- polish -->`;
   }
   function ageScreen() {

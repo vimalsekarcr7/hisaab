@@ -166,7 +166,8 @@ def preflight(kind: str, worker_id: Optional[int]) -> Optional[str]:
             if worker_id and kind in ("stt", "tts", "chat"):
                 u = worker_usage(conn, worker_id).get(kind, {"calls": 0, "units": 0})
                 used = u["units"] if kind == "tts" else u["calls"]
-                if used >= quota(kind):
+                from . import sandbox  # sandbox: lower STT / LLM quota for sandbox workers
+                if used >= sandbox.quota_cap(conn, worker_id, kind, quota(kind)):  # sandbox:
                     return "quota_" + kind
     except Exception:
         log.exception("usage preflight failed (allowing the call)")
