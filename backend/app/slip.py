@@ -215,10 +215,12 @@ def period_label(lang: str, data: dict) -> str:
 
 def balance_words(lang: str, amount: float) -> str:
     if amount < -0.5:
-        return st.tt(lang, "took_more", amt=money(-amount))
-    if abs(amount) <= 0.5:
-        return st.tt(lang, "all_clear")
-    return st.tt(lang, "to_get", amt=money(amount))
+        s = st.tt(lang, "took_more", amt=money(-amount))
+    elif abs(amount) <= 0.5:
+        s = st.tt(lang, "all_clear")
+    else:
+        s = st.tt(lang, "to_get", amt=money(amount))
+    return s[:1].upper() + s[1:]          # it starts a sentence ("You took ...", "Nothing left to get")
 
 
 def spoken(lang: str, data: dict) -> str:
@@ -243,7 +245,7 @@ def share_text(lang: str, data: dict) -> str:
             lines.append(f"✂️ {st.tt(lg, 'cut')}: {money(t['cut'])}")
         if abs(data["opening"]) > 0.5:
             lines.append(f"↩️ {st.tt(lg, 'opening')}: {money(data['opening'])}")
-        lines.append(f"⏳ {st.tt(lg, 'balance')}: {balance_words(lg, data['closing'])}")
+        lines.append(f"⏳ {balance_words(lg, data['closing'])}")
         return "\n".join(lines)
 
     out = block(lang)

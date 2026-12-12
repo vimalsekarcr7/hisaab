@@ -159,7 +159,7 @@ def test_negative_balance_says_took_more(client, conn):
     add(conn, w, date.today().isoformat(), entry_type="advance", advance=900)
     d = slip.build(conn, w, "week")
     assert d["closing"] == -900
-    assert "took ₹900 more" in d["spoken"]
+    assert "You took ₹900 more" in d["spoken"]
     assert "You took more by" in slip.render_html(d, "en-IN")
 
 
