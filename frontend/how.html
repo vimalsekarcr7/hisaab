@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F3A93">
+<title>How Hisaab is built</title>
+<meta name="description" content="What Hisaab built beyond the AI APIs: an offline rule parser, a wage-law engine, a tamper-evident ledger, a proof meter, a voice agent and honest fallbacks. Every number on this page is read live from the running app.">
+<link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..100,400..800&family=Anek+Devanagari:wght@400..800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..100,400..800&family=Anek+Devanagari:wght@400..800&display=swap" rel="stylesheet"></noscript>
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/legal.css">
+<link rel="stylesheet" href="/css/how.css">
+</head>
+<body>
+<header class="lg-top"><div class="in"><span class="lg-logo" aria-hidden="true">&#8377;</span><a href="/">Hisaab / हिसाब</a></div></header>
+<nav class="lg-nav" aria-label="Sections"><div class="in">
+  <a href="#parser">Parser</a><a href="#law">Wage law</a><a href="#evidence">Evidence</a><a href="#proof">Proof</a><a href="#agent">Voice agent</a><a href="#fallbacks">Fallbacks</a><a href="#languages">Languages</a><a href="#tests">Tests</a><a href="#accuracy">Accuracy</a><a href="/eval.html">Accuracy page</a>
+</div></nav>
+<main id="top">
+<h1>How Hisaab is built</h1>
+<p class="hw-lead">Hisaab is a voice-first wage diary for migrant construction workers. The AI APIs (speech to text, text to speech, an LLM) are the easy part. This page shows the logic, data and fallbacks we built around them, so the app stays correct, honest and usable when the AI is not.</p>
+<p class="lg-meta" id="hw-status" role="status">Loading live numbers from <code>/api/platform/depth</code> ...</p>
+
+<h2 id="architecture">The shape of it</h2>
+<div class="hw-diagram" role="img" aria-label="Architecture: workers and helpdesks talk to the Hisaab API, which holds the offline rule parser, wage-law engine, hash-chained ledger, proof meter and voice agent on top of SQLite or Postgres. Sarvam AI sits behind a circuit breaker; when it fails the rule parser and browser speech take over.">
+  <div class="hw-row">
+    <div class="hw-box hw-in"><b>Worker app</b><span>voice, typing, keypad, 12 languages</span></div>
+    <div class="hw-box hw-in"><b>WhatsApp</b><span>voice notes and text</span></div>
+    <div class="hw-box hw-in"><b>Helpdesk dashboard</b><span>cases, rates, rules</span></div>
+  </div>
+  <div class="hw-arrow" aria-hidden="true">&darr;</div>
+  <div class="hw-core"><div class="hw-core-h">Hisaab API (FastAPI)</div>
+    <div class="hw-grid">
+      <div class="hw-box hw-own"><b>Offline rule parser</b><span>numbers + words, 12 languages</span></div>
+      <div class="hw-box hw-own"><b>Wage-law engine</b><span>minimum wage, overtime, due dates</span></div>
+      <div class="hw-box hw-own"><b>Evidence engine</b><span>SHA-256 hash chain</span></div>
+      <div class="hw-box hw-own"><b>Proof meter</b><span>11 weighted checks</span></div>
+      <div class="hw-box hw-own"><b>Voice agent</b><span>tools + keyword routes</span></div>
+      <div class="hw-box hw-own"><b>Guard</b><span>quotas, budget, circuit breaker</span></div>
+    </div>
+  </div>
+  <div class="hw-split">
+    <div><div class="hw-arrow" aria-hidden="true">&darr;</div><div class="hw-box hw-db"><b>SQLite or Postgres</b><span>same code, same migrations</span></div></div>
+    <div><div class="hw-arrow hw-dash" aria-hidden="true">&harr;</div><div class="hw-box hw-ai"><b>Sarvam AI</b><span>speech to text, text to speech, LLM, translate</span></div><p class="hw-small">If it fails or is switched off, the guard routes everything to the offline pieces on the left.</p></div>
+  </div>
+</div>
+
+<section class="lg-card" id="parser">
+<h2>Offline rule parser</h2>
+<p>A sentence like <i>"kal 8 ghante kaam kiya, 400 mile, 200 baaki, thekedar Ramesh"</i> becomes a ledger entry with no network at all: spoken number words ("saade teen sau", "দুই হাজার", "ஐநூறு"), dates, hours, who paid and who owes, in every supported language. It is the fallback for the AI, and it also double-checks what the AI returns.</p>
+<div class="hw-stats" data-live="parser"></div>
+<div class="hw-live" data-live="parser-sample"></div>
+</section>
+
+<section class="lg-card" id="law">
+<h2>Wage-law engine</h2>
+<p>Minimum wages, overtime limits and payment deadlines are data, not hard-coded text. A helpdesk can correct a rate or a threshold without a release. Due dates follow Code on Wages 2019 section 17 by each job's wage period, and money paid is matched to the oldest earnings first to find what is overdue.</p>
+<div class="hw-stats" data-live="law"></div>
+<div class="table-wrap" data-live="law-table"></div>
+<p class="hw-small">Rates and thresholds marked "verify" are placeholders that have not been checked against the current state notification; the app shows a verify flag next to them.</p>
+</section>
+
+<section class="lg-card" id="evidence">
+<h2>Evidence engine</h2>
+<p>Every diary entry is linked to the one before it by a SHA-256 hash, like a small private ledger chain. Change one amount in the past and every link after it stops matching. Photos, UPI receipts and voice notes are hashed too. The check below runs now, on the demo worker's real chain.</p>
+<div class="hw-stats" data-live="evidence"></div>
+<p class="hw-small" data-live="evidence-note"></p>
+</section>
+
+<section class="lg-card" id="proof">
+<h2>Proof meter</h2>
+<p>A claim is only as strong as its proof. The meter scores a worker's record from independent checks (days kept in the diary, an agreed wage, a contractor phone number, a UPI payment, a site-board photo, witnesses, voice notes, an intact chain) and says what to add next.</p>
+<div class="hw-stats" data-live="proof"></div>
+<div class="hw-bars" data-live="proof-bars"></div>
+</section>
+
+<section class="lg-card" id="agent">
+<h2>Voice agent</h2>
+<p>The assistant does not just chat. It calls registered tools (check balance, log work, record an advance, prepare a claim, open a screen) and asks the worker to confirm before anything is saved. Many of those tools can also be reached by plain keywords with no LLM at all.</p>
+<div class="hw-stats" data-live="agent"></div>
+</section>
+
+<section class="lg-card" id="fallbacks">
+<h2>Fallbacks and guard rails</h2>
+<p>Sarvam calls are metered, capped per worker and per day, and protected by a circuit breaker: out of credits switches fallbacks on for 15 minutes, repeated failures for 2 minutes. While it is on, entries use the rule parser, read-backs use the browser's own voice, WhatsApp replies are text-only, and the worker is told, once, that voice is resting.</p>
+<div class="hw-stats" data-live="fallbacks"></div>
+<div class="hw-try" id="try">
+<h3>Try the fallback</h3>
+<p>A helpdesk administrator can switch the fallbacks on for up to 15 minutes without any real outage: open the <a href="/casework.html">helpdesk dashboard</a>, sign in as an admin, and use <b>Show the offline fallback</b>. It sets the same circuit-breaker flag a real outage sets (reason "simulated"), so the whole app behaves exactly as it would if Sarvam went down. It affects every user while it is on, ends by itself, and is recorded in the audit log. Workers cannot trigger it.</p>
+<p class="hw-small" data-live="sim-state"></p>
+</div>
+</section>
+
+<section class="lg-card" id="languages">
+<h2>Twelve languages</h2>
+<p>One registry in the code says which languages exist and what each can do. Strings missing in a newer language fall back to Hindi, then English, never to an error. Languages marked "needs review" were written by Claude and are waiting for a native speaker.</p>
+<div class="hw-stats" data-live="languages"></div>
+<div class="table-wrap" data-live="lang-table"></div>
+</section>
+
+<section class="lg-card" id="tests">
+<h2>Tests</h2>
+<p>The Sarvam network layer is replaced in tests, so the suite never spends credits. It runs against both SQLite and Postgres before every release.</p>
+<div class="hw-stats" data-live="tests"></div>
+</section>
+
+<section class="lg-card" id="accuracy">
+<h2>Accuracy, honestly</h2>
+<p>We measured the speech and parsing pipeline on synthetic voices in eight languages and published the results, including where it is weak. Read the caveats before quoting a number.</p>
+<div class="hw-stats" data-live="accuracy"></div>
+<p><a href="/eval.html">Open the full accuracy page &rarr;</a></p>
+</section>
+
+<p class="lg-foot">Numbers on this page are computed when you open it, from <code>/api/platform/depth</code>. Nothing here calls an AI service. <a href="/">Open Hisaab</a> &middot; <a href="/eval.html">Accuracy</a> &middot; <a href="/privacy.html">Privacy</a></p>
+</main>
+<script src="/js/how.js"></script>
+</body>
+</html>
