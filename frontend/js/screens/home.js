@@ -4,6 +4,16 @@ export function register(app) {
 
   app.loaders.home = () => app.loadData(false);
 
+  // advance on Home: money already taken ahead (advance + kharchi + deductions), so pending − this = owed
+  const advTaken = (sm) => (Number(sm.total_advance) || 0) + (Number(sm.total_kharchi) || 0) + (Number(sm.total_deduction) || 0);
+  const advTile = (sm) => {
+    const a = advTaken(sm);
+    if (!(a > 0)) return '';
+    const only = !(Number(sm.total_kharchi) || 0) && !(Number(sm.total_deduction) || 0);
+    return `<div class="stat adv"><b>−${inr(a)}</b><span>${esc(T(only ? 'advance' : 'adv_cuts'))}</span></div>`;
+  };
+  app.addStrings({ adv_cuts: { 'hi-IN': 'एडवांस/कटौती', 'en-IN': 'Advance & cuts' } });
+
   app.screens.home = () => {
     const sm = state.summary;
     let bal;
@@ -14,9 +24,9 @@ export function register(app) {
       const size = txt.length > 8 ? 'xl' : txt.length > 6 ? 'lg' : '';
       bal = `<div class="hero-top"><div class="hero-copy"><div class="lbl">${esc(T('owed'))}</div><div class="big ${size}" data-v="${owed}">${txt}</div>
       <button class="speak" data-action="speak-summary" aria-label="${esc(T('hear_summary'))}">🔊</button></div>${ART}</div>
-      <div class="stats board"><div class="stat"><b>${inr(sm.total_paid)}</b><span>${esc(T('paid'))}</span></div>
+      <div class="stats board${advTaken(sm) > 0 ? ' four' : ''}"><div class="stat"><b>${inr(sm.total_paid)}</b><span>${esc(T('paid'))}</span></div>
       <div class="stat"><b>${inr(sm.total_pending)}</b><span>${esc(T('pending'))}</span></div>
-      <div class="stat"><b>${num(sm.days_worked)}</b><span>${esc(T('days'))}</span></div></div>`;
+      ${advTile(sm)}<div class="stat"><b>${num(sm.days_worked)}</b><span>${esc(T('days'))}</span></div></div>`;
     } else if (state.dataError) {
       bal = `<div class="hero-top"><div class="hero-copy"><div class="lbl">⚠️ ${esc(state.dataError)}</div><button class="btn btn-primary" style="margin-top:10px" data-action="reload-data">${esc(T('retry'))}</button></div>${ART}</div>`;
     } else bal = `<div class="hero-top"><div class="hero-copy"><div class="lbl">${esc(T('loading'))}</div><div class="big">₹ …</div></div>${ART}</div>`;
