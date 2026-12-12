@@ -13,6 +13,8 @@ export function register(app) {
     return `<div class="stat adv"><b>−${inr(a)}</b><span>${esc(T(only ? 'advance' : 'adv_cuts'))}</span></div>`;
   };
   app.addStrings({ adv_cuts: { 'hi-IN': 'एडवांस/कटौती', 'en-IN': 'Advance & cuts' } });
+  // ui-audit: the strip's pending is before the advance (pending - advance = the big "owed" number), say so
+  app.addStrings({ pending_gross: { 'en-IN': 'Pending before advance', 'hi-IN': 'एडवांस से पहले बाकी', 'bn-IN': 'অগ্রিমের আগে বাকি', 'od-IN': 'ଅଗ୍ରିମ ପୂର୍ବରୁ ବାକି', 'ta-IN': 'முன்பணத்துக்கு முன் பாக்கி', 'te-IN': 'అడ్వాన్స్‌కు ముందు బాకీ', 'kn-IN': 'ಮುಂಗಡಕ್ಕೂ ಮುನ್ನ ಬಾಕಿ', 'ml-IN': 'അഡ്വാൻസിന് മുമ്പ് ബാക്കി', 'mr-IN': 'ॲडव्हान्सआधी बाकी', 'gu-IN': 'ઉપાડ પહેલાં બાકી', 'pa-IN': 'ਐਡਵਾਂਸ ਤੋਂ ਪਹਿਲਾਂ ਬਾਕੀ', 'as-IN': 'অগ্ৰিমৰ আগত বাকী' } });
 
   app.screens.home = () => {
     const sm = state.summary;
@@ -25,7 +27,7 @@ export function register(app) {
       bal = `<div class="hero-top"><div class="hero-copy"><div class="lbl">${esc(T('owed'))}</div><div class="big ${size}" data-v="${owed}">${txt}</div>
       <button class="speak" data-action="speak-summary" aria-label="${esc(T('hear_summary'))}">🔊</button></div>${ART}</div>
       <div class="stats board${advTaken(sm) > 0 ? ' four' : ''}"><div class="stat"><b>${inr(sm.total_paid)}</b><span>${esc(T('paid'))}</span></div>
-      <div class="stat"><b>${inr(sm.total_pending)}</b><span>${esc(T('pending'))}</span></div>
+      <div class="stat"><b>${inr(sm.total_pending)}</b><span>${esc(T(advTaken(sm) > 0 ? 'pending_gross' : 'pending'))}</span></div>
       ${advTile(sm)}<div class="stat"><b>${num(sm.days_worked)}</b><span>${esc(T('days'))}</span></div></div>`;
     } else if (state.dataError) {
       bal = `<div class="hero-top"><div class="hero-copy"><div class="lbl">⚠️ ${esc(state.dataError)}</div><button class="btn btn-primary" style="margin-top:10px" data-action="reload-data">${esc(T('retry'))}</button></div>${ART}</div>`;

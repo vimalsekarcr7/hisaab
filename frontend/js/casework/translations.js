@@ -21,7 +21,7 @@ async function call(path, opts = {}, raw = false) {
 
 const css = document.createElement('style');
 css.textContent = `
-.tr-fab{position:fixed;left:16px;bottom:16px;z-index:40;min-height:48px;padding:0 18px;border-radius:999px;border:0;background:var(--tarp-deep);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
+.tr-fab{position:fixed;right:16px;bottom:74px;z-index:40;min-height:48px;padding:0 18px;border-radius:999px;border:0;background:var(--tarp-deep);color:#fff;font-weight:700;font-size:16px;cursor:pointer}
 .tr-back{position:fixed;inset:0;z-index:50;background:rgba(20,33,61,.45);display:flex;justify-content:flex-start}
 .tr-panel{width:min(900px,100%);height:100%;overflow:auto;background:var(--surface);padding:20px;box-sizing:border-box}
 .tr-panel h2{margin:0 0 4px;font-size:22px}
@@ -84,6 +84,9 @@ function render() {
   const close = () => { R.open = false; render(); };
   host.querySelector('#tr-x').addEventListener('click', close);
   host.querySelector('#tr-back').addEventListener('click', (e) => { if (e.target.id === 'tr-back') close(); });
+  document.onkeydown_tr && document.removeEventListener('keydown', document.onkeydown_tr);   // ui-audit: Escape closes the drawer
+  document.onkeydown_tr = (e) => { if (e.key === 'Escape' && R.open) close(); };
+  document.addEventListener('keydown', document.onkeydown_tr);
   host.querySelector('#tr-csv').addEventListener('click', download);
   host.querySelector('#tr-lang').addEventListener('change', (e) => { R.lang = e.target.value; load(); });
   host.querySelectorAll('select[data-id]').forEach((s) => s.addEventListener('change', async () => {

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" role="img" aria-label="A woman carrying bricks and a man speaking into his phone">
+<defs>
+<pattern id="chk" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#D62F32"/><path d="M0 4.5h9M4.5 0v9" stroke="#fff" stroke-width="1.6" opacity=".85"/></pattern>
+</defs>
+<g stroke="#4A66C4" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7">
+<path d="M12 0v210M348 0v210M12 44h336M12 118h336"/><path d="M12 118L348 44" stroke-width="2.5"/>
+</g>
+<!-- woman with tasla -->
+<g>
+<path d="M30 210v-44c0-22 20-32 46-36h48c26 4 46 14 46 36v44z" fill="#D9467E"/>
+<path d="M70 131c14 14 40 22 76 22v57h-30c0-30-18-52-46-62z" fill="#C23B70"/>
+<path d="M146 153c-36 0-62-8-76-22" stroke="#FFB000" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M90 120h20v22q-10 8-20 0z" fill="#9C6440"/>
+<path d="M52 210l12-130" stroke="#B97F55" stroke-width="15" stroke-linecap="round"/>
+<path d="M52 210l5-52" stroke="#F4F6FA" stroke-width="26"/>
+<ellipse cx="100" cy="104" rx="25" ry="28" fill="#B97F55"/>
+<ellipse cx="91" cy="102" rx="2.4" ry="3" fill="#2B1B12"/><ellipse cx="109" cy="102" rx="2.4" ry="3" fill="#2B1B12"/>
+<path d="M85 95q6-3 11-1M104 94q5-2 11 1" stroke="#2B1B12" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<circle cx="100" cy="92" r="2.6" fill="#D62F32"/>
+<path d="M100 104q-2 7 2 8" stroke="#9C6440" stroke-width="2" fill="none" stroke-linecap="round"/>
+<circle cx="97" cy="112" r="1.3" fill="#FFB000"/>
+<path d="M93 119q7 5 14 0" stroke="#7A2E2E" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M71 104C66 60 134 60 129 104C126 90 116 84 100 84C84 84 74 90 71 104z" fill="#D9467E"/>
+<path d="M71 104C74 90 84 84 100 84C116 84 126 90 129 104" stroke="#FFB000" stroke-width="3" fill="none"/>
+<ellipse cx="100" cy="76" rx="21" ry="6" fill="#B3262A"/>
+<path d="M66 58h68l-8 15H74z" fill="#4A5672"/>
+<path d="M66 58h68" stroke="#7B87A3" stroke-width="3" stroke-linecap="round"/>
+<g fill="#C0562F"><rect x="72" y="45" width="27" height="11" rx="1.5"/><rect x="101" y="45" width="27" height="11" rx="1.5"/><rect x="85" y="33" width="27" height="11" rx="1.5"/><rect x="114" y="33" width="19" height="11" rx="1.5"/><rect x="72" y="33" width="12" height="11" rx="1.5"/><rect x="87" y="21" width="27" height="11" rx="1.5"/></g>
+<g stroke="#8E3C1E" stroke-width="1.4"><path d="M72 51h27M101 51h27M85 39h27M87 27h27"/></g>
+<ellipse cx="62" cy="70" rx="8" ry="6" fill="#B97F55"/>
+</g>
+<g transform="translate(150 28) scale(.82)">
+<!-- shirt -->
+<path d="M34 230v-58c0-22 20-33 50-37h52c30 4 50 15 50 37v58z" fill="#E9EDF5"/>
+<path d="M92 135l8 16 8-16" fill="none" stroke="#C7CFDF" stroke-width="3" stroke-linejoin="round"/>
+<path d="M100 151v79" stroke="#C7CFDF" stroke-width="2.5"/>
+<!-- neck -->
+<path d="M86 112h28v28q-14 12-28 0z" fill="#A8693F"/>
+<!-- gamchha over left shoulder -->
+<path d="M82 137q-30 6-44 34l-6 52h30l4-44q8-20 28-26z" fill="url(#chk)"/>
+<path d="M32 223h30" stroke="#8E1F22" stroke-width="3"/>
+<!-- forearm + rolled sleeve -->
+<path d="M163 236L143 122" stroke="#C68A5B" stroke-width="17" stroke-linecap="round"/>
+<path d="M164 236L156 186" stroke="#D5DCEA" stroke-width="29"/>
+<path d="M141 184l30 4" stroke="#C7CFDF" stroke-width="4"/>
+<!-- phone -->
+<g transform="rotate(8 138 98)">
+<rect x="128" y="76" width="21" height="40" rx="5" fill="#14213D"/>
+<rect x="131" y="80" width="15" height="29" rx="2.5" fill="#9FB6F2"/>
+<rect x="135" y="85" width="7" height="2.5" rx="1.2" fill="#FFB000"/>
+<rect x="135" y="91" width="7" height="2.5" rx="1.2" fill="#fff" opacity=".8"/>
+</g>
+<!-- hand -->
+<ellipse cx="144" cy="119" rx="11" ry="9.5" fill="#C68A5B"/>
+<rect x="127" y="101" width="8" height="16" rx="4" fill="#C68A5B" transform="rotate(8 131 109)"/>
+<path d="M141 112h9M141 117h9" stroke="#A8693F" stroke-width="1.8" stroke-linecap="round"/>
+<!-- head -->
+<ellipse cx="74" cy="96" rx="5" ry="8" fill="#B87A4C"/>
+<ellipse cx="126" cy="96" rx="5" ry="8" fill="#B87A4C"/>
+<ellipse cx="100" cy="94" rx="27" ry="32" fill="#C68A5B"/>
+<!-- face -->
+<ellipse cx="90" cy="92" rx="2.6" ry="3.2" fill="#2B1B12"/>
+<ellipse cx="110" cy="92" rx="2.6" ry="3.2" fill="#2B1B12"/>
+<path d="M84 83q6-2 12 0M104 83q6-2 12 0" stroke="#2B1B12" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M99 95q-3 7 1 9" stroke="#A8693F" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M85 107q15 6 30 0q-3 5-15 5t-15-5z" fill="#2B1B12"/>
+<ellipse cx="100" cy="118" rx="4.5" ry="2.4" fill="#7A2E2E"/>
+<!-- hard hat -->
+<path d="M66 80c0-34 68-34 68 0z" fill="#FFB000"/>
+<rect x="95" y="47" width="10" height="33" rx="3" fill="#E89A00"/>
+<rect x="58" y="77" width="84" height="9" rx="4.5" fill="#FFB000"/>
+<rect x="58" y="83" width="84" height="3" rx="1.5" fill="#E89A00"/>
+<g stroke="#FFB000" stroke-width="3.5" fill="none" stroke-linecap="round"><path d="M162 76q8 6 0 16"/><path d="M172 70q13 14 0 28"/></g>
+</g>
+</svg>

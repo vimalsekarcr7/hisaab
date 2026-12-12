@@ -45,7 +45,7 @@
 .va-x{position:absolute;right:6px;top:4px;width:48px;height:48px;border-radius:50%;font-size:20px;color:#fff}
 .va-x:hover{background:rgba(255,255,255,.14)}
 
-.va-log{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px 2px 8px;scroll-behavior:smooth}
+.va-log{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px 2px 8px;scroll-behavior:auto}
 .va-b{max-width:86%;padding:10px 14px;border-radius:18px;font-size:17px;line-height:1.38;animation:enter .22s ease both;overflow-wrap:anywhere}
 .va-b.me{align-self:flex-end;background:var(--tarp);color:#fff;border-bottom-right-radius:5px}
 .va-b.bot{align-self:flex-start;background:var(--surface);border:2px solid var(--line);border-bottom-left-radius:5px}

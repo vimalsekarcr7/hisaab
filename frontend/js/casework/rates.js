@@ -86,6 +86,9 @@ function render() {
   const close = () => { R.open = false; render(); };
   host.querySelector('#rt-x').addEventListener('click', close);
   host.querySelector('#rt-back').addEventListener('click', (e) => { if (e.target.id === 'rt-back') close(); });
+  document.onkeydown_rt && document.removeEventListener('keydown', document.onkeydown_rt);   // ui-audit: Escape closes the drawer
+  document.onkeydown_rt = (e) => { if (e.key === 'Escape' && R.open) close(); };
+  document.addEventListener('keydown', document.onkeydown_rt);
   host.querySelector('#rt-form').addEventListener('submit', async (ev) => {
     ev.preventDefault();
     const v = (id) => host.querySelector('#' + id).value.trim();

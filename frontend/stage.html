@@ -61,7 +61,7 @@
   </section>
 </main>
 <script>
-  const DESK_W = 1280;
+  let DESK_W = 1280;   // virtual width of the helpdesk; narrower beside the phone so its text stays readable
   const $ = (s) => document.querySelector(s);
   function fit() {
     const ph = $('#p-phone'), dk = $('#p-desk');
@@ -83,6 +83,7 @@
   }
   function mode(m) {
     document.querySelectorAll('.modes button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+    DESK_W = m === 'both' ? 1100 : 1280;
     $('#p-phone').hidden = m === 'desk';
     $('#p-desk').hidden = m === 'phone';
     try { localStorage.setItem('hisaab_stage_mode', m); } catch (e) { /* ignore */ }

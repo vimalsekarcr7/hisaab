@@ -78,6 +78,7 @@ export function register(app) {
     if (log) {
       log.innerHTML = va.msgs.length ? va.msgs.map(bubble).join('') : `<div class="va-b me ghost">${esc(T('va_empty'))}</div>`;
       log.scrollTop = log.scrollHeight;
+      requestAnimationFrame(() => { log.scrollTop = log.scrollHeight; setTimeout(() => { log.scrollTop = log.scrollHeight; }, 260); });   // ui-audit: after the meter / buttons change the height
     }
     const chips = $('#va-chips', sheet);
     if (chips) {
@@ -106,6 +107,7 @@ export function register(app) {
     const hide = () => { hint.hidden = true; document.removeEventListener('pointerdown', hide, true); };
     // polish: shorter, and any tap anywhere closes it so it never covers the buttons
     hint.onclick = hide; setTimeout(hide, 6000); setTimeout(() => document.addEventListener('pointerdown', hide, true), 0);
+    app.hooks.beforeNav.push(hide);   // ui-audit: never follow the worker to another screen or language
   }
 
   function openSheet() {

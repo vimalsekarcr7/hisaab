@@ -218,7 +218,7 @@ function renderHeader() {
   const T = app.T;
   const h = $('#header');
   h.hidden = state.screen === 'boot';
-  const w = state.worker && state.screen !== 'setup' ? `<button class="worker-btn" data-action="switch" aria-label="${esc(T('switch_worker'))}">👤 ${esc(state.worker.name)}</button>` : '';
+  const w = state.worker && state.screen !== 'setup' ? `<button class="worker-btn" data-action="switch" aria-label="${esc(T('switch_worker'))}"><span aria-hidden="true">👤</span><span class="wn">${esc(state.worker.name)}</span></button>` : '';
   // 8 languages do not fit as buttons on a phone header: use a native picker
   const langs = LANGS.map((l) => `<option value="${l.code}"${l.code === state.lang ? ' selected' : ''}>${esc(l.label)}</option>`).join('');
   h.classList.toggle('has-worker', !!w);

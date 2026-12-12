@@ -38,3 +38,14 @@
 .slip-homebtn{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;margin:0 0 12px;padding:10px 14px;border-radius:var(--r-md);border:2px solid var(--marigold);background:var(--marigold-tint);color:var(--ink);font:inherit;font-weight:800;font-size:var(--t-b);cursor:pointer;text-align:left}
 .slip-homebtn span:first-of-type{flex:1}
 .slip-chev{font-size:24px;line-height:1}
+
+/* ui-audit: dates on one line; on narrow phones a compact table so "Balance" stays on screen in long scripts */
+.slip-t td:first-child{white-space:nowrap}
+.slip-plabel{text-wrap:balance}
+@media (max-width:440px){
+  .slip-t{font-size:13px}
+  .slip-t th{white-space:normal;padding:7px 4px;font-size:12px;line-height:1.2;vertical-align:bottom}
+  .slip-t td{padding:7px 4px}
+  .slip-k{white-space:normal;font-size:12px}
+}
+@media (max-width:400px){ .slip-k .kt{display:none} .slip-t{font-size:12px} .slip-t th{font-size:11px} .slip-t td,.slip-t th{padding:7px 3px} .slip-t td:first-child{white-space:normal;min-width:44px} }   /* tiny phones: icons only, so every money column fits */

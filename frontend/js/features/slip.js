@@ -79,7 +79,7 @@ export function register(app) {
     </div>`;
   }
   function what(kinds, L) {
-    return kinds.map(([k, v]) => `<span class="slip-k k-${esc(k)}">${ICON[k] || ''} ${esc(L['k_' + k] || k)}${k === 'work' && v ? ` ${esc(String(v))}h` : ''}</span>`).join(' ') || '—';
+    return kinds.map(([k, v]) => `<span class="slip-k k-${esc(k)}" title="${esc(L['k_' + k] || k)}">${ICON[k] || ''}<span class="kt"> ${esc(L['k_' + k] || k)}</span>${k === 'work' && v ? ` ${esc(String(v))}h` : ''}</span>`).join(' ') || '—';
   }
   function table(d, L) {
     const t = d.totals;

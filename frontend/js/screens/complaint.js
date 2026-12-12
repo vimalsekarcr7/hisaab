@@ -1,5 +1,6 @@
 // Complaint screen: official-language picker, spoken summary, printable PDF page, WhatsApp share.
 export function register(app) {
+  app.addStrings({ underpaid_days: { 'en-IN': 'Underpaid days', 'hi-IN': 'कम मज़दूरी के दिन', 'bn-IN': 'কম মজুরির দিন', 'od-IN': 'କମ୍ ମଜୁରୀ ଦିନ', 'ta-IN': 'குறைந்த கூலி நாட்கள்', 'te-IN': 'తక్కువ కూలీ రోజులు', 'kn-IN': 'ಕಡಿಮೆ ಕೂಲಿಯ ದಿನಗಳು', 'ml-IN': 'കുറഞ്ഞ കൂലി ദിവസങ്ങൾ', 'mr-IN': 'कमी मजुरीचे दिवस', 'gu-IN': 'ઓછી મજૂરીના દિવસ', 'pa-IN': 'ਘੱਟ ਮਜ਼ਦੂਰੀ ਵਾਲੇ ਦਿਨ', 'as-IN': 'কম মজুৰিৰ দিন' } });   // ui-audit: was a second "days"
   const { state, esc, T, inr, num } = app;
   const cityOf = (name) => app.CITIES.find((c) => c.name === name) || app.CITIES[0];
 
@@ -31,7 +32,7 @@ export function register(app) {
     const ol = officialDefault(); const sm = state.summary;
     const opts = officialOptions().map((o) => `<button class="opt" data-action="official" data-code="${o.code}" aria-pressed="${o.code === ol}">${esc(o.label)}</button>`).join('');
     const stats = sm ? `<div class="sum-card"><div><span class="small muted">${esc(T('days'))}</span><b>${num(sm.days_worked)}</b></div><div><span class="small muted">${esc(T('pending'))}</span><b>${inr(sm.total_pending)}</b></div>
-    <div><span class="small muted">${esc(T('total_short'))}</span><b style="color:var(--signal)">${inr(sm.total_shortfall)}</b></div><div><span class="small muted">⚠️ ${esc(T('days'))}</span><b>${num(sm.underpaid_days)}</b></div></div><div style="height:14px"></div>` : '';
+    <div><span class="small muted">${esc(T('total_short'))}</span><b style="color:var(--signal)">${inr(sm.total_shortfall)}</b></div><div><span class="small muted">⚠️ ${esc(T('underpaid_days'))}</span><b>${num(sm.underpaid_days)}</b></div></div><div style="height:14px"></div>` : '';
     return `<h1>📣 ${esc(T('complaint'))}</h1><p class="muted">${esc(T('complaint_intro'))}</p>${stats}
     <h2>🏛️ ${esc(T('official_lang'))}</h2><div class="opt-grid">${opts}</div><div style="height:16px"></div>
     <div class="confirm-actions">
