@@ -138,6 +138,7 @@ export function register(app) {
       const my = epoch;
       const done = () => { if (audio === a) audio = null; resolve(); };
       let a = null;
+      if (res.local && res.reply_text) { app.speak(res.reply_text, state.lang, null, { quiet: true }).then(resolve, resolve); return; }   // voicenav:
       if (res.reply_audio_base64) {
         a = new Audio(`data:audio/wav;base64,${res.reply_audio_base64}`);
         audio = a; a.onended = done; a.onerror = done;
@@ -164,7 +165,7 @@ export function register(app) {
     await handle(res, my);
   }
   async function handle(res, my) {
-    va.session = res.session_id || va.session; va.last = res;
+    va.session = res.session_id || va.session; if (!res.local) va.last = res;   // voicenav: a local button press never replaces the server's open question
     if (res.language_used && app.langdetect) app.langdetect.note(res.language_used);   // langdetect: chip only when it differs from the UI
     if (res.transcript && res.transcript !== va.typed) say('me', res.transcript);
     va.typed = null;
@@ -177,6 +178,7 @@ export function register(app) {
     await playReply(res);
     if (my !== epoch) return;
     setStatus('idle');
+    if (res.local && res.local_close) { closeTimer = setTimeout(closeSheet, 900); return; }   // voicenav: let the worker see the screen
     const ui = res.ui || {};
     if (res.state === 'done' && ui.go && ui.go !== 'home') closeTimer = setTimeout(closeSheet, 1200);
     else if (res.state === 'done' && ui.refresh) closeTimer = setTimeout(closeSheet, 2200);
@@ -192,9 +194,19 @@ export function register(app) {
     if (ui.go === 'proof' && ui.engagement_id && app.proof && app.proof.focus) { try { app.proof.focus(ui.engagement_id); } catch (e) { console.error('proof focus', e); } }  // fix5:
     if (!handled && ui.go && app.screens[ui.go] && state.screen !== ui.go) app.go(ui.go);
   }
+  // voicenav: the voice-navigation layer (press any button, back, scroll, dictate) gets every utterance first.
+  // A handled one never reaches the server; the reply is shown / spoken like any other (res.local).
+  function localTurn(text) {
+    if (!app.voicenav) return null;
+    const awaiting = !!(va.last && (va.last.state === 'need_info' || va.last.state === 'confirm'));
+    const lr = app.voicenav.tryText(text, { awaiting });
+    if (!lr) return null;
+    return { local: true, session_id: va.session, transcript: '', reply_text: lr.reply, state: lr.keepOpen ? 'need_info' : 'done', ui: {},
+      pending: null, reply_audio_base64: null, reply_lang: state.lang, local_close: !!lr.close, source: 'voicenav' };
+  }
   function sendText(text) {
     openSheet(); stopAudio(); say('me', text); va.typed = text; paint();
-    run(() => app.api.post('/agent/turn', { ...base(), text }, 60000));
+    run(async () => localTurn(text) || app.api.post('/agent/turn', { ...base(), text }, 60000));   // voicenav:
   }
   function sendIntent(intent) {
     stopAudio(); va.typed = null;
@@ -210,6 +222,18 @@ export function register(app) {
     const fd = new FormData();
     fd.append('audio', r.blob, 'recording.' + r.ext);
     const b = base(); for (const k in b) fd.append(k, b[k]);
+    if (app.voicenav) {                                  // voicenav: transcribe first, let the button matcher try, else the normal turn
+      fd.append('stt_only', '1');
+      run(async () => {
+        const s = await app.api.postForm('/agent/turn', fd, 90000);
+        if (!s || !s.stt_only) return s;                 // an error / "did not hear" reply: shown as it is
+        const t = (s.transcript || '').trim();
+        const lr = localTurn(t);
+        if (lr) return { ...lr, transcript: t };
+        return app.api.post('/agent/turn', { ...base(), text: t, stt: { language_code: s.detected_language, probability: s.language_probability } }, 60000);
+      });
+      return;
+    }
     run(() => app.api.postForm('/agent/turn', fd, 90000));
   }
 
