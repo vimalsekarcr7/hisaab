@@ -348,12 +348,12 @@ def render_view(conn, worker_id: int, kind: str) -> Optional[str]:
     worker = db.get_worker(conn, worker_id)
     if not worker or worker.get("deletion_requested_at"):
         return None
-    if kind == "claim":
+    if kind == "claim" or kind.startswith("claim:"):   # pdflink: "claim:<official language>" from the app's PDF button
         from . import casework, complaint, main      # late import: main imports this package
         rows = ledger.list_entries(conn, worker_id, newest_first=False)
         summ = ledger.summary(conn, worker)
         ver = ledger.verify(conn, worker_id)
-        official = main._official_lang(worker, None)
+        official = main._official_lang(worker, kind.split(":", 1)[1] if ":" in kind else None)
         extra = hooks.run_complaint_sections(conn, worker, official)
         ctx = casework.claim_context(conn, worker, rows, summ)
         start, end = main._period(rows)

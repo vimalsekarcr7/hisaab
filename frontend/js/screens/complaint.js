@@ -45,7 +45,16 @@ export function register(app) {
     'speak-complaint'(el) {
       app.guard(el, async () => { const r = await prefetchComplaint(); if (r) await app.speak(r.spoken_summary, (state.worker && state.worker.language) || state.lang, null); });
     },
-    'open-pdf'() { window.open(app.api.complaintUrl(state.worker.id, officialDefault()), '_blank', 'noopener'); },
+    // pdflink: a plain new tab has no login, so ask the server for a short-lived signed link first
+    'open-pdf'(el) {
+      const tab = window.open('', '_blank');
+      app.guard(el, async () => {
+        try {
+          const r = await app.api.request(`/workers/${state.worker.id}/complaint/link?official_language=${encodeURIComponent(officialDefault())}`, { method: 'POST' });
+          if (tab && !tab.closed) tab.location.href = r.url; else window.open(r.url, '_blank');
+        } catch (e) { if (tab && !tab.closed) tab.close(); throw e; }
+      });
+    },
     'share-wa'() {
       const key = state.worker.id + ':' + officialDefault();
       const mk = (r) => (r && r.whatsapp_text ? 'https://wa.me/?text=' + encodeURIComponent(r.whatsapp_text) : null);

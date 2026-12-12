@@ -60,7 +60,7 @@
       l.languages.map((x) => `<tr><td>${esc(x.name)}</td><td>${esc(x.code)}</td>${yn(x.stt)}${yn(x.tts)}${yn(x.translate)}${x.reviewed ? '<td class="y">yes</td>' : '<td class="no">needs review</td>'}</tr>`).join('') + '</tbody></table>');
 
     const t = d.tests;
-    put('tests', t.count == null ? stat('n/a', t.method) : stat(t.count, 'test functions (many run on several inputs: 1,600+ test cases)') + stat(t.files, 'test files') + stat('SQLite + Postgres', 'both databases, every release'));
+    put('tests', t.count == null ? stat('n/a', t.method) : (t.cases ? stat(t.cases.toLocaleString('en-IN'), 'test cases') : '') + stat(t.count, 'test functions') + stat(t.files, 'test files') + stat('SQLite + Postgres', 'both databases, every release'));
 
     const c = d.accuracy;
     put('accuracy', c.status ? stat(c.rules_utterances, 'written utterances checked by the rule parser') +

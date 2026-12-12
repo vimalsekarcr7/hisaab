@@ -6,7 +6,7 @@
 //    never for /api/health so the app can tell it is offline, never identity/casework data)
 //  - navigation with nothing cached: a tiny offline page
 // Bump VERSION to drop every old cache.
-const VERSION = 'v22';  // v22 voicenav; v21 sandbox; v20 voiceonb; v19 how.html + simulate-outage; v18 advance tile; v14 fix5; v5 legal; v6 theme; v7 proof; v8 rules; v9 claim; v10 welfare-reg; v11 access; v12 chain; v13 languages
+const VERSION = 'v23';  // v23 PDF signed link, name match, UTR on payments, polish;  // v22 voicenav; v21 sandbox; v20 voiceonb; v19 how.html + simulate-outage; v18 advance tile; v14 fix5; v5 legal; v6 theme; v7 proof; v8 rules; v9 claim; v10 welfare-reg; v11 access; v12 chain; v13 languages
 const SHELL = 'hisaab-shell-' + VERSION;
 const API = 'hisaab-api-' + VERSION;
 const FONTS = 'hisaab-fonts-' + VERSION;

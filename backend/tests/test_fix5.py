@@ -801,3 +801,61 @@ def test_call_me_back_by_voice_reaches_the_helpdesk_queue(demo, conn):
     assert r2.state == "done"
     rows = conn.execute("SELECT status FROM home_callbacks WHERE worker_id=?", (demo["id"],)).fetchall()
     assert [r["status"] for r in rows] == ["requested"]
+
+
+def test_first_name_in_devanagari_matches_full_latin_name():
+    """The demo line says "सुरेश"; the demo contractor is "Suresh Yadav". It must be the same engagement."""
+    from app import engagements as E
+    n = E.norm_name
+    assert E._same(n("सुरेश"), n("Suresh Yadav"))
+    assert E._same(n("Suresh Yadav"), n("सुरेश यादव"))
+    assert E._same(n("सरजापुर साइट"), n("Sarjapur site"))
+    assert not E._same(n("सुरेश"), n("Ramesh Yadav"))
+    assert not E._same(n("Yadav"), n("Suresh Yadav"))      # a surname alone is not the same person
+
+
+def test_demo_line_adds_the_day_to_the_existing_sarjapur_engagement(demo, conn):
+    """Saving the verified demo line must not create a second 'सुरेश · सरजापुर' card."""
+    before = len(engagements.list_for(conn, demo["id"]))
+    st = voice_agent.new_state()
+    r = turn(conn, demo, "आज सरजापुर साइट पर सुरेश ठेकेदार के यहाँ 10 घंटे काम किया, 400 मिले, 300 बाकी", st=st)
+    if r.state != "confirm":           # offline the agent may ask for the contractor first
+        r = turn(conn, demo, "सुरेश", st=st)
+    assert r.state == "confirm", (r.state, r.text)
+    r = turn(conn, demo, "हाँ", st=st)
+    assert r.state == "done", r.text
+    assert len(engagements.list_for(conn, demo["id"])) == before
+    sar = next(e for e in engagements.list_for(conn, demo["id"]) if "Sarjapur" in (e["site_name"] or ""))
+    last = conn.execute("SELECT engagement_id FROM entries WHERE worker_id=? ORDER BY id DESC LIMIT 1", (demo["id"],)).fetchone()
+    assert last["engagement_id"] == sar["id"]
+
+
+def test_printable_complaint_opens_through_a_signed_link(client, conn, demo):
+    """The PDF button used a plain new tab with no login (auth_required). It now gets a short-lived signed link."""
+    from app import identity as _id
+    tok = _id.issue_token(conn, demo["id"]) if hasattr(_id, "issue_token") else None
+    hdr = {"Authorization": f"Bearer {tok}"} if tok else {}
+    r = client.post(f"/api/workers/{demo['id']}/complaint/link?official_language=kn-IN", headers=hdr)
+    assert r.status_code == 200, r.text
+    url = r.json()["url"]
+    assert url.startswith("/api/whatsapp/view/")
+    page = client.get(url)                                    # no Authorization header: like a new tab
+    assert page.status_code == 200 and "45" in page.text      # the Section 45 application
+    assert "ಕ" in page.text or "kn" in page.text.lower()        # the chosen official language (Kannada) is used
+    assert client.get(url[:-3] + "AAA").status_code == 403
+
+
+def test_utr_kept_when_the_llm_routes_a_short_payment_line(demo, conn, monkeypatch):
+    """With a key the LLM routed "आज 400 मिले, UTR 4123 4567 8901" to record_payment without the UTR. It must keep it."""
+    def fake_route(text, lang, st):
+        return {"tool": "record_payment", "args": {"amount": 400, "reason": "UTR 4123 4567 8901"}, "reply": None}
+    monkeypatch.setattr(voice_agent, "llm_route", fake_route)
+    st = voice_agent.new_state()
+    r = turn(conn, demo, "आज 400 मिले, UTR 4123 4567 8901", key=True, st=st)
+    assert r.state == "confirm", r.text
+    assert "8 9 0 1" in r.text or "8901" in r.text, r.text            # read-back mentions the UTR
+    r = turn(conn, demo, "हाँ", key=True, st=st)
+    assert r.state == "done", r.text
+    last = conn.execute("SELECT * FROM entries WHERE worker_id=? ORDER BY id DESC LIMIT 1", (demo["id"],)).fetchone()
+    import json as _j
+    assert '412345678901' in (last.get("meta") if isinstance(last.get("meta"), str) else _j.dumps(last.get("meta") or {}))

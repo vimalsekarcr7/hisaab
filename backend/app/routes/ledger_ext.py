@@ -272,8 +272,10 @@ def _make_money_tool(name: str, etype: str, description: str, examples: list, ex
 
 
 _make_money_tool("record_payment", "payment",
-                 "Record money the worker received on a day other than the work day (a payment from the contractor).",
-                 ["Suresh ne 500 diye", "सुरेश ने आज 1000 रुपये दिए", "Contractor paid me 800"])
+                 "Record money the worker received on a day other than the work day (a payment from the contractor). "
+                 "If the worker says a UPI reference / UTR number, pass it in `utr` (digits only, never invent one).",
+                 ["Suresh ne 500 diye", "सुरेश ने आज 1000 रुपये दिए", "Contractor paid me 800", "आज 400 मिले, UTR 4123 4567 8901"],
+                 extra_props={"utr": {"type": "string", "description": "UPI reference / UTR exactly as said, only if said"}})  # pdflink-utr
 _make_money_tool("record_advance", "advance",
                  "Record an advance (peshgi) the worker took from the contractor.",
                  ["500 advance liya", "पेशगी 1000 ली", "I took an advance of 2000"])

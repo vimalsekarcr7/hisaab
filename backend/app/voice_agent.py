@@ -463,6 +463,13 @@ def _apply_route(conn, worker, st: dict, route: dict, text: str, lang: str) -> R
         if _has_digit(text) and LOG_TOOL in agent_tools.TOOLS and not st.get("pending"):
             return _log_start(conn, worker, st, text, lang)        # numbers: never trust a free-text claim
         return Reply(route["reply"] or tx("unknown", lang), "done", source="llm")
+    if name == "record_payment":   # utr: the payment tool can find a UTR in the words if the model left it out
+        route.setdefault("args", {})
+        if not route["args"].get("utr"):
+            from . import utr as _utr
+            u = _utr.find(text)
+            if u:
+                route["args"]["utr"] = u
     tool = agent_tools.TOOLS.get(name)
     if tool is None:
         log.warning("router picked unknown tool %r", name)

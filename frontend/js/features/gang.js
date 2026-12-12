@@ -381,8 +381,15 @@ export function register(app) {
 
   Object.assign(app.actions, {
     'gg-claim-hear'(el) { if (S.claim) app.guard(el, () => app.speak(S.claim.spoken_summary, lang(), null)); },
-    'gg-claim-open'() {
-      window.open(`/api/workers/${wid()}/team/claim?${claimQs()}official_language=${encodeURIComponent(app.officialDefault ? app.officialDefault() : 'kn-IN')}`, '_blank', 'noopener');
+    // pdflink: a plain new tab has no login; fetch the page with the login and write it into the tab
+    'gg-claim-open'(el) {
+      const tab = window.open('', '_blank');
+      app.guard(el, async () => {
+        try {
+          const html = await app.api.request(`/workers/${wid()}/team/claim?${claimQs()}official_language=${encodeURIComponent(app.officialDefault ? app.officialDefault() : 'kn-IN')}`, {}, 20000);
+          if (tab && !tab.closed) { tab.document.open(); tab.document.write(html); tab.document.close(); }
+        } catch (e) { if (tab && !tab.closed) tab.close(); throw e; }
+      });
     },
     'gg-claim-share'() {
       if (S.claim && S.claim.whatsapp_text) window.open('https://wa.me/?text=' + encodeURIComponent(S.claim.whatsapp_text), '_blank', 'noopener');

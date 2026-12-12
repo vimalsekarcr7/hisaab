@@ -5,6 +5,7 @@ Nothing here calls Sarvam. Every number is read from the code, the registries or
 """
 import importlib
 import logging
+import json
 import re
 import types
 from datetime import date
@@ -204,13 +205,18 @@ def language_block() -> dict:
 
 def tests_block() -> dict:
     d = Path(__file__).resolve().parents[1] / "tests"
+    stats_file = Path(__file__).resolve().parent / "test_stats.json"   # written by scripts/count_tests.sh
+    stats = json.loads(stats_file.read_text()) if stats_file.is_file() else {}
     if not d.is_dir():
+        if stats:
+            return {"count": stats.get("functions"), "files": stats.get("files"), "cases": stats.get("cases"),
+                    "method": f"counted when the release was built ({stats.get('counted_on')}); run on SQLite and Postgres"}
         return {"count": None, "files": None, "method": "the tests folder is not shipped in this build"}
     n, files = 0, 0
     for f in d.glob("test_*.py"):
         files += 1
         n += len(re.findall(r"^\s*(?:async\s+)?def test_", f.read_text(encoding="utf-8", errors="ignore"), re.M))
-    return {"count": n, "files": files, "method": "`def test_` counted in backend/tests at request time"}
+    return {"count": n, "files": files, "cases": stats.get("cases"), "method": "`def test_` counted in backend/tests at request time"}
 
 
 def accuracy_block() -> dict:

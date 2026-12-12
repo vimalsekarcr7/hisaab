@@ -291,6 +291,18 @@ def complaint_page(worker_id: int, request: Request, official_language: str = No
                                          extra_html=extra_html, ctx=ctx))
 
 
+@api.post("/workers/{worker_id}/complaint/link")
+def complaint_link(worker_id: int, request: Request, official_language: str = None):
+    """pdflink: a short-lived signed URL for the printable complaint, so a new tab (or the phone's
+    browser, from the Android app) can open it without the bearer token."""
+    auth.require_worker_access(request, worker_id)
+    from . import whatsapp as _wa
+    with db.get_conn() as conn:
+        worker = _worker_or_404(conn, worker_id)
+        official = _official_lang(worker, official_language)
+    return {"url": f"/api/whatsapp/view/{_wa.make_token(worker_id, 'claim:' + official, ttl=600)}", "expires_in": 600}
+
+
 @api.get("/workers/{worker_id}/complaint/summary")
 def complaint_summary(worker_id: int, request: Request, official_language: str = None):
     auth.require_worker_access(request, worker_id)

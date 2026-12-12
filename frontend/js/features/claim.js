@@ -19,6 +19,7 @@ export function register(app) {
   const TT = (k, vars) => fill(T(k), vars);
   const wid = () => state.worker && state.worker.id;
   const day = (iso) => (iso ? app.fmtDate(String(iso).slice(0, 10), state.lang) : '');
+  const dayY = (iso) => (iso ? app.fmtDate(String(iso).slice(0, 10), state.lang, { day: 'numeric', month: 'short', year: 'numeric' }) : '');   // polish: deadlines years away need the year
   const fail = (e) => app.toast(app.errMsg(e), 'err');
   const VIOLATIONS = ['wages_unpaid', 'below_min_wage', 'overtime_unpaid', 'no_safety', 'documents_withheld', 'confinement', 'no_registration', 'no_records'];
 
@@ -77,7 +78,7 @@ export function register(app) {
     const g = S.guide;
     if (!g) return head('🏛️', 'claim_where') + (S.err ? `<p class="banner err">${esc(S.err)}</p>` : wait());
     const lim = g.limitation, cl = g.checklist;
-    const limit = lim.until ? TT('claim_limit', { oldest: day(lim.oldest_due), until: day(lim.until) }) : T('claim_limit_none');
+    const limit = lim.until ? TT('claim_limit', { oldest: dayY(lim.oldest_due), until: dayY(lim.until) }) : T('claim_limit_none');
     const items = [T('claim_c_pdf'), T('claim_c_id'), TT('claim_c_ev', { n: cl.evidence }), TT('claim_c_wit', { n: cl.witnesses }), T('claim_c_emp')];
     const steps = [1, 2, 3, 4, 5].map((i) => `<li>${esc(T('claim_s' + i))}</li>`).join('');
     const group = g.group && g.group.group_claim_possible

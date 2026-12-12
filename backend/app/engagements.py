@@ -76,7 +76,14 @@ def _same(a: str, b: str) -> bool:
         return True
     # same name written in a different script (STT gives Devanagari, the LLM often Latin)
     ka, kb = sound_key(a), sound_key(b)
-    return len(ka) >= 2 and ka == kb
+    if len(ka) >= 2 and ka == kb:
+        return True
+    # fix: first name in one script vs full name in another ("सुरेश" vs "Suresh Yadav"):
+    # compare word by word, the shorter name must be the start of the longer one
+    ta = [k for k in (sound_key(w) for w in a.split()) if k]
+    tb = [k for k in (sound_key(w) for w in b.split()) if k]
+    short, long_ = (ta, tb) if len(ta) <= len(tb) else (tb, ta)
+    return bool(short) and len(short[0]) >= 2 and long_[:len(short)] == short
 
 
 def now_iso() -> str:

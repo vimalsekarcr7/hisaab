@@ -163,7 +163,7 @@ def letter_langs(worker: dict) -> list:
 
 def build_letter(worker: dict, eng: dict, n: dict, lang: str, pay_by: str, link: str, today: date) -> dict:
     """-> {"text", "blocks"}. Blocks are (kind, text) pairs; kinds: p, li, h, sig, gap, head."""
-    m = lambda x: i18n.num(x)  # noqa: E731
+    m = _inr_group  # polish: ₹4,050 / ₹1,15,000 like the app, not ₹4050
     d = lambda x: fmt_date(x, lang)  # noqa: E731
     name = contractor_name(eng, lang)
     site = site_of(eng)
@@ -542,3 +542,21 @@ def section_html(conn, worker: dict, langs: Optional[list] = None) -> str:
 
 def complaint_section(conn, worker: dict, official_lang: str = "en-IN") -> str:
     return section_html(conn, worker, [official_lang, worker["language"], "en-IN"])
+
+
+def _inr_group(x) -> str:
+    """Indian digit grouping for letters: 4050 -> 4,050; 115000 -> 1,15,000; decimals kept as i18n.num does."""
+    txt = i18n.num(x)
+    whole, _, frac = txt.partition(".")
+    neg = whole.startswith("-")
+    whole = whole.lstrip("-")
+    if len(whole) > 3:
+        head, tail = whole[:-3], whole[-3:]
+        parts = []
+        while len(head) > 2:
+            parts.insert(0, head[-2:])
+            head = head[:-2]
+        if head:
+            parts.insert(0, head)
+        whole = ",".join(parts + [tail])
+    return ("-" if neg else "") + whole + ("." + frac if frac else "")

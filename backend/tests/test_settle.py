@@ -91,7 +91,7 @@ def test_letter_numbers_equal_the_ledger_including_overdue(client, conn):
     assert n["overdue"] == item["overdue"]["amount"] and n["overdue"] > 0
     assert n["overdue_since"] == item["overdue"]["claim_arises"]
     txt = letter["text"]
-    for s in ("Ravi Kumar", "Hebbal", "5 days", "₹4000", "₹3000", "₹1000", "₹700 per day", f"₹{int(n['overdue'])} should have been paid"):
+    for s in ("Ravi Kumar", "Hebbal", "5 days", "₹4,000", "₹3,000", "₹1,000", "₹700 per day", f"₹{settle._inr_group(int(n['overdue']))} should have been paid"):
         assert s in txt, s
     assert letter["amount"] == 1000 and letter["overdue"] == n["overdue"]
     # polite and firm, no threat; the legal line is general; the record is said to be hash-locked
@@ -124,7 +124,7 @@ def test_letter_in_every_language(client, conn, lang):
     letter = make_letter(client, eng["id"], lang=lang)
     assert letter["lang"] == lang
     txt = letter["text"]
-    for s in ("Ravi Kumar", "Hebbal", "₹1000", "₹3000", w["name"]):
+    for s in ("Ravi Kumar", "Hebbal", "₹1,000", "₹3,000", w["name"]):
         assert s in txt, (lang, s)
     assert letter["link"]["url"] in txt and "{" not in txt
 
@@ -138,7 +138,7 @@ def test_language_selection_default_and_choices(client, conn):
     assert make_letter(client, eng["id"], lang="hi-IN")["lang"] == "hi-IN"        # worker picks Hindi
     assert make_letter(client, eng["id"], lang="xx-YY")["lang"] == "ta-IN"        # unknown -> worker's language
     hi = make_letter(client, eng["id"], lang="hi-IN")["text"]
-    assert "आदरणीय" in hi and "₹1000" in hi
+    assert "आदरणीय" in hi and "₹1,000" in hi
 
 
 def test_pay_by_defaults_to_seven_days_and_is_clamped(client, conn):
