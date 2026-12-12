@@ -22,6 +22,7 @@ export function register(app) {
     e.preventDefault();
     if (state.busy || app.recorder.isBusy()) return;
     if (!app.recorder.supported()) { app.toast(T('mic_denied'), 'err'); return; }
+    if (app.voiceResting && app.voiceResting() && !(await app.voiceReady())) { app.toast(T('voice_resting_type'), '', 6000); if (app.actions['va-type']) app.actions['va-type'](); return; }   // mic-resting
     try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) { /* ignore */ }
     holding = true;
     app.stopSpeech();

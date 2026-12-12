@@ -28,6 +28,24 @@ const DELETE = {
 
 export function register(app) {
   app.addStrings({ voice_resting: RESTING, legal_read_policy: POLICY, legal_terms: TERMS, legal_delete: DELETE });
+  app.addStrings({ voice_resting_type: {"en-IN": "Voice is resting — type your message below.", "hi-IN": "आवाज़ अभी आराम कर रही है — नीचे लिखकर भेजें।", "bn-IN": "ভয়েস এখন বিশ্রামে — নিচে লিখে পাঠান।", "od-IN": "ଭଏସ୍ ବିଶ୍ରାମରେ ଅଛି — ତଳେ ଲେଖି ପଠାନ୍ତୁ।", "ta-IN": "குரல் இப்போது ஓய்வில் — கீழே தட்டச்சு செய்து அனுப்புங்கள்.", "te-IN": "వాయిస్ ప్రస్తుతం విశ్రాంతిలో ఉంది — కింద టైప్ చేసి పంపండి.", "kn-IN": "ಧ್ವನಿ ಈಗ ವಿಶ್ರಾಂತಿಯಲ್ಲಿದೆ — ಕೆಳಗೆ ಟೈಪ್ ಮಾಡಿ ಕಳುಹಿಸಿ.", "ml-IN": "വോയ്‌സ് ഇപ്പോൾ വിശ്രമത്തിലാണ് — താഴെ ടൈപ്പ് ചെയ്ത് അയയ്ക്കൂ.", "mr-IN": "आवाज सध्या विश्रांती घेत आहे — खाली लिहून पाठवा.", "gu-IN": "અવાજ હમણાં આરામમાં છે — નીચે લખીને મોકલો.", "pa-IN": "ਆਵਾਜ਼ ਹੁਣ ਆਰਾਮ ਕਰ ਰਹੀ ਹੈ — ਹੇਠਾਂ ਲਿਖ ਕੇ ਭੇਜੋ।", "as-IN": "কণ্ঠ এতিয়া জিৰণিত — তলত লিখি পঠিয়াওক।"} });
+
+  // mic-resting: before the mic starts, ask whether voice works. When it was resting, re-check the server (at most every
+  // 10 s) so it comes back by itself after credits are topped up; while resting the mic never pretends to listen.
+  let lastCheck = 0;
+  app.voiceResting = () => { const v = app.state.health && app.state.health.voice; return !!v && v !== 'ok'; };
+  app.voiceReady = async () => {
+    if (!app.voiceResting()) return true;
+    if (Date.now() - lastCheck > 10000) {
+      lastCheck = Date.now();
+      try {
+        const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 4000);
+        const h = await (await fetch('/api/health', { cache: 'no-store', signal: ctl.signal })).json(); clearTimeout(t);
+        app.state.health = { ...(app.state.health || {}), voice: h.voice };
+      } catch (e) { /* offline: stay resting */ }
+    }
+    return !app.voiceResting();
+  };
 
   // links to the public pages (opened in a new tab, in the worker's language)
   app.legalLinks = (lang, all) => {

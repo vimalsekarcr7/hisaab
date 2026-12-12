@@ -253,6 +253,7 @@ export function register(app) {
   async function startListen(auto) {
     if (va.status === 'listening' || va.status === 'thinking') return;
     openSheet();
+    if (app.voiceResting && app.voiceResting() && !(await app.voiceReady())) { restingNow(); return; }   // mic-resting: never fake "Listening"
     if (!app.recorder.supported()) { app.toast(T('mic_denied'), 'err', 6000); return; }
     const my = ++epoch;
     voiced = false; lastVoice = 0; startAt = Date.now();
@@ -263,6 +264,13 @@ export function register(app) {
     if (ok === false) { setStatus('idle'); if (!auto) app.toast(T('va_busy')); return; }
     handsFree = true; startAt = Date.now();
     setStatus('listening');
+  }
+  function restingNow() {
+    setStatus('idle'); handsFree = false;
+    const t = T('voice_resting_type'); const last = va.msgs[va.msgs.length - 1];
+    if (!last || last.text !== t) say('bot', t, 'err');
+    paint();
+    const i = sheet.querySelector('#va-input'); if (i) { try { i.focus({ preventScroll: true }); } catch (e) { i.focus(); } }
   }
   function cancelListen() {
     if (va.status !== 'listening') return;
@@ -303,6 +311,7 @@ export function register(app) {
   });
 
   Object.assign(app.actions, {
+    'va-type': () => { openSheet(); restingNow(); },   // mic-resting: open the sheet ready for typing
     'va-close': () => closeSheet(),
     'va-stop': () => { epoch++; stopAudio(); setStatus('idle'); },
     'va-intent': (el) => sendIntent(el.dataset.intent),
