@@ -86,6 +86,11 @@ def rule_intent(text: str) -> Optional[dict]:
             return {"intent": "yes"}
         if no and not y:
             return {"intent": "no"}
+    if len(toks_l) <= 9 and not _has_digit(n):           # voicenav: "<screen> खोलो / open <screen>" for ANY screen
+        from . import voicenav
+        _sid = voicenav.match_screen(text)
+        if _sid:
+            return {"intent": "open", "screen": _sid}
     if len(toks_l) <= 6 and _kw(n, toks, HELP):
         return {"intent": "help"}
     if len(toks_l) <= 3 and _kw(n, toks, REPEAT):
@@ -715,6 +720,11 @@ def process(conn, worker: dict, st: dict, text: str, lang: str, forced: Optional
     if kind == "log" and LOG_TOOL in agent_tools.TOOLS:
         return _log_start(conn, worker, st, text, lang)
 
+    if not pend and not st.get("task") and not forced and kind is None and "open_screen" in agent_tools.TOOLS:
+        from . import voicenav       # voicenav: the bare name of a screen ("सुरक्षा", "my case") opens it, before any LLM
+        _sid = voicenav.match_screen(text, bare=True)
+        if _sid:
+            return _finish_tool(st, "open_screen", _run(conn, worker, "open_screen", {"screen": _sid}), lang, "rules")
     if key:
         try:
             route = llm_route(text, lang, st)

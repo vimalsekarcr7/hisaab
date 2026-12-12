@@ -60,6 +60,7 @@ Live app: https://hisaab-indol-six.vercel.app · Caseworker: /casework.html · A
 | Letter line not understood | On Ledger, tap **✉️ Ask Suresh to pay** on Suresh's card (or More → मेरा पैसा). |
 | Contractor link won't open on stage | Skip the ✔ beat: "he gets a link; his ✔ or ✘ is locked into the record". Reset demo data afterwards in any case. |
 | Keypad appears (amount ≥ ₹2,000) | Type the amount — "big amounts are double-checked by keypad". |
+| A screen or button is hard to reach (voice control, works with no LLM) | Say **"परिवार की पहुँच खोलो"**, "मेरा केस खोलो", "open my ledger" (any screen by name), **"पैसे मिले दबाओ"** / "press got paid" (any button by its label; two matches → "कौन सा? 1. … 2. …", answer **"पहला / दूसरा"**), "वापस", "नीचे / ऊपर", "बंद करो", "नाम में रमेश लिखो". Deleting or sending asks "पक्का? हाँ बोलिए"; PINs are never taken by voice. Full list: More → मैं क्या बोल सकता हूँ? → "ऐप को बोलकर चलाएँ". |
 
 ---
 

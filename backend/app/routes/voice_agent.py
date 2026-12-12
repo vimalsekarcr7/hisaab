@@ -102,7 +102,8 @@ async def _read_input(request: Request) -> dict:
                 "session_id": body.get("session_id"), "language": body.get("language"),
                 "intent": body.get("intent"), "speak": body.get("speak", True), "audio": None,
                 "keypad_amount": body.get("keypad_amount"), "auto_detect": _truthy(body.get("auto_detect")),
-                "filename": None, "content_type": None}
+                "stt": body.get("stt") if isinstance(body.get("stt"), dict) else None,   # voicenav: STT meta of an earlier stt_only call
+                "stt_only": False, "filename": None, "content_type": None}
     form = await request.form()
     up = form.get("audio")
     raw = None
@@ -112,6 +113,7 @@ async def _read_input(request: Request) -> dict:
             "session_id": form.get("session_id"), "language": form.get("language"),
             "intent": form.get("intent"), "speak": str(form.get("speak", "true")).lower() != "false",
             "keypad_amount": form.get("keypad_amount"), "auto_detect": _truthy(form.get("auto_detect")),
+            "stt_only": _truthy(form.get("stt_only")), "stt": None,   # voicenav: transcribe only, the client matches buttons first
             "audio": raw or None, "filename": getattr(up, "filename", None) if up is not None else None,
             "content_type": getattr(up, "content_type", None) if up is not None else None}
 
@@ -175,6 +177,21 @@ def _turn(inp: dict) -> dict:
             low_conf = isinstance(prob, (int, float)) and prob < 0.6        # voice-accuracy: unsure STT
             if auto:                                                         # langdetect:
                 r = langdetect.resolve(lang, stt.get("language_code"), prob, transcript, sticky=st.get("lang_used"))
+                resp.update(language_used=r["language_used"], language_probability=prob, language_reason=r["reason"])
+                lang = r["language_used"]
+                st["lang_used"] = lang
+                resp["reply_lang"] = lang
+            if inp.get("stt_only") and transcript.strip() and not voice_agent.too_short(transcript):   # voicenav:
+                _save_session(conn, sid, st, lang)
+                return {**resp, "stt_only": True, "transcript": transcript, "language_probability": prob,
+                        "reply_text": "", "state": "done", "key_set": settings.sarvam_key_set}
+        elif transcript and isinstance(inp.get("stt"), dict):                # voicenav: the audio was transcribed by the stt_only call
+            _m = inp["stt"]
+            prob = _m.get("probability")
+            resp["detected_language"] = _m.get("language_code")
+            low_conf = isinstance(prob, (int, float)) and prob < 0.6
+            if inp.get("auto_detect"):
+                r = langdetect.resolve(lang, _m.get("language_code"), prob, transcript, sticky=st.get("lang_used"))
                 resp.update(language_used=r["language_used"], language_probability=prob, language_reason=r["reason"])
                 lang = r["language_used"]
                 st["lang_used"] = lang

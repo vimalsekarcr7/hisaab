@@ -180,12 +180,18 @@ SCREEN_LABELS = {  # spoken names of the four main screens
 }
 
 
+# voicenav: every parameterless screen can be opened by voice (35 ids); the four above keep their short names
+from . import voicenav as _vn, voicenav_text as _vnt  # voicenav:
+for _sid in _vnt.SCREEN_IDS:  # voicenav:
+    SCREEN_LABELS.setdefault(_sid, dict(_vnt.TITLES[_sid]))  # voicenav:
+
+
 def _open_screen(conn, worker: dict, args: dict) -> dict:
     screen = args.get("screen")
     if screen not in SCREEN_LABELS:
         return {"ok": False, "speak": "", "data": {"error": "unknown_screen", "allowed": list(SCREEN_LABELS)}}
-    return {"ok": True, "speak": dict(SCREEN_LABELS[screen]), "ui": {"go": screen},
-            "data": {"screen": screen}}
+    return {"ok": True, "speak": _vn.label_for(conn, worker, screen, worker.get("language"), SCREEN_LABELS),  # voicenav:
+            "ui": {"go": screen}, "data": {"screen": screen}}
 
 
 register(Tool(
@@ -221,11 +227,18 @@ register(Tool(
 
 register(Tool(
     name="open_screen",
-    description="Open one of the app's screens: home, ledger (the diary of entries), "
-                "complaint (wage complaint / legal help) or more.",
+    description="Open any screen of the app by id: home, ledger (the diary of entries), complaint (wage "  # voicenav:
+                "complaint / legal help), more (menu), settle (letter asking for pay owed), rules (check my pay), "
+                "chain (chain and promises), team, proof (who is my contractor), evidence (my photos and proof), "
+                "checkin (site check-in), export (download my record), mycase (my case), callback (call me back), "
+                "help (helpdesk help), injury, injury_new (report an injury), wreg (government registrations), "
+                "benefits, ration (ration card away from home), safety, privatehelp, family (family access), "
+                "familysum (summary for home), privacy, voice_help, whatsapp, langdetect, people, langreport, "
+                "claimguide (where to file), anon (report without my name), bonded, team_claim, install.",
     parameters={"type": "object", "properties": {
-        "screen": {"type": "string", "enum": ["home", "ledger", "complaint", "more"]}},
+        "screen": {"type": "string", "enum": list(SCREEN_LABELS)}},  # voicenav: all screen ids
         "required": ["screen"]},
     handler=_open_screen,
-    examples=["Bahi khata kholo", "शिकायत वाला पेज खोलो", "ledger dikhao", "Open my complaint"],
+    examples=["Bahi khata kholo", "शिकायत वाला पेज खोलो", "ledger dikhao", "Open my complaint",
+              "परिवार की पहुँच खोलो", "open my case", "मेरी सुरक्षा खोलो", "go to ration card"],  # voicenav:
 ))
