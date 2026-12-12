@@ -21,7 +21,7 @@ export class Recorder {
     if (this.state !== 'idle') return;
     this.state = 'starting'; this.cancelled = false;
     try {
-      this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+      this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 } })   // voice-speed: steady level on quiet laptop / tablet mics;
     } catch (e) { this.state = 'idle'; throw e; }
     if (this.cancelled) { this._release(); this.state = 'idle'; return; }
     const mime = pickMime();

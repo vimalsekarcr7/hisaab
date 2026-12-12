@@ -141,6 +141,12 @@ export function register(app) {
       const done = () => { if (audio === a) audio = null; resolve(); };
       let a = null;
       if (res.local && res.reply_text) { app.speak(res.reply_text, state.lang, null, { quiet: true }).then(resolve, resolve); return; }   // voicenav:
+      if (res.deferTts && res.reply_text && !res.reply_audio_base64) {   // voice-speed: the text is already on screen; fetch its voice now
+        app.api.post('/agent/tts', { worker_id: state.worker.id, text: res.reply_text, language: res.reply_lang || state.lang }, 30000)
+          .then((t) => { if (my !== epoch) return resolve(); playReply({ ...res, deferTts: false, reply_audio_base64: t && t.audio_base64 }).then(resolve); })
+          .catch(() => { if (my !== epoch) return resolve(); app.browserSpeak(res.reply_text, res.reply_lang || state.lang, true).then(() => resolve()); });
+        return;
+      }
       if (res.reply_audio_base64) {
         a = new Audio(`data:audio/wav;base64,${res.reply_audio_base64}`);
         audio = a; a.onended = done; a.onerror = done;
@@ -159,7 +165,7 @@ export function register(app) {
     clearTimeout(closeTimer);
     setStatus('thinking');
     let res;
-    try { res = await call(); } catch (e) {
+    try { res = await call(); if (res && !res.local && res.speak_deferred) res.deferTts = true; } catch (e) {
       if (my !== epoch) return;
       setStatus('idle'); app.toast(app.errMsg(e), 'err'); return;
     }
@@ -207,19 +213,20 @@ export function register(app) {
     return { local: true, session_id: va.session, transcript: '', reply_text: lr.reply, state: lr.keepOpen ? 'need_info' : 'done', ui: {},
       pending: null, reply_audio_base64: null, reply_lang: state.lang, local_close: !!lr.close, source: 'voicenav' };
   }
+  const deferred = (p) => p.then((r) => (r && typeof r === 'object' ? { ...r, speak_deferred: true } : r));   // voice-speed: the reply text was sent without its voice
   function sendText(text) {
     openSheet(); stopAudio(); say('me', text); va.typed = text; paint();
-    run(async () => localTurn(text) || app.api.post('/agent/turn', { ...base(), text }, 60000));   // voicenav:
+    run(async () => localTurn(text) || deferred(app.api.post('/agent/turn', { ...base(), text, speak: false }, 60000)));   // voicenav: / voice-speed
   }
   function sendIntent(intent) {
     stopAudio(); va.typed = null;
     say('me', T({ yes: 'va_yes', no: 'va_no', cancel: 'va_cancel' }[intent])); paint();
-    run(() => app.api.post('/agent/turn', { ...base(), intent }, 60000));
+    run(() => deferred(app.api.post('/agent/turn', { ...base(), intent, speak: false }, 60000)));
   }
   function sendKeypad(n) {                      // voice-accuracy: the amount typed on the keypad
     stopAudio(); va.typed = null;
     say('me', '⌨ ' + n); paint();
-    run(() => app.api.post('/agent/turn', { ...base(), keypad_amount: n }, 60000));
+    run(() => deferred(app.api.post('/agent/turn', { ...base(), keypad_amount: n, speak: false }, 60000)));
   }
   function sendAudio(r) {
     const fd = new FormData();
@@ -231,9 +238,10 @@ export function register(app) {
         const s = await app.api.postForm('/agent/turn', fd, 90000);
         if (!s || !s.stt_only) return s;                 // an error / "did not hear" reply: shown as it is
         const t = (s.transcript || '').trim();
+        if (t) { say('me', t); va.typed = t; paint(); }   // voice-speed: show the worker's own words as soon as they are heard
         const lr = localTurn(t);
         if (lr) return { ...lr, transcript: t };
-        return app.api.post('/agent/turn', { ...base(), text: t, stt: { language_code: s.detected_language, probability: s.language_probability } }, 60000);
+        return deferred(app.api.post('/agent/turn', { ...base(), text: t, speak: false, stt: { language_code: s.detected_language, probability: s.language_probability } }, 60000));
       });
       return;
     }
@@ -247,7 +255,7 @@ export function register(app) {
     const now = Date.now();
     if (lv > 0.14) { voiced = true; lastVoice = now; }
     if (holding) return;                                         // holding the orb: release decides
-    if (voiced && lv < 0.09 && now - lastVoice > 1300 && now - startAt > 900) finish();
+    if (voiced && lv < 0.09 && now - lastVoice > 1000 && now - startAt > 900) finish();   // voice-speed: 1.3 s -> 1.0 s of silence
     else if (!voiced && now - startAt > (handsFree ? 9000 : 15000)) cancelListen();
   }
   async function startListen(auto) {

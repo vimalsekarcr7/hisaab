@@ -255,6 +255,25 @@ async def agent_turn(request: Request):
     return await run_in_threadpool(_turn, inp)
 
 
+@router.post("/agent/tts")
+async def agent_tts(request: Request):
+    """voice-speed: the reply's voice, fetched right after the text is shown (the turn is sent with speak=false).
+    Same speakable numbers and phrase cache as the in-turn voice. {audio_base64: null} -> browser speech."""
+    try:
+        body = await request.json()
+        wid = int(body.get("worker_id"))
+    except (TypeError, ValueError):
+        raise HTTPException(422, "worker_id is required")
+    auth.require_worker_access(request, wid)
+    text = str(body.get("text") or "")[:600]
+    lang = body.get("language") or "hi-IN"
+    if not text.strip():
+        return {"audio_base64": None}
+    t = time.perf_counter()
+    b64 = await run_in_threadpool(_tts, text, lang)
+    return {"audio_base64": b64, "tts_ms": int((time.perf_counter() - t) * 1000)}
+
+
 @router.get("/agent/examples")
 def agent_examples(language: str = "hi-IN"):
     return {"language": language, "groups": voice_agent.help_examples(language),

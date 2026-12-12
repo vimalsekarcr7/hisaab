@@ -72,6 +72,21 @@ def _headers(json_body: bool = False) -> dict:
     return h
 
 
+_ORIG_POST = httpx.post
+_CLIENT: Optional[httpx.Client] = None
+
+
+def _poster():
+    """voice-speed: one pooled keep-alive client, so every STT / TTS / LLM call skips a new TLS handshake.
+    Tests that replace httpx.post keep working (their stub is used instead)."""
+    global _CLIENT
+    if httpx.post is not _ORIG_POST:
+        return httpx.post
+    if _CLIENT is None:
+        _CLIENT = httpx.Client(timeout=TIMEOUT, limits=httpx.Limits(max_keepalive_connections=8, keepalive_expiry=60))
+    return _CLIENT.post
+
+
 def _post(path: str, kind: str = "", units: int = 0, **kwargs) -> dict:
     """The ONE place every Sarvam request goes through (hardening: guard + meter + breaker)."""
     worker_id = usage.current_worker()
@@ -81,7 +96,7 @@ def _post(path: str, kind: str = "", units: int = 0, **kwargs) -> dict:
             raise SarvamUnavailable(reason)
         usage.record(kind, worker_id, 1, units)
     try:
-        resp = httpx.post(f"{BASE_URL}{path}", timeout=TIMEOUT, **kwargs)
+        resp = _poster()(f"{BASE_URL}{path}", timeout=TIMEOUT, **kwargs)
     except httpx.HTTPError as exc:
         usage.note_failure(None)
         raise SarvamError(f"Could not reach Sarvam: {exc.__class__.__name__}") from exc
