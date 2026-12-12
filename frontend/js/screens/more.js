@@ -2,7 +2,7 @@
 // the worker's own questions (my money, my proof, help and my case, my safety). Rarely used items fold into
 // Settings. Items a feature adds that are not in GROUPS also land in Settings, so nothing ever disappears.
 const GROUPS = [
-  { key: 'money', icon: '💰', ids: ['settle', 'rules', 'chain', 'team'] },
+  { key: 'money', icon: '💰', ids: ['slip', 'settle', 'rules', 'chain', 'team'] },
   { key: 'proof', icon: '📎', ids: ['proof', 'evidence', 'checkin', 'export'] },
   { key: 'help', icon: '📣', ids: ['mycase', 'callback', 'help', 'injury', 'wreg', 'benefits', 'ration'] },
   { key: 'safety', icon: '🛡️', ids: ['safety', 'privatehelp', 'family', 'familysum', 'privacy'] },

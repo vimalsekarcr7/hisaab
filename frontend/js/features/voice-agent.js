@@ -192,6 +192,7 @@ export function register(app) {
     try { if (ui.evidence_action && app.evidence && app.evidence.handleUi) { app.evidence.handleUi(ui); handled = true; } } catch (e) { console.error('evidence ui', e); }
     try { if (ui.identity && app.identity && app.identity.applyUi) app.identity.applyUi(ui); } catch (e) { console.error('identity ui', e); }
     if (ui.go === 'proof' && ui.engagement_id && app.proof && app.proof.focus) { try { app.proof.focus(ui.engagement_id); } catch (e) { console.error('proof focus', e); } }  // fix5:
+    if (ui.go === 'slip' && app.slip) { try { app.slip.setPeriod(ui.slip_period || 'week'); } catch (e) { console.error('slip ui', e); } }  // slip:
     if (!handled && ui.go && app.screens[ui.go] && state.screen !== ui.go) app.go(ui.go);
   }
   // voicenav: the voice-navigation layer (press any button, back, scroll, dictate) gets every utterance first.

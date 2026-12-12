@@ -26,9 +26,10 @@ import { register as sandbox } from './sandbox.js'; // sandbox:
 import { register as voicenav } from './voicenav.js'; // voicenav:
 import { registerLang } from '../lang/index.js'; // lang: new-language strings (Marathi, Gujarati, Punjabi, Assamese)
 import { register as voiceonb } from './voiceonb.js'; // voiceonb:
+import { register as slip } from './slip.js'; // slip:
 
 export function registerFeatures(app) {
-  for (const reg of [offline, ledger, evidence, identity, casework, voiceAgent, welfare, gang, whatsapp, langdetect, hardening, proof, rules, welfareReg, access, chain, claim, daily, settle, home, utr, depth, sandbox, voicenav]) { // settle/home last: they extend ledgerEngExtras / app.ledger and the Help screen
+  for (const reg of [offline, ledger, evidence, identity, casework, voiceAgent, welfare, gang, whatsapp, langdetect, hardening, proof, rules, welfareReg, access, chain, claim, daily, settle, home, utr, depth, sandbox, voicenav, slip]) { // settle/home last: they extend ledgerEngExtras / app.ledger and the Help screen
     try { reg(app); } catch (e) { console.error('feature register failed', e); }
   }
   try { registerLang(app); } catch (e) { console.error('lang register failed', e); } // lang:

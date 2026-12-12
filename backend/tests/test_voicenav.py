@@ -46,6 +46,7 @@ PHRASES = {
 PHRASES["ledger"] = ("बही खाता खोलो", "open my ledger", "കണക്ക് തുറക്കൂ", "ml-IN")
 PHRASES["evidence"] = ("मेरे सबूत दिखाओ", "show my evidence", "నా ఆధారాలు తెరువు", "te-IN")
 PHRASES["export"] = ("मेरा पूरा रिकॉर्ड खोलो", "open download my record", "என் முழுமையான பதிவு திற", "ta-IN")
+PHRASES["slip"] = ("पर्ची खोलो", "open wage slip", "கூலி சீட்டு திற", "ta-IN")  # slip:
 PHRASES["benefits"] = ("सरकारी योजना खोलो", "open benefits", "ನೀವು ಪಡೆಯಬಹುದಾದ ಲಾಭಗಳು ತೆರೆ", "kn-IN")
 
 

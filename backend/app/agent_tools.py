@@ -234,7 +234,8 @@ register(Tool(
                 "help (helpdesk help), injury, injury_new (report an injury), wreg (government registrations), "
                 "benefits, ration (ration card away from home), safety, privatehelp, family (family access), "
                 "familysum (summary for home), privacy, voice_help, whatsapp, langdetect, people, langreport, "
-                "claimguide (where to file), anon (report without my name), bonded, team_claim, install.",
+                "claimguide (where to file), anon (report without my name), bonded, team_claim, install, "
+                "slip (weekly / monthly wage slip: work money, received, balance).",
     parameters={"type": "object", "properties": {
         "screen": {"type": "string", "enum": list(SCREEN_LABELS)}},  # voicenav: all screen ids
         "required": ["screen"]},

@@ -1,0 +1,40 @@
+/* slip: weekly / monthly wage slip. Tokens only (css/tokens.css). Targets are at least 48px. */
+.slip-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.slip-head h1{flex:1;margin:0}
+.slip-back{min-height:48px;min-width:48px;border:2px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:var(--r-sm);font:inherit;font-weight:700;cursor:pointer}
+.slip-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--concrete);padding:5px;border-radius:999px;margin-bottom:10px}
+.slip-tabs button{min-height:48px;border:0;border-radius:999px;background:transparent;font:inherit;font-weight:800;font-size:var(--t-b);color:var(--ink-2);cursor:pointer}
+.slip-tabs button[aria-selected="true"]{background:var(--tarp);color:#fff}
+.slip-period{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.slip-plabel{flex:1;text-align:center;font-weight:800;font-size:var(--t-m)}
+.slip-step{min-height:48px;min-width:48px;border:2px solid var(--line-strong);background:var(--surface);border-radius:var(--r-sm);font:inherit;font-weight:800;cursor:pointer;color:var(--ink)}
+.slip-step:disabled{opacity:.35;cursor:default}
+.slip-wrap.loading{opacity:.55}
+.slip-boxes{display:grid;gap:8px;margin-bottom:10px}
+.slip-box{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:var(--r-md);border:2px solid var(--line);background:var(--surface)}
+.slip-box .ic{font-size:26px}
+.slip-box .l{flex:1;font-weight:700;font-size:var(--t-b)}
+.slip-box b{font-size:var(--t-l);font-variant-numeric:tabular-nums}
+.slip-box.earn{border-color:var(--tarp-tint)}
+.slip-box.got{border-color:var(--paid-tint)}.slip-box.got b{color:var(--paid)}
+.slip-box.bal{background:var(--tarp);border-color:var(--tarp);color:#fff}
+.slip-box.bal.neg{background:var(--signal-ink);border-color:var(--signal-ink)}
+.slip-facts{font-size:var(--t-s);color:var(--ink-2);margin:0 0 10px;line-height:1.6}
+.slip-facts b{color:var(--ink)}
+.slip-scroll{overflow-x:auto;border:2px solid var(--line);border-radius:var(--r-md)}
+.slip-t{width:100%;border-collapse:collapse;font-size:var(--t-s)}
+.slip-t th{background:var(--concrete);text-align:left;padding:8px 6px;font-weight:800;white-space:nowrap}
+.slip-t td{padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+.slip-t .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.slip-t td.got{color:var(--paid)}
+.slip-t td.bal{font-weight:800}
+.slip-t tr.open td{background:var(--marigold-tint);font-style:italic}
+.slip-t tr.tot td{border-top:2px solid var(--ink);background:var(--concrete);font-weight:800}
+.slip-k{display:inline-block;white-space:nowrap}
+.slip-empty{padding:20px;text-align:center;background:var(--concrete);border-radius:var(--r-md)}
+.slip-note{font-size:var(--t-s);color:var(--ink-2);margin:10px 0 0}
+.slip-actions{display:grid;gap:8px;margin:14px 0 8px}
+.slip-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.slip-homebtn{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;margin:0 0 12px;padding:10px 14px;border-radius:var(--r-md);border:2px solid var(--marigold);background:var(--marigold-tint);color:var(--ink);font:inherit;font-weight:800;font-size:var(--t-b);cursor:pointer;text-align:left}
+.slip-homebtn span:first-of-type{flex:1}
+.slip-chev{font-size:24px;line-height:1}

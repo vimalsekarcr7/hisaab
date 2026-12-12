@@ -606,3 +606,20 @@ BARE_OFF = ['callback', 'familysum', 'settle', 'export', 'install', 'claimguide'
  'langreport', 'ration', 'voice_help', 'people', 'langdetect']
 BARE_WORDS_OFF = ['और', 'more', 'menu', 'claim', 'record', 'download', 'export', 'letter', 'पत्र', 'chain', 'promise', 'family',
  'परिवार', 'लोग', 'people', 'install', 'anonymous', 'registration', 'ration', 'राशन']
+
+
+# slip: the weekly / monthly wage slip (titles from slip_text, synonyms in Hindi, English and romanised Hindi)
+from .slip_text import TEXT as _SLIP_TEXT  # noqa: E402
+SCREEN_IDS.append('slip')
+TITLES['slip'] = dict(_SLIP_TEXT['title'])
+SYNONYMS['slip'] = [
+    'wage slip', 'pay slip', 'salary slip', 'slip', 'weekly slip', 'monthly slip', 'this week slip', 'this month slip',
+    'last week slip', 'last month slip', 'week slip', 'month slip', 'receipt', 'weekly receipt', 'monthly receipt',
+    'wage receipt', 'wage statement', 'weekly statement', 'monthly statement',
+    'पर्ची', 'हिसाब पर्ची', 'हफ्ते पर्ची', 'इस हफ्ते पर्ची', 'पिछले हफ्ते पर्ची', 'महीने पर्ची', 'इस महीने पर्ची',
+    'पिछले महीने पर्ची', 'हफ्ते हिसाब', 'महीने हिसाब', 'इस हफ्ते हिसाब', 'इस महीने हिसाब', 'पिछले हफ्ते हिसाब',
+    'पिछले महीने हिसाब', 'हफ्ते रसीद', 'महीने रसीद', 'रसीद', 'स्लिप', 'पे स्लिप', 'सैलरी स्लिप', 'हिशोब स्लिप',
+    'parchi', 'hisab parchi', 'hisaab parchi', 'hafte parchi', 'mahine parchi', 'is hafte parchi', 'is mahine parchi',
+    'pichhle mahine parchi', 'pichle mahine parchi', 'pichhle hafte parchi', 'hafte hisab', 'mahine hisab',
+    'is hafte hisab', 'is mahine hisab', 'rasid', 'raseed',
+]

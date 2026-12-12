@@ -132,6 +132,17 @@ def _speak(res: dict, lang: str) -> str:
     return agent_tools.speak_text(res, lang)
 
 
+def _slip_hint(res: dict, text: str) -> dict:
+    """slip: "इस महीने की पर्ची दिखाओ" opens the slip on the month, "पिछले हफ़्ते..." on last week."""
+    ui = res.get("ui") if isinstance(res, dict) else None
+    if isinstance(ui, dict) and ui.get("go") == "slip":
+        from . import slip
+        p = slip.voice_period(text)
+        if p:
+            res["ui"] = {**ui, "slip_period": p}
+    return res
+
+
 def _clean_ui(res: dict) -> dict:
     ui = res.get("ui")
     return dict(ui) if isinstance(ui, dict) else {}
@@ -722,8 +733,8 @@ def process(conn, worker: dict, st: dict, text: str, lang: str, forced: Optional
         return _finish_tool(st, "get_balance", _run(conn, worker, "get_balance", {}), lang, "rules")
     if kind == "open" and "open_screen" in agent_tools.TOOLS:
         st["pending"] = None
-        return _finish_tool(st, "open_screen", _run(conn, worker, "open_screen", {"screen": rule["screen"]}),
-                            lang, "rules")
+        return _finish_tool(st, "open_screen", _slip_hint(_run(conn, worker, "open_screen", {"screen": rule["screen"]}),
+                                                          text), lang, "rules")
     if kind == "log" and LOG_TOOL in agent_tools.TOOLS:
         return _log_start(conn, worker, st, text, lang)
 
@@ -731,7 +742,8 @@ def process(conn, worker: dict, st: dict, text: str, lang: str, forced: Optional
         from . import voicenav       # voicenav: the bare name of a screen ("सुरक्षा", "my case") opens it, before any LLM
         _sid = voicenav.match_screen(text, bare=True)
         if _sid:
-            return _finish_tool(st, "open_screen", _run(conn, worker, "open_screen", {"screen": _sid}), lang, "rules")
+            return _finish_tool(st, "open_screen", _slip_hint(_run(conn, worker, "open_screen", {"screen": _sid}), text),
+                                lang, "rules")
     if key:
         try:
             route = llm_route(text, lang, st)
