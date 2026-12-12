@@ -15,6 +15,7 @@ from . import settle  # settle:
 from . import home  # home:
 from .. import utr as utr_mod  # utr:
 from . import depth as depth_routes  # depth:
+from . import voiceonb as voiceonb_routes  # voiceonb:
 
 ROUTERS = [ledger_ext.router, evidence.router, identity.router, casework.router,
            voice_agent.router, platform.router,
@@ -33,4 +34,5 @@ ROUTERS = [ledger_ext.router, evidence.router, identity.router, casework.router,
            settle.router,  # settle:
            home.router,  # home:
            utr_mod.router,  # utr:
-           depth_routes.router]  # depth:
+           depth_routes.router,  # depth:
+           voiceonb_routes.router]  # voiceonb:
