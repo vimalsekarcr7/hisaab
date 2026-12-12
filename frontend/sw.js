@@ -6,7 +6,7 @@
 //    never for /api/health so the app can tell it is offline, never identity/casework data)
 //  - navigation with nothing cached: a tiny offline page
 // Bump VERSION to drop every old cache.
-const VERSION = 'v20';  // v20 voiceonb; v19 how.html + simulate-outage; v18 advance tile; v14 fix5; v5 legal; v6 theme; v7 proof; v8 rules; v9 claim; v10 welfare-reg; v11 access; v12 chain; v13 languages
+const VERSION = 'v21';  // v21 sandbox; v20 voiceonb; v19 how.html + simulate-outage; v18 advance tile; v14 fix5; v5 legal; v6 theme; v7 proof; v8 rules; v9 claim; v10 welfare-reg; v11 access; v12 chain; v13 languages
 const SHELL = 'hisaab-shell-' + VERSION;
 const API = 'hisaab-api-' + VERSION;
 const FONTS = 'hisaab-fonts-' + VERSION;
@@ -17,6 +17,7 @@ const PRECACHE = [
   // cached at runtime on first online load)
   '/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png',
   '/how.html', '/css/how.css', '/js/how.js', '/js/features/depth.js', '/js/casework/outage.js', // depth:
+  '/css/features/sandbox.css', '/js/features/sandbox.js', '/js/features/sandbox-strings.js', // sandbox:
   '/css/features/utr.css', '/js/features/utr.js', '/js/features/utr-strings.js', // utr:
   '/css/features/voiceonb.css', '/js/features/voiceonb.js', '/js/features/voiceonb-strings.js', // voiceonb:
   '/css/features/home.css', '/js/features/home.js', '/js/features/home-strings.js', '/js/casework/callbacks.js', // home:

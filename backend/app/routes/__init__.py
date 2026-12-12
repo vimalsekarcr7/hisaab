@@ -16,6 +16,7 @@ from . import home  # home:
 from .. import utr as utr_mod  # utr:
 from . import depth as depth_routes  # depth:
 from . import voiceonb as voiceonb_routes  # voiceonb:
+from . import sandbox as sandbox_routes  # sandbox:
 
 ROUTERS = [ledger_ext.router, evidence.router, identity.router, casework.router,
            voice_agent.router, platform.router,
@@ -35,4 +36,5 @@ ROUTERS = [ledger_ext.router, evidence.router, identity.router, casework.router,
            home.router,  # home:
            utr_mod.router,  # utr:
            depth_routes.router,  # depth:
-           voiceonb_routes.router]  # voiceonb:
+           voiceonb_routes.router,  # voiceonb:
+           sandbox_routes.router]  # sandbox:

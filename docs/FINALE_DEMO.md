@@ -9,6 +9,7 @@ Live app: https://hisaab-indol-six.vercel.app · Caseworker: /casework.html · A
 
 - [ ] Phone charged, **Hisaab APK installed** (`~/Downloads/Hisaab.apk`), mic + camera permission already granted.
 - [ ] Logged in as **Ramesh** (demo button, `HS-1001` / PIN `1234`), app language **हिन्दी**.
+- [ ] Mentors who want to play: tell them to tap **"Try it yourself"** (a private 24-hour copy, see docs/dev/SANDBOX.md), not the "Presenter demo (shared)" button, so your Ramesh stays clean.
 - [ ] Laptop: caseworker dashboard open and signed in (code `DEMO`, PIN `2468`); accuracy page in a second tab.
 - [ ] Sarvam credits topped up (each voice turn ≈ ₹0.5–1). Check: hold the orb, ask "मेरा कितना बाकी है?".
 - [ ] Mobile data **and** a hotspot as backup. Volume up (the read-back is part of the demo).

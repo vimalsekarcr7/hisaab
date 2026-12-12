@@ -1,0 +1,15 @@
+/* sandbox: "Try it yourself" button, ready card, Home chip. Tokens only; every target >= 48px. */
+.sbx-try{margin:14px 0 10px}
+/* first screen: keep the primary action in view while the language list scrolls */
+.sbx-try:not(.sbx-compact){position:sticky;bottom:-28px;z-index:5;margin:14px -16px 10px;padding:10px 16px 12px;background:var(--concrete);box-shadow:0 -8px 12px -8px rgba(20,33,61,.18)}
+.sbx-btn{min-height:64px;font-size:var(--t-m)}
+.sbx-hint{margin:8px 2px 0;font-size:var(--t-s);color:var(--ink-2);text-align:center}
+.sbx-compact{margin:10px 0}
+.sbx-compact .sbx-btn{min-height:56px;font-size:18px}
+.sbx-presenter{min-height:48px;padding:8px 14px;font-size:var(--t-s);font-weight:600;opacity:.9}
+.sbx-ready .id-hid{margin-bottom:4px}
+.sbx-pinlabel{margin:10px 0 2px;color:var(--ink-2);font-size:var(--t-s)}
+.sbx-pin{font-size:var(--t-xl);font-weight:800;letter-spacing:.3em;padding-left:.3em;color:var(--ink);font-variant-numeric:tabular-nums}
+.sbx-chip{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:0 0 0 12px;min-height:48px;border-radius:999px;background:var(--tarp-tint);color:var(--tarp-deep);border:1px solid var(--tarp);font-size:var(--t-s);font-weight:700}
+.sbx-chip-t{flex:1;line-height:1.25;padding:6px 0}
+.sbx-chip-x{min-width:48px;min-height:48px;border-radius:999px;color:var(--tarp-deep);font-size:var(--t-b);font-weight:800;background:transparent}

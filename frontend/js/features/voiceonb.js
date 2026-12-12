@@ -96,8 +96,10 @@ export function register(app) {
     if (st === 'voice') return `<div class="id-setup vo">${voiceScreen()}</div>`;
     const html = origSetup();
     if (st !== 'lang') return html;
-    const marker = '<button class="btn btn-green" data-action="setup-next">';
-    if (!html.includes(marker)) return html;
+    // find the "Next" button by its action, whatever style the sandbox gives it (green or ghost)
+    const m = html.match(/<button class="btn [^"]*" data-action="setup-next">/);
+    if (!m) return html;
+    const marker = m[0];
     if (!voiceOK()) return html.replace(marker, `<p class="vo-note vo-off">🎤 ${esc(T('vo_unavail'))}</p>${marker}`);
     return html.replace(marker, `<button class="btn btn-green vo-entry" data-action="vo-start">🎤 ${esc(T('vo_btn'))}</button><div style="height:10px"></div>` +
       marker.replace('btn-green', 'btn-ghost'));
