@@ -1,4 +1,5 @@
-"""voicenav: open ANY screen by voice, offline (no LLM, no network).
+"""voicenav: open ANY screen by voice without the AI (rules only, no LLM). Speech-to-text still needs the network;
+a typed command is matched on the phone (frontend voicenav.js) with no network at all.
 
     match_screen("परिवार की पहुँच खोलो")            -> "family"        (explicit: open verb + a screen name)
     match_screen("सुरक्षा", bare=True)               -> "safety"        (just the name, only when nothing is open)

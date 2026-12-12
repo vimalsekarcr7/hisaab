@@ -9,7 +9,7 @@ Why: mentors score the logic, data and fallbacks built beyond the AI APIs, but f
 - 401 without a caseworker token (workers included), 403 for non-admin caseworkers. Max 15 minutes, expires by itself (uses `usage._now`, injectable in tests).
 - Audit: `casework_access_log` actions `outage_on` / `outage_off` (plus identity audit log).
 - **It affects all users while on.** The dashboard says so.
-- Dashboard (`frontend/js/casework/outage.js`, one script line in casework.html): card "Show the offline fallback" on Overview, big button, live countdown, End now; calm amber banner "Simulated outage - fallbacks active". The red "credits exhausted" banner is only for a real `no_credits` flag. Worker app: `hardening.js` shows "Voice is resting" when health voice != ok (unchanged).
+- Dashboard (`frontend/js/casework/outage.js`, one script line in casework.html): card "Show the AI-outage fallback" on Overview, big button, live countdown, End now; calm amber banner "Simulated outage - fallbacks active". The red "credits exhausted" banner is only for a real `no_credits` flag. Worker app: `hardening.js` shows "Voice is resting" when health voice != ok (unchanged).
 
 ## /how.html
 Public page (legal.css + how.css), filled by `js/how.js` from `GET /api/platform/depth` (public, read-only, `backend/app/depth.py`). Sections: architecture diagram, rule parser, wage-law engine, evidence engine (live check of HS-1001's chain plus an in-memory tamper test), proof meter, voice agent, fallbacks (+ "Try the fallback"), languages, tests, accuracy. Linked from the dashboard footer, eval.html and More -> Settings (`features/depth.js`, id `how`).

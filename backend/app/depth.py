@@ -190,7 +190,7 @@ def fallback_block() -> dict:
                        "chat_calls_per_worker_day": usage.quota("chat")},
             "breaker": {"no_credits_seconds": usage.DEGRADE_NO_CREDITS, "outage_seconds": usage.DEGRADE_OUTAGE,
                         "failures_to_trip": usage.OUTAGE_FAILS, "window_seconds": usage.OUTAGE_WINDOW},
-            "fallbacks": ["offline rule parser for voice and typed entries", "browser speech instead of Sarvam voice",
+            "fallbacks": ["rule parser (no AI) for typed entries and voice transcripts", "browser speech instead of Sarvam voice",
                           "text-only WhatsApp replies", "typing, samples and a keypad when the mic is resting"]}
 
 

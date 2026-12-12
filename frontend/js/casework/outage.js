@@ -1,6 +1,6 @@
 // depth: caseworker add-on (loaded by casework.html after main.js, like callbacks.js). It watches the dashboard DOM
 // and, for an ADMIN on the Overview page (the one with the "Voice usage today" card), adds the card
-// "Show the offline fallback": a big button that simulates a Sarvam outage for up to 15 minutes, a live countdown
+// "Show the AI-outage fallback": a big button that simulates a Sarvam outage for up to 15 minutes, a live countdown
 // and "End now". While it runs it also shows a calm amber banner. The red "credits exhausted" banner is only for a
 // real no-credits flag (main.js); a simulated outage never triggers it.
 // API: backend/app/routes/depth.py (GET/POST/DELETE /api/platform/simulate-outage, admin only). English only.
@@ -34,13 +34,13 @@ function cardHtml() {
        <div class="small"><b>This affects every user while it is on</b> (all workers, WhatsApp and this dashboard's voice features)${s.by ? '; started by ' + esc(s.by) : ''}.</div>`
     : `<div style="margin:10px 0"><button class="btn primary" data-depth="on" ${O.busy || s.real ? 'disabled' : ''} style="min-height:56px;font-size:18px;padding:0 24px">Simulate AI outage (${min} min)</button></div>
        ${s.real ? `<div class="small"><b>A real ${esc(s.real.reason)} flag is already active.</b> Nothing to simulate until it ends.</div>` : `<div class="small muted">Affects all users while on. Maximum ${s.max_minutes || 15} minutes, ends by itself, admins only, recorded in the audit log.</div>`}`;
-  return `<div class="cw-card" id="depth-outage" style="margin-top:16px"><h3>Show the offline fallback ${on ? '<span class="badge b-legal_notice">ON</span>' : ''}</h3>
-    <p style="margin:4px 0">Switch the AI off on purpose to watch Hisaab keep working: the offline rule parser takes voice and typed entries, speech falls back to the browser's voice, and WhatsApp replies become text-only. <a href="/how.html#fallbacks" target="_blank" rel="noopener">How it works</a></p>
+  return `<div class="cw-card" id="depth-outage" style="margin-top:16px"><h3>Show the AI-outage fallback ${on ? '<span class="badge b-legal_notice">ON</span>' : ''}</h3>
+    <p style="margin:4px 0">Switch the AI off on purpose to watch Hisaab keep working: the mic rests and Hisaab's own rule parser takes typed entries, read-backs fall back to the browser's voice, and WhatsApp replies become text-only. <a href="/how.html#fallbacks" target="_blank" rel="noopener">How it works</a></p>
     ${body}${O.err ? `<div class="callout red" role="alert" style="margin-top:8px">${esc(O.err)}</div>` : ''}</div>`;
 }
 
 function bannerHtml() {
-  return '<div class="callout" id="depth-sim-banner" role="status"><b>Simulated outage</b> &mdash; fallbacks active. Voice, speech and WhatsApp are on their offline fallbacks until it ends.</div>';
+  return '<div class="callout" id="depth-sim-banner" role="status"><b>Simulated outage</b> &mdash; fallbacks active. Voice, speech and WhatsApp are on their fallbacks until it ends.</div>';
 }
 
 function paint() {

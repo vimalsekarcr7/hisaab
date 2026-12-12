@@ -3,8 +3,8 @@
 const STR = {
   how_title: { 'en-IN': 'How Hisaab is built', 'hi-IN': 'Hisaab कैसे बना है' },
   how_lead: {
-    'en-IN': 'See the rules, checks and offline fallbacks behind your diary, with live numbers from the running app.',
-    'hi-IN': 'आपकी डायरी के पीछे के नियम, जाँच और बिना इंटरनेट वाले विकल्प देखें, चालू ऐप के असली आँकड़ों के साथ।',
+    'en-IN': 'See the rules, checks and fallbacks (when the AI is down) behind your diary, with live numbers from the running app.',
+    'hi-IN': 'आपकी डायरी के पीछे के नियम, जाँच और AI बंद होने पर काम करने वाले विकल्प देखें, चालू ऐप के असली आँकड़ों के साथ।',
   },
   how_open: { 'en-IN': 'Open the page', 'hi-IN': 'पेज खोलें' },
 };

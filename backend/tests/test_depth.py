@@ -150,7 +150,7 @@ def test_depth_is_read_only(client, conn):
 def test_how_page_is_served(client):
     r = client.get("/how.html")
     assert r.status_code == 200
-    for needle in ("How Hisaab is built", "Offline rule parser", "Wage-law engine", "Evidence engine",
+    for needle in ("How Hisaab is built", "Rule parser (no AI)", "Wage-law engine", "Evidence engine",
                    "Proof meter", "Voice agent", "Fallbacks", "Twelve languages", "Tests", "Accuracy",
                    "Try the fallback", "/api/platform/depth"):
         assert needle in r.text, needle

@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1F3A93">
 <title>How Hisaab is built</title>
-<meta name="description" content="What Hisaab built beyond the AI APIs: an offline rule parser, a wage-law engine, a tamper-evident ledger, a proof meter, a voice agent and honest fallbacks. Every number on this page is read live from the running app.">
+<meta name="description" content="What Hisaab built beyond the AI APIs: a rule parser that needs no AI, a wage-law engine, a tamper-evident ledger, a proof meter, a voice agent and honest fallbacks. Every number on this page is read live from the running app.">
 <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..100,400..800&family=Anek+Devanagari:wght@400..800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..100,400..800&family=Anek+Devanagari:wght@400..800&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" href="/icons/icon-192.png">
 <link rel="stylesheet" href="/css/tokens.css">
@@ -24,7 +24,7 @@
 <p class="lg-meta" id="hw-status" role="status">Loading live numbers from <code>/api/platform/depth</code> ...</p>
 
 <h2 id="architecture">The shape of it</h2>
-<div class="hw-diagram" role="img" aria-label="Architecture: workers and helpdesks talk to the Hisaab API, which holds the offline rule parser, wage-law engine, hash-chained ledger, proof meter and voice agent on top of SQLite or Postgres. Sarvam AI sits behind a circuit breaker; when it fails the rule parser and browser speech take over.">
+<div class="hw-diagram" role="img" aria-label="Architecture: workers and helpdesks talk to the Hisaab API, which holds the rule parser (no AI), wage-law engine, hash-chained ledger, proof meter and voice agent on top of SQLite or Postgres. Sarvam AI sits behind a circuit breaker; when it fails the rule parser and browser speech take over.">
   <div class="hw-row">
     <div class="hw-box hw-in"><b>Worker app</b><span>voice, typing, keypad, 12 languages</span></div>
     <div class="hw-box hw-in"><b>WhatsApp</b><span>voice notes and text</span></div>
@@ -33,7 +33,7 @@
   <div class="hw-arrow" aria-hidden="true">&darr;</div>
   <div class="hw-core"><div class="hw-core-h">Hisaab API (FastAPI)</div>
     <div class="hw-grid">
-      <div class="hw-box hw-own"><b>Offline rule parser</b><span>numbers + words, 12 languages</span></div>
+      <div class="hw-box hw-own"><b>Rule parser (no AI)</b><span>numbers + words, 12 languages</span></div>
       <div class="hw-box hw-own"><b>Wage-law engine</b><span>minimum wage, overtime, due dates</span></div>
       <div class="hw-box hw-own"><b>Evidence engine</b><span>SHA-256 hash chain</span></div>
       <div class="hw-box hw-own"><b>Proof meter</b><span>11 weighted checks</span></div>
@@ -43,13 +43,13 @@
   </div>
   <div class="hw-split">
     <div><div class="hw-arrow" aria-hidden="true">&darr;</div><div class="hw-box hw-db"><b>SQLite or Postgres</b><span>same code, same migrations</span></div></div>
-    <div><div class="hw-arrow hw-dash" aria-hidden="true">&harr;</div><div class="hw-box hw-ai"><b>Sarvam AI</b><span>speech to text, text to speech, LLM, translate</span></div><p class="hw-small">If it fails or is switched off, the guard routes everything to the offline pieces on the left.</p></div>
+    <div><div class="hw-arrow hw-dash" aria-hidden="true">&harr;</div><div class="hw-box hw-ai"><b>Sarvam AI</b><span>speech to text, text to speech, LLM, translate</span></div><p class="hw-small">If it fails or is switched off, the guard routes everything to our own pieces on the left.</p></div>
   </div>
 </div>
 
 <section class="lg-card" id="parser">
-<h2>Offline rule parser</h2>
-<p>A sentence like <i>"kal 8 ghante kaam kiya, 400 mile, 200 baaki, thekedar Ramesh"</i> becomes a ledger entry with no network at all: spoken number words ("saade teen sau", "দুই হাজার", "ஐநூறு"), dates, hours, who paid and who owes, in every supported language. It is the fallback for the AI, and it also double-checks what the AI returns.</p>
+<h2>Rule parser (no AI)</h2>
+<p>A sentence like <i>"kal 8 ghante kaam kiya, 400 mile, 200 baaki, thekedar Ramesh"</i> becomes a ledger entry with no AI call at all: spoken number words ("saade teen sau", "দুই হাজার", "ஐநூறு"), dates, hours, who paid and who owes, in every supported language. It is the fallback for the AI, and it also double-checks what the AI returns. Speech-to-text itself needs the network (Sarvam); with no network at all the worker types or taps, and entries are saved on the phone and sent when the network is back. On-device speech recognition is on the roadmap.</p>
 <div class="hw-stats" data-live="parser"></div>
 <div class="hw-live" data-live="parser-sample"></div>
 </section>
@@ -88,7 +88,7 @@
 <div class="hw-stats" data-live="fallbacks"></div>
 <div class="hw-try" id="try">
 <h3>Try the fallback</h3>
-<p>A helpdesk administrator can switch the fallbacks on for up to 15 minutes without any real outage: open the <a href="/casework.html">helpdesk dashboard</a>, sign in as an admin, and use <b>Show the offline fallback</b>. It sets the same circuit-breaker flag a real outage sets (reason "simulated"), so the whole app behaves exactly as it would if Sarvam went down. It affects every user while it is on, ends by itself, and is recorded in the audit log. Workers cannot trigger it.</p>
+<p>A helpdesk administrator can switch the fallbacks on for up to 15 minutes without any real outage: open the <a href="/casework.html">helpdesk dashboard</a>, sign in as an admin, and use <b>Show the AI-outage fallback</b>. It sets the same circuit-breaker flag a real outage sets (reason "simulated"), so the whole app behaves exactly as it would if Sarvam went down. It affects every user while it is on, ends by itself, and is recorded in the audit log. Workers cannot trigger it.</p>
 <p class="hw-small" data-live="sim-state"></p>
 </div>
 </section>

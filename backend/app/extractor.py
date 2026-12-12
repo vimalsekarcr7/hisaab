@@ -4,7 +4,7 @@ Two paths:
   (a) LLM  - Sarvam chat with a strict JSON schema prompt, parsed robustly and
              validated with pydantic. Used when SARVAM_API_KEY is set.
   (b) rules - deterministic fallback for romanized Hindi/Bhojpuri, Devanagari,
-             Bengali, Odia, Tamil, Telugu, Kannada, Malayalam and English. Works offline; used for demo mode and
+             Bengali, Odia, Tamil, Telugu, Kannada, Malayalam and English. Works without the AI (no LLM call); used for demo mode and
              whenever the LLM fails.
 
 Neither path invents values: anything not said stays None.

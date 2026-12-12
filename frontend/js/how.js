@@ -10,7 +10,7 @@
 
   function render(d) {
     const p = d.parser;
-    put('parser', stat(p.languages, 'languages understood offline') + stat(p.keyword_entries, 'keyword and phrase entries') +
+    put('parser', stat(p.languages, 'languages understood without the AI') + stat(p.keyword_entries, 'keyword and phrase entries') +
       stat(p.number_word_entries, 'spoken-number word forms') + stat(p.network_calls, 'network calls to parse', 'ok'));
     const r = p.sample_result || {};
     put('parser-sample', `Live now: <code>${esc(p.sample_text)}</code><br>&rarr; worked <b>${esc(r.hours)} h</b>, paid <b>&#8377;${fmt(r.amount_paid)}</b>, pending <b>&#8377;${fmt(r.amount_pending)}</b>, contractor <b>${esc(r.contractor)}</b>, type ${esc(r.entry_type)}, date ${esc(r.work_date)}.`);
@@ -39,7 +39,7 @@
     put('proof-bars', pr.weights.map((x) => `<div class="hw-bar"><span>${esc(x.check.replace(/_/g, ' '))}</span><span class="t"><i style="width:${(100 * x.weight) / max}%"></i></span><b>${x.weight}</b></div>`).join(''));
 
     const a = d.agent;
-    put('agent', stat(a.tools, 'registered tools') + stat(a.offline_tools, 'reachable offline by keyword, no LLM') +
+    put('agent', stat(a.tools, 'registered tools') + stat(a.offline_tools, 'reachable by keyword, no AI model') +
       `<div class="hw-stat" style="grid-column:1/-1"><div class="l">${esc(a.tool_names.slice(0, 18).join(', '))}${a.tool_names.length > 18 ? ', ...' : ''}</div></div>`);
 
     const f = d.fallbacks;
