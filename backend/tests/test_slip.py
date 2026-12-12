@@ -202,7 +202,8 @@ def test_unknown_period_falls_back_to_week(client, conn):
 @pytest.mark.parametrize("text,period", [
     ("इस महीने की पर्ची दिखाओ", "month"), ("पर्ची खोलो", None), ("पिछले हफ़्ते की पर्ची दिखाओ", "last_week"),
     ("पिछले महीने की पर्ची दिखाओ", "last_month"), ("open wage slip", None), ("show last month slip", "last_month"),
-    ("is mahine ki parchi dikhao", "month"),
+    ("is mahine ki parchi dikhao", "month"), ("show this month's slip", "month"),
+    ("open last month's wage slip", "last_month"),
 ])
 def test_voice_opens_slip_with_period(client, conn, text, period):
     assert voicenav.match_screen(text) == "slip"

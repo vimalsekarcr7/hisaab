@@ -614,7 +614,8 @@ SCREEN_IDS.append('slip')
 TITLES['slip'] = dict(_SLIP_TEXT['title'])
 SYNONYMS['slip'] = [
     'wage slip', 'pay slip', 'salary slip', 'slip', 'weekly slip', 'monthly slip', 'this week slip', 'this month slip',
-    'last week slip', 'last month slip', 'week slip', 'month slip', 'receipt', 'weekly receipt', 'monthly receipt',
+    'last week slip', 'last month slip', 'week slip', 'month slip', 'this week wage slip', 'this month wage slip',
+    'last week wage slip', 'last month wage slip', 'receipt', 'weekly receipt', 'monthly receipt',
     'wage receipt', 'wage statement', 'weekly statement', 'monthly statement',
     'पर्ची', 'हिसाब पर्ची', 'हफ्ते पर्ची', 'इस हफ्ते पर्ची', 'पिछले हफ्ते पर्ची', 'महीने पर्ची', 'इस महीने पर्ची',
     'पिछले महीने पर्ची', 'हफ्ते हिसाब', 'महीने हिसाब', 'इस हफ्ते हिसाब', 'इस महीने हिसाब', 'पिछले हफ्ते हिसाब',

@@ -14,7 +14,7 @@ FILLER_TOKENS = {
     "mera", "meri", "mere", "ka", "ki", "ke", "ko", "par", "pe", "me", "mein", "se", "wala", "wali", "wale", "vala",
     "vali", "page", "screen", "pls", "please", "plz", "zara", "jara", "ek", "to", "the", "a", "an", "my", "of",
     "tab", "section", "abhi", "kripya", "ji", "bhai", "app", "mujhe", "hamein", "can", "you", "will", "i",
-    "want", "wanna", "need", "let", "lets", "us", "now",
+    "want", "wanna", "need", "let", "lets", "us", "now", "s",   # "s": the possessive in "this month's slip"
     "मेरा", "मेरी", "मेरे", "का", "की", "के", "को", "पर", "में", "से", "वाला", "वाली", "वाले", "पेज", "स्क्रीन",
     "पन्ना", "कृपया", "ज़रा", "जरा", "एक", "जी", "भाई", "ऐप", "मुझे", "हमें", "अब", "अभी",
     "আমার", "ମୋ", "என்", "నా", "ನನ್ನ", "എന്റെ", "माझे", "माझा", "माझी", "મારું", "મારો", "મારી", "ਮੇਰਾ", "ਮੇਰੀ",
