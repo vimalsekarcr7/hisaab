@@ -1,0 +1,55 @@
+/* "How Hisaab is built": extends legal.css (same header, nav, cards, tables). */
+main{max-width:900px}
+.lg-nav .in{max-width:900px}
+.lg-top .in{max-width:900px}
+.hw-lead{font-size:21px;color:var(--ink)}
+code{background:#E6E9EF;border-radius:6px;padding:1px 6px;font-size:.88em}
+.hw-small{font-size:15px;color:var(--ink2);margin:8px 0 0}
+.lg-card{padding:6px 20px 16px;scroll-margin-top:12px}
+main{display:block}
+.lg-card h2{margin-top:14px}
+
+/* architecture diagram: plain HTML boxes */
+.hw-diagram{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.hw-row,.hw-grid{display:grid;gap:10px;grid-template-columns:repeat(3,1fr)}
+.hw-box{border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;display:flex;flex-direction:column;gap:2px;min-width:0}
+.hw-box b{font-size:17px;line-height:1.25}
+.hw-box span{font-size:14px;color:var(--ink2);line-height:1.35}
+.hw-in{border-color:#9AA6C9;background:#F3F5FB}
+.hw-own{border-color:var(--terra);background:#EEF2FF}
+.hw-db{border-color:var(--green);background:var(--green-l)}
+.hw-ai{border-color:#B7791F;background:#FFF6DC;border-style:dashed}
+.hw-core{border:3px solid var(--terra);border-radius:16px;padding:10px 12px 12px}
+.hw-core-h{font-weight:800;color:var(--terra-d);font-size:15px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em}
+.hw-arrow{text-align:center;font-size:24px;line-height:1.3;color:var(--ink2)}
+.hw-dash{color:#B7791F}
+.hw-split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* live numbers */
+.hw-stats{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:12px 0}
+.hw-stat{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#FAFBFD}
+.hw-stat .n{font-size:30px;font-weight:800;line-height:1.1;color:var(--terra-d)}
+.hw-stat .n.ok{color:var(--green)}
+.hw-stat .n.bad{color:var(--red)}
+.hw-stat .l{font-size:14px;color:var(--ink2);line-height:1.3;margin-top:2px}
+.hw-live{background:#F3F5FB;border-left:6px solid var(--terra);border-radius:10px;padding:10px 14px;font-size:16px;overflow-wrap:anywhere}
+.hw-live code{background:#fff}
+.hw-bars{display:grid;gap:6px;margin:8px 0}
+.hw-bar{display:grid;grid-template-columns:150px 1fr 34px;gap:8px;align-items:center;font-size:15px}
+.hw-bar i{display:block;height:12px;border-radius:6px;background:var(--terra)}
+.hw-bar .t{background:#E1E5EC;border-radius:6px}
+.hw-try{border:2px solid #B7791F;background:#FFF6DC;border-radius:14px;padding:4px 16px 12px;margin-top:16px}
+.hw-try h3{margin:10px 0 2px}
+.hw-err{color:var(--red);font-weight:700}
+td.y{color:var(--green);font-weight:700}
+td.no{color:var(--ink2)}
+
+@media (max-width:640px){
+  .hw-row,.hw-grid{grid-template-columns:1fr 1fr}
+  .hw-split{grid-template-columns:1fr}
+  .hw-bar{grid-template-columns:110px 1fr 30px;font-size:14px}
+  .hw-lead{font-size:19px}
+  .hw-stat .n{font-size:26px}
+  th,td{padding:6px 7px;font-size:15px}
+}
+@media (max-width:420px){.hw-row,.hw-grid{grid-template-columns:1fr}}
