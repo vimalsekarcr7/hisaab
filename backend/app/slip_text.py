@@ -5,7 +5,7 @@ from . import languages
 
 _BY_LANG = {
     "en-IN": {
-        "title": "Wage slip", "week_of": "Week {a} – {b}", "week": "Week", "month": "Month",
+        "rupees": "{n} rupees", "title": "Wage slip", "week_of": "Week {a} – {b}", "week": "Week", "month": "Month",
         "took_more": "you took {amt} more than you earned", "all_clear": "nothing left to get",
         "to_get": "{amt} still to get",
         "spoken_empty": "{period}: no entries. {bal}.",
@@ -28,7 +28,7 @@ _BY_LANG = {
         "sign_worker": "Worker signature or thumb", "sign_contractor": "Contractor signature (optional)",
     },
     "hi-IN": {
-        "title": "हिसाब पर्ची", "week_of": "हफ़्ता {a} – {b}", "week": "हफ़्ता", "month": "महीना",
+        "rupees": "{n} रुपये", "title": "हिसाब पर्ची", "week_of": "हफ़्ता {a} – {b}", "week": "हफ़्ता", "month": "महीना",
         "took_more": "आपने कमाई से {amt} ज़्यादा लिए", "all_clear": "कुछ बाकी नहीं",
         "to_get": "{amt} अभी मिलना बाकी",
         "spoken_empty": "{period}: कोई एंट्री नहीं। {bal}।",
@@ -51,7 +51,7 @@ _BY_LANG = {
         "sign_worker": "मज़दूर के दस्तख़त या अँगूठा", "sign_contractor": "ठेकेदार के दस्तख़त (अगर चाहें)",
     },
     "bn-IN": {
-        "title": "হিসাবের স্লিপ", "week_of": "সপ্তাহ {a} – {b}", "week": "সপ্তাহ", "month": "মাস",
+        "rupees": "{n} টাকা", "title": "হিসাবের স্লিপ", "week_of": "সপ্তাহ {a} – {b}", "week": "সপ্তাহ", "month": "মাস",
         "took_more": "আপনি আয়ের চেয়ে {amt} বেশি নিয়েছেন", "all_clear": "কিছু বাকি নেই",
         "to_get": "{amt} এখনও পাওনা",
         "spoken_empty": "{period}: কোনো এন্ট্রি নেই। {bal}।",
@@ -74,7 +74,7 @@ _BY_LANG = {
         "sign_worker": "শ্রমিকের সই বা আঙুলের ছাপ", "sign_contractor": "ঠিকাদারের সই (ইচ্ছা হলে)",
     },
     "od-IN": {
-        "title": "ହିସାବ ସ୍ଲିପ", "week_of": "ସପ୍ତାହ {a} – {b}", "week": "ସପ୍ତାହ", "month": "ମାସ",
+        "rupees": "{n} ଟଙ୍କା", "title": "ହିସାବ ସ୍ଲିପ", "week_of": "ସପ୍ତାହ {a} – {b}", "week": "ସପ୍ତାହ", "month": "ମାସ",
         "took_more": "ଆପଣ ରୋଜଗାରଠାରୁ {amt} ଅଧିକ ନେଇଛନ୍ତି", "all_clear": "କିଛି ବାକି ନାହିଁ",
         "to_get": "{amt} ଏବେ ବି ପାଇବାକୁ ଅଛି",
         "spoken_empty": "{period}: କୌଣସି ଏଣ୍ଟ୍ରି ନାହିଁ। {bal}।",
@@ -97,7 +97,7 @@ _BY_LANG = {
         "sign_worker": "ଶ୍ରମିକଙ୍କ ଦସ୍ତଖତ କିମ୍ବା ଟିପଚିହ୍ନ", "sign_contractor": "ଠିକାଦାରଙ୍କ ଦସ୍ତଖତ (ଇଚ୍ଛାରେ)",
     },
     "ta-IN": {
-        "title": "கூலி சீட்டு", "week_of": "வாரம் {a} – {b}", "week": "வாரம்", "month": "மாதம்",
+        "rupees": "{n} ரூபாய்", "title": "கூலி சீட்டு", "week_of": "வாரம் {a} – {b}", "week": "வாரம்", "month": "மாதம்",
         "took_more": "சம்பாதித்ததை விட {amt} அதிகம் வாங்கியுள்ளீர்கள்", "all_clear": "எதுவும் பாக்கி இல்லை",
         "to_get": "{amt} இன்னும் வர வேண்டும்",
         "spoken_empty": "{period}: பதிவுகள் இல்லை. {bal}.",
@@ -120,7 +120,7 @@ _BY_LANG = {
         "sign_worker": "தொழிலாளி கையொப்பம் அல்லது கைரேகை", "sign_contractor": "ஒப்பந்ததாரர் கையொப்பம் (விருப்பம்)",
     },
     "te-IN": {
-        "title": "కూలీ స్లిప్", "week_of": "వారం {a} – {b}", "week": "వారం", "month": "నెల",
+        "rupees": "{n} రూపాయలు", "title": "కూలీ స్లిప్", "week_of": "వారం {a} – {b}", "week": "వారం", "month": "నెల",
         "took_more": "సంపాదనకంటే {amt} ఎక్కువ తీసుకున్నారు", "all_clear": "ఏమీ బాకీ లేదు",
         "to_get": "{amt} ఇంకా రావాలి",
         "spoken_empty": "{period}: ఎంట్రీలు లేవు. {bal}.",
@@ -143,7 +143,7 @@ _BY_LANG = {
         "sign_worker": "కార్మికుడి సంతకం లేదా వేలిముద్ర", "sign_contractor": "కాంట్రాక్టర్ సంతకం (ఇష్టమైతే)",
     },
     "kn-IN": {
-        "title": "ಕೂಲಿ ಚೀಟಿ", "week_of": "ವಾರ {a} – {b}", "week": "ವಾರ", "month": "ತಿಂಗಳು",
+        "rupees": "{n} ರೂಪಾಯಿ", "title": "ಕೂಲಿ ಚೀಟಿ", "week_of": "ವಾರ {a} – {b}", "week": "ವಾರ", "month": "ತಿಂಗಳು",
         "took_more": "ಗಳಿಕೆಗಿಂತ {amt} ಹೆಚ್ಚು ತೆಗೆದುಕೊಂಡಿದ್ದೀರಿ", "all_clear": "ಏನೂ ಬಾಕಿ ಇಲ್ಲ",
         "to_get": "{amt} ಇನ್ನೂ ಬರಬೇಕು",
         "spoken_empty": "{period}: ಯಾವುದೇ ನಮೂದು ಇಲ್ಲ. {bal}.",
@@ -166,7 +166,7 @@ _BY_LANG = {
         "sign_worker": "ಕಾರ್ಮಿಕರ ಸಹಿ ಅಥವಾ ಹೆಬ್ಬೆರಳು", "sign_contractor": "ಗುತ್ತಿಗೆದಾರರ ಸಹಿ (ಬೇಕಿದ್ದರೆ)",
     },
     "ml-IN": {
-        "title": "കൂലി സ്ലിപ്പ്", "week_of": "ആഴ്ച {a} – {b}", "week": "ആഴ്ച", "month": "മാസം",
+        "rupees": "{n} രൂപ", "title": "കൂലി സ്ലിപ്പ്", "week_of": "ആഴ്ച {a} – {b}", "week": "ആഴ്ച", "month": "മാസം",
         "took_more": "സമ്പാദിച്ചതിനേക്കാൾ {amt} കൂടുതൽ വാങ്ങി", "all_clear": "ഒന്നും ബാക്കിയില്ല",
         "to_get": "{amt} ഇനിയും കിട്ടാനുണ്ട്",
         "spoken_empty": "{period}: എൻട്രികളില്ല. {bal}.",
@@ -190,7 +190,7 @@ _BY_LANG = {
         "sign_worker": "തൊഴിലാളിയുടെ ഒപ്പ് അല്ലെങ്കിൽ വിരലടയാളം", "sign_contractor": "കരാറുകാരന്റെ ഒപ്പ് (വേണമെങ്കിൽ)",
     },
     "mr-IN": {
-        "title": "हिशोब स्लिप", "week_of": "आठवडा {a} – {b}", "week": "आठवडा", "month": "महिना",
+        "rupees": "{n} रुपये", "title": "हिशोब स्लिप", "week_of": "आठवडा {a} – {b}", "week": "आठवडा", "month": "महिना",
         "took_more": "कमाईपेक्षा {amt} जास्त घेतले", "all_clear": "काहीही बाकी नाही",
         "to_get": "{amt} अजून मिळायचे आहे",
         "spoken_empty": "{period}: कोणतीही नोंद नाही. {bal}.",
@@ -213,7 +213,7 @@ _BY_LANG = {
         "sign_worker": "कामगाराची सही किंवा अंगठा", "sign_contractor": "ठेकेदाराची सही (हवी असल्यास)",
     },
     "gu-IN": {
-        "title": "હિસાબ સ્લિપ", "week_of": "અઠવાડિયું {a} – {b}", "week": "અઠવાડિયું", "month": "મહિનો",
+        "rupees": "{n} રૂપિયા", "title": "હિસાબ સ્લિપ", "week_of": "અઠવાડિયું {a} – {b}", "week": "અઠવાડિયું", "month": "મહિનો",
         "took_more": "કમાણી કરતાં {amt} વધુ લીધા", "all_clear": "કંઈ બાકી નથી",
         "to_get": "{amt} હજુ મળવાના બાકી",
         "spoken_empty": "{period}: કોઈ નોંધ નથી. {bal}.",
@@ -236,7 +236,7 @@ _BY_LANG = {
         "sign_worker": "મજૂરની સહી કે અંગૂઠો", "sign_contractor": "ઠેકેદારની સહી (ઇચ્છા હોય તો)",
     },
     "pa-IN": {
-        "title": "ਹਿਸਾਬ ਪਰਚੀ", "week_of": "ਹਫ਼ਤਾ {a} – {b}", "week": "ਹਫ਼ਤਾ", "month": "ਮਹੀਨਾ",
+        "rupees": "{n} ਰੁਪਏ", "title": "ਹਿਸਾਬ ਪਰਚੀ", "week_of": "ਹਫ਼ਤਾ {a} – {b}", "week": "ਹਫ਼ਤਾ", "month": "ਮਹੀਨਾ",
         "took_more": "ਕਮਾਈ ਤੋਂ {amt} ਵੱਧ ਲਏ", "all_clear": "ਕੁਝ ਬਾਕੀ ਨਹੀਂ",
         "to_get": "{amt} ਅਜੇ ਮਿਲਣਾ ਬਾਕੀ",
         "spoken_empty": "{period}: ਕੋਈ ਐਂਟਰੀ ਨਹੀਂ। {bal}।",
@@ -259,7 +259,7 @@ _BY_LANG = {
         "sign_worker": "ਮਜ਼ਦੂਰ ਦੇ ਦਸਤਖ਼ਤ ਜਾਂ ਅੰਗੂਠਾ", "sign_contractor": "ਠੇਕੇਦਾਰ ਦੇ ਦਸਤਖ਼ਤ (ਜੇ ਚਾਹੋ)",
     },
     "as-IN": {
-        "title": "হিচাপ স্লিপ", "week_of": "সপ্তাহ {a} – {b}", "week": "সপ্তাহ", "month": "মাহ",
+        "rupees": "{n} টকা", "title": "হিচাপ স্লিপ", "week_of": "সপ্তাহ {a} – {b}", "week": "সপ্তাহ", "month": "মাহ",
         "took_more": "উপাৰ্জনতকৈ {amt} বেছি লৈছে", "all_clear": "একো বাকী নাই",
         "to_get": "{amt} এতিয়াও পাবলৈ বাকী",
         "spoken_empty": "{period}: কোনো এণ্ট্ৰি নাই। {bal}।",

@@ -142,7 +142,7 @@ def test_page_in_every_language(client, conn, lang):
     assert slip.money(data["closing"]) in html
     assert escape(slip_text.tt(lang, "own_record")) in html
     assert "<script" not in html.lower()
-    assert data["spoken"] and data["share_text"]
+    assert data["spoken"] and data["share_text"] and "₹" not in data["spoken"]
     if lang != "en-IN":
         assert "Work money" in data["share_text"]
 
@@ -159,7 +159,7 @@ def test_negative_balance_says_took_more(client, conn):
     add(conn, w, date.today().isoformat(), entry_type="advance", advance=900)
     d = slip.build(conn, w, "week")
     assert d["closing"] == -900
-    assert "You took ₹900 more" in d["spoken"]
+    assert "You took 900 rupees more" in d["spoken"] and "₹" not in d["spoken"]
     assert "You took more by" in slip.render_html(d, "en-IN")
 
 

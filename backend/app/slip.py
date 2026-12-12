@@ -213,13 +213,19 @@ def period_label(lang: str, data: dict) -> str:
     return st.tt(lang, "week_of", a=day_name(lang, s.isoformat()), b=f"{day_name(lang, e.isoformat())} {e.year}")
 
 
-def balance_words(lang: str, amount: float) -> str:
+def said(lang: str, x) -> str:
+    """Money for the voice: '7050 रुपये', never '₹7,050' (the TTS reads symbols and commas badly)."""
+    return st.tt(lang, "rupees", n=int(round(abs(float(x or 0)))))
+
+
+def balance_words(lang: str, amount: float, spoken: bool = False) -> str:
+    m = (lambda v: said(lang, v)) if spoken else money
     if amount < -0.5:
-        s = st.tt(lang, "took_more", amt=money(-amount))
+        s = st.tt(lang, "took_more", amt=m(-amount))
     elif abs(amount) <= 0.5:
         s = st.tt(lang, "all_clear")
     else:
-        s = st.tt(lang, "to_get", amt=money(amount))
+        s = st.tt(lang, "to_get", amt=m(amount))
     return s[:1].upper() + s[1:]          # it starts a sentence ("You took ...", "Nothing left to get")
 
 
@@ -227,9 +233,10 @@ def spoken(lang: str, data: dict) -> str:
     t = data["totals"]
     if not data["rows"]:
         return st.tt(lang, "spoken_empty", period=data["label"] if "label" in data else period_label(lang, data),
-                     bal=balance_words(lang, data["closing"]))
+                     bal=balance_words(lang, data["closing"], spoken=True))
     return st.tt(lang, "spoken", period=data.get("label") or period_label(lang, data), days=data["days_worked"],
-                 earned=money(t["earned"]), got=money(t["received"]), bal=balance_words(lang, data["closing"]))
+                 earned=said(lang, t["earned"]), got=said(lang, t["received"]),
+                 bal=balance_words(lang, data["closing"], spoken=True))
 
 
 def share_text(lang: str, data: dict) -> str:
