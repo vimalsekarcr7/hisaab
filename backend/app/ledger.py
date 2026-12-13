@@ -297,6 +297,7 @@ def summary(conn, worker: dict) -> dict:
     data = {
         "days_worked": len({e["work_date"] for e in entries if _is_work_day(e)}),
         "total_hours": round(sum(e["hours"] or 0 for e in entries), 2),
+        "total_earned": o["earned"],
         "total_paid": o["paid"],
         "total_pending": o["gross_pending"],   # earned and not yet paid
         "total_advance": o["advance"],

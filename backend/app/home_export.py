@@ -15,6 +15,7 @@ from typing import Optional
 
 from . import casework, claim, engagements, evidence as ev, home_text as ht, identity, ledger
 from . import utr as utr_mod  # utr:
+from . import docnav as _docnav  # docnav: Back button inside the hashed page
 
 PLACEHOLDER = "HASH_PLACEHOLDER"
 _HASH_RE = re.compile(r'(<code id="doc-hash">)([0-9a-f]{64})(</code>)')
@@ -163,7 +164,7 @@ table{border-collapse:collapse;width:100%;font-size:11px;margin:6px 0}td,th{bord
                f"<tr><td>Diary started</td><td>{_e(str(worker['created_at'])[:10])}</td></tr>"
                f"<tr><td>Days worked / paid / pending</td><td>{s['days_worked']} / {_money(s['total_paid']) or 0} / {_money(s['total_pending']) or 0}</td></tr></table>")
     doc = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hisaab - full record - {_e(worker['name'])}</title><style>{css}</style></head><body>
+<title>Hisaab - full record - {_e(worker['name'])}</title><style>{css}</style>{_docnav.bar(lang)}</head><body>
 <button class="noprint" onclick="window.print()" style="padding:12px 20px;font-size:17px;min-height:48px">Print / save as PDF</button>
 <h1 lang="{_e(lang)}">{_e(ht.tx('ex_title', lang))}</h1><h1>Full record of {_e(worker['name'])}</h1>
 <p>Generated <b>{_e(gen)}</b> (UTC) by the Hisaab app for the worker. Requested by: {_e(requested_by)}.

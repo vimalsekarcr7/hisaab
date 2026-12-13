@@ -194,8 +194,8 @@ def render(worker: dict, entries_old_first: list, summary: dict, verify: dict,
             f"<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
             f"<title>Hisaab - {escape(worker['name'])} - {escape(i18n.label('claim_title', 'en-IN'))}</title>"
             f"{FONTS}<style>{CSS}</style></head><body><div class=\"page\">"
-            f"<button class=\"btn noprint\" onclick=\"window.print()\">{escape(i18n.label('print_btn', 'en-IN'))} / "
-            f"{escape(i18n.label('print_btn', wl))}</button>")
+            f"<button class=\"btn noprint\" onclick=\"window.print()\">"
+            f"{escape(' / '.join(dict.fromkeys([i18n.label('print_btn', wl), i18n.label('print_btn', 'en-IN')])))}</button>")
     worker_block = (f"<h2>{tri('worker_details')}</h2><table class=\"kv\">"
                     f"{kv('name', escape(worker['name']))}"
                     f"{kv('city', city_val)}"

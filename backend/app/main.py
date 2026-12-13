@@ -46,6 +46,26 @@ app = FastAPI(title="Hisaab", version=__version__, lifespan=lifespan)
 api = APIRouter(prefix="/api")
 
 
+@app.middleware("http")
+async def _doc_back_bar(request: Request, call_next):
+    """docnav: every printable page under /api gets a "Back to Hisaab" button (see docnav.py)."""
+    resp = await call_next(request)
+    if not request.url.path.startswith("/api/") or "text/html" not in resp.headers.get("content-type", ""):
+        return resp
+    from starlette.responses import Response
+    from . import docnav
+    body = b"".join([chunk async for chunk in resp.body_iterator])
+    try:
+        html = docnav.inject(body.decode("utf-8"))
+        body = html.encode("utf-8")
+    except UnicodeDecodeError:
+        pass
+    out = Response(body, status_code=resp.status_code)
+    out.raw_headers = [(k, v) for k, v in resp.raw_headers if k.lower() != b"content-length"] + \
+        [(b"content-length", str(len(body)).encode())]
+    return out
+
+
 # ------------------------------------------------------------ error handling
 
 @app.exception_handler(sarvam.KeyNotSet)

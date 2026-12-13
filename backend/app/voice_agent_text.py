@@ -142,6 +142,18 @@ BALANCE = ["baaki", "baki", "bakaya", "bakaaya", "balance", "owed", "owe", "hisa
            "paona", "बाकी", "बक़ाया", "बकाया", "हिसाब", "पावना", "বাকি", "হিসাব", "পাওনা", "ବାକି",
            "ହିସାବ", "ପାଉଣା", "பாக்கி", "బాకీ", "బకాయి", "రావాలి", "ಬಾಕಿ", "ಬರಬೇಕು", "ബാക്കി",
            "ബാലൻസ്", "കിട്ടാനുണ്ട്", "കിട്ടാൻ"]
+# "How much did I earn / get / is pending / how many days?" -> the full breakdown, not just the bottom line
+EARN_WORDS = ["earn", "earned", "earning", "earnings", "kamaya", "kamaaya", "kamai", "kamaai", "kamaye", "कमाया",
+              "कमाई", "कमाए", "कमाये", "आय", "আয়", "রোজগার", "উপার্জন", "ରୋଜଗାର", "ଆୟ", "சம்பாத", "சம்பாதி",
+              "సంపాద", "ಸಂಪಾದ", "ಗಳಿಸ", "സമ്പാദ"]
+DETAIL_WORDS = EARN_WORDS + [
+    "paid", "received", "got", "mila", "mile", "mili", "मिला", "मिले", "मिली", "पाया", "pending", "spending",
+    "unpaid", "पेंडिंग", "advance", "एडवांस", "days", "din", "दिन", "hours", "ghante", "घंटे", "total", "कुल",
+    "breakdown", "details", "পেয়েছি", "পেলাম", "পেয়েছি", "দিন", "ঘণ্টা", "অগ্রিম", "ପାଇଛି", "ପାଇଲି", "ଦିନ",
+    "ଘଣ୍ଟା", "கிடைத்த", "நாள்", "மணி நேர", "அட்வான்ஸ்", "వచ్చిం", "రోజు", "గంట", "అడ్వాన్స్", "ಸಿಕ್ಕ",
+    "ದಿನ", "ಗಂಟೆ", "ಮುಂಗಡ", "കിട്ടി", "ദിവസ", "മണിക്കൂ", "അഡ്വാൻസ്"]
+HOW_MUCH = ["how much", "how many", "what is my total", "kitna", "kitne", "kitni", "kitna", "कितना", "कितने",
+            "कितनी", "কত", "କେତେ", "எவ்வளவு", "எத்தனை", "ఎంత", "ఎన్ని", "ಎಷ್ಟು", "എത്ര"]
 SCREEN_WORDS = {
     "ledger": ["bahi", "khata", "khaata", "ledger", "diary", "बही", "खाता", "খাতা", "ଖାତା", "கணக்கு",
                "లెక్క", "ಲೆಕ್ಕ", "കണക്ക്"],

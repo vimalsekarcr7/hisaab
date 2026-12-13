@@ -25,7 +25,7 @@ from . import voice_correction as vc
 from . import voice_agent_routes as vroutes  # polish
 from .voice_correction_text import FIX_EXAMPLES, FIX_TITLE
 from .config import settings
-from .voice_agent_text import (BALANCE, CANCEL, COMPLAINT_VERBS, FILLER, HELP, LANG_NAMES, NAME_FILLER, NO, OPEN_VERBS,
+from .voice_agent_text import (BALANCE, DETAIL_WORDS, HOW_MUCH, CANCEL, COMPLAINT_VERBS, FILLER, HELP, LANG_NAMES, NAME_FILLER, NO, OPEN_VERBS,
                                HOUR_WORDS, OTHER_MONEY_WORDS, REPEAT, SCREEN_WORDS, SKIP_WORDS, WORK_WORDS, YES,
                                ZERO_WORDS, TEXT, tx)
 
@@ -100,6 +100,8 @@ def rule_intent(text: str) -> Optional[dict]:
         if _kw(n, toks, BALANCE) or ({"kitna", "kitne"} & toks and
                                     {"milega", "milna", "paise", "paisa", "dena"} & toks):
             return {"intent": "balance"}
+    if not digits and len(toks_l) <= 10 and _kw(n, toks, HOW_MUCH) and _kw(n, toks, DETAIL_WORDS):
+        return {"intent": "balance"}      # "how much did I earn / is pending", "kitne din kaam kiya"
     if not digits and len(toks_l) <= 7:   # fix: "I want to make a complaint" is 6 words
         for screen, words in SCREEN_WORDS.items():
             if screen in agent_tools.SCREEN_LABELS and _kw(n, toks, words) and (
@@ -495,6 +497,8 @@ def _apply_route(conn, worker, st: dict, route: dict, text: str, lang: str) -> R
         return Reply(route["reply"] or tx("need_more", lang), "need_info", tool=name, source="llm")
     st["pending"] = None
     st["last_tool"] = name
+    if name == "get_balance":
+        args["question"] = text           # what exactly was asked decides how much of the breakdown is spoken
     return _finish_tool(st, name, _run(conn, worker, name, args), lang, "llm", heard=text)
 
 
@@ -730,7 +734,7 @@ def process(conn, worker: dict, st: dict, text: str, lang: str, forced: Optional
             return r
     if kind == "balance" and "get_balance" in agent_tools.TOOLS:
         st["pending"] = None
-        return _finish_tool(st, "get_balance", _run(conn, worker, "get_balance", {}), lang, "rules")
+        return _finish_tool(st, "get_balance", _run(conn, worker, "get_balance", {"question": text}), lang, "rules")
     if kind == "open" and "open_screen" in agent_tools.TOOLS:
         st["pending"] = None
         return _finish_tool(st, "open_screen", _slip_hint(_run(conn, worker, "open_screen", {"screen": rule["screen"]}),

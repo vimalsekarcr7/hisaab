@@ -84,9 +84,42 @@ def speak_text(result: dict, lang: str) -> str:
 
 def _get_balance(conn, worker: dict, args: dict) -> dict:
     s = ledger.summary(conn, worker)
-    keys = ("net_owed", "total_paid", "total_pending", "total_advance", "total_shortfall",
+    q = str(args.get("question") or "")
+    speak = _balance_detail(worker["language"], s, q) if _wants_detail(q) else _balance_short(worker["language"], s)
+    keys = ("net_owed", "total_earned", "total_paid", "total_pending", "total_advance", "total_shortfall",
             "days_worked", "total_hours", "underpaid_days", "chain_valid")
-    return {"ok": True, "speak": _balance_short(worker["language"], s), "data": {k: s[k] for k in keys}}
+    return {"ok": True, "speak": speak, "data": {k: s[k] for k in keys}}
+
+
+def _kw_in(text: str, words) -> bool:
+    import unicodedata
+    t = unicodedata.normalize("NFKC", text or "").lower()
+    n = " ".join("".join(c if unicodedata.category(c)[0] in "LMN" else " " for c in t).split())
+    toks, padded = set(n.split()), f" {n} "
+    return any((f" {w} " in padded if " " in w else w in toks) if w.isascii() else w in n for w in words)
+
+
+def _wants_detail(question: str) -> bool:
+    """'How much did I earn / was I paid / is pending / how many days' wants the breakdown;
+    'how much is owed / mera baaki' keeps the one-line answer."""
+    from .voice_agent_text import DETAIL_WORDS
+    return bool(question) and _kw_in(question, DETAIL_WORDS)
+
+
+def _balance_detail(lang: str, s: dict, question: str) -> str:
+    """Days, hours, earned, paid, pending, advance, then the bottom line (and underpayment)."""
+    from .voice_agent_text import EARN_WORDS
+    t = languages.pick(i18n.SUMMARY, lang, i18n.SUMMARY["en"])
+    if not s["days_worked"] and not s["total_advance"]:
+        return t["none"]
+    out = []
+    if _kw_in(question, EARN_WORDS) and t.get("earned"):
+        out.append(t["earned"].format(earned=i18n.num(s.get("total_earned") or 0)))
+    out.append(t["main"].format(days=i18n.num(s["days_worked"]), hours=i18n.num(s["total_hours"]),
+                                paid=i18n.num(s["total_paid"]), pending=i18n.num(s["total_pending"]),
+                                advance=i18n.num(s["total_advance"])))
+    out.append(_balance_short(lang, s))
+    return " ".join(out)
 
 
 def _balance_short(lang: str, s: dict) -> str:
@@ -196,9 +229,11 @@ def _open_screen(conn, worker: dict, args: dict) -> dict:
 
 register(Tool(
     name="get_balance",
-    description="Tell the worker how much money they are owed: wages paid, pending, advances "
-                "taken, days worked and any underpayment. Use for 'how much do I get', 'mera hisaab'.",
-    parameters={"type": "object", "properties": {}, "required": []},
+    description="Tell the worker how much money they are owed: wages earned, paid, pending, advances "
+                "taken, days and hours worked and any underpayment. Use for 'how much do I get', 'mera hisaab', "
+                "'how much did I earn', 'how much is pending', 'kitne din kaam kiya'.",
+    parameters={"type": "object", "properties": {
+        "question": {"type": "string", "description": "the worker's question, word for word"}}, "required": []},
     handler=_get_balance,
     examples=["Mera kitna baaki hai?", "मेरा हिसाब बताओ", "আমার কত পাওনা আছে?",
               "எனக்கு எவ்வளவு பாக்கி இருக்கிறது?", "How much am I owed?"],
