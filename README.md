@@ -47,7 +47,7 @@ Built for the Scaler x Wispr Flow **"India Runs on Voice"** hackathon finale (13
 - **Weekly / monthly wage slip** (printable, worker's language + English, signature lines), **demand letter** sent from the worker's own WhatsApp, **contractor confirmation link**, **Section 45 complaint** in the office's language + worker's language + English.
 - **Helpdesk dashboard** (cases, call-backs, recovery in rupees), **WhatsApp bot** (same agent, voice notes in and out), **Android app** (Capacitor).
 - **Fallbacks:** metering, per-worker quotas, daily budget and a circuit breaker on every Sarvam call; when voice is down the mic says "Voice is resting — type below" and the rule parser takes typed entries.
-- **1,893 automated test cases**, passing on SQLite and Postgres.
+- **1,935 automated test cases**, passing on SQLite and Postgres.
 
 **Main task, end to end by voice:** speak → speech-to-text → our parser + wage rules → spoken read-back (with a minimum-wage warning) → "yes" → locked record → balance, wage slip, letter or complaint.
 
