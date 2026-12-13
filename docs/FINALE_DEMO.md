@@ -5,6 +5,43 @@ Live app: https://hisaab-indol-six.vercel.app · **Mac demo page: /stage.html** 
 
 ---
 
+## ⏱️ Evaluation round 1 — the 4-minute slot (use THIS)
+
+Rules: **4 minutes per team: 2–3 min live demo, then Q&A** with a mentor who did not guide you. "Complete your core task live, then show your strongest feature." Submit **13:30–14:30** (Google Form): GitHub link, PowerPoint, live app link.
+
+**Submit in the form**
+- GitHub: `https://github.com/vimalsekarcr7/hisaab` (main = latest)
+- PowerPoint: `~/Downloads/Hisaab-Pitch-Deck-SUBMISSION.pptx` (PDF copy next to it)
+- Live app: `https://hisaab-indol-six.vercel.app`
+
+**Before the slot (1 minute):** Mac on stage.html (Phone + helpdesk), Ramesh open in Hindi, helpdesk signed in, mic allowed, one warm-up question ("मेरा कितना बाकी है?"). Voice status OK (if not: type in the voice box; the demo still works).
+
+| Time | Do | Say |
+|---|---|---|
+| **0:00** | Home on screen | "This is Ramesh, a mason from Bihar in Bengaluru. He's paid cash by a contractor, with no payslip. Migrant construction workers lose about a month's wages a year, and cases fail for lack of a record. Hisaab gives him that record, by voice." |
+| **0:20** | Hold 🎙️: **"आज सरजापुर साइट पर सुरेश ठेकेदार के यहाँ 10 घंटे काम किया, 400 मिले, 300 बाकी"** | (let it read back) "It understood site, contractor, hours, paid and pending, and flags ₹275 below the minimum wage. Nothing is saved until he says yes." |
+| **0:50** | Say **"हाँ"** → tap **Ledger** | "Saved, and locked: every entry is hash-chained. That's the core task, done by voice." |
+| **1:05** | Say **"इस हफ़्ते की पर्ची दिखाओ"** | "Every week he gets his own wage slip: work money, received, what's still owed, printable in his language with English underneath." |
+| **1:25** | Say **"मेरा सबूत कितना पक्का है?"** | "A diary alone is weak, so Hisaab asks who the contractor really is: his UPI name, the company on the site board with its RERA number, a co-worker. Proof: strong." |
+| **1:50** | Say **"सुरेश को पैसे माँगने का पत्र बनाओ"** | "Most money comes back by asking in writing. One line makes a polite letter with the exact numbers, sent from his own WhatsApp. If that fails, a Section 45 complaint in Kannada is one tap away." |
+| **2:15** | Click **Helpdesk** on stage.html | "And the helpdesk sees the case. Free for workers; helplines, CSR and labour departments pay. That's Hisaab." |
+
+**Strongest feature, if the mentor asks for one thing only:** the proof + letter path (evidence that gets the worker paid).
+
+**Likely questions — one-breath answers**
+- **What did you build yourselves?** "Sarvam does speech-to-text, text-to-speech and translation. We built the rule parser in 12 languages and Hinglish, a voice agent with 55 tools that drives every screen, the wage-law engine, the hash-chained ledger and proof meter, the wage slip, letter and complaint, the helpdesk, the WhatsApp bot and 1,890 tests." (Show `/how.html` if there is time.)
+- **What if the voice or AI service fails?** "Every Sarvam call is metered with a circuit breaker. If the AI is down, our own rule parser understands typed entries, the read-back uses the phone's voice, and the mic says 'voice is resting, type below'. The record still gets made." (Type an entry in the voice box to show it.)
+- **Who is your user?** "Inter-state migrant construction workers paid daily cash by a labour contractor: no payslip, Hindi or Bhojpuri speakers working where the office speaks Kannada or Tamil, on a basic shared phone."
+- **Cost?** "About ₹10–15 per active worker per month in AI cost, capped by quotas and a daily budget; free for workers."
+- **Accuracy?** "Every amount is read back and can be corrected by voice; big amounts go to a keypad. Our test set is synthetic; real dialect testing is our pilot."
+- **Is a self-kept diary evidence?** "On its own, weak, and we say so. That's why the proof meter collects the payer's UPI name, the principal employer, a co-worker and the contractor's own confirmation. Under the Code on Wages the employer must prove payment."
+- **Real users?** "Not yet our own interviews. Our evidence is field research and helpline case data. The next step is a 60-day pilot at one helpline centre."
+- **Offline?** "Speech-to-text needs the network. With no signal the worker types or taps; entries save on the phone and sync."
+
+> Each "हाँ" adds one real entry to the presenter diary (₹300 pending more each time). If you want the same numbers every round, say **"रद्द करो"** instead of "हाँ" after showing the read-back, or use a "Try it yourself" copy for the demo.
+
+---
+
 ## Setup on the Mac (no phone needed)
 
 1. Chrome → **https://hisaab-indol-six.vercel.app/stage.html** → **Control + Command + F** (full screen).
