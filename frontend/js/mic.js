@@ -52,7 +52,10 @@ export function register(app) {
       const text = (out && out.transcript || '').trim();
       if (!text) { app.overlay(null); app.toast(T('empty_transcript')); return; }
       const used = (auto && out.language_used) || state.lang;   // langdetect: extraction + read-back in the spoken language
-      await runExtract(text, used, out);
+      // mic-route: the big Home mic records work entries; a question or command ("मेरा कितना बाकी है?",
+      // "पर्ची दिखाओ") goes to the voice assistant instead, so it is answered and never mistaken for an entry.
+      if (/[?？]\s*$/.test(text) && app.actions['va-try']) { app.overlay(null); app.actions['va-try']({ dataset: { text } }); return; }
+      await runExtract(text, used, out, { fromMic: true });
       if (auto && app.langdetect) app.langdetect.note(used);
     } catch (e) {
       app.overlay(null);
@@ -66,10 +69,21 @@ export function register(app) {
 
   // transcribeRes (optional) is the /api/transcribe response; it is kept on draftMeta so
   // features (e.g. evidence) can read audio_id etc. in a beforeSave hook.
-  async function runExtract(transcript, language, transcribeRes) {
+  // mic-route: does an extracted draft record anything (hours, times, money, piece work, no-work day)?
+  const pos = (v) => Number(v) > 0;
+  function hasEntry(d) {
+    if (!d) return false;
+    if (d.entry_type === 'no_work' || d.no_work) return true;
+    return !!(d.hours || (d.start_time && d.end_time) || pos(d.amount_paid) || pos(d.amount_pending) || pos(d.advance)
+      || pos(d.amount) || pos(d.kharchi) || pos(d.units));
+  }
+  async function runExtract(transcript, language, transcribeRes, opts = {}) {
     app.busyOverlay('understanding');
     try {
       const res = await app.api.extract(state.worker.id, transcript, language);
+      if (opts.fromMic && !hasEntry(res.draft) && app.actions['va-try']) {   // mic-route: not a work entry: let the assistant answer
+        app.overlay(null); app.actions['va-try']({ dataset: { text: transcript } }); return;
+      }
       state.draft = { ...(res.draft || {}) };
       state.draftMeta = { transcript, language, missing: res.missing_fields || [], confirmation_text: res.confirmation_text || '', wage: res.wage_check || null, source: res.source, transcribe: transcribeRes || null };
       state.editing = false;
