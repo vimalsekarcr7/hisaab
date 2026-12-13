@@ -1,44 +1,70 @@
 # Hisaab: Your Work, Your Record
 
-**A voice wage diary for migrant workers. Speak for 20 seconds each evening in your own language, and Hisaab keeps a tamper-evident record of work done, wages paid and wages owed, ready to turn into a complaint.**
+**A voice-first wage diary for India's inter-state migrant construction workers.** A worker speaks one day's work in his own language (or Hinglish); Hisaab reads it back, flags pay below the minimum wage, and keeps a tamper-evident record of days worked, wages paid and wages owed. The record turns into a weekly wage slip, a polite demand letter, and, if needed, a Code on Wages complaint in the labour office's language.
 
-Built for the Scaler x Wispr Flow "India Runs on Voice" hackathon (Round 2, theme: Livelihoods and small business).
+Built for the Scaler x Wispr Flow **"India Runs on Voice"** hackathon finale (13 Dec 2026).
 
-🌐 **Live demo:** https://hisaab-indol-six.vercel.app · ▶️ **Demo video (2:50):** https://youtu.be/_VCMm1xhLVY · 📄 **Pitch deck:** [docs/Hisaab-pitch-deck.pdf](docs/Hisaab-pitch-deck.pdf)
+🌐 **Live app:** https://hisaab-indol-six.vercel.app · 🖥️ **Laptop demo (phone + helpdesk side by side):** https://hisaab-indol-six.vercel.app/stage.html · 🧑‍💼 **Helpdesk dashboard:** https://hisaab-indol-six.vercel.app/casework.html (code `DEMO`, PIN `2468`) · 🧩 **How it is built (live numbers):** https://hisaab-indol-six.vercel.app/how.html
 
-_The hosted demo resets its data when idle (Vercel containers are stateless); run `docker compose up` for a persistent ledger._
+📄 **Pitch deck:** [PDF](docs/Hisaab-pitch-deck.pdf) · [PowerPoint](docs/Hisaab-pitch-deck.pptx) · 🎬 **Demo script:** [docs/FINALE_DEMO.md](docs/FINALE_DEMO.md)
 
-[![Hisaab demo video](https://img.youtube.com/vi/_VCMm1xhLVY/hqdefault.jpg)](https://youtu.be/_VCMm1xhLVY)
+> To try the worker app without touching anyone's data, tap **"Try it yourself"** on the first screen: a private 24-hour copy of the demo diary.
 
 ---
 
-## The problem
+## 1 · Problem and market
 
-Inter-state migrant construction and factory workers are paid daily, in cash, on verbal promises. When wages are withheld or cut, they have no record, and without a record, a complaint cannot succeed. Reported figures:
+**Our user:** an inter-state migrant construction worker (e.g. a mason from Bihar working in Bengaluru), paid daily in cash by a labour contractor, with no payslip, attendance card or contract. He speaks Hindi or Bhojpuri; the site, the forms and the labour office use Kannada or English. He has a basic, often shared Android phone and uses WhatsApp.
 
-| Reported figure | Source context |
+**The pain, and why cases fail** (field research and helpline data, sources in [`reports/`](reports/)):
+
+| Fact | Source |
 |---|---|
-| 98% of complaints at India Labourline's Kochi centre were about wages | Reported by India Labourline's Kochi centre |
-| At one Ernakulam labour court session, 34 of 38 cases were returned for lack of evidence | Reported coverage of a labour court session |
-| The helpline nationally recovered about ₹2.1 crore of ₹8 crore in disputes | Reported India Labourline figures |
+| Migrant construction workers lose about **one month's wages a year**; the contractor keeps the only record | Jayaram & Varma, 2020 |
+| **70%** of casual construction workers were paid below the legal minimum wage in 2022 | IHD–ILO India Employment Report 2024 |
+| 12 road workers recovered ₹4–5 lakh because they had **attendance-register photos and the contractor's number**; 25 Surat workers lost ₹6 lakh because they had neither | PARI, Aug 2024 |
+| At one Ernakulam legal-aid adalat, **34 of 38 cases** were sent back for lack of evidence | The South First, Jan 2024 |
+| India Labourline: of 39,872 cases (2022–25), **92% were wage disputes, 61% from construction** | India Labourline, 2026 |
 
-These are figures as reported in news coverage; we have not independently verified them. The pattern is clear: the dispute is about money, and it fails for want of evidence. Hisaab creates the evidence as the work happens.
+**Market (estimates):** ~7.35 crore construction workers in India; ~₹1.3 lakh crore a year paid below the minimum wage (range ₹0.9–1.9 lakh crore); year 1: 10,000 active workers through 5–10 partner organisations.
 
-## What Hisaab does (core flow)
+## 2 · Competitive edge and adoption
 
-1. **Speak.** Hold the big mic button and say the day in your language, for example: *"Aaj Whitefield wali site pe subah 8 se shaam 7 tak kaam kiya, thekedar Suresh ne 400 diye, 200 baaki hai."*
-2. **Transcribe and extract.** Speech becomes text, then a structured entry: date, site, contractor, hours, paid, pending, advance. Missing values stay empty; nothing is guessed.
-3. **Read back and confirm.** The entry is read aloud in the worker's language. Tap the green tick to save, or the red mic to say it again.
-4. **Ledger and balance.** The entry joins a hash-chained, append-only ledger. The running balance is shown and spoken. Days paid below the state minimum wage are flagged.
-5. **Complaint.** One tap produces a printable trilingual complaint (official language, worker language, English) with the dated ledger attached, ready for India Labourline, the Labour Department or a union. Share a summary on WhatsApp.
+- **Today:** the contractor's notebook, memory, or a helpline that has to reconstruct the case from nothing. Wage-diary and attendance apps are built for employers, in English, with typing.
+- **Why voice:** speaking 20 seconds after a 10-hour day is realistic; filling a form in a second script is not. The worker's language is rarely the state's or the office's.
+- **Hard to copy:** distribution through helplines, unions and welfare boards; a tamper-evident record the worker owns; trust (consent, PIN, discreet mode, no Aadhaar, no voiceprints).
+- **Who pays:** free for workers; NGOs/helplines, CSR and labour departments pay (est. ₹10–15 per active worker per month in AI cost).
 
-## Why voice-first
+## 3 · Technical depth: what we built on top of the APIs
 
-- Many target users have limited literacy in any script, or are more comfortable speaking than typing in a second language.
-- The worker's language (Hindi/Bhojpuri, Bengali, Odia) is rarely the language of the state they work in (Kannada, Telugu, Tamil, Malayalam), and almost never the language of the labour office. Workers also move between southern states: a Tamil worker in Bengaluru needs a Kannada complaint.
-- **Eight worker languages:** Hindi/Bhojpuri, Bengali, Odia, Tamil, Telugu, Kannada, Malayalam and English, for the screens, the spoken read-back, the summaries and the complaint statement. **Four office languages** for the complaint: Kannada, Telugu, Tamil, Malayalam.
-- 20 seconds of speech after a long day is realistic; filling a form is not.
-- Spoken read-back catches transcription errors without requiring the worker to read.
+**From Sarvam AI:** speech-to-text (Saaras), text-to-speech (Bulbul), an LLM for open questions, translation.
+
+**Built by us:**
+- A **rule parser in 12 languages + Hinglish** (2,844 keyword/phrase entries, 917 number words) that turns speech into date, site, contractor, hours, paid, pending, advance, without an AI call. It is the fallback for the LLM and double-checks it.
+- A **voice agent with 55 tools**: open any of 36 screens and press any visible button by voice, in 12 languages; read-back before every save; large amounts confirmed on a keypad; the PIN is never taken by voice.
+- A **wage-law engine**: state minimum wages as data, overtime, deductions, piece rate, Code on Wages s.17 due dates, overdue money.
+- A **SHA-256 hash-chained, append-only ledger**, an 11-check **proof meter** (who is the contractor, UPI payer name, principal employer + RERA, co-worker confirmation), a BSA 2023 s.63 certificate draft, **UPI reference (UTR)** capture.
+- **Weekly / monthly wage slip** (printable, worker's language + English, signature lines), **demand letter** sent from the worker's own WhatsApp, **contractor confirmation link**, **Section 45 complaint** in the office's language + worker's language + English.
+- **Helpdesk dashboard** (cases, call-backs, recovery in rupees), **WhatsApp bot** (same agent, voice notes in and out), **Android app** (Capacitor).
+- **Fallbacks:** metering, per-worker quotas, daily budget and a circuit breaker on every Sarvam call; when voice is down the mic says "Voice is resting — type below" and the rule parser takes typed entries.
+- **1,893 automated test cases**, passing on SQLite and Postgres.
+
+**Main task, end to end by voice:** speak → speech-to-text → our parser + wage rules → spoken read-back (with a minimum-wage warning) → "yes" → locked record → balance, wage slip, letter or complaint.
+
+## 4 · Risks and challenges
+
+| Risk | Fallback |
+|---|---|
+| API cost | Quotas, daily budget, phrase cache; free for workers, institutions pay |
+| Accuracy (dialects, noise) | Every amount read back; correct by voice ("No, 9 hours"); big amounts on a keypad |
+| AI or voice outage / credits out | Circuit breaker; own rule parser; mic says "Voice is resting — type below" |
+| No network | Speech-to-text needs the network; typed entries save on the phone and sync later |
+| Consent and privacy | Itemised consent, PIN, discreet mode, duress PIN, 30-day protected deletion, "who viewed my record" |
+| Retaliation | No public ratings; data shared only with a helpdesk the worker chooses |
+
+**What we don't know yet:** we have not run our own user interviews (evidence so far is field research and helpline data); accuracy on real dialect speech (our tests use synthetic speech); whether NGOs/CSR will pay; contractor reaction; the legal weight of a self-kept record (lawyer review pending); offline voice (on-device speech is on the roadmap). **Next:** a 60-day pilot at one helpline centre with consented recordings and real cases.
+
+---
 
 ## Quick start
 
@@ -46,151 +72,41 @@ These are figures as reported in news coverage; we have not independently verifi
 git clone https://github.com/vimalsekarcr7/hisaab && cd hisaab && docker compose up
 ```
 
-Open **http://localhost:8000**.
+Open **http://localhost:8000**. It runs with **no API keys** in demo mode (rule parser, browser speech, full ledger and complaint). For real speech: `cp .env.example .env`, set `SARVAM_API_KEY`, then `docker compose up --build`.
 
-- It works with **no `.env` file and no API keys**, in **demo mode**: sample transcripts, rule-based extraction, browser speech for read-back, full ledger and complaint.
-- For real speech recognition, translation, TTS and LLM extraction: `cp .env.example .env`, set `SARVAM_API_KEY` (get one at https://dashboard.sarvam.ai), then `docker compose up --build`.
-
-Local run without Docker (needs Python 3.11 and ffmpeg):
+Without Docker (Python 3.11 + ffmpeg):
 
 ```bash
 cd backend && pip install -r requirements.txt
 FRONTEND_DIR=../frontend uvicorn app.main:app --port 8000
 ```
 
-## Demo walkthrough (2 minutes)
+## Running tests
 
-1. Open http://localhost:8000. Tap **Use demo worker** (Ramesh Kumar, Hindi, Bengaluru). Two weeks of seeded entries are already there.
-2. On Home, see the balance card. Tap the speaker to hear the spoken summary.
-3. Under **Try a demo sample**, tap an underpaid sample (or hold the mic if a Sarvam key is set).
-4. On the **Confirm** screen, hear the read-back, check the card and the minimum-wage warning, then tap the green **Save**.
-5. Open the **Ledger**: weeks grouped, underpaid days flagged, and the "Record locked" badge showing the hash chain is valid.
-6. Open **Complaint**: choose Kannada (default for Bengaluru), hear the summary, open the printable complaint, and try **Share on WhatsApp**.
-
-## Architecture
-
-```mermaid
-flowchart LR
-    W[Worker phone browser<br/>vanilla JS, mic + speaker] -->|audio| API[FastAPI /api]
-    API --> AUD[audio.py<br/>ffmpeg to 16kHz wav]
-    AUD --> STT[Sarvam STT<br/>Saarika/Saaras]
-    API --> EXT[extractor.py]
-    EXT -->|key set| LLM[Sarvam LLM]
-    EXT -->|no key / failure| RULES[Rule-based parser]
-    API --> TTS[Sarvam Bulbul TTS<br/>or browser speech]
-    API --> TR[Sarvam Translate]
-    API --> LED[ledger.py<br/>hash chain]
-    LED --> DB[(SQLite)]
-    API --> WAGE[wages.py<br/>min wage check]
-    API --> CMP[complaint.py<br/>printable HTML]
-    CMP --> LED
-    W -->|wa.me share| WA[WhatsApp]
+```bash
+docker compose run --rm app pytest            # SQLite
+TEST_DATABASE_URL=postgresql://… pytest       # Postgres
 ```
-
-More detail in [docs/architecture.md](docs/architecture.md).
-
-## Tech stack
-
-| Layer | Choice |
-|---|---|
-| Backend | Python 3.11, FastAPI, SQLite (stdlib `sqlite3`), pydantic, httpx |
-| Frontend | Vanilla JS PWA-style UI, no build step, mobile-first, MediaRecorder |
-| Speech to text | Sarvam AI Saaras / Saarika |
-| Text to speech | Sarvam AI Bulbul (browser `speechSynthesis` fallback) |
-| Translation | Sarvam Translate |
-| Extraction | Sarvam LLM (strict JSON) with rule-based fallback |
-| Audio | ffmpeg (webm/ogg/m4a to 16 kHz mono wav) |
-| Packaging | Docker, docker compose |
-
-## API reference
-
-Base path `/api`. All JSON unless noted.
-
-| Method | Path | Purpose |
-|---|---|---|
-| GET | `/api/health` | Status, `sarvam_key_set`, version |
-| GET | `/api/config` | Worker languages, cities with official language and minimum wage |
-| GET | `/api/samples` | Demo sample transcripts |
-| GET | `/api/workers` | List workers |
-| POST | `/api/workers` | Create worker `{name, language, city, phone?}` |
-| GET | `/api/workers/{id}` | Get worker |
-| POST | `/api/transcribe` | Multipart audio + language, returns transcript (503 `key_not_set` without key) |
-| POST | `/api/extract` | Transcript to draft entry, missing fields, confirmation text, wage check |
-| POST | `/api/tts` | Text to speech; `fallback: "browser"` when no key |
-| POST | `/api/entries` | Save a confirmed entry to the ledger |
-| GET | `/api/workers/{id}/entries` | Entries, newest first |
-| GET | `/api/workers/{id}/summary` | Totals, weekly breakdown, spoken summary, `chain_valid` |
-| GET | `/api/workers/{id}/verify` | Re-verify the hash chain |
-| GET | `/api/workers/{id}/complaint?official_language=kn-IN` | Printable trilingual complaint (HTML) |
-| GET | `/api/workers/{id}/complaint/summary?official_language=..` | Spoken summary and WhatsApp text |
-
-Errors: `503 {"error":"key_not_set"}` when a feature needs a key, `502 {"error":"provider_error"}` when Sarvam fails. There are no update or delete endpoints for entries.
-
-Hardening: `429 {"error":"voice_limited"}` when voice is over a daily quota or resting (no credits, outage, daily budget; the app falls back to typing, samples, keypad and browser speech), `429 {"error":"rate_limited","retry_after":n}` on public and costly endpoints. `/api/health` and `/api/platform/info` report `voice: "ok" | "degraded" | "over_budget"`; admins see usage at `GET /api/platform/usage`. Details: [docs/dev/HARDENING.md](docs/dev/HARDENING.md).
-
-## Privacy, terms and data deletion
-
-Public pages (English and Hindi in full, short summaries in the other six worker languages):
-[`/privacy.html`](frontend/privacy.html), [`/terms.html`](frontend/terms.html), [`/data-deletion.html`](frontend/data-deletion.html).
-The data-deletion page is the "data deletion instructions URL" Meta asks for when publishing the WhatsApp app.
-Set `PRIVACY_CONTACT_EMAIL` and `PRIVACY_CONTACT_NAME` so the grievance contact appears on all three pages.
-These pages are a plain-language draft, not legal advice: have a lawyer review them before a public launch.
 
 ## Project structure
 
 ```
-backend/
-  app/   main.py config.py db.py models.py ledger.py wages.py extractor.py
-         sarvam.py audio.py i18n.py complaint.py samples.py seed.py
-  tests/ pytest suite
-  requirements.txt
-frontend/
-  index.html  css/styles.css  js/{i18n,api,recorder,app}.js
-docs/        architecture.md  pitch-deck.md  video-script.md
-Dockerfile  docker-compose.yml  .env.example  LICENSE
+backend/app/        FastAPI app: voice agent, rule parser, wage-law engine, ledger, proof, slip, complaint, WhatsApp, helpdesk
+backend/app/migrations/   numbered SQL migrations (SQLite + Postgres)
+backend/tests/      pytest suite
+frontend/           vanilla JS PWA (worker app, helpdesk, stage.html, how.html), 12 languages
+mobile/             Android app (Capacitor)
+docs/               FINALE_DEMO.md (demo script), architecture.md, dev/ (one page per feature)
+reports/            research: wage-theft facts, buyers, market
 ```
 
-## Tamper-evident ledger
+## Privacy, terms and data deletion
 
-Each entry stores `prev_hash` and `hash = sha256(prev_hash + canonical JSON of the entry's fields, sorted keys)`. The first entry of a worker uses `GENESIS-<worker_id>`. Editing any past entry changes its hash and breaks every hash after it, and `/verify` reports the first broken entry. The API has no update or delete; a correction is a new entry marked "correction". The complaint prints the head hash so a third party can check the exported ledger against it.
-
-This is tamper-*evident*, not tamper-proof: someone with database access could rewrite the whole chain. A future phase can anchor head hashes with a trusted third party (union, NGO or timestamping service).
-
-## Minimum wage note
-
-Daily minimum wages in `wages.py` are **illustrative placeholders for unskilled construction work, not legal advice**: Karnataka 650, Telangana 600, Tamil Nadu 650, Kerala 800 (INR per 8-hour day). Update them from the latest state notifications before real use. Overtime is assumed at double the hourly rate: `expected = min_daily + max(0, hours-8) * (min_daily/8) * 2`.
-
-## Languages
-
-| Role | Languages |
-|---|---|
-| Worker (UI and speech) | Hindi/Bhojpuri (`hi-IN`), Bengali (`bn-IN`), Odia (`od-IN`), English (`en-IN`) |
-| Complaint official language | Kannada (Bengaluru), Telugu (Hyderabad), Tamil (Chennai), Malayalam (Kochi) |
-
-Complaint labels are static in three languages, so the document works with no key.
-
-## Limitations and roadmap
-
-Current limitations: Bhojpuri is handled through the Hindi model; dialect accuracy varies; the prototype is browser-only; minimum wages are placeholders; the ledger is tamper-evident but not independently anchored.
-
-Roadmap:
-- IVR / phone-call access for feature phones
-- WhatsApp voice notes as an input channel
-- Union and helpline dashboard (consented sharing of ledgers)
-- More dialects (Bhojpuri, Maithili), with ASR fine-tuning
-- Offline mode with sync
-
-## Running tests
-
-```bash
-docker compose run --rm app pytest
-# or locally
-cd backend && pip install -r requirements.txt && pytest
-```
+Public pages: [`/privacy.html`](frontend/privacy.html), [`/terms.html`](frontend/terms.html), [`/data-deletion.html`](frontend/data-deletion.html). Plain-language drafts, not legal advice; a lawyer review is needed before a public launch. Demo names, firms and RERA numbers are fictional.
 
 ## Built with Wispr Flow
 
-Hackathon submissions for this entry are dictated with Wispr Flow, as the hackathon rules require. Hisaab applies the same idea to India's migrant workers: speaking instead of typing.
+Submissions for this entry were dictated with Wispr Flow, as the hackathon asks. Hisaab applies the same idea to India's migrant workers: speaking instead of typing.
 
 ## License
 
