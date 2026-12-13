@@ -107,7 +107,7 @@ team split ~9 s, wage slip ~1.3 s, proof ~3.4 s, demand letter ~2.2 s, complaint
 | No internet | The app still opens (offline). Save an entry by hand → "saved on this phone, syncs later" — show that as a feature. |
 | Read-back silent | Turn volume up; the text is on screen anyway. |
 | Wrong understanding | Say **"नहीं"** and correct it — that *is* the safety story. |
-| WhatsApp not working | Skip that beat; say it's built and in Meta's test mode. |
+| WhatsApp asked about | Don't demo it. "WhatsApp is built: messages reach our server and go through the same voice assistant. Meta requires business verification before a number can reply; that's our next step after registering Hisaab." (13 Dec: webhook + token + app subscription fixed; Meta account restricted pending business verification.) |
 | Proof line not understood | More → **मेरा ठेकेदार कौन है?** (or Ledger → the **सबूत: मज़बूत** pill on Suresh's card). These also work now, no LLM needed: **"सुरेश कौन है?"**, "मेरा ठेकेदार कौन है?", "Suresh kaun hai", "who is Suresh?" → short spoken identity + the proof screen for Suresh. |
 | Case status line not understood | **"मेरे केस का क्या हुआ?"**, "अगली तारीख कब है?", "mera case kahan tak pahuncha", "when is my next hearing?" work without the LLM too. |
 | Phone number by voice | Say it digit by digit in any language ("नौ आठ चार पाँच शून्य शून्य शून्य शून्य शून्य शून्य", "98450 शून्य शून्य शून्य शून्य शून्य", "double five") — it is read back as 9 8 4 5 0, 0 0 0 0 0 and saved only after "हाँ". |
