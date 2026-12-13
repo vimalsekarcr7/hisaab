@@ -221,16 +221,23 @@ export function register(app) {
   /* ------------------------------------------------------------------ back button = screen history */
   const origGo = app.go;
   let popping = false;
+  let depth = 0;          // back: screens pushed in this visit, so Back never leaves the app
   app.go = (screen) => {
     const prev = state.screen;
     origGo(screen);
     if (popping || screen === 'boot') return;
     try {
       if (prev === 'boot' || prev === 'setup' || prev === screen) history.replaceState({ hs: screen }, '');
-      else history.pushState({ hs: screen }, '');
+      else { history.pushState({ hs: screen }, ''); depth++; }
     } catch (e) { /* sandboxed */ }
   };
+  // header Back button: the previous screen, like the phone's back gesture; Home when there is none
+  app.back = () => {
+    if (depth > 0 && history.state && history.state.hs) { history.back(); return; }
+    depth = 0; app.go('home');
+  };
   window.addEventListener('popstate', (ev) => {
+    if (depth > 0) depth--;
     const s = ev.state && ev.state.hs;
     if (!s || !app.screens[s]) return;
     if (s === 'confirm' && !state.draft) return origGo('home');

@@ -222,7 +222,13 @@ function renderHeader() {
   // 8 languages do not fit as buttons on a phone header: use a native picker
   const langs = LANGS.map((l) => `<option value="${l.code}"${l.code === state.lang ? ' selected' : ''}>${esc(l.label)}</option>`).join('');
   h.classList.toggle('has-worker', !!w);
-  h.innerHTML = `<div class="brand"><span class="logo" aria-hidden="true">₹</span><span>Hisaab</span></div>${w}<label class="lang-sw"><span aria-hidden="true">🌐</span><select id="lang-select" aria-label="${esc(T('language'))}">${langs}</select></label>`;
+  // back: every screen except Home (and setup / boot) shows a Back button where the logo was
+  const showBack = !!state.worker && !['home', 'setup', 'boot'].includes(state.screen);
+  const left = showBack
+    ? `<button class="hdr-back" data-action="hdr-back" aria-label="${esc(T('back'))}"><span class="hb-a" aria-hidden="true">←</span><span class="hb-t">${esc(T('back'))}</span></button>`
+    : `<div class="brand"><span class="logo" aria-hidden="true">₹</span><span>Hisaab</span></div>`;
+  h.classList.toggle('has-back', showBack);
+  h.innerHTML = `${left}${w}<label class="lang-sw"><span aria-hidden="true">🌐</span><select id="lang-select" aria-label="${esc(T('language'))}">${langs}</select></label>`;
 }
 function renderBanner() {
   const T = app.T;
@@ -243,6 +249,10 @@ function renderNav() {
   n.hidden = !show; if (!show) return;
   n.innerHTML = app.nav.map((it) => `<button data-action="nav" data-to="${it.id}" ${active === it.id ? 'aria-current="page"' : ''} aria-label="${esc(app.T(it.labelKey))}"><span class="ic" aria-hidden="true">${it.icon}</span>${esc(app.T(it.labelKey))}</button>`).join('');
 }
+
+/* back: header Back button. offline.js replaces app.back with screen history; this default goes Home. */
+app.back = () => app.go('home');
+app.actions['hdr-back'] = () => { try { app.back(); } catch (e) { app.go('home'); } };
 
 /* ---------- events ---------- */
 document.addEventListener('change', (ev) => {
